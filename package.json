@@ -1,0 +1,55 @@
+{
+	"name": "glencoe-server",
+	"version": "1.0.0",
+	"description": "Server for Glencoe Feature Model Visualization and Analysis",
+	"author": "Christian Bettinger <c.bettinger@hochschule-trier.de>",
+	"contributors": [
+		"Anna Schmitt",
+		"Sebastian Wiersch",
+		"Stefan Weis"
+	],
+	"license": "UNLICENSED",
+	"private": true,
+	"repository": {
+		"type" : "git",
+		"url" : "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
+	},
+	"dependencies": {
+		"express": "latest",
+		"body-parser": "latest",
+		"tmp": "latest",
+		"glencoe-lib": "file:../glencoe-lib"
+	},
+	"devDependencies": {
+		"eslint": "latest",
+		"place": "latest"
+	},
+	"scripts": {
+		"clean": "rm -rf dist",
+		"clean:modules": "npm run clean && rm -rf node_modules",
+
+		"clean:all": "npm run clean:lib && npm run clean:webapp && npm run clean:modules",
+		"clean:lib": "cd ../glencoe-lib && npm run clean:modules && cd ../glencoe-server",
+		"clean:webapp": "cd ../glencoe-webapp && npm run clean:modules && cd ../glencoe-server",
+
+		"lint": "eslint -c .eslintrc.json src/**",
+		
+		"lint:all": "npm run lint:lib && npm run lint:webapp && npm run lint",
+		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
+		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
+
+		"debug": "npm run clean && npm run debug:webapp && npm run copy",
+		"build": "npm run clean:all && npm install && npm run lint:all && npm run build:webapp && npm run copy",
+
+		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
+		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
+
+		"copy": "cp -r src/. dist && cp package.json dist/package.json && cd dist && place package.json '../glencoe-lib' '../../glencoe-lib' && npm install --production && cd .. && npm run copy:webapp",
+		"postcopy": "rm -f dist/package.json && rm -rf dist/etc",
+
+		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
+
+		"prestart": "npm run debug",
+		"start": "node dist/Glencoe.js"
+	}
+}
