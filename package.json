@@ -20,36 +20,33 @@
 		"tmp": "latest",
 		"glencoe-lib": "file:../glencoe-lib"
 	},
-	"devDependencies": {
-		"eslint": "latest",
-		"place": "latest"
-	},
 	"scripts": {
-		"clean": "rm -rf dist",
-		"clean:modules": "npm run clean && rm -rf node_modules",
+		"setup": "npm run setup:lib && npm run setup:webapp && npm run setup:server",
+		"setup:lib": "cd ../glencoe-lib && npm run setup && cd ../glencoe-server",
+		"setup:webapp": "cd ../glencoe-webapp && npm run setup && cd ../glencoe-server",
+		"setup:server": "npm install -g eslint && npm install",
 
-		"clean:all": "npm run clean:lib && npm run clean:webapp && npm run clean:modules",
-		"clean:lib": "cd ../glencoe-lib && npm run clean:modules && cd ../glencoe-server",
-		"clean:webapp": "cd ../glencoe-webapp && npm run clean:modules && cd ../glencoe-server",
+		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
+		"clean:lib": "cd ../glencoe-lib && npm run clean && cd ../glencoe-server",
+		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
+		"clean:server": "npm run clean:dist && rm -rf node_modules",
+		"clean:dist": "rm -rf dist",
 
-		"lint": "eslint -c .eslintrc.json src/**",
-		
-		"lint:all": "npm run lint:lib && npm run lint:webapp && npm run lint",
+		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
 		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
+		"lint:server": "eslint -c .eslintrc.json src/**",
 
-		"debug": "npm run clean && npm run debug:webapp && npm run copy",
-		"build": "npm run clean:all && npm install && npm run lint:all && npm run build:webapp && npm run copy",
-
+		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
+		
+		"build": "npm run clean && npm install && npm run lint && npm run build:webapp && npm run copy",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 
-		"copy": "cp -r src/. dist && cp package.json dist/package.json && cd dist && place package.json '../glencoe-lib' '../../glencoe-lib' && npm install --production && cd .. && npm run copy:webapp",
+		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
+		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
 		"postcopy": "rm -f dist/package.json && rm -rf dist/etc",
 
-		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
-
-		"prestart": "npm run debug",
 		"start": "node dist/Glencoe.js"
 	}
 }
