@@ -26,7 +26,7 @@ exports.check = function (req, res) {
 			console.log("%s   CHECK-OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
 			res.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.log("%s   CHECK-FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			console.error("%s   CHECK-FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
 			res.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
@@ -35,7 +35,7 @@ exports.check = function (req, res) {
 			console.log("%s   RACE-OK      %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
 			res.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.log("%s   RACE-FAIL    %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			console.error("%s   RACE-FAIL    %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
 			res.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
