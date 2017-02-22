@@ -25,11 +25,21 @@ Die drei Projekte *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen j
 
 ## Build-Prozess
 
-Erstmalige Installation aller Abhängigkeiten:
+Unter unixoiden Betriebssystemen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm geändert werden:
+
+```
+sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
+```
+
+Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in das Verzeichnis wechseln:
 
 ```
 cd glencoe-server
+```
 
+Erstmalige Installation aller Abhängigkeiten:
+
+```
 npm run setup
 ```
 
