@@ -1,5 +1,7 @@
 const proc = require("child_process");
-const Check = require("glencoe-lib").Check;
+const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
+const FormulaType = glencoe.FormulaType;
 
 const Common = require("../Common.js");
 
@@ -17,8 +19,7 @@ function checkDeadFeatureExistence(formulae) {
 	const FILE_CONTENT_END = ")). end_of_list. ";
 
 	return new Promise((resolve, reject) => {
-		let spass = formulae.spass;
-
+		let spass = formulae[FormulaType.SPASS];
 		if (!spass) {
 			reject("No SPASS formula found.");
 		}

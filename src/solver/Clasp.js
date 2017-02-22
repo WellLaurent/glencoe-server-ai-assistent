@@ -1,5 +1,7 @@
 const proc = require("child_process");
-const Check = require("glencoe-lib").Check;
+const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
+const FormulaType = glencoe.FormulaType;
 
 const Common = require("../Common.js");
 
@@ -16,7 +18,7 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = checkDeadFeatureExistence;
 
 function checkConsistency(formulae) {
 	return new Promise((resolve, reject) => {
-		let dimacs = formulae.dimacs;
+		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {
 			reject("No DIMACS formula found.");
 		}
@@ -37,12 +39,12 @@ function checkConsistency(formulae) {
 
 function checkDeadFeatures(formulae) {
 	return new Promise((resolve, reject) => {
-		let features = formulae.features;
-		if (!features) {
-			reject("No feature map found.");
+		let featuresIds = formulae[FormulaType.LIST];
+		if (!featuresIds) {
+			reject("No feature ID list found.");
 		}
 
-		let dimacs = formulae.dimacs;
+		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {
 			reject("No DIMACS formula found.");
 		}
@@ -76,7 +78,7 @@ function checkDeadFeatures(formulae) {
 						let deadFeatures = [];
 						for (let i = 0; i < result.length; i++) {
 							if (result[i] === false) {
-								deadFeatures.push(features[i]);
+								deadFeatures.push(featuresIds[i]);
 							}
 						}
 						resolve(deadFeatures);
