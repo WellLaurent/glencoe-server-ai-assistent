@@ -37,6 +37,7 @@
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
 		"lint:server": "eslint -c .eslintrc.json src/**",
 
+		"predebug": "npm install glencoe-lib",
 		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 		
