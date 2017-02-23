@@ -23,19 +23,19 @@ exports.check = function (req, res) {
 
 	if (message.solverId) {
 		Solver.check(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
-			console.log("%s   CHECK-OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
+			console.log("%s   CHECK: OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
 			res.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.error("%s   CHECK-FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			console.error("%s   CHECK: FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
 			res.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
 	else {
 		Solver.race(message.checkId, message.modelId, message.formulae).then(result => {
-			console.log("%s   RACE-OK      %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
+			console.log("%s   RACE:  OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
 			res.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.error("%s   RACE-FAIL    %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			console.error("%s   RACE:  FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
 			res.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
