@@ -13,39 +13,28 @@ exports.name = "SPASS";
 exports.checks = {};
 
 exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
-	const DISTANCE_TO_FIRST_PREDICATE = 12;
-	const DISTANCE_TO_NEXT_PREDICATE = 6;
-	const FILE_CONTENT_BEGIN = "list_of_formulae(conjectures). formula(or(";
-	const FILE_CONTENT_END = ")). end_of_list. ";
-
 	return new Promise((resolve, reject) => {
+		let variables = formulae[FormulaType.VARS];
+		if (!variables) {
+			reject("No variables found.");
+		}
+
 		let spass = formulae[FormulaType.SPASS];
 		if (!spass) {
 			reject("No SPASS formula found.");
 		}
 
-		let startPos = spass.indexOf("predicates") + DISTANCE_TO_FIRST_PREDICATE;
-		let predicates = spass.slice(startPos, spass.indexOf(".", startPos));
-
-		let i = 0;
-		let nodes = [];
-		while (i < predicates.length) {
-			let node = "";
-			while (predicates[i] !== ",") {
-				node += predicates[i];
-				i++;
-			}
-			nodes.push(node);
-			i += DISTANCE_TO_NEXT_PREDICATE;
+		let conjectures = "list_of_formulae(conjectures).\n";
+		conjectures += "formula(or(";
+		for (let i = 0; i < variables.length; i++) {
+			conjectures += `not(${i + 1}),`;
 		}
+		conjectures = conjectures.substr(0, conjectures.length - 1);	// cut off last comma
+		conjectures += ")).\n";
+		conjectures += "end_of_list.\n";
 
-		let stringToAdd = FILE_CONTENT_BEGIN;
-		for (let node of nodes) {
-			stringToAdd += `not(${node}), `;
-		}
-		stringToAdd = stringToAdd.substr(0, stringToAdd.length - 2);	// cut off last ', '
-		stringToAdd += FILE_CONTENT_END;
-		spass = [spass.slice(0, spass.length - DISTANCE_TO_FIRST_PREDICATE), stringToAdd, spass.slice(spass.length - DISTANCE_TO_FIRST_PREDICATE)].join("");
+		let insertPos = spass.indexOf("end_problem.");
+		spass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 
 		Common.writeTempFile(spass).then(file => {
 			solve(file, CMD, DEFAULT_ARGS).then(result => {
