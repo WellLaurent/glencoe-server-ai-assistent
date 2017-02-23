@@ -45,9 +45,9 @@ exports.checkConsistency = function (formulae, cmd, args = []) {
 
 exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
-		let featuresIds = formulae[FormulaType.LIST];
-		if (!featuresIds) {
-			reject("No feature ID list found.");
+		let variables = formulae[FormulaType.VARS];
+		if (!variables) {
+			reject("No variables found.");
 		}
 
 		let dimacs = formulae[FormulaType.DIMACS];
@@ -55,18 +55,18 @@ exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 			reject("No DIMACS formula found.");
 		}
 
+		// each writeFilePromise creates a DIMACS file
+		// with one additional clause for one variable
+		// that we want to check for being dead
+
 		let dimacsLines = dimacs.split("\n");
 		let problemLineSegments = dimacsLines[0].split(" ");
-		let numberOfVariables = problemLineSegments[2];
 		problemLineSegments[3]++;	// increment number of clauses
 		dimacsLines[0] = problemLineSegments.join(" ");
 		dimacs = dimacsLines.join("\n");
 
-		// each writeFilePromise creates a DIMACS file with one
-		// additional clause for one variable that we
-		// want to check for being dead
 		let writeFilePromises = [];
-		for (let i = 1; i <= numberOfVariables; i++) {
+		for (let i = 1; i <= variables.length; i++) {
 			writeFilePromises.push(Common.writeTempFile(`${dimacs}${i} 0\n`));
 		}
 
@@ -86,7 +86,7 @@ exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 						let deadFeatures = [];
 						for (let i = 0; i < result.length; i++) {
 							if (result[i] === false) {
-								deadFeatures.push(featuresIds[i]);
+								deadFeatures.push(variables[i]);
 							}
 						}
 						resolve(deadFeatures);
