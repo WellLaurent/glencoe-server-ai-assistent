@@ -5,14 +5,14 @@ const FormulaType = glencoe.FormulaType;
 
 const Common = require("../Common.js");
 
-const CMD = "spass -DocProof";
+const CMD = "SPASS";
+const DEFAULT_ARGS = ["-DocProof"];
 
 exports.name = "SPASS";
 
 exports.checks = {};
-exports.checks[Check.DEADFEATUREEXISTENCE] = checkDeadFeatureExistence;
 
-function checkDeadFeatureExistence(formulae) {
+exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 	const DISTANCE_TO_FIRST_PREDICATE = 12;
 	const DISTANCE_TO_NEXT_PREDICATE = 6;
 	const FILE_CONTENT_BEGIN = "list_of_formulae(conjectures). formula(or(";
@@ -48,7 +48,7 @@ function checkDeadFeatureExistence(formulae) {
 		spass = [spass.slice(0, spass.length - DISTANCE_TO_FIRST_PREDICATE), stringToAdd, spass.slice(spass.length - DISTANCE_TO_FIRST_PREDICATE)].join("");
 
 		Common.writeTempFile(spass).then(file => {
-			solve(file).then(result => {
+			solve(file, CMD, DEFAULT_ARGS).then(result => {
 				Common.deleteFile(file);
 				resolve(result);
 			}).catch(reason => {
@@ -59,13 +59,13 @@ function checkDeadFeatureExistence(formulae) {
 			reject(reason);
 		});
 	});
-}
+};
 
-function solve(file) {
+function solve(file, cmd, args = []) {
 	const PROOF_FOUND = "SPASS beiseite: Proof found";
 
 	return new Promise((resolve, reject) => {
-		proc.exec(`${CMD} ${file}`, (error, stdout) => {
+		proc.exec(`${cmd} ${args.join(" ")} ${file}`, (error, stdout) => {
 			if (error) {
 				reject(error.message);
 			}

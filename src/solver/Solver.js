@@ -36,7 +36,7 @@ function addSolver(name) {
 addSolver("PicoSat");
 addSolver("MiniSat");
 addSolver("Clasp");
-//addSolver("Spass");	// TODO: fix Spass.js
+addSolver("Spass");
 
 exports.getInterface = function () {
 	return {
