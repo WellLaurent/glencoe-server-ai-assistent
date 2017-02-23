@@ -6,15 +6,12 @@ const FormulaType = glencoe.FormulaType;
 const Common = require("../Common.js");
 
 const CMD = "picosat";
-const EXIT_CODE_SATISFIABLE = 10;
-const EXIT_CODE_UNSATISFIABLE = 20;
 
 exports.name = "PicoSAT";
 
 exports.checks = {};
 exports.checks[Check.CONSISTENCY] = checkConsistency;
 exports.checks[Check.DEADFEATURES] = checkDeadFeatures;
-exports.checks[Check.DEADFEATUREEXISTENCE] = checkDeadFeatureExistence;
 exports.checks[Check.NUMBEROFPOSSIBLECONFIGURATIONS] = checkNumberOfPossibleConfigurations;
 
 function checkConsistency(formulae) {
@@ -50,17 +47,19 @@ function checkDeadFeatures(formulae) {
 			reject("No DIMACS formula found.");
 		}
 
-		let dimacsSegments = dimacs.split(" ");
-		let numberOfVariables = dimacsSegments[2];
-		dimacsSegments[3]++;	// increment number of clauses
-		dimacs = dimacsSegments.join(" ");
+		let dimacsLines = dimacs.split("\n");
+		let problemLineSegments = dimacsLines[0].split(" ");
+		let numberOfVariables = problemLineSegments[2];
+		problemLineSegments[3]++;	// increment number of clauses
+		dimacsLines[0] = problemLineSegments.join(" ");
+		dimacs = dimacsLines.join("\n");
 
 		// each writeFilePromise creates a DIMACS file with one
 		// additional clause for one variable that we
 		// want to check for being dead
 		let writeFilePromises = [];
 		for (let i = 1; i <= numberOfVariables; i++) {
-			writeFilePromises.push(Common.writeTempFile(`${dimacs} ${i} 0`));
+			writeFilePromises.push(Common.writeTempFile(`${dimacs}${i} 0\n`));
 		}
 
 		return Promise.all(writeFilePromises)
@@ -98,12 +97,21 @@ function checkDeadFeatures(formulae) {
 	});
 }
 
-function checkDeadFeatureExistence(formulae) {
+function solve(file) {
+	const SATISFIABLE = /\bSATISFIABLE\b/;
+	const UNSATISFIABLE = /\bUNSATISFIABLE\b/;
+
 	return new Promise((resolve, reject) => {
-		checkDeadFeatures(formulae).then(deadFeatures => {
-			resolve(deadFeatures.length > 0);
-		}).catch(reason => {
-			reject(reason);
+		proc.exec(`${CMD} ${file}`, (error, stdout) => {
+			if (stdout.search(SATISFIABLE) > -1) {
+				resolve(true);
+			}
+			else if (stdout.search(UNSATISFIABLE) > -1) {
+				resolve(false);
+			}
+			else {
+				reject(error.message);
+			}
 		});
 	});
 }
@@ -129,48 +137,22 @@ function checkNumberOfPossibleConfigurations(formulae) {
 	});
 }
 
-function solve(file) {
-	return new Promise((resolve, reject) => {
-		proc.exec(`${CMD} ${file}`, (error) => {
-			if (error && error.code === EXIT_CODE_SATISFIABLE) {
-				resolve(true);
-			}
-			else if (error && error.code === EXIT_CODE_UNSATISFIABLE) {
-				resolve(false);
-			}
-			else if (error) {
-				reject(error.message);
-			}
-			else {
-				reject("Unknown Error.");
-			}
-		});
-	});
-}
-
 function getNumberOfSolutions(file) {
-	const SOLUTIONS_BEGIN = "s SOLUTIONS";
-	const DISTANCE_TO_NUMBER_OF_SOLUTIONS = 12;
+	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 	return new Promise((resolve, reject) => {
 		proc.exec(`${CMD} --all ${file}`, (error, stdout) => {
-			if (error && error.code === EXIT_CODE_SATISFIABLE) {
+			if (stdout.includes(SOLUTIONS_LINE_PREFIX)) {
 				try {
-					let numberOfSolutions = parseInt(stdout.substring(stdout.search(SOLUTIONS_BEGIN) + DISTANCE_TO_NUMBER_OF_SOLUTIONS, stdout.length - 1));
+					let numberOfSolutions = parseInt(stdout.substring(stdout.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 					resolve(numberOfSolutions);
 				}
 				catch (error) {
 					reject(error.message);
 				}
 			}
-			else if (error && error.code === EXIT_CODE_UNSATISFIABLE) {
-				resolve(0);
-			}
-			else if (error) {
-				reject(error.message);
-			}
 			else {
-				reject("Unknown Error.");
+				reject(error.message);
 			}
 		});
 	});
