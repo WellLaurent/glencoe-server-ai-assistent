@@ -4,7 +4,7 @@ const ChecksInterface = {};
 ChecksInterface[Check.CONSISTENCY] = "Consistency";
 ChecksInterface[Check.DEADFEATURES] = "Dead Features";
 ChecksInterface[Check.DEADFEATUREEXISTENCE] = "Dead Feature Existence";
-ChecksInterface[Check.NUMBEROFPOSSIBLECONFIGURATIONS] = "Number of Possible Configurations";
+ChecksInterface[Check.POSSIBLECONFIGURATIONS] = "Possible Configurations";
 
 const Solvers = {};
 const SolversByCheck = {};

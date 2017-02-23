@@ -9,10 +9,10 @@ exports.name = "MiniSat";
 
 exports.checks = {};
 
-exports.checks[Check.CONSISTENCY] = function checkConsistency(formulae) {
+exports.checks[Check.CONSISTENCY] = function (formulae) {
 	return CommonDIMACSSolver.checkConsistency(formulae, CMD, DEFAULT_ARGS);
 };
 
-exports.checks[Check.DEADFEATURES] = function checkDeadFeatures(formulae) {
+exports.checks[Check.DEADFEATURES] = function (formulae) {
 	return CommonDIMACSSolver.checkDeadFeatures(formulae, CMD, DEFAULT_ARGS);
 };

@@ -131,7 +131,7 @@ function getNumberOfSolutions(file, cmd, args = []) {
 	});
 }
 
-exports.checkNumberOfPossibleConfigurations = function (formulae, cmd, args = []) {
+exports.checkPossibleConfigurations = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {

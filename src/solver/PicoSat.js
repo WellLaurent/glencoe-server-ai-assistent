@@ -8,14 +8,14 @@ exports.name = "PicoSAT";
 
 exports.checks = {};
 
-exports.checks[Check.CONSISTENCY] = function checkConsistency(formulae) {
+exports.checks[Check.CONSISTENCY] = function (formulae) {
 	return CommonDIMACSSolver.checkConsistency(formulae, CMD);
 };
 
-exports.checks[Check.DEADFEATURES] = function checkDeadFeatures(formulae) {
+exports.checks[Check.DEADFEATURES] = function (formulae) {
 	return CommonDIMACSSolver.checkDeadFeatures(formulae, CMD);
 };
 
-exports.checks[Check.NUMBEROFPOSSIBLECONFIGURATIONS] = function checkNumberOfPossibleConfigurations(formulae) {
-	return CommonDIMACSSolver.checkNumberOfPossibleConfigurations(formulae, CMD, ["--all"]);
+exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
+	return CommonDIMACSSolver.checkPossibleConfigurations(formulae, CMD, ["--all"]);
 };
