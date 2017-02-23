@@ -3,12 +3,12 @@ const FormulaType = require("glencoe-lib").FormulaType;
 
 const Common = require("../Common.js");
 
-function solve(file, cmd) {
+function solve(file, cmd, args = []) {
 	const SATISFIABLE = /\bSATISFIABLE\b/;
 	const UNSATISFIABLE = /\bUNSATISFIABLE\b/;
 
 	return new Promise((resolve, reject) => {
-		proc.exec(`${cmd} ${file}`, (error, stdout) => {
+		proc.exec(`${cmd} ${args.join(" ")} ${file}`, (error, stdout) => {
 			if (stdout.search(SATISFIABLE) > -1) {
 				resolve(true);
 			}
@@ -22,7 +22,7 @@ function solve(file, cmd) {
 	});
 }
 
-exports.checkConsistency = function (formulae, cmd) {
+exports.checkConsistency = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {
@@ -30,7 +30,7 @@ exports.checkConsistency = function (formulae, cmd) {
 		}
 
 		Common.writeTempFile(dimacs).then(file => {
-			solve(file, cmd).then(result => {
+			solve(file, cmd, args).then(result => {
 				Common.deleteFile(file);
 				resolve(result);
 			}).catch(reason => {
@@ -43,7 +43,7 @@ exports.checkConsistency = function (formulae, cmd) {
 	});
 };
 
-exports.checkDeadFeatures = function (formulae, cmd) {
+exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let featuresIds = formulae[FormulaType.LIST];
 		if (!featuresIds) {
@@ -74,7 +74,7 @@ exports.checkDeadFeatures = function (formulae, cmd) {
 			.then(files => {
 				let executePromises = [];
 				for (let file of files) {
-					executePromises.push(solve(file, cmd));
+					executePromises.push(solve(file, cmd, args));
 				}
 
 				return Promise.all(executePromises)
@@ -105,14 +105,19 @@ exports.checkDeadFeatures = function (formulae, cmd) {
 	});
 };
 
-function getNumberOfSolutions(file, cmd) {
+function getNumberOfSolutions(file, cmd, args = []) {
 	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
+	args.push(file);
+
 	return new Promise((resolve, reject) => {
-		proc.exec(`${cmd} ${file}`, (error, stdout) => {
-			if (stdout.includes(SOLUTIONS_LINE_PREFIX)) {
+		let output = "";
+		let childProcess = proc.spawn(cmd, args);
+		childProcess.stdout.on("data", data => { output += data; });
+		childProcess.on("close", code => {
+			if (output.includes(SOLUTIONS_LINE_PREFIX)) {
 				try {
-					let numberOfSolutions = parseInt(stdout.substring(stdout.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
+					let numberOfSolutions = parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 					resolve(numberOfSolutions);
 				}
 				catch (error) {
@@ -120,13 +125,13 @@ function getNumberOfSolutions(file, cmd) {
 				}
 			}
 			else {
-				reject(error.message);
+				reject(code);
 			}
 		});
 	});
 }
 
-exports.checkNumberOfPossibleConfigurations = function (formulae, cmd) {
+exports.checkNumberOfPossibleConfigurations = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {
@@ -134,7 +139,7 @@ exports.checkNumberOfPossibleConfigurations = function (formulae, cmd) {
 		}
 
 		Common.writeTempFile(dimacs).then(file => {
-			getNumberOfSolutions(file, cmd).then(result => {
+			getNumberOfSolutions(file, cmd, args).then(result => {
 				Common.deleteFile(file);
 				resolve(result);
 			}).catch(reason => {

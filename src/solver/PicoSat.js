@@ -17,5 +17,5 @@ exports.checks[Check.DEADFEATURES] = function checkDeadFeatures(formulae) {
 };
 
 exports.checks[Check.NUMBEROFPOSSIBLECONFIGURATIONS] = function checkNumberOfPossibleConfigurations(formulae) {
-	return CommonDIMACSSolver.checkNumberOfPossibleConfigurations(formulae, `${CMD} --all`);
+	return CommonDIMACSSolver.checkNumberOfPossibleConfigurations(formulae, CMD, ["--all"]);
 };
