@@ -1,7 +1,16 @@
 # Glencoe - Feature Model Visualization and Analysis
 
-## Unterstützte Betriebssysteme
-Der Build-Prozess wird derzeit nur von unixoiden Betriebssystemen (z.B. MacOS, Linux, BSD) vollständig unterstützt. Ein Debug- oder Release-Build kann aber auch auf anderen Betriebsystemen ausgeführt werden, insofern die folgenden Voraussetzungen erfüllt sind.
+## Checkout
+Die drei Projekte *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner ausgecheckt werden. Diese drei Ordner müssen in einem Ordner mit beliebigem Namen zusammengefasst werden, z.B.
+
+<pre>
+/home
+   /username
+      /Glencoe
+         /glencoe-lib
+         /glencoe-webapp
+         /glencoe-server
+</pre>
 
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
@@ -14,21 +23,10 @@ Die folgende Software muss zunächst manuell installiert werden:
 
 Weitere Abhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
-## Checkout
-Die drei Projekte *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner ausgecheckt werden. Diese drei Ordner müssen in einem Order mit beliebigem Namen zusammengefasst werden, z.B.
-
-<pre>
-/home
-   /username
-      /Glencoe
-         /glencoe-lib
-         /glencoe-webapp
-         /glencoe-server
-</pre>
-
 ## Build-Prozess
+Der Build-Prozess wird nur von unixoiden Betriebssystemen (z.B. Apple macOS, Linux, BSD) vollständig unterstützt. Ein Debug- oder Release-Build kann aber auch auf anderen Betriebsystemen (z.B. Microsoft Windows) ausgeführt werden, insofern die o.g. Voraussetzungen erfüllt sind.
 
-Unter unixoiden Betriebssystemen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm geändert werden:
+Es ist ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm geändert werden:
 
 ```
 sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
