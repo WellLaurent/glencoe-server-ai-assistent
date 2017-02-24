@@ -1,5 +1,8 @@
 # Glencoe - Feature Model Visualization and Analysis
 
+## Unterstützte Betriebssysteme
+Der Build-Prozess wird derzeit nur von unixoiden Betriebssystemen (z.B. MacOS, Linux, BSD) vollständig unterstützt. Ein Debug- oder Release-Build kann aber auch auf anderen Betriebsystemen ausgeführt werden, insofern die folgenden Voraussetzungen erfüllt sind.
+
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
 * node
@@ -43,20 +46,28 @@ Erstmalige Installation aller Abhängigkeiten:
 npm run setup
 ```
 
-Erstellen eines Release-Builds (alle Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report):
+Erstellen eines Release-Builds (alle Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Host: glencoe.hochschule-trier.de, Port: 80):
 
 ```
 npm run build
 ```
 
-Erstellen eines Debug-Builds (Abhängigkeiten werden vorausgesetzt, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report):
+Der so erzeugte Debug-Build kann wie folgt ausgeführt werden:
+
+```
+npm start
+```
+
+Erstellen eines Debug-Builds (Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, Host: localhost, Port: 8080):
 
 ```
 npm run debug
 ```
 
-Der so erzeugte Build liegt im Unterordner *glencoe-server/dist* und kann wie folgt ausgeführt werden:
+Der so erzeugte Release-Build liegt im Unterordner *glencoe-server/dist*. Er kann nun auf den Produktiv-Server kopiert und dort wie folgt ausgeführt werden:
 
 ```
-npm start
+cd /path/to/glencoe
+
+node Glencoe.js --host "http://glencoe.hochschule-trier.de" --port 80
 ```
