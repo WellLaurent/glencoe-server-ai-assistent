@@ -18,6 +18,7 @@
 		"express": "latest",
 		"body-parser": "latest",
 		"tmp": "latest",
+		"minimist": "latest",
 		"glencoe-lib": "file:../glencoe-lib"
 	},
 	"scripts": {
