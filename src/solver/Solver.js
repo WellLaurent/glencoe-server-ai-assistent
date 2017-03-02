@@ -33,10 +33,10 @@ function addSolver(name) {
 	}
 }
 
-addSolver("PicoSat");
+addSolver("PicoSAT");
 addSolver("MiniSat");
 addSolver("Clasp");
-addSolver("Spass");
+addSolver("SPASS");
 
 exports.getInterface = function () {
 	return {
