@@ -48,11 +48,14 @@
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
 		"lint:server": "eslint -c .eslintrc.json src/**",
 
+		"test": "npm run test:lib",
+		"test:lib": "cd ../glencoe-lib && npm run test && cd ../glencoe-server",
+
 		"predebug": "npm install glencoe-lib",
 		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_debug_host && npm config set glencoe-webapp:port $npm_package_config_debug_port && npm run debug && cd ../glencoe-server",
 		
-		"build": "npm run clean && npm install && npm run lint && npm run build:webapp && npm run copy",
+		"build": "npm run clean && npm install && npm run lint && npm run test && npm run build:webapp && npm run copy",
 		"build:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_release_host && npm config set glencoe-webapp:port $npm_package_config_release_port && npm run build && cd ../glencoe-server",
 
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
