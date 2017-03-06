@@ -15,8 +15,11 @@ function solve(file, cmd, args = []) {
 			else if (stdout.search(UNSATISFIABLE) > -1) {
 				resolve(false);
 			}
-			else {
+			else if (error && error.message) {
 				reject(error.message);
+			}
+			else {
+				reject(stdout.toString());
 			}
 		});
 	});
