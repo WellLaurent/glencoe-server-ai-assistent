@@ -44,10 +44,10 @@ Erstmalige Installation aller Abhängigkeiten:
 npm run setup
 ```
 
-Erstellen eines Release-Builds (alle Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Host: glencoe.hochschule-trier.de, Port: 80):
+Erstellen eines Debug-Builds (Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, Host: localhost, Port: 8080):
 
 ```
-npm run build
+npm run debug
 ```
 
 Der so erzeugte Debug-Build kann wie folgt ausgeführt werden:
@@ -56,16 +56,16 @@ Der so erzeugte Debug-Build kann wie folgt ausgeführt werden:
 npm start
 ```
 
-Erstellen eines Debug-Builds (Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, Host: localhost, Port: 8080):
+Erstellen eines Release-Builds (alle Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Host: glencoe.hochschule-trier.de, Port: 80):
 
 ```
-npm run debug
+npm run build
 ```
 
 Der so erzeugte Release-Build liegt im Unterordner *glencoe-server/dist*. Er kann nun auf den Produktiv-Server kopiert und dort wie folgt ausgeführt werden:
 
 ```
-cd /path/to/glencoe
+cd /home/username/Glencoe/glencoe-server/dist
 
 node Glencoe.js --host "http://glencoe.hochschule-trier.de" --port 80
 ```
