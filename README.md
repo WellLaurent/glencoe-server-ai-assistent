@@ -1,7 +1,7 @@
 # Glencoe - Feature Model Visualization and Analysis
 
-## Checkout
-Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner ausgecheckt werden. Diese drei Ordner müssen in einem Ordner mit beliebigem Namen (z.B. *glencoe*) zusammengefasst werden, z.B.:
+## Repositories klonen
+Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese drei Ordner müssen in einem Ordner mit beliebigem Namen (z.B. *glencoe*) zusammengefasst werden, z.B.:
 
 ```
 mkdir ~/glencoe
