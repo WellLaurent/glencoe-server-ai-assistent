@@ -27,8 +27,10 @@
 			"port": 8080
 		},
 		"release": {
-			"host":  "http://glencoe.hochschule-trier.de",
-			"port": 80			
+			"host":  "https://glencoe.hochschule-trier.de",
+			"port": 443,
+			"cert": "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem",
+			"key":  "/etc/cacert/glencoe/privkey.pem"
 		}
 	},
 	"scripts": {
@@ -54,7 +56,7 @@
 		"predebug": "npm install glencoe-lib",
 		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_debug_host && npm config set glencoe-webapp:port $npm_package_config_debug_port && npm run debug && cd ../glencoe-server",
-		
+
 		"build": "npm run clean && npm install && npm run lint && npm run test && npm run build:webapp && npm run copy",
 		"build:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_release_host && npm config set glencoe-webapp:port $npm_package_config_release_port && npm run build && cd ../glencoe-server",
 
