@@ -40,7 +40,7 @@ Erstmalige Installation aller Abhängigkeiten:
 npm run setup
 ```
 
-Erstellen eines Debug-Builds (Laufzeit-Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, keine Unit-Tests):
+Erstellen eines Debug-Builds (Laufzeitabhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, keine Unit-Tests):
 
 ```
 npm run debug
@@ -52,7 +52,7 @@ Der so erzeugte Debug-Build liegt im Unterordner *glencoe-server/dist*. Zum Star
 npm start
 ```
 
-Erstellen eines Release-Builds (alle Laufzeit-Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
+Erstellen eines Release-Builds (alle Laufzeitabhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
 
 ```
 npm run build
