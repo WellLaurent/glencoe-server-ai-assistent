@@ -21,18 +21,6 @@
 		"minimist": "latest",
 		"glencoe-lib": "file:../glencoe-lib"
 	},
-	"config" : {
-		"debug": {
-			"host": "http://localhost",
-			"port": 8080
-		},
-		"release": {
-			"host":  "https://glencoe.hochschule-trier.de",
-			"port": 443,
-			"cert": "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem",
-			"key":  "/etc/cacert/glencoe/privkey.pem"
-		}
-	},
 	"scripts": {
 		"setup": "npm run setup:lib && npm run setup:webapp && npm run setup:server",
 		"setup:lib": "cd ../glencoe-lib && npm run setup && cd ../glencoe-server",
@@ -55,15 +43,15 @@
 
 		"predebug": "npm install glencoe-lib",
 		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
-		"debug:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_debug_host && npm config set glencoe-webapp:port $npm_package_config_debug_port && npm run debug && cd ../glencoe-server",
+		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 
 		"build": "npm run clean && npm install && npm run lint && npm run test && npm run build:webapp && npm run copy",
-		"build:webapp": "cd ../glencoe-webapp && npm config set glencoe-webapp:host $npm_package_config_release_host && npm config set glencoe-webapp:port $npm_package_config_release_port && npm run build && cd ../glencoe-server",
+		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
 		"postcopy": "rm -f dist/package.json && rm -rf dist/etc",
 
-		"start": "node dist/Glencoe.js --host $npm_package_config_debug_host --port $npm_package_config_debug_port"
+		"start": "node dist/Glencoe.js --port 8080"
 	}
 }
