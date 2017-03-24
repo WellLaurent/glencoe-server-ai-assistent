@@ -15,7 +15,7 @@ const DEFAULT_HTTPS_PORT = 443;
 // parse arguments
 let args = parseArgs(process.argv.slice(2));
 
-let port = args.port || args.secure ? DEFAULT_HTTPS_PORT : DEFAULT_HTTP_PORT;
+let port = args.port || (args.secure ? DEFAULT_HTTPS_PORT : DEFAULT_HTTP_PORT);
 
 // print usage
 if (args.help) {
