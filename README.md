@@ -6,9 +6,9 @@ Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* m
 ```
 mkdir ~/glencoe
 cd ~/glencoe
-git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-lib.git
-git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-webapp.git
-git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git
+git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-lib.git
+git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-webapp.git
+git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 ```
 
 ## Voraussetzungen
