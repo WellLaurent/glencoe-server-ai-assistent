@@ -26,7 +26,7 @@ Die folgende Software muss zunächst manuell installiert werden:
 Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
 ## Build-Prozess
-Auf Entwicklungsmaschinen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
+Auf unixoiden Entwicklungsmaschinen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
 
 [npm: fixing npm permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions)
 
