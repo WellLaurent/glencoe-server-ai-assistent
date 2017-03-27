@@ -17,11 +17,11 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
-* nodejs v7.x (inkl. npm)
-* picosat
-* minisat
+* Node.js v7.x (inkl. npm)
+* PicoSAT
+* MiniSat
 * clasp
-* spass
+* SPASS
 
 Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
