@@ -48,19 +48,20 @@ Erstellen eines Debug-Builds (Laufzeitabhängigkeiten werden nicht neu installie
 npm run debug
 ```
 
-Der so erzeugte Debug-Build liegt im Unterordner *glencoe-server/dist*. Zum Starten eines HTTP-Servers am Port 8080:
-
-```
-npm start
-```
-
 Erstellen eines Release-Builds (alle Laufzeitabhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
 
 ```
 npm run build
 ```
 
-Der so erzeugte Release-Build liegt im Unterordner *glencoe-server/dist*.
+## Ausführen
+Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *glencoe-server/dist*.
+
+Zum Starten eines HTTP-Servers am Port 8080:
+
+```
+npm start
+```
 
 ## Deployment
 Der Release-Build kann auf dem Produktiv-Server nun in ein geeignetes Verzeichnis (z.B. */opt/glencoe*) kopiert werden:
