@@ -1,6 +1,10 @@
 # Glencoe - Feature Model Visualization and Analysis
 
 ## Repositories klonen
+Der persönliche, öffentliche SSH-Schlüssel muss zunächst im eigenen GitLab-Profil hinterlegt werden. Eine Anleitung zur Erzeugung von SSH-Schlüsselpaaren findet sich hier:
+
+[GitLab Documentation: SSH](https://docs.gitlab.com/ce/ssh/README.html)
+
 Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese drei Ordner müssen in einem Ordner mit beliebigem Namen (z.B. *glencoe*) zusammengefasst werden:
 
 ```
@@ -24,9 +28,7 @@ Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den B
 ## Build-Prozess
 Auf Entwicklungsmaschinen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
 
-```
-sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
-```
+[npm: fixing npm permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions)
 
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in dieses Verzeichnis wechseln:
 
