@@ -32,7 +32,7 @@ Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den B
 ## Build-Prozess
 
 ### Vorbereitungen
-Auf unixoiden Entwicklungsmaschinen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dies ermöglicht die Ausführung des Build-Prozesses ohne root-Rechte. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
+Auf unixoiden Entwicklungssystemen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dies ermöglicht die Ausführung des Build-Prozesses ohne root-Rechte. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
 
 [npm: fixing npm permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions)
 
