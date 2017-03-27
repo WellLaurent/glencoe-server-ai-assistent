@@ -52,6 +52,6 @@
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
 		"postcopy": "rm -f dist/package.json && rm -rf dist/etc",
 
-		"start": "node dist/Glencoe.js --port 8080"
+		"start": "node dist/Glencoe.js --debug 8080"
 	}
 }

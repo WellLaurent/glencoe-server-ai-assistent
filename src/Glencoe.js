@@ -15,38 +15,37 @@ const DEFAULT_HTTPS_PORT = 443;
 // parse arguments
 let args = parseArgs(process.argv.slice(2));
 
-let port = args.port || (args.secure ? DEFAULT_HTTPS_PORT : DEFAULT_HTTP_PORT);
-
 // print usage
 if (args.help) {
-	console.log('Usage: node Glencoe.js [--port 443] [--secure --cert "/etc/cert.pem" --key "/etc/key.pem"]');
-	console.log("   --port     Port number the server listens for requests on. Default: %d (HTTP) or %d (HTTPS)", DEFAULT_HTTP_PORT, DEFAULT_HTTPS_PORT);
-	console.log("   --secure   Start an HTTPS server instead of an HTTP server.");
-	console.log("   --cert     Path to public certificate file in PEM format. Mandatory if --secure is set.");
-	console.log("   --key      Path to private key file in PEM format. Mandatory if --secure is set.");
+	console.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY]");
+	console.log();
+	console.log("   --debug   Starts a HTTP-only server if set. The port number may be given (Default: %d).", DEFAULT_HTTP_PORT);
+	console.log("             Otherwise starts a HTTPS server on port %d and a redirecting HTTP server on port %d.", DEFAULT_HTTPS_PORT, DEFAULT_HTTP_PORT);
+	console.log("   --cert    Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --debug is not set.");
+	console.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.");
 	process.exit();
 }
 
 // check certificate and private key file for HTTPS
 let credentials = {};
-if (args.secure) {
+if (!args.debug) {
 	if (!args.cert) {
-		console.error("Setting argument --cert is mandatory if --secure is set.");
+		console.error("Setting --cert is mandatory if --debug is not set.");
 		process.exit(1);
 	}
 	else if (!fs.existsSync(args.cert)) {
-		console.error("Public certificate file does not exist.");
+		console.error("%s does not exist.", args.cert);
 		process.exit(1);
 	}
 	else {
 		credentials.cert = fs.readFileSync(args.cert);
 	}
 	if (!args.key) {
-		console.error("Setting argument --key is mandatory if --secure is set.");
+		console.error("Setting --key is mandatory if --debug is not set.");
 		process.exit(1);
 	}
 	else if (!fs.existsSync(args.key)) {
-		console.error("Private key file does not exist.");
+		console.error("%s does not exist.", args.key);
 		process.exit(1);
 	}
 	else {
@@ -66,6 +65,19 @@ app.use(bodyParser.json());
 app.get("/list", HTTPHandler.sendList);
 app.post("/check", HTTPHandler.check);
 
-// start HTTP(S) server
-let server = args.secure ? https.createServer(credentials, app) : http.createServer(app);
-server.listen(port, () => { console.log("Glencoe %s server listens on port %d.", args.secure ? "HTTPS" : "HTTP", port); });
+// start HTTP server
+let redirectToHTTPS = function (request, response) {
+	response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
+	response.end();
+};
+
+let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
+
+let httpServer = http.createServer(args.debug ? app : redirectToHTTPS);
+httpServer.listen(httpPort, () => { console.log("Glencoe HTTP server listens on port %d.", httpPort); });
+
+// start HTTPS server
+if (!args.debug) {
+	let server = https.createServer(credentials, app);
+	server.listen(DEFAULT_HTTPS_PORT, () => { console.log("Glencoe HTTPS server listens on port %d.", DEFAULT_HTTPS_PORT); });
+}
