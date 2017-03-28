@@ -21,22 +21,25 @@
 		"minimist": "latest",
 		"glencoe-lib": "file:../glencoe-lib"
 	},
+	"devDependencies": {
+		"eslint": "latest"
+	},
 	"scripts": {
-		"setup": "npm run setup:lib && npm run setup:webapp && npm run setup:server",
-		"setup:lib": "cd ../glencoe-lib && npm run setup && cd ../glencoe-server",
-		"setup:webapp": "cd ../glencoe-webapp && npm run setup && cd ../glencoe-server",
-		"setup:server": "npm install -g eslint && npm install",
-
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
 		"clean:lib": "cd ../glencoe-lib && npm run clean && cd ../glencoe-server",
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
 		"clean:server": "npm run clean:dist && rm -rf node_modules",
 		"clean:dist": "rm -rf dist",
+		
+		"setup": "npm run setup:lib && npm run setup:webapp && npm run setup:server",
+		"setup:lib": "cd ../glencoe-lib && npm install && cd ../glencoe-server",
+		"setup:webapp": "cd ../glencoe-webapp && npm install && cd ../glencoe-server",
+		"setup:server": "npm install",
 
 		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
 		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
-		"lint:server": "eslint -c .eslintrc.json src/**",
+		"lint:server": "node_modules/.bin/eslint -c .eslintrc.json src/**",
 
 		"test": "npm run test:lib",
 		"test:lib": "cd ../glencoe-lib && npm run test && cd ../glencoe-server",
@@ -45,7 +48,7 @@
 		"debug": "npm run clean:dist && npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 
-		"build": "npm run clean && npm install && npm run lint && npm run test && npm run build:webapp && npm run copy",
+		"build": "npm run clean && npm run setup && npm run lint && npm run test && npm run build:webapp && npm run copy",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
