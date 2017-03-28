@@ -74,10 +74,10 @@ let redirectToHTTPS = function (request, response) {
 let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
 
 let httpServer = http.createServer(args.debug ? app : redirectToHTTPS);
-httpServer.listen(httpPort, () => { console.log("Glencoe HTTP server listens on port %d.", httpPort); });
+httpServer.listen(httpPort, () => { console.log("%s   HTTP server listens on port %d.", new Date().toUTCString(), httpPort); });
 
 // start HTTPS server
 if (!args.debug) {
 	let server = https.createServer(credentials, app);
-	server.listen(DEFAULT_HTTPS_PORT, () => { console.log("Glencoe HTTPS server listens on port %d.", DEFAULT_HTTPS_PORT); });
+	server.listen(DEFAULT_HTTPS_PORT, () => { console.log("%s   HTTPS server listens on port %d.", new Date().toUTCString(), DEFAULT_HTTPS_PORT); });
 }
