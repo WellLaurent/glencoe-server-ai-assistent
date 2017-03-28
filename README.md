@@ -30,15 +30,6 @@ Die folgende Software muss zunächst manuell installiert werden:
 Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
 ## Build-Prozess
-
-### Vorbereitungen
-Auf unixoiden Entwicklungssystemen ist es ratsam, globale npm-Pakete in ein nutzerspezifisches Verzeichnis zu installieren. Dies ermöglicht die Ausführung des Build-Prozesses ohne root-Rechte. Dazu muss das Standard-Installationsverzeichnis von npm wie folgt geändert werden:
-
-[npm: fixing npm permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions)
-
-Achtung: Unbedingt die Warnung bei *Option 1* beachten!
-
-### Build-Skripte
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in dieses Verzeichnis wechseln:
 
 ```
@@ -51,13 +42,13 @@ Erstmalige Installation aller Abhängigkeiten:
 npm run setup
 ```
 
-Erstellen eines Debug-Builds (Laufzeitabhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, keine Unit-Tests):
+Erstellen eines Debug-Builds (Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, keine Unit-Tests):
 
 ```
 npm run debug
 ```
 
-Erstellen eines Release-Builds (alle Laufzeitabhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
+Erstellen eines Release-Builds (Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
 
 ```
 npm run build
