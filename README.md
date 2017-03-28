@@ -115,12 +115,12 @@ Eine vollständige Anleitung zur Verwendung von *forever* findet sich hier:
 
 [npm: forever](https://www.npmjs.com/package/forever)
 
-Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf in die Datei */etc/rc.local* aufgenommen werden:
+Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf von *forever* in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
 #!/bin/sh -e
 
-forever start -a -l glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem" --key "/etc/cacert/glencoe/privkey.pem"
+forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem" --key "/etc/cacert/glencoe/privkey.pem"
 
 exit 0
 ```
