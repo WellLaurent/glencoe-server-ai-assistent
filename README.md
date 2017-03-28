@@ -105,12 +105,22 @@ sudo mkdir /opt/glencoe
 sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 ````
 
+Um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird, wird das npm-Modul *forever* eingesetzt. Dies muss zunächst global installiert werden:
+
+```
+sudo npm install -g forever
+```
+
+Eine vollständige Anleitung zur Verwendung von *forever* findet sich hier:
+
+[npm: forever](https://www.npmjs.com/package/forever)
+
 Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
 #!/bin/sh -e
 
-node /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem" --key "/etc/cacert/glencoe/privkey.pem"
+forever start -a -l glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem" --key "/etc/cacert/glencoe/privkey.pem"
 
 exit 0
 ```
