@@ -39,7 +39,7 @@
 		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
 		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
-		"lint:server": "node_modules/.bin/eslint -c .eslintrc.json src/**",
+		"lint:server": "eslint -c .eslintrc.json src/**",
 
 		"test": "npm run test:lib",
 		"test:lib": "cd ../glencoe-lib && npm run test && cd ../glencoe-server",
