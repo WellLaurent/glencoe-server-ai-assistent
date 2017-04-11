@@ -120,7 +120,7 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folge
 ```
 #!/bin/sh -e
 
-forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/glencoe.hochschule-trier.de.cert.pem" --key "/etc/cacert/glencoe/privkey.pem"
+forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
 
 exit 0
 ```
