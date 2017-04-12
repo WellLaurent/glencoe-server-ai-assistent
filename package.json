@@ -53,7 +53,7 @@
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
-		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist/webapp",
+		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 
 		"start": "node dist/Glencoe.js --debug 8080"
 	}

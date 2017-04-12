@@ -8,6 +8,7 @@ const bodyParser = require("body-parser");
 const HTTPHandler = require("./http/HTTPHandler");
 
 const WEBAPP_DIRECTORY = "/webapp";
+const WEBPAGE_DIRECTORY = "/webpage";
 
 const DEFAULT_HTTP_PORT = 80;
 const DEFAULT_HTTPS_PORT = 443;
@@ -56,8 +57,9 @@ if (!args.debug) {
 // setup express server
 let app = express();
 
-// serve glencoe-webapp as static files
-app.use(express.static(__dirname + WEBAPP_DIRECTORY));
+// serve glencoe-webapp and webpage as static files
+app.use("/webapp", express.static(__dirname + WEBAPP_DIRECTORY));
+app.use(express.static(__dirname + WEBPAGE_DIRECTORY));
 
 // parse JSON in request body
 app.use(bodyParser.json());
