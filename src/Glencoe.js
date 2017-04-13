@@ -21,6 +21,13 @@ if (args.help) {
 	process.exit();
 }
 
+// print CPU info
+let numberOfCPUCores = os.cpus().length;
+console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), numberOfCPUCores);
+
+// determine HTTP port
+let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
+
 // check certificate and private key file for HTTPS
 let credentials = {};
 if (!args.debug) {
@@ -48,12 +55,5 @@ if (!args.debug) {
 	}
 }
 
-// determine HTTP port
-let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
-
-// print CPU info
-let numberOfCPUCores = os.cpus().length;
-console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), numberOfCPUCores);
-
 // start HTTP server
-HTTPServer.start(numberOfCPUCores, httpPort, DEFAULT_HTTPS_PORT);
+HTTPServer.start(numberOfCPUCores, httpPort, args.debug ? null : DEFAULT_HTTPS_PORT, args.debug ? null : credentials);
