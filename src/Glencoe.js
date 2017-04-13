@@ -4,6 +4,7 @@ const express = require("express");
 const http = require("http");
 const https = require("https");
 const bodyParser = require("body-parser");
+const os = require('os');
 
 const HTTPHandler = require("./http/HTTPHandler");
 
@@ -53,6 +54,9 @@ if (!args.debug) {
 		credentials.key = fs.readFileSync(args.key);
 	}
 }
+
+// print cpu info
+console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), os.cpus().length);
 
 // setup express server
 let app = express();
