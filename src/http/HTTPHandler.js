@@ -1,4 +1,5 @@
 const HTTPResponse = require("./HTTPResponse");
+const Logger = require("../Logger");
 const Solver = require("../solver/Solver.js");
 
 exports.sendList = function (request, response) {
@@ -23,19 +24,19 @@ exports.check = function (request, reponse) {
 
 	if (message.solverId) {
 		Solver.check(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
-			console.log("%s   CHECK: OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
+			Logger.log("CHECK: OK      %s / %s / %s: %s", result.modelId, result.solverId, result.checkId, result.result);
 			reponse.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.error("%s   CHECK: FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			Logger.error("CHECK: FAIL    %s / %s / %s: %s", reason.modelId, reason.solverId, reason.checkId, reason.message);
 			reponse.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
 	else {
 		Solver.race(message.checkId, message.modelId, message.formulae).then(result => {
-			console.log("%s   RACE:  OK     %s / %s / %s: %s", new Date().toUTCString(), result.modelId, result.solverId, result.checkId, result.result);
+			Logger.log("RACE:  OK      %s / %s / %s: %s", result.modelId, result.solverId, result.checkId, result.result);
 			reponse.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
-			console.error("%s   RACE:  FAIL   %s / %s / %s: %s", new Date().toUTCString(), reason.modelId, reason.solverId, reason.checkId, reason.message);
+			Logger.error("RACE:  FAIL    %s / %s / %s: %s", reason.modelId, reason.solverId, reason.checkId, reason.message);
 			reponse.json(new HTTPResponse(HTTPResponse.ERROR, reason));
 		});
 	}
