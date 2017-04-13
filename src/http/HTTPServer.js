@@ -1,5 +1,6 @@
 const cluster = require("cluster");
 const os = require("os");
+const path = require("path");
 const http = require("http");
 const https = require("https");
 const express = require("express");
@@ -17,7 +18,7 @@ exports.start = function (httpPort, httpsPort = null, credentials = null) {
 
 		// determine number of CPU cores
 		let numberOfCPUCores = os.cpus().length;
-		Logger.log("Number of CPU cores: %d", numberOfCPUCores);
+		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
 		// fork parallel workers
 		for (let i = 0; i < numberOfCPUCores; i++) {
@@ -26,10 +27,10 @@ exports.start = function (httpPort, httpsPort = null, credentials = null) {
 
 		cluster.on("exit", (worker, code) => {
 			if (code === 0) {
-				Logger.log("Worker process exited with code %d.", code);
+				Logger.log(`Worker process exited with code ${code}`);
 			}
 			else {
-				Logger.error("Worker process exited with code %d.", code);
+				Logger.error(`Worker process exited with code ${code}`);
 			}
 		});
 	}
@@ -38,8 +39,8 @@ exports.start = function (httpPort, httpsPort = null, credentials = null) {
 		let app = express();
 
 		// serve webapp and webpage as static files
-		app.use("/webapp", express.static(__dirname + WEBAPP_DIRECTORY));
-		app.use(express.static(__dirname + WEBPAGE_DIRECTORY));
+		app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
+		app.use(express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
 
 		// parse JSON in request body
 		app.use(bodyParser.json());
@@ -54,12 +55,12 @@ exports.start = function (httpPort, httpsPort = null, credentials = null) {
 		};
 
 		let httpServer = http.createServer(httpsPort === null ? app : redirectToHTTPS);
-		httpServer.listen(httpPort, () => { Logger.log("Worker process is listening for HTTP requests on port %d.", httpPort); });
+		httpServer.listen(httpPort, () => { Logger.log(`Worker process is listening for HTTP requests on port ${httpPort}.`); });
 
 		// start HTTPS server
 		if (httpsPort !== null) {
 			let httpsServer = https.createServer(credentials, app);
-			httpsServer.listen(httpsPort, () => { Logger.log("Worker process is listening for HTTPS requests on port %d.", httpsPort); });
+			httpsServer.listen(httpsPort, () => { Logger.log(`Worker process is listening for HTTPS requests on port ${httpsPort}.`); });
 		}
 	}
 };
