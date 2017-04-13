@@ -1,15 +1,8 @@
 const parseArgs = require("minimist");
 const fs = require("fs");
-const express = require("express");
-const http = require("http");
-const https = require("https");
-const bodyParser = require("body-parser");
-const os = require('os');
+const os = require("os");
 
-const HTTPHandler = require("./http/HTTPHandler");
-
-const WEBAPP_DIRECTORY = "/webapp";
-const WEBPAGE_DIRECTORY = "/webpage";
+const HTTPServer = require("./http/HTTPServer");
 
 const DEFAULT_HTTP_PORT = 80;
 const DEFAULT_HTTPS_PORT = 443;
@@ -55,35 +48,12 @@ if (!args.debug) {
 	}
 }
 
-// print cpu info
-console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), os.cpus().length);
-
-// setup express server
-let app = express();
-
-// serve glencoe-webapp and webpage as static files
-app.use("/webapp", express.static(__dirname + WEBAPP_DIRECTORY));
-app.use(express.static(__dirname + WEBPAGE_DIRECTORY));
-
-// parse JSON in request body
-app.use(bodyParser.json());
-
-app.get("/list", HTTPHandler.sendList);
-app.post("/check", HTTPHandler.check);
-
-// start HTTP server
-let redirectToHTTPS = function (request, response) {
-	response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
-	response.end();
-};
-
+// determine HTTP port
 let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
 
-let httpServer = http.createServer(args.debug ? app : redirectToHTTPS);
-httpServer.listen(httpPort, () => { console.log("%s   HTTP server listens on port %d.", new Date().toUTCString(), httpPort); });
+// print CPU info
+let numberOfCPUCores = os.cpus().length;
+console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), numberOfCPUCores);
 
-// start HTTPS server
-if (!args.debug) {
-	let server = https.createServer(credentials, app);
-	server.listen(DEFAULT_HTTPS_PORT, () => { console.log("%s   HTTPS server listens on port %d.", new Date().toUTCString(), DEFAULT_HTTPS_PORT); });
-}
+// start HTTP server
+HTTPServer.start(numberOfCPUCores, httpPort, DEFAULT_HTTPS_PORT);
