@@ -8,7 +8,7 @@ function solve(file, cmd, args = []) {
 	const UNSATISFIABLE = /\bUNSATISFIABLE\b/;
 
 	return new Promise((resolve, reject) => {
-		proc.exec(`${cmd} ${args.join(" ")} ${file}`, (error, stdout) => {
+		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
 			if (stdout.search(SATISFIABLE) > -1) {
 				resolve(true);
 			}
@@ -111,11 +111,9 @@ exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 function getNumberOfSolutions(file, cmd, args = []) {
 	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
-	args.push(file);
-
 	return new Promise((resolve, reject) => {
 		let output = "";
-		let childProcess = proc.spawn(cmd, args);
+		let childProcess = proc.spawn(cmd, args.concat([file]));
 		childProcess.stdout.on("data", data => { output += data; });
 		childProcess.on("close", code => {
 			if (output.includes(SOLUTIONS_LINE_PREFIX)) {
