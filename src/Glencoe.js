@@ -1,6 +1,5 @@
 const parseArgs = require("minimist");
 const fs = require("fs");
-const os = require("os");
 
 const HTTPServer = require("./http/HTTPServer");
 
@@ -20,10 +19,6 @@ if (args.help) {
 	console.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.");
 	process.exit();
 }
-
-// print CPU info
-let numberOfCPUCores = os.cpus().length;
-console.log("%s   Number of CPU cores: %d", new Date().toUTCString(), numberOfCPUCores);
 
 // determine HTTP port
 let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
@@ -56,4 +51,4 @@ if (!args.debug) {
 }
 
 // start HTTP server
-HTTPServer.start(numberOfCPUCores, httpPort, args.debug ? null : DEFAULT_HTTPS_PORT, args.debug ? null : credentials);
+HTTPServer.start(httpPort, args.debug ? null : DEFAULT_HTTPS_PORT, args.debug ? null : credentials);
