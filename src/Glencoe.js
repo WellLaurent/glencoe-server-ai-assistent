@@ -1,14 +1,7 @@
 const parseArgs = require("minimist");
 const fs = require("fs");
-const express = require("express");
-const http = require("http");
-const https = require("https");
-const bodyParser = require("body-parser");
 
-const HTTPHandler = require("./http/HTTPHandler");
-
-const WEBAPP_DIRECTORY = "/webapp";
-const WEBPAGE_DIRECTORY = "/webpage";
+const HTTPServer = require("./http/HTTPServer");
 
 const DEFAULT_HTTP_PORT = 80;
 const DEFAULT_HTTPS_PORT = 443;
@@ -26,6 +19,9 @@ if (args.help) {
 	console.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.");
 	process.exit();
 }
+
+// determine HTTP port
+let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
 
 // check certificate and private key file for HTTPS
 let credentials = {};
@@ -54,32 +50,5 @@ if (!args.debug) {
 	}
 }
 
-// setup express server
-let app = express();
-
-// serve glencoe-webapp and webpage as static files
-app.use("/webapp", express.static(__dirname + WEBAPP_DIRECTORY));
-app.use(express.static(__dirname + WEBPAGE_DIRECTORY));
-
-// parse JSON in request body
-app.use(bodyParser.json());
-
-app.get("/list", HTTPHandler.sendList);
-app.post("/check", HTTPHandler.check);
-
 // start HTTP server
-let redirectToHTTPS = function (request, response) {
-	response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
-	response.end();
-};
-
-let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
-
-let httpServer = http.createServer(args.debug ? app : redirectToHTTPS);
-httpServer.listen(httpPort, () => { console.log("%s   HTTP server listens on port %d.", new Date().toUTCString(), httpPort); });
-
-// start HTTPS server
-if (!args.debug) {
-	let server = https.createServer(credentials, app);
-	server.listen(DEFAULT_HTTPS_PORT, () => { console.log("%s   HTTPS server listens on port %d.", new Date().toUTCString(), DEFAULT_HTTPS_PORT); });
-}
+HTTPServer.start(httpPort, args.debug ? null : DEFAULT_HTTPS_PORT, args.debug ? null : credentials);
