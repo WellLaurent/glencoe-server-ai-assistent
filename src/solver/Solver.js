@@ -33,8 +33,9 @@ function addSolver(name) {
 	}
 }
 
-addSolver("PicoSAT");
+addSolver("CryptoMiniSat");
 addSolver("MiniSat");
+addSolver("PicoSAT");
 addSolver("Clasp");
 addSolver("SPASS");
 
