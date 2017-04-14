@@ -2,8 +2,8 @@ const Check = require("glencoe-lib").Check;
 
 const CommonDIMACSSolver = require("./CommonDIMACSSolver");
 
-const CMD = "cryptominisat";
-const DEFAULT_ARGS = ["--verbosity=0"];
+const CMD = "cryptominisat5";
+const DEFAULT_ARGS = ["--verb=0"];
 
 exports.name = "CryptoMiniSat";
 
