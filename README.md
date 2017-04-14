@@ -38,7 +38,7 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 cd glencoe-server
 ```
 
-Erstmalige Installation aller Abhängigkeiten:
+Installation aller Abhängigkeiten:
 
 ```
 npm run setup
