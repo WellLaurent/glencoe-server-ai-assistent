@@ -5,7 +5,7 @@ class HTTPResponse {
 			this.data = data;
 		}
 		else {
-			throw new Error(`Type ${type} does not exist.`);
+			throw new Error(`HTTP reponse type ${type} does not exist.`);
 		}
 	}
 }

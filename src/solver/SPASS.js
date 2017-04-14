@@ -54,7 +54,7 @@ function solve(file, cmd, args = []) {
 	const PROOF_FOUND = "SPASS beiseite: Proof found";
 
 	return new Promise((resolve, reject) => {
-		proc.exec(`${cmd} ${args.join(" ")} ${file}`, (error, stdout) => {
+		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
 			if (error) {
 				reject(error.message);
 			}
