@@ -65,24 +65,18 @@ Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Serv
 
 ```
 node dist/Glencoe.js --debug
-
-HTTP server listens on port 80.
 ```
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
 ```
 node dist/Glencoe.js --debug 8080
-
-HTTP server listens on port 8080.
 ```
 
 Alternativ startet auch das Build-Skript *start* Glencoe im HTTP-Modus an Port 8080:
 
 ```
 npm start
-
-HTTP server listens on port 8080.
 ```
 
 ### HTTPS + HTTP
@@ -94,9 +88,6 @@ Testweise kann Glencoe wie folgt in diesem Modus gestartet werden.
 
 ```
 node dist/Glencoe.js --cert "~/.ssh/public.pem" --key "~/.ssh/private.pem"
-
-HTTP server listens on port 80.
-HTTPS server listens on port 443.
 ```
 
 ## Deployment
