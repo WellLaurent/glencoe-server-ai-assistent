@@ -33,7 +33,7 @@ function addSolver(name) {
 	}
 }
 
-addSolver("Glucose-Syrup");
+addSolver("GlucoseSyrup");
 addSolver("CryptoMiniSat");
 addSolver("MiniSat");
 addSolver("PicoSAT");
