@@ -22,6 +22,7 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
 * [Node.js v7.x (inkl. npm)](https://nodejs.org/)
+* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
 * [Glucose-Syrup](http://www.labri.fr/perso/lsimon/glucose/)
 * [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
 * [MiniSat](http://minisat.se/)
