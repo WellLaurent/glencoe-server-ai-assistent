@@ -22,7 +22,7 @@ exports.check = function (request, reponse) {
 		return;
 	}
 
-	Logger.log(`REQUEST:\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
+	Logger.log(`REQUEST\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
 
 	if (message.solverId) {
 		Solver.check(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
