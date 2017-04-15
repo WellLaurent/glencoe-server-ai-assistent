@@ -2,10 +2,10 @@ const Check = require("glencoe-lib").Check;
 
 const CommonDIMACSSolver = require("./CommonDIMACSSolver");
 
-const CMD = "glucose-syrup";
+const CMD = "glucose";
 const SOLVE_ARGS = ["-verb=0"];
 
-exports.name = "Glucose-Syrup";
+exports.name = "Glucose";
 
 exports.checks = {};
 
