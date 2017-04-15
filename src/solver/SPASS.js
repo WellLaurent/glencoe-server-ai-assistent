@@ -6,7 +6,25 @@ const FormulaType = glencoe.FormulaType;
 const Common = require("../Common");
 
 const CMD = "SPASS";
-const DEFAULT_ARGS = ["-DocProof"];
+const SOLVE_ARGS = ["-DocProof"];
+
+function solve(file, cmd, args = []) {
+	const PROOF_FOUND = "SPASS beiseite: Proof found";
+
+	return new Promise((resolve, reject) => {
+		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
+			if (error) {
+				reject(error.message);
+			}
+			else if (stdout.includes(PROOF_FOUND)) {
+				resolve(true);
+			}
+			else {
+				resolve(false);
+			}
+		});
+	});
+}
 
 exports.name = "SPASS";
 
@@ -37,7 +55,7 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 		spass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 
 		Common.writeTempFile(spass).then(file => {
-			solve(file, CMD, DEFAULT_ARGS).then(result => {
+			solve(file, CMD, SOLVE_ARGS).then(result => {
 				Common.deleteFile(file);
 				resolve(result);
 			}).catch(reason => {
@@ -49,21 +67,3 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 		});
 	});
 };
-
-function solve(file, cmd, args = []) {
-	const PROOF_FOUND = "SPASS beiseite: Proof found";
-
-	return new Promise((resolve, reject) => {
-		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
-			if (error) {
-				reject(error.message);
-			}
-			else if (stdout.includes(PROOF_FOUND)) {
-				resolve(true);
-			}
-			else {
-				resolve(false);
-			}
-		});
-	});
-}

@@ -1,5 +1,7 @@
 const proc = require("child_process");
-const FormulaType = require("glencoe-lib").FormulaType;
+const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
+const FormulaType = glencoe.FormulaType;
 
 const Common = require("../Common");
 
@@ -25,7 +27,9 @@ function solve(file, cmd, args = []) {
 	});
 }
 
-exports.checkConsistency = function (formulae, cmd, args = []) {
+exports.checks = {};
+
+exports.checks[Check.CONSISTENCY] = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let dimacs = formulae[FormulaType.DIMACS];
 		if (!dimacs) {
@@ -46,7 +50,7 @@ exports.checkConsistency = function (formulae, cmd, args = []) {
 	});
 };
 
-exports.checkDeadFeatures = function (formulae, cmd, args = []) {
+exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let variables = formulae[FormulaType.VARS];
 		if (!variables) {
@@ -105,50 +109,5 @@ exports.checkDeadFeatures = function (formulae, cmd, args = []) {
 			.catch(reason => {
 				reject(reason);
 			});
-	});
-};
-
-function getNumberOfSolutions(file, cmd, args = []) {
-	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
-
-	return new Promise((resolve, reject) => {
-		let output = "";
-		let childProcess = proc.spawn(cmd, args.concat([file]));
-		childProcess.stdout.on("data", data => { output += data; });
-		childProcess.on("close", code => {
-			if (output.includes(SOLUTIONS_LINE_PREFIX)) {
-				try {
-					let numberOfSolutions = parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
-					resolve(numberOfSolutions);
-				}
-				catch (error) {
-					reject(error.message);
-				}
-			}
-			else {
-				reject(code);
-			}
-		});
-	});
-}
-
-exports.checkPossibleConfigurations = function (formulae, cmd, args = []) {
-	return new Promise((resolve, reject) => {
-		let dimacs = formulae[FormulaType.DIMACS];
-		if (!dimacs) {
-			reject("No DIMACS formula found.");
-		}
-
-		Common.writeTempFile(dimacs).then(file => {
-			getNumberOfSolutions(file, cmd, args).then(result => {
-				Common.deleteFile(file);
-				resolve(result);
-			}).catch(reason => {
-				Common.deleteFile(file);
-				reject(reason);
-			});
-		}).catch(reason => {
-			reject(reason);
-		});
 	});
 };

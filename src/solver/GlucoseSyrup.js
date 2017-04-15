@@ -3,16 +3,16 @@ const Check = require("glencoe-lib").Check;
 const CommonDIMACSSolver = require("./CommonDIMACSSolver");
 
 const CMD = "glucose-syrup";
-const DEFAULT_ARGS = ["-verb=0"];
+const SOLVE_ARGS = ["-verb=0"];
 
 exports.name = "Glucose-Syrup";
 
 exports.checks = {};
 
 exports.checks[Check.CONSISTENCY] = function (formulae) {
-	return CommonDIMACSSolver.checkConsistency(formulae, CMD, DEFAULT_ARGS);
+	return CommonDIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD, SOLVE_ARGS);
 };
 
 exports.checks[Check.DEADFEATURES] = function (formulae) {
-	return CommonDIMACSSolver.checkDeadFeatures(formulae, CMD, DEFAULT_ARGS);
+	return CommonDIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD, SOLVE_ARGS);
 };
