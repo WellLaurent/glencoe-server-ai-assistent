@@ -13,7 +13,7 @@ const WEBAPP_DIRECTORY = "/webapp";
 const WEBPAGE_DIRECTORY = "/webpage";
 
 exports.start = function (httpPort, httpsPort = null, credentials = null) {
-	if (cluster.isMaster) {
+	if (cluster.isMaster && httpsPort && credentials) {
 		Logger.log("Master process is running.");
 
 		// determine number of CPU cores
