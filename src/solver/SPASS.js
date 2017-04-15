@@ -3,7 +3,7 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const Common = require("../Common.js");
+const Common = require("../Common");
 
 const CMD = "SPASS";
 const DEFAULT_ARGS = ["-DocProof"];

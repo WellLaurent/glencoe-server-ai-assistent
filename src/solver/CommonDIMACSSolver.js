@@ -1,7 +1,7 @@
 const proc = require("child_process");
 const FormulaType = require("glencoe-lib").FormulaType;
 
-const Common = require("../Common.js");
+const Common = require("../Common");
 
 function solve(file, cmd, args = []) {
 	const SATISFIABLE = /\bSATISFIABLE\b/;

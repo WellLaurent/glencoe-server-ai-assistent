@@ -1,6 +1,6 @@
 const HTTPResponse = require("./HTTPResponse");
 const Logger = require("../Logger");
-const Solver = require("../solver/Solver.js");
+const Solver = require("../solver/Solver");
 
 exports.sendList = function (request, response) {
 	response.json(new HTTPResponse(HTTPResponse.LIST, Solver.getInterface()));
