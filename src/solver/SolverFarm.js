@@ -33,10 +33,10 @@ function addSolver(name) {
 	}
 }
 
+addSolver("MiniSat");
+addSolver("CryptoMiniSat");
 addSolver("MapleCOMSPS");
 addSolver("GlucoseSyrup");
-addSolver("CryptoMiniSat");
-addSolver("MiniSat");
 addSolver("PicoSAT");
 addSolver("Clasp");
 addSolver("SPASS");
