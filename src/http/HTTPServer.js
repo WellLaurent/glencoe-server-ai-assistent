@@ -55,12 +55,12 @@ exports.start = function (httpPort, httpsPort = null, credentials = null) {
 		};
 
 		let httpServer = http.createServer(httpsPort === null ? app : redirectToHTTPS);
-		httpServer.listen(httpPort, () => { Logger.log(`Worker process is listening for HTTP requests on port ${httpPort}.`); });
+		httpServer.listen(httpPort, () => { Logger.log(`${cluster.isMaster ? "Master" : "Worker"} process is listening for HTTP requests on port ${httpPort}.`); });
 
 		// start HTTPS server
-		if (httpsPort !== null) {
+		if (httpsPort && credentials) {
 			let httpsServer = https.createServer(credentials, app);
-			httpsServer.listen(httpsPort, () => { Logger.log(`Worker process is listening for HTTPS requests on port ${httpsPort}.`); });
+			httpsServer.listen(httpsPort, () => { Logger.log(`${cluster.isMaster ? "Master" : "Worker"} process is listening for HTTPS requests on port ${httpsPort}.`); });
 		}
 	}
 };
