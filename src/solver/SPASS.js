@@ -3,7 +3,7 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const Common = require("../Common");
+const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SOLVE_ARGS = ["-DocProof"];
@@ -54,12 +54,12 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 		let insertPos = spass.indexOf("end_problem.");
 		spass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 
-		Common.writeTempFile(spass).then(file => {
+		TempFile.write(spass).then(file => {
 			solve(file, CMD, SOLVE_ARGS).then(result => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				reject(reason);
 			});
 		}).catch(reason => {

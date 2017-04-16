@@ -4,7 +4,7 @@ const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
 const CommonDIMACSSolver = require("./CommonDIMACSSolver");
-const Common = require("../Common");
+const TempFile = require("../TempFile");
 
 const CMD = "clasp";
 const SOLVE_ARGS = ["--verbose=0"];
@@ -46,12 +46,12 @@ exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
 			reject("No DIMACS formula found.");
 		}
 
-		Common.writeTempFile(dimacs).then(file => {
+		TempFile.write(dimacs).then(file => {
 			getNumberOfSolutions(file, CMD, PC_ARGS).then(result => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				reject(reason);
 			});
 		}).catch(reason => {

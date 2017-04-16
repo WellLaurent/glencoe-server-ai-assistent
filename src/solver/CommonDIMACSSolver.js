@@ -3,7 +3,7 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const Common = require("../Common");
+const TempFile = require("../TempFile");
 
 function solve(file, cmd, args = []) {
 	const SATISFIABLE = /\bSATISFIABLE\b/;
@@ -36,12 +36,12 @@ exports.checks[Check.CONSISTENCY] = function (formulae, cmd, args = []) {
 			reject("No DIMACS formula found.");
 		}
 
-		Common.writeTempFile(dimacs).then(file => {
+		TempFile.write(dimacs).then(file => {
 			solve(file, cmd, args).then(result => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
-				Common.deleteFile(file);
+				TempFile.delete(file);
 				reject(reason);
 			});
 		}).catch(reason => {
@@ -74,7 +74,7 @@ exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 
 		let writeFilePromises = [];
 		for (let i = 1; i <= variables.length; i++) {
-			writeFilePromises.push(Common.writeTempFile(`${dimacs}${i} 0\n`));
+			writeFilePromises.push(TempFile.write(`${dimacs}${i} 0\n`));
 		}
 
 		return Promise.all(writeFilePromises)
@@ -87,7 +87,7 @@ exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 				return Promise.all(executePromises)
 					.then(result => {
 						for (let file of files) {
-							Common.deleteFile(file);
+							TempFile.delete(file);
 						}
 
 						let deadFeatures = [];
@@ -100,7 +100,7 @@ exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 					})
 					.catch(reason => {
 						for (let file of files) {
-							Common.deleteFile(file);
+							TempFile.delete(file);
 						}
 
 						reject(reason);
