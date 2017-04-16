@@ -22,10 +22,10 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
 * [Node.js v7.x (inkl. npm)](https://nodejs.org/)
-* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
-* [Glucose-Syrup](http://www.labri.fr/perso/lsimon/glucose/)
-* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
 * [MiniSat](http://minisat.se/)
+* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
+* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
+* [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [clasp](https://potassco.org/clasp/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
@@ -80,15 +80,19 @@ Alternativ startet auch das Build-Skript *start* Glencoe im HTTP-Modus an Port 8
 npm start
 ```
 
+In diesem Modus wird nur ein Prozess gestartet.
+
 ### HTTPS + HTTP
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Die gesamte Kommunikation findet verschlüsselt über den HTTPS-Server statt, der HTTP-Server leitet lediglich alle Anfragen an den HTTPS-Server weiter.
 
 Für diesen Modus wird ein Server-System mit einem SSL-Schlüsselpaar im PEM-Format vorausgesetzt. Die Ports können nicht gewählt werden.
 
+In diesem Modus werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
+
 Testweise kann Glencoe wie folgt in diesem Modus gestartet werden.
 
 ```
-node dist/Glencoe.js --cert "~/.ssh/public.pem" --key "~/.ssh/private.pem"
+node dist/Glencoe.js --cert "~/.ssh/bundle.pem" --key "~/.ssh/private.pem"
 ```
 
 ## Deployment
