@@ -3,7 +3,7 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const CommonDIMACSSolver = require("./CommonDIMACSSolver");
+const DIMACSSolver = require("./DIMACSSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "picosat";
@@ -37,11 +37,11 @@ exports.name = "PicoSAT";
 exports.checks = {};
 
 exports.checks[Check.CONSISTENCY] = function (formulae) {
-	return CommonDIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD);
+	return DIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD);
 };
 
 exports.checks[Check.DEADFEATURES] = function (formulae) {
-	return CommonDIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD);
+	return DIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD);
 };
 
 exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
