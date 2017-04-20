@@ -65,7 +65,6 @@ exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 		// each writeFilePromise creates a DIMACS file
 		// with one additional clause for one variable
 		// that we want to check for being dead
-
 		let dimacsLines = dimacs.split("\n");
 		let problemLineSegments = dimacsLines[0].split(" ");
 		problemLineSegments[3]++;	// increment number of clauses
@@ -102,7 +101,6 @@ exports.checks[Check.DEADFEATURES] = function (formulae, cmd, args = []) {
 						for (let file of files) {
 							TempFile.delete(file);
 						}
-
 						reject(reason);
 					});
 			})
