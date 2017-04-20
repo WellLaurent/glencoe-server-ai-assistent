@@ -69,28 +69,43 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 			reject("No SPASS formula found.");
 		}
 
-		let conjectures = "list_of_formulae(conjectures).\n";
-		conjectures += "formula(or(";
-		for (let i = 0; i < variables.length; i++) {
-			conjectures += `not(${i + 1}),`;
-		}
-		conjectures = conjectures.substr(0, conjectures.length - 1);	// cut off last comma
-		conjectures += ")).\n";
-		conjectures += "end_of_list.\n";
-
 		let insertPos = spass.indexOf("end_problem.");
-		spass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
+		let writeFilePromises = [];
+		for (let i = 0; i < variables.length; i++) {
+			let conjectures = `list_of_formulae(conjectures).\nformula(not(${i + 1})).\nend_of_list.\n`;
+			writeFilePromises.push(TempFile.write(spass.substring(0, insertPos) + conjectures + spass.substring(insertPos)));
+		}
 
-		TempFile.write(spass).then(file => {
-			solveDeadFeatures(file, CMD, SOLVE_ARGS).then(result => {
-				TempFile.delete(file);
-				resolve(result);
-			}).catch(reason => {
-				TempFile.delete(file);
+		return Promise.all(writeFilePromises)
+			.then(files => {
+				let executePromises = [];
+				for (let file of files) {
+					executePromises.push(solveConsistency(file, CMD, SOLVE_ARGS));
+				}
+
+				return Promise.all(executePromises)
+					.then(result => {
+						for (let file of files) {
+							TempFile.delete(file);
+						}
+
+						let deadFeatures = [];
+						for (let i = 0; i < result.length; i++) {
+							if (result[i] === false) {
+								deadFeatures.push(variables[i]);
+							}
+						}
+						resolve(deadFeatures);
+					})
+					.catch(reason => {
+						for (let file of files) {
+							TempFile.delete(file);
+						}
+						reject(reason);
+					});
+			})
+			.catch(reason => {
 				reject(reason);
 			});
-		}).catch(reason => {
-			reject(reason);
-		});
 	});
 };
