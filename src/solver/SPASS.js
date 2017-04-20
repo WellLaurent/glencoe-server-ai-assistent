@@ -8,15 +8,13 @@ const TempFile = require("../TempFile");
 const CMD = "SPASS";
 const SOLVE_ARGS = ["-DocProof"];
 
-function solve(file, cmd, args = []) {
-	const PROOF_FOUND = "SPASS beiseite: Proof found";
-
+function solve(file, cmd, args, expectedOutput) {
 	return new Promise((resolve, reject) => {
 		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
 			if (error) {
 				reject(error.message);
 			}
-			else if (stdout.includes(PROOF_FOUND)) {
+			else if (stdout.includes(expectedOutput)) {
 				resolve(true);
 			}
 			else {
@@ -26,9 +24,38 @@ function solve(file, cmd, args = []) {
 	});
 }
 
+function solveConsistency(file, cmd, args = []) {
+	return solve(file, cmd, args, "SPASS beiseite: Completion found.");
+}
+
+function solveDeadFeatures(file, cmd, args = []) {
+	return solve(file, cmd, args, "SPASS beiseite: Proof found.");
+}
+
 exports.name = "SPASS";
 
 exports.checks = {};
+
+exports.checks[Check.CONSISTENCY] = function (formulae) {
+	return new Promise((resolve, reject) => {
+		let spass = formulae[FormulaType.SPASS];
+		if (!spass) {
+			reject("No SPASS formula found.");
+		}
+
+		TempFile.write(spass).then(file => {
+			solveConsistency(file, CMD, SOLVE_ARGS).then(result => {
+				TempFile.delete(file);
+				resolve(result);
+			}).catch(reason => {
+				TempFile.delete(file);
+				reject(reason);
+			});
+		}).catch(reason => {
+			reject(reason);
+		});
+	});
+};
 
 exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 	return new Promise((resolve, reject) => {
@@ -55,7 +82,7 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 		spass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 
 		TempFile.write(spass).then(file => {
-			solve(file, CMD, SOLVE_ARGS).then(result => {
+			solveDeadFeatures(file, CMD, SOLVE_ARGS).then(result => {
 				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
