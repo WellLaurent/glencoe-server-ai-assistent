@@ -8,13 +8,15 @@ const TempFile = require("../TempFile");
 const CMD = "SPASS";
 const SOLVE_ARGS = ["-DocProof"];
 
-function solve(file, cmd, args, expectedOutput) {
+function solve(file, cmd, args) {
+	const COMPLETION_FOUND = "SPASS beiseite: Completion found.";
+
 	return new Promise((resolve, reject) => {
 		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
 			if (error) {
 				reject(error.message);
 			}
-			else if (stdout.includes(expectedOutput)) {
+			else if (stdout.includes(COMPLETION_FOUND)) {
 				resolve(true);
 			}
 			else {
@@ -22,14 +24,6 @@ function solve(file, cmd, args, expectedOutput) {
 			}
 		});
 	});
-}
-
-function solveConsistency(file, cmd, args = []) {
-	return solve(file, cmd, args, "SPASS beiseite: Completion found.");
-}
-
-function solveDeadFeatures(file, cmd, args = []) {
-	return solve(file, cmd, args, "SPASS beiseite: Proof found.");
 }
 
 exports.name = "SPASS";
@@ -44,7 +38,7 @@ exports.checks[Check.CONSISTENCY] = function (formulae) {
 		}
 
 		TempFile.write(spass).then(file => {
-			solveConsistency(file, CMD, SOLVE_ARGS).then(result => {
+			solve(file, CMD, SOLVE_ARGS).then(result => {
 				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
@@ -57,7 +51,7 @@ exports.checks[Check.CONSISTENCY] = function (formulae) {
 	});
 };
 
-exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
+exports.checks[Check.DEADFEATURES] = function (formulae) {
 	return new Promise((resolve, reject) => {
 		let variables = formulae[FormulaType.VARS];
 		if (!variables) {
@@ -69,6 +63,9 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 			reject("No SPASS formula found.");
 		}
 
+		// each writeFilePromise creates a SPASS file
+		// with one additional formula in the list of conjectures
+		// for one variable that we want to check for being dead
 		let insertPos = spass.indexOf("end_problem.");
 		let writeFilePromises = [];
 		for (let i = 0; i < variables.length; i++) {
@@ -80,7 +77,7 @@ exports.checks[Check.DEADFEATUREEXISTENCE] = function (formulae) {
 			.then(files => {
 				let executePromises = [];
 				for (let file of files) {
-					executePromises.push(solveConsistency(file, CMD, SOLVE_ARGS));
+					executePromises.push(solve(file, CMD, SOLVE_ARGS));
 				}
 
 				return Promise.all(executePromises)

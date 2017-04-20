@@ -3,7 +3,6 @@ const Check = require("glencoe-lib").Check;
 const ChecksInterface = {};
 ChecksInterface[Check.CONSISTENCY] = "Consistency";
 ChecksInterface[Check.DEADFEATURES] = "Dead Features";
-ChecksInterface[Check.DEADFEATUREEXISTENCE] = "Dead Feature Existence";
 ChecksInterface[Check.POSSIBLECONFIGURATIONS] = "Possible Configurations";
 
 const Solvers = {};
