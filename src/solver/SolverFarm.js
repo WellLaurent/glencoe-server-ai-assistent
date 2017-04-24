@@ -49,29 +49,29 @@ exports.getInterface = function () {
 
 exports.check = function (solverId, checkId, modelId, formulae) {
 	return new Promise((resolve, reject) => {
+		let data = {
+			solverId: solverId,
+			checkId: checkId,
+			modelId: modelId
+		};
+
 		let solver = Solvers[solverId];
 		if (!solver) {
-			reject({ message: `Solver ${solverId} is not supported.` });
+			data.message = `Solver ${solverId} is not supported.`;
+			reject(data);
 		}
 		if (!solver.checks.hasOwnProperty(checkId)) {
-			reject({ message: `Solver does not support check ${checkId}.` });
+			data.message = `Solver does not support check ${checkId}.`;
+			reject(data);
 		}
 
 		let checkPromise = solver.checks[checkId](formulae);
 		checkPromise.then(result => {
-			resolve({
-				result: result,
-				solverId: solverId,
-				checkId: checkId,
-				modelId: modelId
-			});
+			data.result = result;
+			resolve(data);
 		}).catch(reason => {
-			reject({
-				message: reason.toString(),
-				solverId: solverId,
-				checkId: checkId,
-				modelId: modelId
-			});
+			data.message = reason.toString();
+			reject(data);
 		});
 	});
 };
