@@ -32,11 +32,11 @@ function addSolver(name) {
 	}
 }
 
-addSolver("MiniSat");
-addSolver("CryptoMiniSat");
-addSolver("MapleCOMSPS");
-addSolver("Glucose");
 addSolver("PicoSAT");
+addSolver("MiniSat");
+addSolver("MapleCOMSPS");
+addSolver("CryptoMiniSat");
+addSolver("Glucose");
 addSolver("Clasp");
 addSolver("SPASS");
 
