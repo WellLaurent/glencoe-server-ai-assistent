@@ -14,6 +14,7 @@ function getNumberOfSolutions(file, cmd, args = []) {
 	return new Promise((resolve, reject) => {
 		let output = "";
 		let childProcess = proc.spawn(cmd, args.concat([file]));
+		childProcess.on("error", (error) => { reject(error.message); });
 		childProcess.stdout.on("data", data => { output += data; });
 		childProcess.on("close", code => {
 			if (output.includes(SOLUTIONS_LINE_PREFIX)) {

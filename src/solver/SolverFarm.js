@@ -60,11 +60,17 @@ exports.check = function (solverId, checkId, modelId, formulae) {
 			data.message = `Solver ${solverId} is not supported.`;
 			reject(data);
 		}
+
+		// fall back to another solver if the selected
+		// solver does not support the selected check
 		if (!solver.checks.hasOwnProperty(checkId)) {
-			data.message = `Solver does not support check ${checkId}.`;
-			reject(data);
+			solverId = SolversByCheck[checkId][0];
+			solver = Solvers[solverId];
+
+			data.solverId = solverId;
 		}
 
+		console.dir(solver.checks[checkId]);
 		let checkPromise = solver.checks[checkId](formulae);
 		checkPromise.then(result => {
 			data.result = result;
