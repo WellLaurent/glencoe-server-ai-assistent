@@ -70,7 +70,6 @@ exports.check = function (solverId, checkId, modelId, formulae) {
 			data.solverId = solverId;
 		}
 
-		console.dir(solver.checks[checkId]);
 		let checkPromise = solver.checks[checkId](formulae);
 		checkPromise.then(result => {
 			data.result = result;
