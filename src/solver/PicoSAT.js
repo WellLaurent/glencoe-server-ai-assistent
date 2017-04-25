@@ -7,6 +7,7 @@ const DIMACSSolver = require("./DIMACSSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "picosat";
+const PC_ARGS = ["--all", "-n"];
 
 function getNumberOfSolutions(file, cmd, args = []) {
 	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
@@ -52,7 +53,7 @@ exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
 		}
 
 		TempFile.write(dimacs).then(file => {
-			getNumberOfSolutions(file, CMD, ["--all", "-n"]).then(result => {
+			getNumberOfSolutions(file, CMD, PC_ARGS).then(result => {
 				TempFile.delete(file);
 				resolve(result);
 			}).catch(reason => {
