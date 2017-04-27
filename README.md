@@ -39,19 +39,36 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 cd glencoe-server
 ```
 
-Installation aller Abhängigkeiten:
-
+### Bereinigung der Projektordner:
 ```
-npm run setup
+npm run clean
 ```
 
-Erstellen eines Debug-Builds (Abhängigkeiten werden nicht neu installiert, JavaScript- und CSS-Dateien werden nicht minifiziert, kein ESLint-Report, keine Unit-Tests):
+### Erstellung eines ESLint-Reports:
+```
+npm run lint
+```
+
+### Ausführung der Unit-Tests:
+```
+npm run test
+```
+
+### Erstellung eines Debug-Builds:
+* Abhängigkeiten werden nicht neu installiert
+* JavaScript- und CSS-Dateien werden nicht minifiziert
+* Kein ESLint-Report
+* Keine Unit-Tests
 
 ```
 npm run debug
 ```
 
-Erstellen eines Release-Builds (Abhängigkeiten werden neu installiert, minifizierte JavaScript- und CSS-Dateien, ESLint-Report, Unit-Tests):
+### Erstellung eines Release-Builds:
+* Abhängigkeiten werden neu installiert
+* Minifizierte JavaScript- und CSS-Dateien
+* ESLint-Report
+* Unit-Tests
 
 ```
 npm run build
@@ -62,7 +79,7 @@ Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *gl
 ## Ausführung
 
 ### HTTP
-Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
+Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
 
 ```
 node dist/Glencoe.js --debug
@@ -80,8 +97,6 @@ Alternativ startet auch das Build-Skript *start* Glencoe im HTTP-Modus an Port 8
 npm start
 ```
 
-In diesem Modus wird nur ein Prozess gestartet.
-
 ### HTTPS + HTTP
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Die gesamte Kommunikation findet verschlüsselt über den HTTPS-Server statt, der HTTP-Server leitet lediglich alle Anfragen an den HTTPS-Server weiter.
 
@@ -89,7 +104,7 @@ Für diesen Modus wird ein Server-System mit einem SSL-Schlüsselpaar im PEM-For
 
 In diesem Modus werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
 
-Testweise kann Glencoe wie folgt in diesem Modus gestartet werden.
+Testweise kann Glencoe wie folgt in diesem Modus gestartet werden:
 
 ```
 node dist/Glencoe.js --cert "~/.ssh/bundle.pem" --key "~/.ssh/private.pem"
