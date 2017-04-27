@@ -22,11 +22,11 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
 * [Node.js v7.x (inkl. npm)](https://nodejs.org/)
-* [MiniSat](http://minisat.se/)
-* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
-* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
-* [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
+* [MiniSat](http://minisat.se/)
+* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
+* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
+* [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [clasp](https://potassco.org/clasp/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 
