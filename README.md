@@ -1,7 +1,7 @@
 # Glencoe - Feature Model Visualization and Analysis
 
 ## Repositories
-Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
+Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier: 
 
 [GitLab Documentation: SSH](https://docs.gitlab.com/ce/ssh/README.html)
 
@@ -21,7 +21,7 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
-* [Node.js v7.x (inkl. npm)](https://nodejs.org/)
+* [Node.js 7.x inkl. npm](https://nodejs.org/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
@@ -29,6 +29,12 @@ Die folgende Software muss zunächst manuell installiert werden:
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [clasp](https://potassco.org/clasp/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+
+Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
+
+```
+sudo npm install -g forever
+```
 
 Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
@@ -100,35 +106,30 @@ npm start
 ### HTTPS + HTTP
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Die gesamte Kommunikation findet verschlüsselt über den HTTPS-Server statt, der HTTP-Server leitet lediglich alle Anfragen an den HTTPS-Server weiter.
 
-Für diesen Modus wird ein Server-System mit einem SSL-Schlüsselpaar im PEM-Format vorausgesetzt. Die Ports können nicht gewählt werden.
+In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
 
-In diesem Modus werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
-
-Testweise kann Glencoe wie folgt in diesem Modus gestartet werden:
+Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Testweise kann Glencoe wie folgt gestartet werden:
 
 ```
-node dist/Glencoe.js --cert "~/.ssh/bundle.pem" --key "~/.ssh/private.pem"
+node dist/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
 ```
 
 ## Deployment
 Der Release-Build kann auf dem Produktiv-Server nun in ein geeignetes Verzeichnis kopiert werden:
 
 ```
-sudo mkdir /opt/glencoe
+sudo mkdir -p /opt/glencoe
 sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 ````
 
-Um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird, wird das npm-Modul *forever* eingesetzt. Dies muss zunächst global installiert werden:
+Alternativ kann auch das Build-Skript *deploy* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build und kopiert diesen nach */opt/glencoe*:
 
 ```
-sudo npm install -g forever
+sudo npm run deploy
 ```
 
-Eine vollständige Anleitung zur Verwendung von *forever* findet sich hier:
-
-[npm: forever](https://www.npmjs.com/package/forever)
-
-Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf von *forever* in die Datei */etc/rc.local* aufgenommen werden:
+### Autostart
+Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
 #!/bin/sh -e
@@ -138,7 +139,7 @@ forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/et
 exit 0
 ```
 
-Neustart des Servers:
+Abschließender Neustart des Servers:
 
 ```
 sudo shutdown -r now

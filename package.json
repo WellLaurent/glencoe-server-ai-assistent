@@ -15,6 +15,7 @@
 		"url" : "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
 	},
 	"dependencies": {
+		"mkdirp": "latest",
 		"express": "latest",
 		"body-parser": "latest",
 		"tmp": "latest",
@@ -49,6 +50,13 @@
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 
-		"start": "node dist/Glencoe.js --debug 8080"
+		"start": "node dist/Glencoe.js --debug 8080",
+
+		"deploy": "npm run pull && npm run build && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
+
+		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
+		"pull:lib": "cd ../glencoe-lib && git pull && cd ../glencoe-server",
+		"pull:webapp": "cd ../glencoe-webapp && git pull && cd ../glencoe-server",
+		"pull:server": "git pull"
 	}
 }
