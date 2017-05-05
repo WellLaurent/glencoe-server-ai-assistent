@@ -1,12 +1,11 @@
 class HTTPResponse {
 	constructor(type, data = null) {
-		if (TYPES.includes(type)) {
-			this.type = type;
-			this.data = data;
+		if (!TYPES.includes(type)) {
+			throw new Error(`HTTP response type '${type}' does not exist.`);
 		}
-		else {
-			throw new Error(`HTTP reponse type ${type} does not exist.`);
-		}
+
+		this.type = type;
+		this.data = data;
 	}
 }
 

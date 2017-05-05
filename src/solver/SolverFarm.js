@@ -1,13 +1,13 @@
 const Check = require("glencoe-lib").Check;
 
-const ChecksInterface = {};
-ChecksInterface[Check.CONSISTENCY] = "Consistency";
-ChecksInterface[Check.DEADFEATURES] = "Dead Features";
-ChecksInterface[Check.POSSIBLECONFIGURATIONS] = "Possible Configurations";
+const CheckInfo = {};
+CheckInfo[Check.CONSISTENCY] = { name: "Consistency" };
+CheckInfo[Check.DEADFEATURES] = { name: "Dead Features" };
+CheckInfo[Check.POSSIBLECONFIGURATIONS] = { name: "Possible Configurations" };
 
+const SolverInfo = {};
 const Solvers = {};
-const SolversByCheck = {};
-const SolversInterface = {};
+const SolversSupportingCheck = {};
 
 function addSolver(name) {
 	let solver = require(`./${name}`);
@@ -16,19 +16,20 @@ function addSolver(name) {
 	}
 
 	let solverId = name.toUpperCase();
+	let supportedChecks = Object.keys(solver.checks);
+
+	SolverInfo[solverId] = {
+		name: solver.name,
+		checks: supportedChecks
+	};
 
 	Solvers[solverId] = solver;
 
-	SolversInterface[solverId] = {
-		name: solver.name,
-		checks: Object.keys(solver.checks)
-	};
-
-	for (let checkId of Object.keys(solver.checks)) {
-		if (!SolversByCheck[checkId]) {
-			SolversByCheck[checkId] = [];
+	for (let checkId of supportedChecks) {
+		if (!SolversSupportingCheck[checkId]) {
+			SolversSupportingCheck[checkId] = [];
 		}
-		SolversByCheck[checkId].push(solverId);
+		SolversSupportingCheck[checkId].push(solverId);
 	}
 }
 
@@ -40,14 +41,14 @@ addSolver("Glucose");
 addSolver("Clasp");
 addSolver("SPASS");
 
-exports.getInterface = function () {
+exports.getList = function () {
 	return {
-		checks: ChecksInterface,
-		solvers: SolversInterface
+		checks: CheckInfo,
+		solvers: SolverInfo
 	};
 };
 
-exports.check = function (solverId, checkId, modelId, formulae) {
+exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	return new Promise((resolve, reject) => {
 		let data = {
 			solverId: solverId,
@@ -64,7 +65,7 @@ exports.check = function (solverId, checkId, modelId, formulae) {
 		// fall back to another solver if the selected
 		// solver does not support the selected check
 		if (!solver.checks.hasOwnProperty(checkId)) {
-			solverId = SolversByCheck[checkId][0];
+			solverId = SolversSupportingCheck[checkId][0];
 			solver = Solvers[solverId];
 
 			data.solverId = solverId;
@@ -81,10 +82,10 @@ exports.check = function (solverId, checkId, modelId, formulae) {
 	});
 };
 
-exports.race = function (checkId, modelId, formulae) {
+exports.executeCheckRace = function (checkId, modelId, formulae) {
 	let promises = [];
-	for (let solverId of SolversByCheck[checkId]) {
-		promises.push(exports.check(solverId, checkId, modelId, formulae));
+	for (let solverId of SolversSupportingCheck[checkId]) {
+		promises.push(exports.executeCheck(solverId, checkId, modelId, formulae));
 	}
 	return Promise.race(promises);
 };

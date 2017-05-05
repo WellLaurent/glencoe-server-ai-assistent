@@ -1,54 +1,97 @@
-const parseArgs = require("minimist");
+const parseArguments = require("minimist");
 const fs = require("fs");
 
 const HTTPServer = require("./http/HTTPServer");
+const HTTPSServerCredentials = require("./http/HTTPSServerCredentials");
+const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
 
-const DEFAULT_HTTP_PORT = 80;
-const DEFAULT_HTTPS_PORT = 443;
+let args = null;
 
-// parse arguments
-let args = parseArgs(process.argv.slice(2));
+// entry point
+(function () {
+	args = parseArguments(process.argv.slice(2));
 
-// print usage
-if (args.help) {
+	if (args.help) {
+		printUsage();
+		process.exit();
+	}
+
+	let httpPort = getHTTPPort();
+
+	let httpsConfiguration = null;
+	if (!args.debug) {
+		try {
+			httpsConfiguration = getHTTPSConfiguration();
+		}
+		catch (error) {
+			console.error(error.message);
+			process.exit(1);
+		}
+	}
+
+	HTTPServer.start(httpPort, httpsConfiguration);
+})();
+
+function printUsage() {
 	console.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY]");
 	console.log();
-	console.log("   --debug   Starts a HTTP-only server if set. The port number may be given (Default: %d).", DEFAULT_HTTP_PORT);
-	console.log("             Otherwise starts a HTTPS server on port %d and a redirecting HTTP server on port %d.", DEFAULT_HTTPS_PORT, DEFAULT_HTTP_PORT);
+	console.log("   --debug   Starts a HTTP-only server if set. The port number may be given (Default: %d).", HTTPServer.DEFAULT_HTTP_PORT);
+	console.log("             Otherwise starts a HTTPS server on port %d and a redirecting HTTP server on port %d.", HTTPServer.DEFAULT_HTTPS_PORT, HTTPServer.DEFAULT_HTTP_PORT);
 	console.log("   --cert    Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --debug is not set.");
 	console.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.");
-	process.exit();
 }
 
-// determine HTTP port
-let httpPort = args.debug && typeof args.debug === "number" ? args.debug : DEFAULT_HTTP_PORT;
-
-// check certificate and private key file for HTTPS
-let credentials = {};
-if (!args.debug) {
-	if (!args.cert) {
-		console.error("Setting --cert is mandatory if --debug is not set.");
-		process.exit(1);
-	}
-	else if (!fs.existsSync(args.cert)) {
-		console.error("%s does not exist.", args.cert);
-		process.exit(1);
-	}
-	else {
-		credentials.cert = fs.readFileSync(args.cert);
-	}
-	if (!args.key) {
-		console.error("Setting --key is mandatory if --debug is not set.");
-		process.exit(1);
-	}
-	else if (!fs.existsSync(args.key)) {
-		console.error("%s does not exist.", args.key);
-		process.exit(1);
-	}
-	else {
-		credentials.key = fs.readFileSync(args.key);
-	}
+function getHTTPPort() {
+	return args.debug && Number.isInteger(args.debug) ? args.debug : HTTPServer.DEFAULT_HTTP_PORT;
 }
 
-// start HTTP server
-HTTPServer.start(httpPort, args.debug ? null : DEFAULT_HTTPS_PORT, args.debug ? null : credentials);
+function getHTTPSConfiguration() {
+	let configuration = null;
+
+	if (!args.debug) {
+		let credentials = new HTTPSServerCredentials(getHTTPSPublicCertificate(), getHTTPSPrivateKey());
+		configuration = new HTTPSServerConfiguration(getHTTPSPort(), credentials);
+	}
+
+	return configuration;
+}
+
+function getHTTPSPort() {
+	return HTTPServer.DEFAULT_HTTPS_PORT;
+}
+
+function getHTTPSPublicCertificate() {
+	let publicCertificate = "";
+
+	if (!args.debug) {
+		if (!args.cert) {
+			throw new Error("Setting --cert is mandatory if --debug is not set.");
+		}
+		else if (!fs.existsSync(args.cert)) {
+			throw new Error(`${args.cert} does not exist.`);
+		}
+		else {
+			publicCertificate = fs.readFileSync(args.cert);
+		}
+	}
+
+	return publicCertificate;
+}
+
+function getHTTPSPrivateKey() {
+	let privateKey = "";
+
+	if (!args.debug) {
+		if (!args.key) {
+			throw new Error("Setting --key is mandatory if --debug is not set.");
+		}
+		else if (!fs.existsSync(args.key)) {
+			throw new Error(`${args.key} does not exist.`);
+		}
+		else {
+			privateKey = fs.readFileSync(args.key);
+		}
+	}
+
+	return privateKey;
+}

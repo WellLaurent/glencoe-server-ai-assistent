@@ -8,7 +8,7 @@ exports.write = function (content) {
 		let file = tmp.tmpNameSync();
 		fs.writeFile(file, content, error => {
 			if (error) {
-				reject(error.toString());
+				reject(error.message);
 			}
 			else {
 				resolve(file);

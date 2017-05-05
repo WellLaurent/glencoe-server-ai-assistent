@@ -2,11 +2,11 @@ const HTTPResponse = require("./HTTPResponse");
 const Logger = require("../Logger");
 const SolverFarm = require("../solver/SolverFarm");
 
-exports.sendList = function (request, response) {
-	response.json(new HTTPResponse(HTTPResponse.LIST, SolverFarm.getInterface()));
+exports.getList = function (request, response) {
+	response.json(new HTTPResponse(HTTPResponse.LIST, SolverFarm.getList()));
 };
 
-exports.check = function (request, response) {
+exports.executeCheck = function (request, response) {
 	let message = request.body;
 
 	if (!message.checkId) {
@@ -25,7 +25,7 @@ exports.check = function (request, response) {
 	Logger.log(`REQUEST\t\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
 
 	if (message.solverId) {
-		SolverFarm.check(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
+		SolverFarm.executeCheck(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
 			Logger.log(`CHECK: OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
 			response.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {
@@ -34,7 +34,7 @@ exports.check = function (request, response) {
 		});
 	}
 	else {
-		SolverFarm.race(message.checkId, message.modelId, message.formulae).then(result => {
+		SolverFarm.executeCheckRace(message.checkId, message.modelId, message.formulae).then(result => {
 			Logger.log(`RACE:  OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
 			response.json(new HTTPResponse(HTTPResponse.RESULT, result));
 		}).catch(reason => {

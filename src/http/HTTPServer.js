@@ -12,55 +12,89 @@ const Logger = require("../Logger");
 const WEBAPP_DIRECTORY = "/webapp";
 const WEBPAGE_DIRECTORY = "/webpage";
 
-exports.start = function (httpPort, httpsPort = null, credentials = null) {
-	if (cluster.isMaster && httpsPort && credentials) {
-		Logger.log("Master process is running.");
+exports.DEFAULT_HTTP_PORT = 80;
+exports.DEFAULT_HTTPS_PORT = 443;
 
-		// determine number of CPU cores
+exports.start = function (httpPort, httpsConfiguration = null) {
+	if (cluster.isMaster && httpsConfiguration) {
+		Logger.log(`${getProcessType()} process is running.`);
+
+		// fork as much parallel worker processes as number of CPU cores
 		let numberOfCPUCores = os.cpus().length;
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
-		// fork parallel workers
-		for (let i = 0; i < numberOfCPUCores; i++) {
-			cluster.fork();
-		}
-
-		cluster.on("exit", (worker, code) => {
-			if (code === 0) {
-				Logger.log(`Worker process exited with code ${code}`);
-			}
-			else {
-				Logger.error(`Worker process exited with code ${code}`);
-			}
-		});
+		forkWorkerProcesses(numberOfCPUCores);
 	}
 	else {
 		// setup express server
-		let app = express();
+		let app = createApp();
 
-		// serve webapp and webpage as static files
-		app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
-		app.use(express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
+		startHTTPServer(app, httpPort, httpsConfiguration);
 
-		// parse JSON in request body
-		app.use(bodyParser.json());
-
-		app.get("/list", HTTPHandler.sendList);
-		app.post("/check", HTTPHandler.check);
-
-		// start HTTP server
-		let redirectToHTTPS = function (request, response) {
-			response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
-			response.end();
-		};
-
-		let httpServer = http.createServer(httpsPort === null ? app : redirectToHTTPS);
-		httpServer.listen(httpPort, () => { Logger.log(`${cluster.isMaster ? "Master" : "Worker"} process is listening for HTTP requests on port ${httpPort}.`); });
-
-		// start HTTPS server
-		if (httpsPort && credentials) {
-			let httpsServer = https.createServer(credentials, app);
-			httpsServer.listen(httpsPort, () => { Logger.log(`${cluster.isMaster ? "Master" : "Worker"} process is listening for HTTPS requests on port ${httpsPort}.`); });
+		if (httpsConfiguration) {
+			startHTTPSServer(app, httpsConfiguration);
 		}
 	}
 };
+
+function forkWorkerProcesses(count) {
+	cluster.on("exit", onWorkerProcessExit);
+
+	for (let i = 0; i < count; i++) {
+		cluster.fork();
+	}
+}
+
+function onWorkerProcessExit(worker, code) {
+	let message = `${getProcessType()} process exited with code ${code}`;
+
+	if (code === 0) {
+		Logger.log(message);
+	}
+	else {
+		Logger.error(message);
+	}
+}
+
+function getProcessType() {
+	return cluster.isMaster ? "Master" : "Worker";
+}
+
+function createApp() {
+	let app = express();
+
+	// serve webapp and webpage as static files
+	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
+	app.use("/", express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
+
+	// parse request bodies as JSON
+	app.use(bodyParser.json());
+
+	// register handlers
+	app.get("/list", HTTPHandler.getList);
+	app.post("/check", HTTPHandler.executeCheck);
+
+	return app;
+}
+
+function startHTTPServer(app, httpPort, redirectToHTTPS) {
+	let redirection = function (request, response) {
+		response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
+		response.end();
+	};
+
+	let httpServer = http.createServer(redirectToHTTPS ? redirection : app);
+	httpServer.listen(httpPort, () => { Logger.log(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`); });
+}
+
+function startHTTPSServer(app, configuration) {
+	let httpsPort = configuration.getPort();
+
+	let serverOptions = {
+		cert: configuration.getPublicKey(),
+		key: configuration.getPrivateKey()
+	};
+
+	let httpsServer = https.createServer(serverOptions, app);
+	httpsServer.listen(httpsPort, () => { Logger.log(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}.`); });
+}
