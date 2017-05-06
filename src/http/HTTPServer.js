@@ -16,36 +16,30 @@ exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
 exports.start = function (httpPort, httpsConfiguration = null) {
-	if (cluster.isMaster && httpsConfiguration) {
+	let debugMode = httpsConfiguration === null;
+
+	if (!debugMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
 
-		// fork as much parallel worker processes as number of CPU cores
 		let numberOfCPUCores = os.cpus().length;
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
-		forkWorkerProcesses(numberOfCPUCores);
+		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		// setup express server
-		let app = createApp();
-
-		startHTTPServer(app, httpPort, httpsConfiguration);
-
-		if (httpsConfiguration) {
-			startHTTPSServer(app, httpsConfiguration);
-		}
+		setupWorker(httpPort, httpsConfiguration);
 	}
 };
 
-function forkWorkerProcesses(count) {
-	cluster.on("exit", onWorkerProcessExit);
+function forkWorkers(count) {
+	cluster.on("exit", onWorkerExit);
 
 	for (let i = 0; i < count; i++) {
 		cluster.fork();
 	}
 }
 
-function onWorkerProcessExit(worker, code) {
+function onWorkerExit(worker, code) {
 	let message = `${getProcessType()} process exited with code ${code}`;
 
 	if (code === 0) {
@@ -60,30 +54,44 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function createApp() {
+function setupWorker(httpPort, httpsConfiguration) {
+	let app = setupExpressApp();
+
+	startHTTPServer(app, httpPort, httpsConfiguration);
+
+	if (httpsConfiguration) {
+		startHTTPSServer(app, httpsConfiguration);
+	}
+}
+
+function setupExpressApp() {
 	let app = express();
 
-	// serve webapp and webpage as static files
-	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
-	app.use("/", express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
-
-	// parse request bodies as JSON
-	app.use(bodyParser.json());
-
-	// register handlers
-	app.get("/list", HTTPHandler.getList);
-	app.post("/check", HTTPHandler.executeCheck);
+	setupRoutesForStaticFiles(app);
+	setupRoutesForDynamicHandlers(app);
 
 	return app;
 }
 
+function setupRoutesForStaticFiles(app) {
+	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
+	app.use("/", express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
+}
+
+function setupRoutesForDynamicHandlers(app) {
+	app.use(bodyParser.json());
+
+	app.get("/list", HTTPHandler.getList);
+	app.post("/check", HTTPHandler.executeCheck);
+}
+
 function startHTTPServer(app, httpPort, redirectToHTTPS) {
-	let redirection = function (request, response) {
+	let redirectionToHTTPS = (request, response) => {
 		response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
 		response.end();
 	};
 
-	let httpServer = http.createServer(redirectToHTTPS ? redirection : app);
+	let httpServer = http.createServer(redirectToHTTPS ? redirectionToHTTPS : app);
 	httpServer.listen(httpPort, () => { Logger.log(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`); });
 }
 
