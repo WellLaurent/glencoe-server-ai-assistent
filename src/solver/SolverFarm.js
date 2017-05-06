@@ -83,9 +83,13 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 };
 
 exports.executeCheckRace = function (checkId, modelId, formulae) {
+	return Promise.race(getPromisesForSupportingSolvers(checkId, modelId, formulae));
+};
+
+function getPromisesForSupportingSolvers(checkId, modelId, formulae) {
 	let promises = [];
 	for (let solverId of SolversSupportingCheck[checkId]) {
 		promises.push(exports.executeCheck(solverId, checkId, modelId, formulae));
 	}
-	return Promise.race(promises);
-};
+	return promises;
+}
