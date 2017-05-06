@@ -19,6 +19,6 @@ exports.write = function (content) {
 
 exports.delete = function (path) {
 	fs.unlink(path, () => {
-		// intentionally left blank
+		// file will not be deleted if no callback is given
 	});
 };
