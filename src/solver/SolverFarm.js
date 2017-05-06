@@ -56,18 +56,15 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			modelId: modelId
 		};
 
-		let solver = Solvers[solverId];
-		if (!solver) {
-			data.message = `Solver ${solverId} is not supported.`;
+		if (!solverExists(solverId)) {
+			data.message = `Solver ${solverId} does not exist.`;
 			reject(data);
 		}
 
-		// fall back to another solver if the selected
-		// solver does not support the selected check
-		if (!solver.checks.hasOwnProperty(checkId)) {
-			solverId = SolversSupportingCheck[checkId][0];
-			solver = Solvers[solverId];
+		let solver = Solvers[solverId];
 
+		if (!solverSupportsCheck(solverId, checkId)) {
+			solverId = getSolverSupportingCheck(checkId);
 			data.solverId = solverId;
 		}
 
@@ -81,6 +78,18 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		});
 	});
 };
+
+function solverExists(solverId) {
+	return Solvers.hasOwnProperty(solverId);
+}
+
+function solverSupportsCheck(solverId, checkId) {
+	return Solvers[solverId].checks.hasOwnProperty(checkId);
+}
+
+function getSolverSupportingCheck(checkId) {
+	return SolversSupportingCheck[checkId][0];
+}
 
 exports.executeCheckRace = function (checkId, modelId, formulae) {
 	return Promise.race(getPromisesForSupportingSolvers(checkId, modelId, formulae));
