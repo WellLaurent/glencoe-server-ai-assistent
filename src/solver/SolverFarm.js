@@ -1,12 +1,12 @@
 const Check = require("glencoe-lib").Check;
 
-const PicoSAT = require("./PicoSAT");
-const MiniSat = require("./MiniSat");
-const MapleCOMSPS = require("./MapleCOMSPS");
-const CryptoMiniSat = require("./CryptoMiniSat");
-const Glucose = require("./Glucose");
-const Clasp = require("./Clasp");
-const SPASS = require("./SPASS");
+const PicoSAT = require("./bindings/PicoSAT");
+const MiniSat = require("./bindings/MiniSat");
+const MapleCOMSPS = require("./bindings/MapleCOMSPS");
+const CryptoMiniSat = require("./bindings/CryptoMiniSat");
+const Glucose = require("./bindings/Glucose");
+const Clasp = require("./bindings/Clasp");
+const SPASS = require("./bindings/SPASS");
 
 const CheckInfo = {};
 
