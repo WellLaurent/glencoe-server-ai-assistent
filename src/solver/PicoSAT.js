@@ -1,4 +1,3 @@
-const proc = require("child_process");
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
@@ -7,61 +6,61 @@ const DIMACSSolver = require("./DIMACSSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "picosat";
-const PC_ARGS = ["--all", "-n"];
+const SINGLE_SOLUTION_ARGS = [];
+const ALL_SOLUTIONS_ARGS = ["--all", "-n"];
 
-function getNumberOfSolutions(file, cmd, args = []) {
-	const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
+class PicoSAT extends DIMACSSolver {
+	constructor() {
+		super("PicoSAT", CMD);
 
-	return new Promise((resolve, reject) => {
-		proc.execFile(cmd, args.concat([file]), (error, stdout) => {
-			if (stdout.includes(SOLUTIONS_LINE_PREFIX)) {
-				try {
-					let numberOfSolutions = parseInt(stdout.substring(stdout.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
-					resolve(numberOfSolutions);
-				}
-				catch (error) {
-					reject(error.message);
-				}
+		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
+	}
+
+	checkConsistency(formulae) {
+		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+	}
+
+	checkDeadFeatures(formulae) {
+		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+	}
+
+	checkPossibleConfigurations(formulae) {
+		return new Promise((resolve, reject) => {
+			let dimacs = formulae[FormulaType.DIMACS];
+			if (!dimacs) {
+				reject("No DIMACS formula found.");
 			}
-			else if (error && error.message) {
-				reject(error.message);
-			}
-			else {
-				reject(stdout.toString());
-			}
-		});
-	});
-}
 
-exports.name = "PicoSAT";
-
-exports.checks = {};
-
-exports.checks[Check.CONSISTENCY] = function (formulae) {
-	return DIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD);
-};
-
-exports.checks[Check.DEADFEATURES] = function (formulae) {
-	return DIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD);
-};
-
-exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
-	return new Promise((resolve, reject) => {
-		let dimacs = formulae[FormulaType.DIMACS];
-		if (!dimacs) {
-			reject("No DIMACS formula found.");
-		}
-
-		TempFile.write(dimacs).then(file => {
-			getNumberOfSolutions(file, CMD, PC_ARGS).then(result => {
-				TempFile.delete(file);
-				resolve(result);
+			TempFile.write(dimacs).then(file => {
+				this.execFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput).then(result => {
+					resolve(result);
+				}).catch(reason => {
+					reject(reason);
+				});
 			}).catch(reason => {
-				TempFile.delete(file);
 				reject(reason);
 			});
-		}).catch(reason => {
-			reject(reason);
 		});
-	});
-};
+	}
+
+	parseAllSolutionsOutput(output) {
+		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
+
+		let numberOfSolutions = 0;
+
+		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
+			try {
+				numberOfSolutions = parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
+			}
+			catch (error) {
+				// intentionally left blank
+			}
+		}
+
+		return numberOfSolutions;
+	}
+}
+
+module.exports = PicoSAT;

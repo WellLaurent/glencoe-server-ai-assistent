@@ -1,45 +1,52 @@
 const Check = require("glencoe-lib").Check;
 
-const CheckInfo = {};
-CheckInfo[Check.CONSISTENCY] = { name: "Consistency" };
-CheckInfo[Check.DEADFEATURES] = { name: "Dead Features" };
-CheckInfo[Check.POSSIBLECONFIGURATIONS] = { name: "Possible Configurations" };
+const PicoSAT = require("./PicoSAT");
+const MiniSat = require("./MiniSat");
+const MapleCOMSPS = require("./MapleCOMSPS");
+const CryptoMiniSat = require("./CryptoMiniSat");
+const Glucose = require("./Glucose");
+const Clasp = require("./Clasp");
+const SPASS = require("./SPASS");
 
-const SolverInfo = {};
+const CheckInfo = {};
+
+function addCheck(checkId, name) {
+	CheckInfo[checkId] = { name: name };
+}
+
+addCheck(Check.CONSISTENCY, "Consistency");
+addCheck(Check.DEADFEATURES, "Dead Features");
+addCheck(Check.POSSIBLECONFIGURATIONS, "Possible Configurations");
+
 const Solvers = {};
 const SolversSupportingCheck = {};
+const SolverInfo = {};
 
-function addSolver(name) {
-	let solver = require(`./${name}`);
-	if (!solver) {
-		throw new Error(`Solver ${name} not found.`);
-	}
-
-	let solverId = name.toUpperCase();
-	let supportedChecks = Object.keys(solver.checks);
-
-	SolverInfo[solverId] = {
-		name: solver.name,
-		checks: supportedChecks
-	};
+function addSolver(solver) {
+	let solverId = solver.getId();
 
 	Solvers[solverId] = solver;
 
-	for (let checkId of supportedChecks) {
+	for (let checkId of solver.getSupportedChecks()) {
 		if (!SolversSupportingCheck[checkId]) {
 			SolversSupportingCheck[checkId] = [];
 		}
 		SolversSupportingCheck[checkId].push(solverId);
 	}
+
+	SolverInfo[solverId] = {
+		name: solver.getName(),
+		checks: solver.getSupportedChecks()
+	};
 }
 
-addSolver("PicoSAT");
-addSolver("MiniSat");
-addSolver("MapleCOMSPS");
-addSolver("CryptoMiniSat");
-addSolver("Glucose");
-addSolver("Clasp");
-addSolver("SPASS");
+addSolver(new PicoSAT());
+addSolver(new MiniSat());
+addSolver(new MapleCOMSPS());
+addSolver(new CryptoMiniSat());
+addSolver(new Glucose());
+addSolver(new Clasp());
+addSolver(new SPASS());
 
 exports.getList = function () {
 	return {
@@ -84,7 +91,10 @@ function solverExists(solverId) {
 }
 
 function solverSupportsCheck(solverId, checkId) {
-	return Solvers[solverId].checks.hasOwnProperty(checkId);
+	if (!solverExists(solverId)) {
+		return false;
+	}
+	return Solvers[solverId].supportsCheck(checkId);
 }
 
 function getSolverSupportingCheck(checkId) {

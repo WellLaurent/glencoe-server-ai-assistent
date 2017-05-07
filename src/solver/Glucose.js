@@ -1,18 +1,26 @@
-const Check = require("glencoe-lib").Check;
+const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
 
 const DIMACSSolver = require("./DIMACSSolver");
 
 const CMD = "glucose";
-const SOLVE_ARGS = ["-verb=0"];
+const SINGLE_SOLUTION_ARGS = ["-verb=0"];
 
-exports.name = "Glucose";
+class Glucose extends DIMACSSolver {
+	constructor() {
+		super("Glucose", CMD);
 
-exports.checks = {};
+		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+	}
 
-exports.checks[Check.CONSISTENCY] = function (formulae) {
-	return DIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD, SOLVE_ARGS);
-};
+	checkConsistency(formulae) {
+		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+	}
 
-exports.checks[Check.DEADFEATURES] = function (formulae) {
-	return DIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD, SOLVE_ARGS);
-};
+	checkDeadFeatures(formulae) {
+		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+	}
+}
+
+module.exports = Glucose;

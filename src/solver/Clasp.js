@@ -1,4 +1,5 @@
 const proc = require("child_process");
+
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
@@ -7,56 +8,59 @@ const DIMACSSolver = require("./DIMACSSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "clasp";
-const SOLVE_ARGS = ["--verbose=0"];
-const PC_ARGS = SOLVE_ARGS.concat(["--models=0"]);
+const SINGLE_SOLUTION_ARGS = ["--verbose=0"];
+const ALL_SOLUTIONS_ARGS = SINGLE_SOLUTION_ARGS.concat(["--models=0"]);
 
-function getNumberOfSolutions(file, cmd, args = []) {
-	return new Promise((resolve, reject) => {
-		let output = "";
-		let childProcess = proc.spawn(cmd, args.concat([file]));
-		childProcess.on("error", (error) => { reject(error.message); });
-		childProcess.stdout.on("data", data => { output += data; });
-		childProcess.on("close", code => {
-			if (output.includes("SATISFIABLE")) {
-				let numberOfSolutions = (output.match(/v/g) || []).length;
-				resolve(numberOfSolutions);
+class Clasp extends DIMACSSolver {
+	constructor() {
+		super("clasp", CMD);
+
+		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
+	}
+
+	checkConsistency(formulae) {
+		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+	}
+
+	checkDeadFeatures(formulae) {
+		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+	}
+
+	checkPossibleConfigurations(formulae) {
+		return new Promise((resolve, reject) => {
+			let dimacs = formulae[FormulaType.DIMACS];
+			if (!dimacs) {
+				reject("No DIMACS formula found.");
 			}
-			else {
-				reject(code);
-			}
-		});
-	});
-}
 
-exports.name = "clasp";
-
-exports.checks = {};
-
-exports.checks[Check.CONSISTENCY] = function (formulae) {
-	return DIMACSSolver.checks[Check.CONSISTENCY](formulae, CMD, SOLVE_ARGS);
-};
-
-exports.checks[Check.DEADFEATURES] = function (formulae) {
-	return DIMACSSolver.checks[Check.DEADFEATURES](formulae, CMD, SOLVE_ARGS);
-};
-
-exports.checks[Check.POSSIBLECONFIGURATIONS] = function (formulae) {
-	return new Promise((resolve, reject) => {
-		let dimacs = formulae[FormulaType.DIMACS];
-		if (!dimacs) {
-			reject("No DIMACS formula found.");
-		}
-
-		TempFile.write(dimacs).then(file => {
-			getNumberOfSolutions(file, CMD, PC_ARGS).then(result => {
-				TempFile.delete(file);
-				resolve(result);
+			TempFile.write(dimacs).then(file => {
+				this.spawnFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput).then(result => {
+					resolve(result);
+				}).catch(reason => {
+					reject(reason);
+				});
 			}).catch(reason => {
-				TempFile.delete(file);
 				reject(reason);
 			});
-		}).catch(reason => {
-			reject(reason);
 		});
-	});
-};
+	}
+
+	parseAllSolutionsOutput(output) {
+		let numberOfSolutions = 0;
+
+		if (output.includes("SATISFIABLE")) {
+			try {
+				numberOfSolutions = numberOfSolutions = (output.match(/v/g) || []).length;
+			}
+			catch (error) {
+				// intentionally left blank
+			}
+		}
+
+		return numberOfSolutions;
+	}
+}
+
+module.exports = Clasp;
