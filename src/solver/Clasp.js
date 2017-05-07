@@ -1,5 +1,3 @@
-const proc = require("child_process");
-
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
