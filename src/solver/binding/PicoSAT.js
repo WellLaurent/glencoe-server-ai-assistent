@@ -18,7 +18,7 @@ class PicoSAT extends DIMACSSolver {
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
-	checkConsistency(formulae) {	// TODO: move to outer function
+	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
 	}
 
