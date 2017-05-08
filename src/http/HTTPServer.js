@@ -7,6 +7,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 
 const HTTPHandler = require("./HTTPHandler");
+const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const Logger = require("../Logger");
 
 const WEBAPP_DIRECTORY = "/webapp";
@@ -16,7 +17,14 @@ exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
 exports.start = function (httpPort, httpsConfiguration = null) {
-	let debugMode = httpsConfiguration === null;
+	if (!Number.isInteger(httpPort)) {
+		throw new TypeError("Argument 'httpPort' must be an integer.");
+	}
+	if (!(httpsConfiguration instanceof HTTPSServerConfiguration)) {
+		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
+	}
+
+	let debugMode = httpsConfiguration;
 
 	if (!debugMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
