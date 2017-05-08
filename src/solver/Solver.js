@@ -16,7 +16,7 @@ class Solver {
 				TempFile.delete(file);
 
 				if (error) {
-					reject(`Unable to execute '${this.cmd} ${args.concat([file]).join(" ")}': ${error.message ? error.message : stderr}`);
+					reject(`Unable to execute '${this.cmd}': ${error.message ? error.message : stderr}`);
 				}
 				else {
 					resolve(getResultFromOutput(stdout));
@@ -30,17 +30,17 @@ class Solver {
 			let stdout = "";
 			let stderr = "";
 			let childProcess = proc.spawn(this.cmd, args.concat([file]));
+			childProcess.on("error", error => {
+				TempFile.delete(file);
+
+				reject(`Unable to execute '${this.cmd}': ${error.message ? error.message : stderr}`);
+			});
 			childProcess.stdout.on("data", data => { stdout += data; });
 			childProcess.stderr.on("data", data => { stderr += data; });
 			childProcess.on("close", () => {
 				TempFile.delete(file);
 
 				resolve(getResultFromOutput(stdout));
-			});
-			childProcess.on("error", error => {
-				TempFile.delete(file);
-
-				reject(`Unable to execute '${this.cmd} ${args.concat([file]).join(" ")}': ${error.message ? error.message : stderr}`);
 			});
 		});
 	}

@@ -68,15 +68,14 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			reject(data);
 		}
 
-		let solver = Solvers[solverId];
+		let solver = getSolver(solverId);
 
 		if (!solverSupportsCheck(solverId, checkId)) {
 			solverId = getSolverSupportingCheck(checkId);
 			data.solverId = solverId;
 		}
 
-		let checkPromise = solver.checks[checkId](formulae);
-		checkPromise.then(result => {
+		solver.executeCheck(checkId, formulae).then(result => {
 			data.result = result;
 			resolve(data);
 		}).catch(reason => {
@@ -90,11 +89,12 @@ function solverExists(solverId) {
 	return Solvers.hasOwnProperty(solverId);
 }
 
+function getSolver(solverId) {
+	return solverExists(solverId) ? Solvers[solverId] : null;
+}
+
 function solverSupportsCheck(solverId, checkId) {
-	if (!solverExists(solverId)) {
-		return false;
-	}
-	return Solvers[solverId].supportsCheck(checkId);
+	return solverExists(solverId) ? getSolver(solverId).supportsCheck(checkId) : false;
 }
 
 function getSolverSupportingCheck(checkId) {
