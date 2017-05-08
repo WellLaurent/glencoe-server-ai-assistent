@@ -2,8 +2,8 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const Solver = require("./Solver");
-const TempFile = require("../TempFile");
+const Solver = require("../Solver");
+const TempFile = require("../../TempFile");
 
 const CMD = "SPASS";
 const SINGLE_SOLUTION_ARGS = ["-DocProof"];

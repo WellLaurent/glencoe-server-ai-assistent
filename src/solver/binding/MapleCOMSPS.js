@@ -1,7 +1,7 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 
-const DIMACSSolver = require("./DIMACSSolver");
+const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "maplecomsps";
 const SINGLE_SOLUTION_ARGS = ["-verb=0"];

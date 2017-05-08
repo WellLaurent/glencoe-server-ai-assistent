@@ -2,8 +2,8 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaType = glencoe.FormulaType;
 
-const DIMACSSolver = require("./DIMACSSolver");
-const TempFile = require("../TempFile");
+const DIMACSSolver = require("../DIMACSSolver");
+const TempFile = require("../../TempFile");
 
 const CMD = "picosat";
 const SINGLE_SOLUTION_ARGS = [];
