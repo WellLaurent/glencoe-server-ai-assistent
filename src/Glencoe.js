@@ -67,7 +67,7 @@ function getHTTPSPublicCertificate() {
 			throw new Error("Setting --cert is mandatory if --debug is not set.");
 		}
 		else if (!fs.existsSync(args.cert)) {
-			throw new Error(`${args.cert} does not exist.`);
+			throw new Error(`'${args.cert}' does not exist.`);
 		}
 		else {
 			publicCertificate = fs.readFileSync(args.cert);
@@ -85,7 +85,7 @@ function getHTTPSPrivateKey() {
 			throw new Error("Setting --key is mandatory if --debug is not set.");
 		}
 		else if (!fs.existsSync(args.key)) {
-			throw new Error(`${args.key} does not exist.`);
+			throw new Error(`'${args.key}' does not exist.`);
 		}
 		else {
 			privateKey = fs.readFileSync(args.key);
