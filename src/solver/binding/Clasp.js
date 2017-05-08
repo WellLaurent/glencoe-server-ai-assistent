@@ -34,11 +34,9 @@ class Clasp extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				this.spawnFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput).then(result => {
-					resolve(result);
-				}).catch(reason => {
-					reject(reason);
-				});
+				return this.spawnFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput);
+			}).then(result => {
+				resolve(result);
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -46,18 +44,14 @@ class Clasp extends DIMACSSolver {
 	}
 
 	parseAllSolutionsOutput(output) {
-		let numberOfSolutions = 0;
+		const SAT = "SATISFIABLE";
 
-		if (output.includes("SATISFIABLE")) {
-			try {
-				numberOfSolutions = numberOfSolutions = (output.match(/v/g) || []).length;
-			}
-			catch (error) {
-				// intentionally left blank
-			}
+		if (output.includes(SAT)) {
+			return (output.match(/v/g) || []).length;
 		}
-
-		return numberOfSolutions;
+		else {
+			throw new Error("Unable to determine the number of solutions.");
+		}
 	}
 }
 

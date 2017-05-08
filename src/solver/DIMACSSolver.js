@@ -17,11 +17,9 @@ class DIMACSSolver extends Solver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				this.execFile(file, args, this.parseOutput).then(result => {
-					resolve(result);
-				}).catch(reason => {
-					reject(reason);
-				});
+				return this.execFile(file, args, this.parseOutput);
+			}).then(result => {
+				resolve(result);
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -54,35 +52,41 @@ class DIMACSSolver extends Solver {
 				writeFilePromises.push(TempFile.write(`${dimacs}${i} 0\n`));
 			}
 
-			return Promise.all(writeFilePromises)
-				.then(files => {
-					let executePromises = [];
-					for (let file of files) {
-						executePromises.push(this.execFile(file, args, this.parseOutput));
+			return Promise.all(writeFilePromises).then(files => {
+				let executePromises = [];
+				for (let file of files) {
+					executePromises.push(this.execFile(file, args, this.parseOutput));
+				}
+				return Promise.all(executePromises);
+			})
+			.then(result => {
+				let deadFeatures = [];
+				for (let i = 0; i < result.length; i++) {
+					if (result[i] === false) {
+						deadFeatures.push(variables[i]);
 					}
-
-					return Promise.all(executePromises)
-						.then(result => {
-							let deadFeatures = [];
-							for (let i = 0; i < result.length; i++) {
-								if (result[i] === false) {
-									deadFeatures.push(variables[i]);
-								}
-							}
-							resolve(deadFeatures);
-						})
-						.catch(reason => {
-							reject(reason);
-						});
-				})
-				.catch(reason => {
-					reject(reason);
-				});
+				}
+				resolve(deadFeatures);
+			})
+			.catch(reason => {
+				reject(reason);
+			});
 		});
 	}
 
 	parseOutput(output) {
-		return output.search(/\bSATISFIABLE\b/) > -1;
+		const SAT = /\bSATISFIABLE\b/;
+		const UNSAT = /\bUNSATISFIABLE\b/;
+
+		if (output.search(SAT) > -1) {
+			return true;
+		}
+		else if (output.search(UNSAT) > -1) {
+			return false;
+		}
+		else {
+			throw new Error("Unable to determine if a solution exists.");
+		}
 	}
 }
 

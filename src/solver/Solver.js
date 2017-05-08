@@ -12,14 +12,15 @@ class Solver {
 
 	execFile(file, args, getResultFromOutput) {
 		return new Promise((resolve, reject) => {
-			proc.execFile(this.cmd, args.concat([file]), (error, stdout, stderr) => {
+			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
 				TempFile.delete(file);
 
-				if (error) {
-					reject(`Unable to execute '${this.cmd}': ${error.message ? error.message : stderr}`);
+				try {
+					let result = getResultFromOutput(stdout);
+					resolve(result);
 				}
-				else {
-					resolve(getResultFromOutput(stdout));
+				catch (error) {
+					reject(`Unable to execute '${this.cmd}'.`);
 				}
 			});
 		});
@@ -28,19 +29,23 @@ class Solver {
 	spawnFile(file, args, getResultFromOutput) {
 		return new Promise((resolve, reject) => {
 			let stdout = "";
-			let stderr = "";
 			let childProcess = proc.spawn(this.cmd, args.concat([file]));
-			childProcess.on("error", error => {
+			childProcess.on("error", () => {
 				TempFile.delete(file);
 
-				reject(`Unable to execute '${this.cmd}': ${error.message ? error.message : stderr}`);
+				reject(`Unable to execute '${this.cmd}'.}`);
 			});
 			childProcess.stdout.on("data", data => { stdout += data; });
-			childProcess.stderr.on("data", data => { stderr += data; });
 			childProcess.on("close", () => {
 				TempFile.delete(file);
 
-				resolve(getResultFromOutput(stdout));
+				try {
+					let result = getResultFromOutput(stdout);
+					resolve(result);
+				}
+				catch (error) {
+					reject(`Unable to execute '${this.cmd}'.`);
+				}
 			});
 		});
 	}
@@ -53,8 +58,8 @@ class Solver {
 		return this.name;
 	}
 
-	addCheck(checkId, promise) {
-		this.checks[checkId] = promise;
+	addCheck(checkId, method) {
+		this.checks[checkId] = method.bind(this);
 	}
 
 	supportsCheck(checkId) {

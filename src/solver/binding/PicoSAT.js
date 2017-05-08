@@ -18,7 +18,7 @@ class PicoSAT extends DIMACSSolver {
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
-	checkConsistency(formulae) {
+	checkConsistency(formulae) {	// TODO: move to outer function
 		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
 	}
 
@@ -34,11 +34,9 @@ class PicoSAT extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				this.execFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput).then(result => {
-					resolve(result);
-				}).catch(reason => {
-					reject(reason);
-				});
+				return this.execFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput);
+			}).then(result => {
+				resolve(result);
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -48,18 +46,12 @@ class PicoSAT extends DIMACSSolver {
 	parseAllSolutionsOutput(output) {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
-		let numberOfSolutions = 0;
-
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
-			try {
-				numberOfSolutions = parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
-			}
-			catch (error) {
-				// intentionally left blank
-			}
+			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
-
-		return numberOfSolutions;
+		else {
+			throw new Error("Unable to determine the number of solutions.");
+		}
 	}
 }
 

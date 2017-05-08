@@ -24,11 +24,9 @@ class SPASS extends Solver {
 			}
 
 			TempFile.write(spass).then(file => {
-				this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput).then(result => {
-					resolve(result);
-				}).catch(reason => {
-					reject(reason);
-				});
+				return this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput);
+			}).then(result => {
+				resolve(result);
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -57,35 +55,41 @@ class SPASS extends Solver {
 				writeFilePromises.push(TempFile.write(spass.substring(0, insertPos) + conjectures + spass.substring(insertPos)));
 			}
 
-			return Promise.all(writeFilePromises)
-				.then(files => {
-					let executePromises = [];
-					for (let file of files) {
-						executePromises.push(this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput));
+			return Promise.all(writeFilePromises).then(files => {
+				let executePromises = [];
+				for (let file of files) {
+					executePromises.push(this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput));
+				}
+				return Promise.all(executePromises);
+			})
+			.then(result => {
+				let deadFeatures = [];
+				for (let i = 0; i < result.length; i++) {
+					if (result[i] === false) {
+						deadFeatures.push(variables[i]);
 					}
-
-					return Promise.all(executePromises)
-						.then(result => {
-							let deadFeatures = [];
-							for (let i = 0; i < result.length; i++) {
-								if (result[i] === false) {
-									deadFeatures.push(variables[i]);
-								}
-							}
-							resolve(deadFeatures);
-						})
-						.catch(reason => {
-							reject(reason);
-						});
-				})
-				.catch(reason => {
-					reject(reason);
-				});
+				}
+				resolve(deadFeatures);
+			})
+			.catch(reason => {
+				reject(reason);
+			});
 		});
 	}
 
 	parseOutput(output) {
-		return output.includes("SPASS beiseite: Completion found.");
+		const SAT = "SPASS beiseite: Completion found.";
+		const UNSAT = "SPASS beiseite: Proof found.";
+
+		if (output.includes(SAT)) {
+			return true;
+		}
+		else if (output.includes(UNSAT)) {
+			return false;
+		}
+		else {
+			throw new Error("Unable to determine if a solution exists.");
+		}
 	}
 }
 
