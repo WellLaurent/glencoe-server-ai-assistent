@@ -20,11 +20,11 @@ exports.start = function (httpPort, httpsConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
-	if (!(httpsConfiguration instanceof HTTPSServerConfiguration)) {
+	if (httpsConfiguration && !(httpsConfiguration instanceof HTTPSServerConfiguration)) {
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let debugMode = httpsConfiguration;
+	let debugMode = httpsConfiguration === null;
 
 	if (!debugMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
