@@ -1,44 +1,16 @@
-const Check = require("glencoe-lib").Check;
-
-const PicoSAT = require("./binding/PicoSAT");
-const MiniSat = require("./binding/MiniSat");
-const MapleCOMSPS = require("./binding/MapleCOMSPS");
+const Clasp = require("./binding/Clasp");
 const CryptoMiniSat = require("./binding/CryptoMiniSat");
 const Glucose = require("./binding/Glucose");
-const Clasp = require("./binding/Clasp");
+const MapleCOMSPS = require("./binding/MapleCOMSPS");
+const MiniSat = require("./binding/MiniSat");
+const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
-
-const CheckInfo = {};
-
-function addCheck(checkId, name) {
-	CheckInfo[checkId] = { name: name };
-}
-
-addCheck(Check.CONSISTENCY, "Consistency");
-addCheck(Check.DEADFEATURES, "Dead Features");
-addCheck(Check.POSSIBLECONFIGURATIONS, "Possible Configurations");
 
 const Solvers = {};
 const SolversSupportingCheck = {};
+
 const SolverInfo = {};
-
-function addSolver(solver) {
-	let solverId = solver.getId();
-
-	Solvers[solverId] = solver;
-
-	for (let checkId of solver.getSupportedChecks()) {
-		if (!SolversSupportingCheck[checkId]) {
-			SolversSupportingCheck[checkId] = [];
-		}
-		SolversSupportingCheck[checkId].push(solverId);
-	}
-
-	SolverInfo[solverId] = {
-		name: solver.getName(),
-		checks: solver.getSupportedChecks()
-	};
-}
+const CheckInfo = new Set();
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
@@ -48,10 +20,34 @@ addSolver(new Glucose());
 addSolver(new Clasp());
 addSolver(new SPASS());
 
+function addSolver(solver) {
+	let solverId = solver.getId();
+
+	Solvers[solverId] = solver;
+
+	SolverInfo[solverId] = {
+		name: solver.getName(),
+		checks: solver.getSupportedChecks()
+	};
+
+	for (let checkId of solver.getSupportedChecks()) {
+		addCheck(solverId, checkId);
+	}
+}
+
+function addCheck(solverId, checkId) {
+	CheckInfo.add(checkId);
+
+	if (!SolversSupportingCheck[checkId]) {
+		SolversSupportingCheck[checkId] = [];
+	}
+	SolversSupportingCheck[checkId].push(solverId);
+}
+
 exports.getList = function () {
 	return {
-		checks: CheckInfo,
-		solvers: SolverInfo
+		solvers: SolverInfo,
+		checks: Array.from(CheckInfo)
 	};
 };
 
@@ -98,7 +94,9 @@ function solverSupportsCheck(solverId, checkId) {
 }
 
 function getSolverSupportingCheck(checkId) {
-	return SolversSupportingCheck[checkId][0];
+	let solversSupportingCheck = SolversSupportingCheck[checkId];
+
+	return solversSupportingCheck ? solversSupportingCheck[0] : null;
 }
 
 exports.executeCheckRace = function (checkId, modelId, formulae) {
