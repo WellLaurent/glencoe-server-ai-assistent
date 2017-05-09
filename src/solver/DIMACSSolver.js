@@ -38,35 +38,10 @@ class DIMACSSolver extends Solver {
 				reject("No DIMACS formula found.");
 			}
 
-			// each writeFilePromise creates a DIMACS file
-			// with one additional clause for one variable
-			// that we want to check for being dead
-			let dimacsLines = dimacs.split("\n");
-			let problemLineSegments = dimacsLines[0].split(" ");
-			problemLineSegments[3]++;	// increment number of clauses
-			dimacsLines[0] = problemLineSegments.join(" ");
-			dimacs = dimacsLines.join("\n");
-
-			let writeFilePromises = [];
-			for (let i = 1; i <= variables.length; i++) {
-				writeFilePromises.push(TempFile.write(`${dimacs}${i} 0\n`));
-			}
-
-			return Promise.all(writeFilePromises).then(files => {
-				let executePromises = [];
-				for (let file of files) {
-					executePromises.push(this.execFile(file, args, this.parseOutput));
-				}
-				return Promise.all(executePromises);
-			})
-			.then(result => {
-				let deadFeatures = [];
-				for (let i = 0; i < result.length; i++) {
-					if (result[i] === false) {
-						deadFeatures.push(variables[i]);
-					}
-				}
-				resolve(deadFeatures);
+			return Promise.all(this.writeCheckDeadFeaturesFiles(variables, dimacs)).then(files => {
+				return Promise.all(this.executeCheckDeadFeaturesFiles(files, args));
+			}).then(result => {
+				resolve(this.getDeadFeatures(result, variables));
 			})
 			.catch(reason => {
 				reject(reason);
@@ -85,8 +60,40 @@ class DIMACSSolver extends Solver {
 			return false;
 		}
 		else {
-			throw new Error("Unable to determine if a solution exists.");
+			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
 		}
+	}
+
+	writeCheckDeadFeaturesFiles(variables, dimacs) {
+		// each Promise creates a DIMACS file with one additional clause
+		// for one variable that we want to check for being dead
+		let dimacsLines = dimacs.split("\n");
+		let problemLineSegments = dimacsLines[0].split(" ");
+		problemLineSegments[3]++;	// increment number of clauses
+		dimacsLines[0] = problemLineSegments.join(" ");
+		dimacs = dimacsLines.join("\n");
+
+		let writeFilePromises = [];
+		for (let i = 1; i <= variables.length; i++) {
+			writeFilePromises.push(TempFile.write(`${dimacs}${i} 0\n`));
+		}
+		return writeFilePromises;
+	}
+
+	executeCheckDeadFeaturesFiles(files, args) {
+		return files.map(file => {
+			return this.execFile(file, args, this.parseOutput);
+		});
+	}
+
+	getDeadFeatures(results, variables) {
+		let deadFeatures = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				deadFeatures.push(variables[i]);
+			}
+		}
+		return deadFeatures;
 	}
 }
 

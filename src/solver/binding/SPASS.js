@@ -45,31 +45,10 @@ class SPASS extends Solver {
 				reject("No SPASS formula found.");
 			}
 
-			// each writeFilePromise creates a SPASS file
-			// with one additional formula in the list of conjectures
-			// for one variable that we want to check for being dead
-			let insertPos = spass.indexOf("end_problem.");
-			let writeFilePromises = [];
-			for (let i = 0; i < variables.length; i++) {
-				let conjectures = `list_of_formulae(conjectures).\nformula(not(${i + 1})).\nend_of_list.\n`;
-				writeFilePromises.push(TempFile.write(spass.substring(0, insertPos) + conjectures + spass.substring(insertPos)));
-			}
-
-			return Promise.all(writeFilePromises).then(files => {
-				let executePromises = [];
-				for (let file of files) {
-					executePromises.push(this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput));
-				}
-				return Promise.all(executePromises);
-			})
-			.then(result => {
-				let deadFeatures = [];
-				for (let i = 0; i < result.length; i++) {
-					if (result[i] === false) {
-						deadFeatures.push(variables[i]);
-					}
-				}
-				resolve(deadFeatures);
+			return Promise.all(this.writeCheckDeadFeaturesFiles(variables, spass)).then(files => {
+				return Promise.all(this.executeCheckDeadFeaturesFiles(files));
+			}).then(result => {
+				resolve(this.getDeadFeatures(result, variables));
 			})
 			.catch(reason => {
 				reject(reason);
@@ -88,8 +67,36 @@ class SPASS extends Solver {
 			return false;
 		}
 		else {
-			throw new Error("Unable to determine if a solution exists.");
+			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
 		}
+	}
+
+	writeCheckDeadFeaturesFiles(variables, spass) {
+		// each Promise creates a SPASS file with one additional formula in the
+		// list of conjectures for one variable that we want to check for being dead
+		let insertPos = spass.indexOf("end_problem.");
+		let writeFilePromises = [];
+		for (let i = 0; i < variables.length; i++) {
+			let conjectures = `list_of_formulae(conjectures).\nformula(not(${i + 1})).\nend_of_list.\n`;
+			writeFilePromises.push(TempFile.write(spass.substring(0, insertPos) + conjectures + spass.substring(insertPos)));
+		}
+		return writeFilePromises;
+	}
+
+	executeCheckDeadFeaturesFiles(files) {
+		return files.map(file => {
+			return this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput);
+		});
+	}
+
+	getDeadFeatures(results, variables) {
+		let deadFeatures = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				deadFeatures.push(variables[i]);
+			}
+		}
+		return deadFeatures;
 	}
 }
 

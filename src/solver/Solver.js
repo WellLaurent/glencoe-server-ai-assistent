@@ -78,4 +78,7 @@ class Solver {
 	}
 }
 
+Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE = "Unable to determine satisfiability.";
+Solver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE = "Unable to determine the number of satisfying assignments.";
+
 module.exports = Solver;

@@ -99,13 +99,11 @@ function getSolverSupportingCheck(checkId) {
 }
 
 exports.executeCheckRace = function (checkId, modelId, formulae) {
-	return Promise.race(getPromisesForSupportingSolvers(checkId, modelId, formulae));
+	return Promise.race(executeCheckForSupportingSolvers(checkId, modelId, formulae));
 };
 
-function getPromisesForSupportingSolvers(checkId, modelId, formulae) {
-	let promises = [];
-	for (let solverId of SolversSupportingCheck[checkId]) {
-		promises.push(exports.executeCheck(solverId, checkId, modelId, formulae));
-	}
-	return promises;
+function executeCheckForSupportingSolvers(checkId, modelId, formulae) {
+	return SolversSupportingCheck[checkId].map(solverId => {
+		return exports.executeCheck(solverId, checkId, modelId, formulae);
+	});
 }

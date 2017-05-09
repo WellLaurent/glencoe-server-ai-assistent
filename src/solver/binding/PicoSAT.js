@@ -50,7 +50,7 @@ class PicoSAT extends DIMACSSolver {
 			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
 		else {
-			throw new Error("Unable to determine the number of solutions.");
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE);
 		}
 	}
 }

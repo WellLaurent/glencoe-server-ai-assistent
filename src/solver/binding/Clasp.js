@@ -50,7 +50,7 @@ class Clasp extends DIMACSSolver {
 			return (output.match(/v/g) || []).length;
 		}
 		else {
-			throw new Error("Unable to determine the number of solutions.");
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE);
 		}
 	}
 }
