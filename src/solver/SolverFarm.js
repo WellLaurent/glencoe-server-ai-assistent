@@ -64,13 +64,12 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			reject(data);
 		}
 
-		let solver = getSolver(solverId);
-
 		if (!solverSupportsCheck(solverId, checkId)) {
 			solverId = getSolverSupportingCheck(checkId);
 			data.solverId = solverId;
 		}
 
+		let solver = getSolver(solverId);
 		solver.executeCheck(checkId, formulae).then(result => {
 			data.result = result;
 			resolve(data);
