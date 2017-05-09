@@ -70,7 +70,7 @@ function getHTTPSPublicCertificate() {
 			throw new Error(`Certificate file '${args.cert}' does not exist.`);
 		}
 		else {
-			publicCertificate = fs.readFileSync(args.cert);
+			publicCertificate = fs.readFileSync(args.cert).toString();
 		}
 	}
 
@@ -88,7 +88,7 @@ function getHTTPSPrivateKey() {
 			throw new Error(`Key file '${args.key}' does not exist.`);
 		}
 		else {
-			privateKey = fs.readFileSync(args.key);
+			privateKey = fs.readFileSync(args.key).toString();
 		}
 	}
 
