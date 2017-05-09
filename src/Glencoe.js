@@ -27,12 +27,11 @@ let args = null;
 })();
 
 function printUsage() {
-	console.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY]");
-	console.log();
-	console.log("   --debug   Starts a single-process HTTP server if set. The port number may be given (Default: %d).", HTTPServer.DEFAULT_HTTP_PORT);
-	console.log("             Otherwise starts a multi-process HTTPS server on port %d and a redirecting HTTP server on port %d.", HTTPServer.DEFAULT_HTTPS_PORT, HTTPServer.DEFAULT_HTTP_PORT);
-	console.log("   --cert    Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --debug is not set.");
-	console.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.");
+	Logger.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY]\n", false);
+	Logger.log(`   --debug   Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
+	Logger.log(`             Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
+	Logger.log("   --cert    Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --debug is not set.", false);
+	Logger.log("   --key     Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.", false);
 }
 
 function getHTTPPort() {
