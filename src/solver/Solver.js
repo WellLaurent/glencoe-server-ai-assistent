@@ -33,7 +33,7 @@ class Solver {
 			childProcess.on("error", () => {
 				TempFile.delete(file);
 
-				reject(`Unable to execute '${this.cmd}'.}`);
+				reject(`Unable to execute '${this.cmd}'.`);
 			});
 			childProcess.stdout.on("data", data => { stdout += data; });
 			childProcess.on("close", () => {
