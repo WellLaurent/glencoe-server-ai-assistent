@@ -1,13 +1,14 @@
 const parseArguments = require("minimist");
 const fs = require("fs");
 
+const Logger = require("./Logger");
 const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerCredentials = require("./http/HTTPSServerCredentials");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
 
 let args = null;
 
-(function () {
+(function main() {
 	args = parseArguments(process.argv.slice(2));
 
 	if (args.help) {
@@ -17,15 +18,9 @@ let args = null;
 
 	let httpPort = getHTTPPort();
 
-	let httpsConfiguration = null;
-	if (!args.debug) {
-		try {
-			httpsConfiguration = getHTTPSConfiguration();
-		}
-		catch (error) {
-			console.error(error.message);
-			process.exit(1);
-		}
+	let httpsConfiguration = getHTTPSConfiguration();
+	if (!args.debug && !httpsConfiguration) {
+		process.exit(1);
 	}
 
 	HTTPServer.start(httpPort, httpsConfiguration);
@@ -48,8 +43,13 @@ function getHTTPSConfiguration() {
 	let configuration = null;
 
 	if (!args.debug) {
-		let credentials = new HTTPSServerCredentials(getHTTPSPublicCertificate(), getHTTPSPrivateKey());
-		configuration = new HTTPSServerConfiguration(getHTTPSPort(), credentials);
+		try {
+			let credentials = new HTTPSServerCredentials(getHTTPSPublicCertificate(), getHTTPSPrivateKey());
+			configuration = new HTTPSServerConfiguration(getHTTPSPort(), credentials);
+		}
+		catch (error) {
+			Logger.error(`Unable to read HTTPS configuration: ${error.message}`, false);
+		}
 	}
 
 	return configuration;
@@ -67,7 +67,7 @@ function getHTTPSPublicCertificate() {
 			throw new Error("Setting --cert is mandatory if --debug is not set.");
 		}
 		else if (!fs.existsSync(args.cert)) {
-			throw new Error(`'${args.cert}' does not exist.`);
+			throw new Error(`Certificate file '${args.cert}' does not exist.`);
 		}
 		else {
 			publicCertificate = fs.readFileSync(args.cert);
@@ -85,7 +85,7 @@ function getHTTPSPrivateKey() {
 			throw new Error("Setting --key is mandatory if --debug is not set.");
 		}
 		else if (!fs.existsSync(args.key)) {
-			throw new Error(`'${args.key}' does not exist.`);
+			throw new Error(`Key file '${args.key}' does not exist.`);
 		}
 		else {
 			privateKey = fs.readFileSync(args.key);

@@ -100,7 +100,11 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 	};
 
 	let httpServer = http.createServer(redirectToHTTPS ? redirectionToHTTPS : app);
-	httpServer.listen(httpPort, () => { Logger.log(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`); });
+	httpServer.listen(httpPort, () => {
+		Logger.log(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`);
+	}).on("error", error => {
+		Logger.error(`Unable to start HTTP server on port ${httpPort}: ${error.message}`, false);
+	});
 }
 
 function startHTTPSServer(app, configuration) {
@@ -112,5 +116,9 @@ function startHTTPSServer(app, configuration) {
 	};
 
 	let httpsServer = https.createServer(serverOptions, app);
-	httpsServer.listen(httpsPort, () => { Logger.log(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}.`); });
+	httpsServer.listen(httpsPort, () => {
+		Logger.log(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}.`);
+	}).on("error", error => {
+		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
+	});
 }
