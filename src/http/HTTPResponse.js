@@ -1,6 +1,8 @@
+const ResponseType = require("glencoe-lib").ResponseType;
+
 class HTTPResponse {
 	constructor(type, data = null) {
-		if (!TYPES.includes(type)) {
+		if (!ResponseType.hasOwnProperty(type)) {
 			throw new Error(`HTTP response type '${type}' does not exist.`);
 		}
 
@@ -8,7 +10,5 @@ class HTTPResponse {
 		this.data = data;
 	}
 }
-
-const TYPES = [HTTPResponse.LIST = "LIST", HTTPResponse.RESULT = "RESULT", HTTPResponse.ERROR = "ERROR"];
 
 module.exports = HTTPResponse;
