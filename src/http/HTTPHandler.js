@@ -1,24 +1,26 @@
+const ResponseType = require("glencoe-lib").ResponseType;
+
 const HTTPResponse = require("./HTTPResponse");
 const Logger = require("../Logger");
 const SolverFarm = require("../solver/SolverFarm");
 
 exports.getList = function (request, response) {
-	response.json(new HTTPResponse(HTTPResponse.LIST, SolverFarm.getList()));
+	response.json(new HTTPResponse(ResponseType.LIST, SolverFarm.getList()));
 };
 
 exports.executeCheck = function (request, response) {
 	let message = request.body;
 
 	if (!message.checkId) {
-		response.json(new HTTPResponse(HTTPResponse.ERROR, "Property 'checkId' not found."));
+		response.json(new HTTPResponse(ResponseType.ERROR, "Property 'checkId' not found."));
 		return;
 	}
 	if (!message.modelId) {
-		response.json(new HTTPResponse(HTTPResponse.ERROR, "Property 'modelId' not found."));
+		response.json(new HTTPResponse(ResponseType.ERROR, "Property 'modelId' not found."));
 		return;
 	}
 	if (!message.formulae) {
-		response.json(new HTTPResponse(HTTPResponse.ERROR, "Property 'formulae' not found."));
+		response.json(new HTTPResponse(ResponseType.ERROR, "Property 'formulae' not found."));
 		return;
 	}
 
@@ -27,19 +29,19 @@ exports.executeCheck = function (request, response) {
 	if (message.solverId) {
 		SolverFarm.executeCheck(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
 			Logger.log(`CHECK: OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
-			response.json(new HTTPResponse(HTTPResponse.RESULT, result));
+			response.json(new HTTPResponse(ResponseType.RESULT, result));
 		}).catch(reason => {
 			Logger.error(`CHECK: FAIL\t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
-			response.json(new HTTPResponse(HTTPResponse.ERROR, reason));
+			response.json(new HTTPResponse(ResponseType.ERROR, reason));
 		});
 	}
 	else {
 		SolverFarm.executeCheckRace(message.checkId, message.modelId, message.formulae).then(result => {
 			Logger.log(`RACE:  OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
-			response.json(new HTTPResponse(HTTPResponse.RESULT, result));
+			response.json(new HTTPResponse(ResponseType.RESULT, result));
 		}).catch(reason => {
 			Logger.error(`RACE:  FAIL\t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
-			response.json(new HTTPResponse(HTTPResponse.ERROR, reason));
+			response.json(new HTTPResponse(ResponseType.ERROR, reason));
 		});
 	}
 };
