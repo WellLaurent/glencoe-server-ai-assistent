@@ -1,6 +1,8 @@
 const fs = require("fs");
 const tmp = require("tmp");
 
+const Logger = require("./Logger");
+
 tmp.setGracefulCleanup();
 
 exports.write = function (content) {
@@ -18,7 +20,5 @@ exports.write = function (content) {
 };
 
 exports.delete = function (path) {
-	fs.unlink(path, () => {
-		// file will not be deleted if no callback is given
-	});
+	fs.unlink(path, error => Logger.error(`Unable to delete temporary file: ${error.message}`));
 };
