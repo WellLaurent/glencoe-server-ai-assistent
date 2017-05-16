@@ -20,5 +20,9 @@ exports.write = function (content) {
 };
 
 exports.delete = function (path) {
-	fs.unlink(path, error => Logger.error(`Unable to delete temporary file: ${error.message}`));
+	fs.unlink(path, error => {
+		if (error) {
+			Logger.error(`Unable to delete temporary file: ${error.message}`);
+		}
+	});
 };
