@@ -35,7 +35,7 @@ class SPASS extends Solver {
 
 	checkDeadFeatures(formulae) {
 		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaType.VARS];
+			let variables = formulae[FormulaType.VARIABLES];
 			if (!variables) {
 				reject("No variables found.");
 			}
