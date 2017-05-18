@@ -28,7 +28,7 @@ class DIMACSSolver extends Solver {
 
 	checkDeadFeatures(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaType.VARS];
+			let variables = formulae[FormulaType.VARIABLES];
 			if (!variables) {
 				reject("No variables found.");
 			}
