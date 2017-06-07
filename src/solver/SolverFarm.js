@@ -6,7 +6,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-const TIMEOUT = 3 * 60 * 1000;
+const TIMEOUT = 90000;
 const TIMEOUT_MESSAGE = "Timeout exceeded.";
 
 const Solvers = {};
