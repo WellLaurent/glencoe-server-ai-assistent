@@ -6,6 +6,9 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
+const TIMEOUT = 3 * 60 * 1000;
+const TIMEOUT_MESSAGE = "Timeout exceeded.";
+
 const Solvers = {};
 const SolversSupportingCheck = {};
 
@@ -52,13 +55,13 @@ exports.getList = function () {
 };
 
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
-	return new Promise((resolve, reject) => {
-		let data = {
-			solverId: solverId,
-			checkId: checkId,
-			modelId: modelId
-		};
+	let data = {
+		solverId: solverId,
+		checkId: checkId,
+		modelId: modelId
+	};
 
+	return Promise.race([new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
 			data.message = `Solver ${solverId} does not exist.`;
 			reject(data);
@@ -77,7 +80,12 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			data.message = reason.toString();
 			reject(data);
 		});
-	});
+	}), new Promise((resolve, reject) => {
+		setTimeout(() => {
+			data.message = TIMEOUT_MESSAGE;
+			reject(data);
+		}, TIMEOUT);
+	})]);
 };
 
 function solverExists(solverId) {
