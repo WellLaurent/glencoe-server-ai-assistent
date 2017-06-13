@@ -42,8 +42,7 @@ class DIMACSSolver extends Solver {
 				return Promise.all(this.executeCheckDeadFeaturesFiles(files, args));
 			}).then(result => {
 				resolve(this.getDeadFeatures(result, variables));
-			})
-			.catch(reason => {
+			}).catch(reason => {
 				reject(reason);
 			});
 		});
