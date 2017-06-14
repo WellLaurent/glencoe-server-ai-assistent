@@ -39,11 +39,11 @@
 		"test": "npm run test:webapp",
 		"test:webapp": "cd ../glencoe-webapp && npm test && cd ../glencoe-server",
 
-		"predebug": "npm run debug:webapp && npm run clean:dist && npm install && npm install glencoe-lib",
+		"predebug": "npm run debug:webapp && npm run clean:dist && npm install && npm install glencoe-lib && npm run lint:server",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 		"debug": "npm run copy",
 
-		"prebuild": "npm run build:webapp && npm run clean:server && npm install && npm install glencoe-lib && npm run lint:server",
+		"prebuild": "npm run build:webapp && npm run clean:server && npm install && npm install glencoe-lib",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 		"build": "npm run copy",
 

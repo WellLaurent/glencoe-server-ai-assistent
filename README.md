@@ -63,7 +63,7 @@ npm run test
 ### Erstellung eines Debug-Builds:
 * Abhängigkeiten werden nicht neu installiert
 * JavaScript- und CSS-Dateien werden nicht minifiziert
-* Kein ESLint-Report
+* ESLint-Report
 * Keine Unit-Tests
 
 ```
@@ -73,7 +73,7 @@ npm run debug
 ### Erstellung eines Release-Builds:
 * Abhängigkeiten werden neu installiert
 * Minifizierte JavaScript- und CSS-Dateien
-* ESLint-Report
+* Kein ESLint-Report
 * Unit-Tests
 
 ```

@@ -61,7 +61,7 @@
 		"comma-spacing": "error",
 		"comma-style": "error",
 		"eol-last": ["error", "windows"],
-		"indent": ["warn", "tab", { "SwitchCase": 1 }],
+		"indent": ["error", "tab", { "SwitchCase": 1 }],
 		"key-spacing": "error",
 		"keyword-spacing": "error",
 		"new-cap": "error",
