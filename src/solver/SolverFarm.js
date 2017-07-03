@@ -5,6 +5,7 @@ const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
+const MiniC2D = require("./binding/MiniC2D");
 
 const TIMEOUT = 90000;
 const TIMEOUT_MESSAGE = "Timeout exceeded.";
@@ -22,6 +23,7 @@ addSolver(new CryptoMiniSat());
 addSolver(new Glucose());
 addSolver(new Clasp());
 addSolver(new SPASS());
+addSolver(new MiniC2D());
 
 function addSolver(solver) {
 	let solverId = solver.getId();
