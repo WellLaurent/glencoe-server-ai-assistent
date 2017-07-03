@@ -6,8 +6,8 @@ const DIMACSSolver = require("../DIMACSSolver");
 const TempFile = require("../../TempFile");
 
 const CMD = "clasp";
-const SINGLE_SOLUTION_ARGS = ["--verbose=0"];
-const ALL_SOLUTIONS_ARGS = SINGLE_SOLUTION_ARGS.concat(["--models=0"]);
+const SAT_ARGS = ["--verbose=0"];
+const ALLSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
 
 class Clasp extends DIMACSSolver {
 	constructor() {
@@ -19,11 +19,11 @@ class Clasp extends DIMACSSolver {
 	}
 
 	checkConsistency(formulae) {
-		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkConsistency(formulae, SAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
-		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkDeadFeatures(formulae, SAT_ARGS);
 	}
 
 	checkPossibleConfigurations(formulae) {
@@ -34,7 +34,7 @@ class Clasp extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.spawnFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput);
+				return this.spawnFile(file, ALLSAT_ARGS, this.parseALLSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -43,7 +43,7 @@ class Clasp extends DIMACSSolver {
 		});
 	}
 
-	parseAllSolutionsOutput(output) {
+	parseALLSAT(output) {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {

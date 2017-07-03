@@ -6,8 +6,8 @@ const DIMACSSolver = require("../DIMACSSolver");
 const TempFile = require("../../TempFile");
 
 const CMD = "picosat";
-const SINGLE_SOLUTION_ARGS = [];
-const ALL_SOLUTIONS_ARGS = ["--all", "-n"];
+const SAT_ARGS = [];
+const HASHSAT_ARGS = ["--all", "-n"];
 
 class PicoSAT extends DIMACSSolver {
 	constructor() {
@@ -19,11 +19,11 @@ class PicoSAT extends DIMACSSolver {
 	}
 
 	checkConsistency(formulae) {
-		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkConsistency(formulae, SAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
-		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkDeadFeatures(formulae, SAT_ARGS);
 	}
 
 	checkPossibleConfigurations(formulae) {
@@ -34,7 +34,7 @@ class PicoSAT extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, ALL_SOLUTIONS_ARGS, this.parseAllSolutionsOutput);
+				return this.execFile(file, HASHSAT_ARGS, this.parseHASHSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -43,7 +43,7 @@ class PicoSAT extends DIMACSSolver {
 		});
 	}
 
-	parseAllSolutionsOutput(output) {
+	parseHASHSAT(output) {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {

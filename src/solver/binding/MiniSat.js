@@ -4,7 +4,7 @@ const Check = glencoe.Check;
 const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "minisat";
-const SINGLE_SOLUTION_ARGS = ["-verb=0"];
+const SAT_ARGS = ["-verb=0"];
 
 class MiniSat extends DIMACSSolver {
 	constructor() {
@@ -15,11 +15,11 @@ class MiniSat extends DIMACSSolver {
 	}
 
 	checkConsistency(formulae) {
-		return super.checkConsistency(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkConsistency(formulae, SAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
-		return super.checkDeadFeatures(formulae, SINGLE_SOLUTION_ARGS);
+		return super.checkDeadFeatures(formulae, SAT_ARGS);
 	}
 }
 

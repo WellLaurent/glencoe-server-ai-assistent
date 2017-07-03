@@ -17,7 +17,7 @@ class DIMACSSolver extends Solver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, args, this.parseOutput);
+				return this.execFile(file, args, this.parseSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -48,7 +48,7 @@ class DIMACSSolver extends Solver {
 		});
 	}
 
-	parseOutput(output) {
+	parseSAT(output) {
 		const SAT = /\bSATISFIABLE\b/;
 		const UNSAT = /\bUNSATISFIABLE\b/;
 
@@ -81,7 +81,7 @@ class DIMACSSolver extends Solver {
 
 	executeCheckDeadFeaturesFiles(files, args) {
 		return files.map(file => {
-			return this.execFile(file, args, this.parseOutput);
+			return this.execFile(file, args, this.parseSAT);
 		});
 	}
 

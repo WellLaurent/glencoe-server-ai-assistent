@@ -6,7 +6,7 @@ const Solver = require("../Solver");
 const TempFile = require("../../TempFile");
 
 const CMD = "SPASS";
-const SINGLE_SOLUTION_ARGS = ["-DocProof"];
+const SAT_ARGS = ["-DocProof"];
 
 class SPASS extends Solver {
 	constructor() {
@@ -24,7 +24,7 @@ class SPASS extends Solver {
 			}
 
 			TempFile.write(spass).then(file => {
-				return this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput);
+				return this.execFile(file, SAT_ARGS, this.parseSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -55,7 +55,7 @@ class SPASS extends Solver {
 		});
 	}
 
-	parseOutput(output) {
+	parseSAT(output) {
 		const SAT = "SPASS beiseite: Completion found.";
 		const UNSAT = "SPASS beiseite: Proof found.";
 
@@ -84,7 +84,7 @@ class SPASS extends Solver {
 
 	executeCheckDeadFeaturesFiles(files) {
 		return files.map(file => {
-			return this.execFile(file, SINGLE_SOLUTION_ARGS, this.parseOutput);
+			return this.execFile(file, SAT_ARGS, this.parseSAT);
 		});
 	}
 
