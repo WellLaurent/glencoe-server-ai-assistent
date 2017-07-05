@@ -4,6 +4,7 @@ const Glucose = require("./binding/Glucose");
 const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
+const Sandra = require("./binding/Sandra");
 const SPASS = require("./binding/SPASS");
 
 const TIMEOUT = 90000;
@@ -21,6 +22,7 @@ addSolver(new MapleCOMSPS());
 addSolver(new CryptoMiniSat());
 addSolver(new Glucose());
 addSolver(new Clasp());
+addSolver(new Sandra());
 addSolver(new SPASS());
 
 function addSolver(solver) {
