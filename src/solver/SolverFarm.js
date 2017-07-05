@@ -1,14 +1,20 @@
+const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
+const FormulaType = glencoe.FormulaType;
+
 const Clasp = require("./binding/Clasp");
 const CryptoMiniSat = require("./binding/CryptoMiniSat");
 const Glucose = require("./binding/Glucose");
 const MapleCOMSPS = require("./binding/MapleCOMSPS");
+const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
-const MiniC2D = require("./binding/MiniC2D");
 
 const TIMEOUT = 90000;
 const TIMEOUT_MESSAGE = "Timeout exceeded.";
+
+const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const Solvers = {};
 const SolversSupportingCheck = {};
@@ -16,14 +22,23 @@ const SolversSupportingCheck = {};
 const SolverInfo = {};
 const CheckInfo = new Set();
 
-addSolver(new PicoSAT());
-addSolver(new MiniSat());
-addSolver(new MapleCOMSPS());
-addSolver(new CryptoMiniSat());
-addSolver(new Glucose());
-addSolver(new Clasp());
-addSolver(new SPASS());
-addSolver(new MiniC2D());
+const picoSat = new PicoSAT();
+const miniSat = new MiniSat();
+const mapleCOMSPS = new MapleCOMSPS();
+const cryptoMiniSat = new CryptoMiniSat();
+const glucose = new Glucose();
+const clasp = new Clasp();
+const spass = new SPASS();
+const miniC2D = new MiniC2D();
+
+addSolver(picoSat);
+addSolver(miniSat);
+addSolver(mapleCOMSPS);
+addSolver(cryptoMiniSat);
+addSolver(glucose);
+addSolver(clasp);
+addSolver(spass);
+addSolver(miniC2D);
 
 function addSolver(solver) {
 	let solverId = solver.getId();
@@ -69,10 +84,13 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			reject(data);
 		}
 
-		if (!solverSupportsCheck(solverId, checkId)) {
-			solverId = getSolverSupportingCheck(checkId);
-			data.solverId = solverId;
+		solverId = selectSolver(solverId, checkId, formulae);
+		if (!solverId) {
+			data.message = "No supporting solver found.";
+			reject(data);
 		}
+
+		data.solverId = solverId;
 
 		let solver = getSolver(solverId);
 		solver.executeCheck(checkId, formulae).then(result => {
@@ -92,6 +110,26 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 
 function solverExists(solverId) {
 	return Solvers.hasOwnProperty(solverId);
+}
+
+function selectSolver(solverId, checkId, formulae) {
+	if (!formulae.hasOwnProperty(FormulaType.DIMACS)) {
+		solverId = spass.getId();
+		if (checkId === Check.POSSIBLECONFIGURATIONS) {
+			solverId = null;
+		}
+	}
+	else {
+		if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaType.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
+			solverId = miniC2D.getId();
+		}
+
+		if (!solverSupportsCheck(solverId, checkId)) {
+			solverId = getSolverSupportingCheck(checkId);
+		}
+	}
+
+	return solverId;
 }
 
 function getSolver(solverId) {
