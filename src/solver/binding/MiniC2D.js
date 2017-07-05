@@ -6,7 +6,7 @@ const Solver = require("../Solver");
 const TempFile = require("../../TempFile");
 
 const CMD = "miniC2D";
-const HASHSAT_ARGS = ["--count_models, -c"];
+const HASHSAT_ARGS = ["--count_models", "-c"];
 
 class MiniC2D extends Solver {
 	constructor() {
