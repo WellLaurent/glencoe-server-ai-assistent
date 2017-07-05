@@ -7,7 +7,7 @@ const TempFile = require("../../TempFile");
 
 const CMD = "clasp";
 const SAT_ARGS = ["--verbose=0"];
-const ALLSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
+const HASHSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
 
 class Clasp extends DIMACSSolver {
 	constructor() {
@@ -34,7 +34,7 @@ class Clasp extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.spawnFile(file, ALLSAT_ARGS, this.parseALLSAT);
+				return this.spawnFile(file, HASHSAT_ARGS, this.constructor.parseHASHSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -43,14 +43,14 @@ class Clasp extends DIMACSSolver {
 		});
 	}
 
-	parseALLSAT(output) {
+	static parseHASHSAT(output) {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {
 			return (output.match(/v/g) || []).length;
 		}
 		else {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE);
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
 		}
 	}
 }

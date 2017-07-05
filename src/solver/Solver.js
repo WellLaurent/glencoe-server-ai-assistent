@@ -10,46 +10,6 @@ class Solver {
 		this.checks = {};
 	}
 
-	execFile(file, args, getResultFromOutput) {
-		return new Promise((resolve, reject) => {
-			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
-				TempFile.delete(file);
-
-				try {
-					let result = getResultFromOutput(stdout);
-					resolve(result);
-				}
-				catch (error) {
-					reject(`Unable to execute '${this.cmd}'.`);
-				}
-			});
-		});
-	}
-
-	spawnFile(file, args, getResultFromOutput) {
-		return new Promise((resolve, reject) => {
-			let stdout = "";
-			let childProcess = proc.spawn(this.cmd, args.concat([file]));
-			childProcess.on("error", () => {
-				TempFile.delete(file);
-
-				reject(`Unable to execute '${this.cmd}'.`);
-			});
-			childProcess.stdout.on("data", data => { stdout += data; });
-			childProcess.on("close", () => {
-				TempFile.delete(file);
-
-				try {
-					let result = getResultFromOutput(stdout);
-					resolve(result);
-				}
-				catch (error) {
-					reject(`Unable to execute '${this.cmd}'.`);
-				}
-			});
-		});
-	}
-
 	getId() {
 		return this.name.toUpperCase();
 	}
@@ -58,8 +18,8 @@ class Solver {
 		return this.name;
 	}
 
-	addCheck(checkId, method) {
-		this.checks[checkId] = method.bind(this);
+	addCheck(checkId, checkFunction) {
+		this.checks[checkId] = checkFunction.bind(this);
 	}
 
 	supportsCheck(checkId) {
@@ -76,9 +36,49 @@ class Solver {
 		}
 		return this.checks[checkId](formulae);
 	}
+
+	execFile(file, args, parseOutput) {
+		return new Promise((resolve, reject) => {
+			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
+				TempFile.delete(file);
+
+				try {
+					let result = parseOutput(stdout);
+					resolve(result);
+				}
+				catch (error) {
+					reject(`Unable to execute '${this.cmd}'.`);
+				}
+			});
+		});
+	}
+
+	spawnFile(file, args, parseOutput) {
+		return new Promise((resolve, reject) => {
+			let stdout = "";
+			let childProcess = proc.spawn(this.cmd, args.concat([file]));
+			childProcess.on("error", () => {
+				TempFile.delete(file);
+
+				reject(`Unable to execute '${this.cmd}'.`);
+			});
+			childProcess.stdout.on("data", data => { stdout += data; });
+			childProcess.on("close", () => {
+				TempFile.delete(file);
+
+				try {
+					let result = parseOutput(stdout);
+					resolve(result);
+				}
+				catch (error) {
+					reject(`Unable to execute '${this.cmd}'.`);
+				}
+			});
+		});
+	}
 }
 
-Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE = "Unable to determine satisfiability.";
-Solver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE = "Unable to determine the number of satisfying assignments.";
+Solver.UNABLE_TO_DETERMINE_SAT = "Unable to determine satisfiability.";
+Solver.UNABLE_TO_DETERMINE_HASHSAT = "Unable to determine the number of satisfying assignments.";
 
 module.exports = Solver;

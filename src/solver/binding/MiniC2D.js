@@ -1,38 +1,41 @@
-const glencoe = require("glencoe-lib");
-const Check = glencoe.Check;
-const FormulaType = glencoe.FormulaType;
+const Check = require("glencoe-lib").Check;
 
-const Solver = require("../Solver");
-const TempFile = require("../../TempFile");
+const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "miniC2D";
 const HASHSAT_ARGS = ["--count_models", "-c"];
 
-class MiniC2D extends Solver {
+class MiniC2D extends DIMACSSolver {
 	constructor() {
 		super("miniC2D", CMD);
 
+		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
-	checkPossibleConfigurations(formulae) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaType.DIMACS];
-			if (!dimacs) {
-				reject("No DIMACS formula found.");
-			}
-
-			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, HASHSAT_ARGS, this.parseHASHSAT);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+	checkConsistency(formulae) {
+		return super.checkConsistency(formulae, HASHSAT_ARGS);
 	}
 
-	parseHASHSAT(output) {
+	checkDeadFeatures(formulae) {
+		return super.checkDeadFeatures(formulae, HASHSAT_ARGS);
+	}
+
+	checkPossibleConfigurations(formulae) {
+		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
+	}
+
+	static parseSAT(output) {
+		try {
+			return MiniC2D.parseHASHSAT(output) > 0;
+		}
+		catch (error) {
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT);
+		}
+	}
+
+	static parseHASHSAT(output) {
 		const COUNT_LINE_PREFIX = "Counting... ";
 		const COUNT_LINE_SUFFIX = " models /";
 
@@ -40,7 +43,7 @@ class MiniC2D extends Solver {
 			return parseInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
-			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE);
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
 		}
 	}
 }

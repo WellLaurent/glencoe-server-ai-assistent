@@ -24,7 +24,7 @@ class SPASS extends Solver {
 			}
 
 			TempFile.write(spass).then(file => {
-				return this.execFile(file, SAT_ARGS, this.parseSAT);
+				return this.execFile(file, SAT_ARGS, this.constructor.parseSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -55,21 +55,6 @@ class SPASS extends Solver {
 		});
 	}
 
-	parseSAT(output) {
-		const SAT = "SPASS beiseite: Completion found.";
-		const UNSAT = "SPASS beiseite: Proof found.";
-
-		if (output.includes(SAT)) {
-			return true;
-		}
-		else if (output.includes(UNSAT)) {
-			return false;
-		}
-		else {
-			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
-		}
-	}
-
 	writeCheckDeadFeaturesFiles(variables, spass) {
 		// each Promise creates a SPASS file with one additional formula in the
 		// list of conjectures for one variable that we want to check for being dead
@@ -84,7 +69,7 @@ class SPASS extends Solver {
 
 	executeCheckDeadFeaturesFiles(files) {
 		return files.map(file => {
-			return this.execFile(file, SAT_ARGS, this.parseSAT);
+			return this.execFile(file, SAT_ARGS, this.constructor.parseSAT);
 		});
 	}
 
@@ -96,6 +81,21 @@ class SPASS extends Solver {
 			}
 		}
 		return deadFeatures;
+	}
+
+	static parseSAT(output) {
+		const SAT = "SPASS beiseite: Completion found.";
+		const UNSAT = "SPASS beiseite: Proof found.";
+
+		if (output.includes(SAT)) {
+			return true;
+		}
+		else if (output.includes(UNSAT)) {
+			return false;
+		}
+		else {
+			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
+		}
 	}
 }
 

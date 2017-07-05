@@ -1,5 +1,4 @@
-const glencoe = require("glencoe-lib");
-const FormulaType = glencoe.FormulaType;
+const FormulaType = require("glencoe-lib").FormulaType;
 
 const Solver = require("./Solver");
 const TempFile = require("../TempFile");
@@ -17,7 +16,7 @@ class DIMACSSolver extends Solver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, args, this.parseSAT);
+				return this.execFile(file, args, this.constructor.parseSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -48,21 +47,6 @@ class DIMACSSolver extends Solver {
 		});
 	}
 
-	parseSAT(output) {
-		const SAT = /\bSATISFIABLE\b/;
-		const UNSAT = /\bUNSATISFIABLE\b/;
-
-		if (output.search(SAT) > -1) {
-			return true;
-		}
-		else if (output.search(UNSAT) > -1) {
-			return false;
-		}
-		else {
-			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
-		}
-	}
-
 	writeCheckDeadFeaturesFiles(variables, dimacs) {
 		// each Promise creates a DIMACS file with one additional clause
 		// for one variable that we want to check for being dead
@@ -81,7 +65,7 @@ class DIMACSSolver extends Solver {
 
 	executeCheckDeadFeaturesFiles(files, args) {
 		return files.map(file => {
-			return this.execFile(file, args, this.parseSAT);
+			return this.execFile(file, args, this.constructor.parseSAT);
 		});
 	}
 
@@ -93,6 +77,42 @@ class DIMACSSolver extends Solver {
 			}
 		}
 		return deadFeatures;
+	}
+
+	checkPossibleConfigurations(formulae, args) {
+		return new Promise((resolve, reject) => {
+			let dimacs = formulae[FormulaType.DIMACS];
+			if (!dimacs) {
+				reject("No DIMACS formula found.");
+			}
+
+			TempFile.write(dimacs).then(file => {
+				return this.execFile(file, args, this.constructor.parseHASHSAT);
+			}).then(result => {
+				resolve(result);
+			}).catch(reason => {
+				reject(reason);
+			});
+		});
+	}
+
+	static parseSAT(output) {
+		const SAT = /\bSATISFIABLE\b/;
+		const UNSAT = /\bUNSATISFIABLE\b/;
+
+		if (output.search(SAT) > -1) {
+			return true;
+		}
+		else if (output.search(UNSAT) > -1) {
+			return false;
+		}
+		else {
+			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT);
+		}
+	}
+
+	static parseHASHSAT(output) {	// eslint-disable-line no-unused-vars
+		throw new Error(Solver.UNABLE_TO_DETERMINE_HASHSAT);
 	}
 }
 

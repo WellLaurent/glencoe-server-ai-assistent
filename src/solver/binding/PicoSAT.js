@@ -1,9 +1,6 @@
-const glencoe = require("glencoe-lib");
-const Check = glencoe.Check;
-const FormulaType = glencoe.FormulaType;
+const Check = require("glencoe-lib").Check;
 
 const DIMACSSolver = require("../DIMACSSolver");
-const TempFile = require("../../TempFile");
 
 const CMD = "picosat";
 const SAT_ARGS = [];
@@ -27,30 +24,17 @@ class PicoSAT extends DIMACSSolver {
 	}
 
 	checkPossibleConfigurations(formulae) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaType.DIMACS];
-			if (!dimacs) {
-				reject("No DIMACS formula found.");
-			}
-
-			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, HASHSAT_ARGS, this.parseHASHSAT);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
 	}
 
-	parseHASHSAT(output) {
+	static parseHASHSAT(output) {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
 			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
 		else {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT_ASSIGNMENTS_MESSAGE);
+			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
 		}
 	}
 }

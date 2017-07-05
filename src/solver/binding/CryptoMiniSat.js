@@ -1,5 +1,4 @@
-const glencoe = require("glencoe-lib");
-const Check = glencoe.Check;
+const Check = require("glencoe-lib").Check;
 
 const DIMACSSolver = require("../DIMACSSolver");
 
