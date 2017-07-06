@@ -4,6 +4,7 @@ const FormulaType = glencoe.FormulaType;
 
 const Clasp = require("./binding/Clasp");
 const CryptoMiniSat = require("./binding/CryptoMiniSat");
+const FMSAT = require("./binding/FMSAT");
 const Glucose = require("./binding/Glucose");
 const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
@@ -30,6 +31,7 @@ const glucose = new Glucose();
 const clasp = new Clasp();
 const spass = new SPASS();
 const miniC2D = new MiniC2D();
+const fmSat = new FMSAT();
 
 addSolver(picoSat);
 addSolver(miniSat);
@@ -39,6 +41,7 @@ addSolver(glucose);
 addSolver(clasp);
 addSolver(spass);
 addSolver(miniC2D);
+addSolver(fmSat);
 
 function addSolver(solver) {
 	let solverId = solver.getId();
