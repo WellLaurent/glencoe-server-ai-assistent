@@ -47,7 +47,7 @@ class Clasp extends DIMACSSolver {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {
-			return (output.match(/v/g) || []).length;
+			return (output.match(/0$/gm) || []).length;
 		}
 		else {
 			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
