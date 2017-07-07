@@ -43,7 +43,7 @@
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 		"debug": "npm run copy",
 
-		"prebuild": "npm run build:webapp && npm run clean:server && npm install && npm install glencoe-lib",
+		"prebuild": "npm run build:webapp && npm run clean:server && npm install && npm install glencoe-lib && npm run lint:server",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 		"build": "npm run copy",
 

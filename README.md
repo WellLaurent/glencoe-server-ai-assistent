@@ -73,7 +73,7 @@ npm run debug
 ### Erstellung eines Release-Builds:
 * Abhängigkeiten werden neu installiert
 * Minifizierte JavaScript- und CSS-Dateien
-* Kein ESLint-Report
+* ESLint-Report
 * Unit-Tests
 
 ```
