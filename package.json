@@ -47,8 +47,9 @@
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 		"build": "npm run copy",
 
-		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp",
+		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp && npm run copy:license",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
+		"copy:license": "cp LICENSE.md dist/webapp",
 
 		"start": "node dist/Glencoe.js --debug 8080",
 
