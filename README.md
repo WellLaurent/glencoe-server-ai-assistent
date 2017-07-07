@@ -29,6 +29,8 @@ Die folgende Software muss zunächst manuell installiert werden:
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [clasp](https://potassco.org/clasp/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
+* [FM-SAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
 
 Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
 
