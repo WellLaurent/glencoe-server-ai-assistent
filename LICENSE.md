@@ -26,6 +26,27 @@ The following third-party modules are used in accordance to *Apache License, Ver
 
 * izitoast: Copyright © 2016 Marcelo Dolce
 
+## Solvers
+The following third-party solvers are used in accordance to *The MIT License* (see below):
+
+* PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
+* MiniSat:
+	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
+	* Copyright © 2007-2010 Niklas Sorensson
+* MapleCOMSPS: Copyright © 2015 Chanseok Oh
+* CryptoMiniSat: Copyright © Mate Soos
+	* ScalMC, ApproxMC and CUPS: Copyright © Supratik Chakraborty, Daniel J. Fremont, Kuldeep S. Meel, Sanjit A. Seshia, Moshe Y. Vardi
+* Glucose:
+	* Glucose: Copyright © 2009-2017 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, LRI  - Univ. Paris Sud, France (2009-2013), Labri - Univ. Bordeaux, France)
+	* Syrup (Glucose Parallel): Copyright © 2013-2014 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, Labri - Univ. Bordeaux, France)
+* clasp: Copyright © 2015-2017 Benjamin Kaufmann
+
+The following third-party solvers are used in accordance to *The 2-Clause BSD License* (see below):
+* SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
+
+The following third-party solvers are used in accordance to *The 3-Clause BSD License* (see below):
+* miniC2D: Copyright © 2015-2016 Regents of the University of California
+
 ## Assets
 The following assets are used in accordance to *Apache License, Version 2.0* (see below):
 
@@ -33,15 +54,30 @@ The following assets are used in accordance to *Apache License, Version 2.0* (se
 * Google Material Design icons
 
 ## The MIT License ##
-
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Apache License, Version 2.0 ##
+## The 2-Clause BSD License ##
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## The 3-Clause BSD License ##
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## Apache License, Version 2.0 ##
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
