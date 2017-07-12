@@ -19,7 +19,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * file-saver: Copyright © 2016 Eli Grey <[http://eligrey.com](http://eligrey.com)>
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * minimist: Copyright © 2014 James Halliday
-* pretty-data: Copyright © 2012 Vadim Kiryukhin <[vkiryukhin@gmail.com](mailto:vkiryukhin@gmail.com)>
+* xml-formatter: Copyright © 2016 Chris Bottin
 * tmp: Copyright © 2014 Karaszi István
 
 The following third-party modules are used in accordance to *Apache License, Version 2.0* (see below):
