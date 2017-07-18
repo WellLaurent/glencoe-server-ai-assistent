@@ -49,7 +49,7 @@ class DIMACSSolver extends Solver {
 
 	writeCheckDeadFeaturesFiles(variables, dimacs) {
 		// each Promise creates a DIMACS file with one additional clause
-		// for one variable that we want to check for being dead
+		// for one feature variable that we want to check for being dead
 		let dimacsLines = dimacs.split("\n");
 		let problemLineSegments = dimacsLines[0].split(" ");
 		problemLineSegments[3]++;	// increment number of clauses
@@ -57,8 +57,10 @@ class DIMACSSolver extends Solver {
 		dimacs = dimacsLines.join("\n");
 
 		let writeFilePromises = [];
-		for (let i = 1; i <= variables.length; i++) {
-			writeFilePromises.push(TempFile.write(`${dimacs}${i} 0\n`));
+		for (let i = 0; i < variables.length; i++) {
+			if (!this.constructor.isTseitinVariable(variables[i])) {
+				writeFilePromises.push(TempFile.write(`${dimacs}${i + 1} 0\n`));
+			}
 		}
 		return writeFilePromises;
 	}
@@ -94,6 +96,10 @@ class DIMACSSolver extends Solver {
 				reject(reason);
 			});
 		});
+	}
+
+	static isTseitinVariable(variable) {
+		return variable[0] === "[" && variable[variable.length - 1] === "]";
 	}
 
 	static parseSAT(output) {
