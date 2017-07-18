@@ -81,7 +81,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		modelId: modelId
 	};
 
-	/*eslint-disable indent */
+	/* eslint-disable indent */
 	return Promise.race([new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
 			data.message = `Solver ${solverId} does not exist.`;
@@ -110,7 +110,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			reject(data);
 		}, TIMEOUT);
 	})]);
-	/*eslint-enable indent */
+	/* eslint-enable indent */
 };
 
 function solverExists(solverId) {
