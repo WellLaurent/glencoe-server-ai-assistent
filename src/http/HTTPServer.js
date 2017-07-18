@@ -13,6 +13,8 @@ const Logger = require("../Logger");
 const WEBAPP_DIRECTORY = "/webapp";
 const WEBPAGE_DIRECTORY = "/webpage";
 
+const PAYLOAD_MAX_BYTES = 1024 * 1024;
+
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
@@ -87,7 +89,9 @@ function setupRoutesForStaticFiles(app) {
 }
 
 function setupRoutesForDynamicHandlers(app) {
-	app.use(bodyParser.json());
+	app.use(bodyParser.json({
+		limit: PAYLOAD_MAX_BYTES
+	}));
 
 	app.get("/list", HTTPHandler.getList);
 	app.post("/check", HTTPHandler.executeCheck);
