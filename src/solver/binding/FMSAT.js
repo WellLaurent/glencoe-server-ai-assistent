@@ -3,11 +3,11 @@ const Check = require("glencoe-lib").Check;
 const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "java";
-const SAT_ARGS = ["-jar", "/opt/fmsat.jar"];
+const SAT_ARGS = ["-jar", "/opt/fmSAT.jar"];
 
 class FMSAT extends DIMACSSolver {
 	constructor() {
-		super("FM-SAT", CMD);
+		super("fmSAT", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
