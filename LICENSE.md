@@ -18,6 +18,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 	* Copyright © 2014-2015 Douglas Christopher Wilson <[doug@somethingdoug.com](mailto:doug@somethingdoug.com)>
 * file-saver: Copyright © 2016 Eli Grey <[http://eligrey.com](http://eligrey.com)>
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
+* json-format: Copyright © 2014 by Luiz Estácio
 * minimist: Copyright © 2014 James Halliday
 * xml-formatter: Copyright © 2016 Chris Bottin
 * tmp: Copyright © 2014 Karaszi István
