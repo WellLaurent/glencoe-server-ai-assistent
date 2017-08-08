@@ -20,8 +20,9 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * json-format: Copyright © 2014 by Luiz Estácio
 * minimist: Copyright © 2014 James Halliday
-* xml-formatter: Copyright © 2016 Chris Bottin
 * tmp: Copyright © 2014 Karaszi István
+* uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
+* xml-formatter: Copyright © 2016 Chris Bottin
 
 The following third-party modules are used in accordance to *Apache License, Version 2.0* (see below):
 
