@@ -5,8 +5,8 @@
 	"author": "Christian Bettinger <c.bettinger@hochschule-trier.de>",
 	"contributors": [
 		"Anna Schmitt",
-		"Sebastian Wiersch",
-		"Stefan Weis"
+		"Stefan Weis",
+		"Sebastian Wiersch"
 	],
 	"license": "UNLICENSED",
 	"private": true,
