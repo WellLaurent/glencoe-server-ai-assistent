@@ -11,15 +11,15 @@
 	"license": "UNLICENSED",
 	"private": true,
 	"repository": {
-		"type" : "git",
-		"url" : "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
+		"type": "git",
+		"url": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
 	},
 	"dependencies": {
 		"body-parser": "latest",
 		"express": "latest",
+		"glencoe-lib": "file:../glencoe-lib",
 		"minimist": "latest",
-		"tmp": "latest",
-		"glencoe-lib": "file:../glencoe-lib"
+		"tmp": "latest"
 	},
 	"devDependencies": {
 		"eslint": "latest",
@@ -30,31 +30,23 @@
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
 		"clean:server": "npm run clean:dist && rm -rf node_modules",
 		"clean:dist": "rm -rf dist",
-
 		"prelint": "npm install",
 		"lint": "npm run lint:webapp && npm run lint:server",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
 		"lint:server": "eslint -c .eslintrc.json src/**",
-
 		"test": "npm run test:webapp",
 		"test:webapp": "cd ../glencoe-webapp && npm test && cd ../glencoe-server",
-
 		"predebug": "npm run debug:webapp && npm run clean:dist && npm install && npm install glencoe-lib && npm run lint:server",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
 		"debug": "npm run copy",
-
 		"prebuild": "npm run build:webapp && npm run clean:server && npm install && npm install glencoe-lib && npm run lint:server",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
 		"build": "npm run copy",
-
 		"copy": "cp -r src/. dist && cp -r node_modules/. dist/node_modules && npm run copy:webapp && npm run copy:license",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 		"copy:license": "cp LICENSE.md dist/webapp",
-
 		"start": "node dist/Glencoe.js --debug 8080",
-
 		"deploy": "npm run pull && npm run build && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
-
 		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
 		"pull:lib": "cd ../glencoe-lib && git pull && cd ../glencoe-server",
 		"pull:webapp": "cd ../glencoe-webapp && git pull && cd ../glencoe-server",
