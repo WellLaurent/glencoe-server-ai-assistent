@@ -17,7 +17,7 @@
 	"dependencies": {
 		"body-parser": "latest",
 		"express": "latest",
-		"glencoe-lib": "file:../glencoe-lib",
+		"glencoe-lib": "file:../glencoe-lib/dist/glencoe-lib.tgz",
 		"minimist": "latest",
 		"tmp": "latest"
 	},
@@ -39,7 +39,8 @@
 		"lint:server": "eslint -c .eslintrc.json src/**",
 		"test": "npm run test:lib",
 		"test:lib": "cd ../glencoe-lib && npm test && cd ../glencoe-server",
-		"predebug": "npm install glencoe-lib && npm install && npm run create:dist && npm run lint",
+		"predebug": "npm run build:lib && npm install glencoe-lib && npm install && npm run create:dist && npm run lint",
+		"build:lib": "cd ../glencoe-lib && npm run build && cd ../glencoe-webapp",
 		"create:dist": "npm run clean:dist && mkdirp dist",
 		"debug": "npm run debug:webapp && npm run copy",
 		"debug:webapp": "cd ../glencoe-webapp && npm run debug && cd ../glencoe-server",
