@@ -21,7 +21,7 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
-* [Node.js 7.x inkl. npm](https://nodejs.org/)
+* [Node.js 8.x inkl. npm 5.x](https://nodejs.org/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
@@ -30,7 +30,7 @@ Die folgende Software muss zunächst manuell installiert werden:
 * [clasp](https://potassco.org/clasp/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
-* [FM-SAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
+* [fmSAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
 
 Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
 
@@ -117,17 +117,17 @@ node dist/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/
 ```
 
 ## Deployment
-Der Release-Build kann auf dem Produktiv-Server nun in ein geeignetes Verzeichnis kopiert werden:
+Der Release-Build kann auf dem Produktiv-Server nun in ein geeignetes Verzeichnis installiert werden:
 
 ```
 sudo mkdir -p /opt/glencoe
 sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 ````
 
-Alternativ kann auch das Build-Skript *deploy* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build und kopiert diesen nach */opt/glencoe*:
+Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build und kopiert diesen nach */opt/glencoe*:
 
 ```
-sudo npm run deploy
+sudo npm run update
 ```
 
 ### Autostart
