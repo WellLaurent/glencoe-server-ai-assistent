@@ -134,12 +134,21 @@ sudo npm run update
 Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
-#!/bin/sh -e
+forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
+```
+
+Es wird außerdem empfohlen, die Option *-e* aus der shebang line zu entfernen, um einen ordnungsgemäßen Start des Produktiv-Servers auch dann zu gewährleisten, falls Glencoe nicht gestartet werden konnte (siehe [rc.local](https://wiki.ubuntuusers.de/rc.local/)).
+
+Die Datei */etc/rc.local* sollte also folgenden Inhalt haben:
+
+```
+#!/bin/sh
 
 forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
 
 exit 0
 ```
+
 
 Abschließender Neustart des Servers:
 
