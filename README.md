@@ -117,14 +117,22 @@ node dist/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/
 ```
 
 ## Deployment
-Der Release-Build kann auf dem Produktiv-Server nun in ein geeignetes Verzeichnis installiert werden:
+Als Installationsordner auf einem Produktiv-Server wird */opt/glencoe* empfohlen.
+
+Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
+
+```
+sudo pkill -f /opt/glencoe/Glencoe.js
+```
+
+Der Release-Build kann anschließend in das Installationsverzeichnis kopiert werden:
 
 ```
 sudo mkdir -p /opt/glencoe
 sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 ````
 
-Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build, beendet ggf. laufende Prozesse (forever und glencoe) und kopiert den Release-Build nach */opt/glencoe*:
+Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build und kopiert den Release-Build nach */opt/glencoe*:
 
 ```
 sudo npm run update
