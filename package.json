@@ -57,7 +57,7 @@
 		"pull:lib": "cd ../glencoe-lib && git pull && cd ../glencoe-server",
 		"pull:webapp": "cd ../glencoe-webapp && git pull && cd ../glencoe-server",
 		"pull:server": "git pull",
-		"predeploy": "pkill -f forever && pkill -f glencoe",
+		"predeploy": "pkill -f /opt/glencoe/Glencoe.js",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe"
 	}
 }
