@@ -1,14 +1,18 @@
+const bodyParser = require("body-parser");
+const express = require("express");
+
 const ResponseType = require("glencoe-lib").ResponseType;
 
 const HTTPResponse = require("./HTTPResponse");
+const HTTPServer = require("./HTTPServer");
 const Logger = require("../Logger");
 const SolverFarm = require("../solver/SolverFarm");
 
-exports.getList = function (request, response) {
+function getList(request, response) {
 	response.json(new HTTPResponse(ResponseType.LIST, SolverFarm.getList()));
-};
+}
 
-exports.executeCheck = function (request, response) {
+function executeCheck(request, response) {
 	let message = request.body;
 
 	if (!message.checkId) {
@@ -44,4 +48,15 @@ exports.executeCheck = function (request, response) {
 			response.json(new HTTPResponse(ResponseType.ERROR, reason));
 		});
 	}
-};
+}
+
+let router = express.Router();	// eslint-disable-line new-cap
+
+router.use(bodyParser.json({
+	limit: HTTPServer.PAYLOAD_MAX_BYTES
+}));
+
+router.get("/list", getList);
+router.post("/check", executeCheck);
+
+module.exports = router;

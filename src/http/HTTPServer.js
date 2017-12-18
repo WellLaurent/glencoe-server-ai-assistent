@@ -4,19 +4,18 @@ const path = require("path");
 const http = require("http");
 const https = require("https");
 const express = require("express");
-const bodyParser = require("body-parser");
 
-const HTTPHandler = require("./HTTPHandler");
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
+const SolverRouter = require("./SolverRouter");
 const Logger = require("../Logger");
 
 const WEBAPP_DIRECTORY = "/webapp";
 const WEBPAGE_DIRECTORY = "/webpage";
 
-const PAYLOAD_MAX_BYTES = 1024 * 1024;
-
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
+
+exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.start = function (httpPort, httpsConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
@@ -77,24 +76,19 @@ function setupWorker(httpPort, httpsConfiguration) {
 function setupExpressApp() {
 	let app = express();
 
-	setupRoutesForStaticFiles(app);
-	setupRoutesForDynamicHandlers(app);
+	setupStaticRoutes(app);
+	setupDynamicRoutes(app);
 
 	return app;
 }
 
-function setupRoutesForStaticFiles(app) {
+function setupStaticRoutes(app) {
 	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
 }
 
-function setupRoutesForDynamicHandlers(app) {
-	app.use(bodyParser.json({
-		limit: PAYLOAD_MAX_BYTES
-	}));
-
-	app.get("/list", HTTPHandler.getList);
-	app.post("/check", HTTPHandler.executeCheck);
+function setupDynamicRoutes(app) {
+	app.use("/solver", SolverRouter);
 }
 
 function startHTTPServer(app, httpPort, redirectToHTTPS) {
