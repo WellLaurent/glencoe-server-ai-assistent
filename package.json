@@ -19,7 +19,6 @@
 		"express": "latest",
 		"glencoe-lib": "file:../glencoe-lib/dist/glencoe-lib.tgz",
 		"minimist": "latest",
-		"nano": "latest",
 		"tmp": "latest"
 	},
 	"devDependencies": {
