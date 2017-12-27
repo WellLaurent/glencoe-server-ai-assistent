@@ -73,15 +73,12 @@ function setupWorker(httpPort, httpsConfiguration) {
 function setupExpressApp() {
 	let app = express();
 
-	setupStaticRoutes(app);
 	setupDynamicRoutes(app);
+	setupStaticRoutes(app);
 
 	return app;
 }
 
-function setupStaticRoutes(app) {
-	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), WEBAPP_DIRECTORY)));
-	app.use("/", express.static(path.join(path.dirname(require.main.filename), WEBPAGE_DIRECTORY)));
 }
 
 function setupDynamicRoutes(app) {
