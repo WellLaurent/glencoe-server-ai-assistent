@@ -9,9 +9,6 @@ const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const SolverRouter = require("./SolverRouter");
 const Logger = require("../Logger");
 
-const WEBAPP_DIRECTORY = "/webapp";
-const WEBPAGE_DIRECTORY = "/webpage";
-
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
@@ -89,6 +86,11 @@ function setupStaticRoutes(app) {
 
 function setupDynamicRoutes(app) {
 	app.use("/solver", SolverRouter);
+}
+
+function setupStaticRoutes(app) {
+	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "/webapp")));
+	app.use("/", express.static(path.join(path.dirname(require.main.filename), "/webpage")));
 }
 
 function startHTTPServer(app, httpPort, redirectToHTTPS) {
