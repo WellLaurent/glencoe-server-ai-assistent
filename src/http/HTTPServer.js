@@ -6,7 +6,7 @@ const https = require("https");
 const express = require("express");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const SolverRouter = require("./SolverRouter");
+const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
 exports.DEFAULT_HTTP_PORT = 80;
