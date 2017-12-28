@@ -79,8 +79,6 @@ function setupExpressApp() {
 	return app;
 }
 
-}
-
 function setupDynamicRoutes(app) {
 	app.use("/solver", SolverRouter);
 }
