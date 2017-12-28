@@ -35,12 +35,16 @@ router.get("/signin", passport.authenticate("google", { scope: ["profile", "emai
 
 // callback after google has authenticated the user
 router.get("/signin/callback", passport.authenticate("google", {
-	successRedirect: HTTPServer.WEBAPP_ROUTE,
-	failureRedirect: HTTPServer.WEBAPP_ROUTE
+	successRedirect: HTTPServer.WEBAPP_ROUTE,	// TODO: profile?
+	failureRedirect: HTTPServer.WEBAPP_ROUTE	// TODO: message?
 }));
 
 router.get("/profile", checkAuthentication, (request, response) => {
 	response.json(request.user);
+});
+
+router.delete("profile", checkAuthentication, (request, response) => {
+	// TODO: delete everything
 });
 
 function checkAuthentication(request, response, next) {
