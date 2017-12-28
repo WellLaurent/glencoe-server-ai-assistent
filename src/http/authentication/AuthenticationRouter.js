@@ -24,9 +24,9 @@ function checkAuthentication(request, response, next) {
 	}
 }
 
-router.get("/signoff", request => {
+router.get("/signoff", (request, response) => {
 	request.logout();
-	request.redirect(HTTPServer.WEBAPP_ROUTE);
+	response.redirect(HTTPServer.WEBAPP_ROUTE);
 });
 
 module.exports = router;
