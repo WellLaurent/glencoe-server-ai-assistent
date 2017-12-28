@@ -6,13 +6,19 @@ const User = require("./User");
 const HTTPServer = require("../HTTPServer");
 const Logger = require("../../Logger");
 
-const GOOGLE_CREDENTIALS = {	// TODO: update
-	clientID: "858657648773-bou9v00vg1gsqhe6vh1o22cvd8niu1j3.apps.googleusercontent.com",
-	clientSecret: "8cWNIAIKaMplqsKa-zHAQDPh",
-	callbackURL: "http://localhost:8080/auth/google/callback"	// TODO: runtime
+const CREDENTIALS_DEBUG = {
+	clientID: "231114868289-2v9c9gckmfju8tip9749ep93cic1lpv8.apps.googleusercontent.com",
+	clientSecret: "oJShDRLKsw4XYwOylj0nvYtJ",
+	callbackURL: "http://localhost:8080/auth/google/callback"
 };
 
-passport.use(new GoogleStrategy(GOOGLE_CREDENTIALS, (token, refreshToken, profile, done) => {
+const CREDENTIALS_RELEASE = {
+	clientID: "231114868289-hnpbtntr09v42mff427a4bnndvmv20mb.apps.googleusercontent.com",
+	clientSecret: "170DNENbARS0SAsna61-LU29",
+	callbackURL: "https://glencoe.hochschule-trier.de/auth/google/callback"
+};
+
+passport.use(new GoogleStrategy(HTTPServer.isDebugMode() ? CREDENTIALS_DEBUG : CREDENTIALS_RELEASE, (token, refreshToken, profile, done) => {
 	process.nextTick(() => {
 		return done(null, findOrCreateUser(profile));
 	});
