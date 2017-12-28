@@ -17,8 +17,11 @@
 	"dependencies": {
 		"body-parser": "latest",
 		"express": "latest",
+		"express-session": "latest",
 		"glencoe-lib": "file:../glencoe-lib/dist/glencoe-lib.tgz",
 		"minimist": "latest",
+		"passport": "latest",
+		"passport-google-oauth": "latest",
 		"tmp": "latest"
 	},
 	"devDependencies": {
