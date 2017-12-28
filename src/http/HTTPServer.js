@@ -114,7 +114,9 @@ function setupSessionManagement(app) {
 			done(null, user);
 		}
 		else {
-			done(new Error("Unable to deserialize user"), null);
+			let error = new Error("Unable to deserialize user");
+			Logger.error(error.message);
+			done(error, null);
 		}
 	});
 }
