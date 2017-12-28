@@ -18,7 +18,7 @@ const CREDENTIALS_RELEASE = {
 	callbackURL: "https://glencoe.hochschule-trier.de/auth/google/callback"
 };
 
-passport.use(new GoogleStrategy(HTTPServer.isDebugMode() ? CREDENTIALS_DEBUG : CREDENTIALS_RELEASE, (token, refreshToken, profile, done) => {
+passport.use(new GoogleStrategy(CREDENTIALS_DEBUG, (token, refreshToken, profile, done) => {
 	process.nextTick(() => {
 		return done(null, findOrCreateUser(profile));
 	});

@@ -21,12 +21,6 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-let debugMode = null;
-
-exports.isDebugMode = function () {
-	return debugMode;
-};
-
 exports.start = function (httpPort, httpsConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
@@ -35,7 +29,7 @@ exports.start = function (httpPort, httpsConfiguration = null) {
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	debugMode = httpsConfiguration === null;
+	let debugMode = httpsConfiguration === null;
 
 	if (!debugMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
