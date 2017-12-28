@@ -124,7 +124,7 @@ function setupSessionManagement(app) {
 
 function setupDynamicRoutes(app) {
 	app.use("/solver", SolverRouter);
-	app.use("/db", DBRouter);
+	//app.use("/db", DBRouter);
 }
 
 function setupStaticRoutes(app) {

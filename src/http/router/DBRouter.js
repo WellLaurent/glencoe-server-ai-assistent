@@ -1,6 +1,5 @@
 const bodyParser = require("body-parser");
 const express = require("express");
-const nano = require("nano")("http://glencoe-server:5500trier@localhost:5984");
 
 const HTTPServer = require("../HTTPServer");
 

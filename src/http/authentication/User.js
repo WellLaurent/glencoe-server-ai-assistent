@@ -1,3 +1,11 @@
+const COUCHDB_USERNAME = "glencoe-server";
+const COUCHDB_PASSWORD = "5500trier";
+const COUCHDB_USERS_DB = "users";
+
+const nano = require("nano")(`http://${COUCHDB_USERNAME}:${COUCHDB_PASSWORD}@localhost:5984`);
+
+const Logger = require("../../Logger");
+
 const Users = {};	// TODO: move to redis
 
 class User {
@@ -9,6 +17,12 @@ class User {
 
 	store() {
 		Users[this.id] = this;
+
+		nano.use(COUCHDB_USERS_DB).insert(this, this.id, error => {
+			if (error) {
+				Logger.error(`STORE USER IN DB: FAIL\t${error.message}`);
+			}
+		});
 	}
 
 	static findById(id) {
