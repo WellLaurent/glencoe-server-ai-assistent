@@ -12,7 +12,7 @@ const CREDENTIALS_DEBUG = {
 	callbackURL: "http://localhost:8080/auth/google/callback"
 };
 
-const CREDENTIALS_RELEASE = {
+const CREDENTIALS_RELEASE = {	// TODO: set if not in debug mode
 	clientID: "231114868289-hnpbtntr09v42mff427a4bnndvmv20mb.apps.googleusercontent.com",
 	clientSecret: "170DNENbARS0SAsna61-LU29",
 	callbackURL: "https://glencoe.hochschule-trier.de/auth/google/callback"
