@@ -10,7 +10,7 @@ const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const AuthenticationRouter = require("./authentication/AuthenticationRouter");
-const Users = require("./authentication/Users");
+const User = require("./authentication/User");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -97,7 +97,7 @@ function setupSessionManagement(app) {
 	app.use(bodyParser.urlencoded({ extended: false }));
 	app.use(session({
 		secret: "5503konz",
-		resave: true,	// TODO: change if redis is used?
+		resave: true,	// TODO: probably change if redis is used?
 		saveUninitialized: false
 	}));
 	app.use(passport.initialize());
@@ -109,12 +109,12 @@ function setupSessionManagement(app) {
 
 	passport.deserializeUser((id, done) => {
 		// restore complete user profile to request.user
-		let user = Users.get(id);
+		let user = User.findById(id);
 		if (user) {
 			done(null, user);
 		}
 		else {
-			done(new Error("Unable to deserialize the user"), null);
+			done(new Error("Unable to deserialize user"), null);
 		}
 	});
 }
