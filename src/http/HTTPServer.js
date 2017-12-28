@@ -1,11 +1,16 @@
+const bodyParser = require("body-parser");
 const cluster = require("cluster");
-const os = require("os");
-const path = require("path");
+const express = require("express");
 const http = require("http");
 const https = require("https");
-const express = require("express");
+const os = require("os");
+const path = require("path");
+const passport = require("passport");
+const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
+const AuthenticationRouter = require("./authentication/AuthenticationRouter");
+const Users = require("./authentication/Users");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -13,6 +18,8 @@ exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
 exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
+
+exports.WEBAPP_ROUTE = "/webapp";
 
 exports.start = function (httpPort, httpsConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
@@ -73,12 +80,43 @@ function setupWorker(httpPort, httpsConfiguration) {
 function setupExpressApp() {
 	let app = express();
 
+	setupAuthentication(app);
 	setupDynamicRoutes(app);
 	setupStaticRoutes(app);
 
 	return app;
 }
 
+function setupAuthentication(app) {
+	setupSessionManagement(app);
+
+	app.use("/auth", AuthenticationRouter);
+}
+
+function setupSessionManagement(app) {
+	app.use(bodyParser.urlencoded({ extended: false }));
+	app.use(session({
+		secret: "5503konz",
+		resave: true,	// TODO: change if redis is used?
+		saveUninitialized: false
+	}));
+	app.use(passport.initialize());
+	app.use(passport.session());
+
+	passport.serializeUser((user, done) => {
+		done(null, user.id);	// store user id only in session
+	});
+
+	passport.deserializeUser((id, done) => {
+		// restore complete user profile to request.user
+		let user = Users.get(id);
+		if (user) {
+			done(null, user);
+		}
+		else {
+			done(new Error("Unable to deserialize the user"), null);
+		}
+	});
 }
 
 function setupDynamicRoutes(app) {
@@ -86,7 +124,7 @@ function setupDynamicRoutes(app) {
 }
 
 function setupStaticRoutes(app) {
-	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "/webapp")));
+	app.use(exports.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "/webapp")));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "/webpage")));
 }
 
