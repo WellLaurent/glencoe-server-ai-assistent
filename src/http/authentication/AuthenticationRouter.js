@@ -7,11 +7,11 @@ let router = express.Router();	// eslint-disable-line new-cap
 
 router.use("/google", GoogleRouter);
 
-router.get("/profile", checkAuthentication, (request, response) => {
+router.get("/user", checkAuthentication, (request, response) => {
 	response.json(request.user);
 });
 
-router.delete("/profile", checkAuthentication, (request, response) => {
+router.delete("/user", checkAuthentication, (request, response) => {
 	// TODO: delete everything
 });
 

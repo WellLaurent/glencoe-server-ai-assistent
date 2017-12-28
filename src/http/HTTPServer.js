@@ -108,7 +108,7 @@ function setupSessionManagement(app) {
 	});
 
 	passport.deserializeUser((id, done) => {
-		// restore complete user profile to request.user
+		// restore user object to request.user
 		let user = User.findById(id);
 		if (user) {
 			done(null, user);
