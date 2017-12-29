@@ -20,28 +20,18 @@ const CREDENTIALS_RELEASE = {	// TODO: set if not in debug mode
 
 passport.use(new GoogleStrategy(CREDENTIALS_DEBUG, (token, refreshToken, profile, done) => {
 	process.nextTick(() => {
-		return done(null, findOrCreateUser(profile));
+		User.fromGoogleProfile(profile).store();
+		return done(null, profile.id);	// store profile.id in request.user
 	});
 }));
 
-function findOrCreateUser(profile) {
-	let user = User.findById(profile.id);
-	if (!user) {
-		user = User.fromGoogleProfile(profile);
-		user.store();
-	}
-	return user;
-}
-
 let router = express.Router();	// eslint-disable-line new-cap
 
-// redirect to google to sign in
 router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-// callback after google has authenticated the user
 router.get("/callback", passport.authenticate("google"), (request, response) => {
 	if (request.user) {
-		Logger.log(`SIGNIN: GOOGLE\t${request.user.id} / ${request.user.name} / ${request.user.email}`);
+		Logger.log(`SIGNED IN WITH GOOGLE: ${request.user}`);
 	}
 	response.redirect(HTTPServer.WEBAPP_ROUTE);
 });

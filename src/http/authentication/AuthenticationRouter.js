@@ -13,8 +13,8 @@ router.get("/user", checkAuthentication, (request, response) => {
 });
 
 router.delete("/user", checkAuthentication, (request, response) => {
-	Logger.log(`DELETE USER\t${request.user.id} / ${request.user.name} / ${request.user.email}`);
 	// TODO: delete everything
+	Logger.log(`DELETED USER: ${request.user}`);
 });
 
 function checkAuthentication(request, response, next) {

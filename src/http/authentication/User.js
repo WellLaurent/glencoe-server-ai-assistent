@@ -1,32 +1,36 @@
-const COUCHDB_USERNAME = "glencoe-server";
-const COUCHDB_PASSWORD = "5500trier";
-const COUCHDB_USERS_DB = "users";
-
-const nano = require("nano")(`http://${COUCHDB_USERNAME}:${COUCHDB_PASSWORD}@localhost:5984`);
+const nano = require("nano");
 
 const Logger = require("../../Logger");
 
-const Users = {};	// TODO: move to redis
+const COUCHDB_HOST = "localhost";
+const COUCHDB_PORT = "5984";
+const COUCHDB_USERNAME = "glencoe-server";
+const COUCHDB_PASSWORD = "g4NuVX02eJRO37xI";
+
+const COUCHDB_USERS_DB = "users";
+
+const couchDBClient = nano(`http://${COUCHDB_USERNAME}:${COUCHDB_PASSWORD}@${COUCHDB_HOST}:${COUCHDB_PORT}`);
+const usersDB = couchDBClient.use(COUCHDB_USERS_DB);
 
 class User {
-	constructor(id, name, email) {
-		this.id = id;
+	constructor(_id, name, email) {
+		this._id = _id;
 		this.name = name;
 		this.email = email;
 	}
 
 	store() {
-		Users[this.id] = this;
-
-		nano.use(COUCHDB_USERS_DB).insert(this, this.id, error => {
-			if (error) {
-				Logger.error(`STORE USER IN DB: FAIL\t${error.message}`);
+		usersDB.get(this._id, (error, document) => {
+			if (!error) {
+				this._rev = document._rev;
 			}
-		});
-	}
 
-	static findById(id) {
-		return Users[id];
+			usersDB.insert(this, error => {
+				if (error) {
+					Logger.error(`Unable to store user in database: ${error.message}`);
+				}
+			});
+		});
 	}
 
 	static fromGoogleProfile(profile) {
