@@ -2,9 +2,9 @@ const express = require("express");
 const GoogleStrategy = require("passport-google-oauth").OAuth2Strategy;
 const passport = require("passport");
 
-const User = require("./User");
 const HTTPServer = require("../HTTPServer");
 const Logger = require("../../Logger");
+const User = require("../../db/User");
 
 const CREDENTIALS_DEBUG = {
 	clientID: "231114868289-2v9c9gckmfju8tip9749ep93cic1lpv8.apps.googleusercontent.com",
