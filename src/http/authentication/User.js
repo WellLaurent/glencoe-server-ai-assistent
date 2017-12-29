@@ -21,8 +21,13 @@ class User {
 
 	store() {
 		usersDB.get(this._id, (error, document) => {
+			let now = new Date().toUTCString();
+			this.firstSignIn = now;
+			this.lastSignIn = now;
+
 			if (!error) {
 				this._rev = document._rev;
+				this.firstSignIn = document.firstSignIn;
 			}
 
 			usersDB.insert(this, error => {
