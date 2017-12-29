@@ -11,7 +11,6 @@ const session = require("express-session");
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const AuthenticationRouter = require("./authentication/AuthenticationRouter");
 const User = require("./authentication/User");
-const DBRouter = require("./router/DBRouter");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -124,7 +123,6 @@ function setupSessionManagement(app) {
 
 function setupDynamicRoutes(app) {
 	app.use("/solver", SolverRouter);
-	//app.use("/db", DBRouter);
 }
 
 function setupStaticRoutes(app) {
