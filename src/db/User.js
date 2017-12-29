@@ -1,5 +1,4 @@
 const CouchDB = require("./CouchDB");
-const Logger = require("../Logger");
 
 class User {
 	constructor(_id, name, email) {
@@ -8,24 +7,35 @@ class User {
 		this.email = email;
 	}
 
-	store() {
-		let db = CouchDB.getDatabase(User.DB_NAME);
-
-		db.get(this._id, (error, document) => {
+	store(callback) {
+		User.restore(this._id, (error, document) => {
 			let now = new Date().toUTCString();
-			this.firstSignIn = now;
 			this.lastSignIn = now;
 
-			if (!error) {
-				this._rev = document._rev;
+			if (error) {
+				this.firstSignIn = now;
+			}
+			else {
 				this.firstSignIn = document.firstSignIn;
+				this._rev = document._rev;
 			}
 
-			db.insert(this, error => {
-				if (error) {
-					Logger.error(`Unable to store user in database: ${error.message}`);
-				}
-			});
+			CouchDB.getDatabase(User.DB_NAME).insert(this, callback);
+		});
+	}
+
+	static restore(_id, callback) {
+		CouchDB.getDatabase(User.DB_NAME).get(_id, callback);
+	}
+
+	static delete(_id, callback) {
+		User.restore(_id, error => {
+			if (error) {
+				callback(new Error(`User with ID '${_id}' does not exist.`), null);
+			}
+			else {
+				CouchDB.getDatabase(User.DB_NAME).destroy(_id, callback);
+			}
 		});
 	}
 

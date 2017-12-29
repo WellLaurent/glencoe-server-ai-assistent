@@ -20,7 +20,11 @@ const CREDENTIALS_RELEASE = {	// TODO: set if not in debug mode
 
 passport.use(new GoogleStrategy(CREDENTIALS_DEBUG, (token, refreshToken, profile, done) => {
 	process.nextTick(() => {
-		User.fromGoogleProfile(profile).store();
+		User.fromGoogleProfile(profile).store(error => {
+			if (error) {
+				Logger.error(`Unable to store user: ${error.message}`);
+			}
+		});
 		return done(null, profile.id);	// store profile.id in request.user
 	});
 }));
