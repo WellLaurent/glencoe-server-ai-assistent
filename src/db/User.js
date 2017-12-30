@@ -29,12 +29,12 @@ class User {
 	}
 
 	static delete(_id, callback) {
-		User.restore(_id, error => {
+		User.restore(_id, (error, document) => {
 			if (error) {
 				callback(new Error(`User with ID '${_id}' does not exist.`), null);
 			}
 			else {
-				CouchDB.getDatabase(User.DB_NAME).destroy(_id, callback);
+				CouchDB.getDatabase(User.DB_NAME).destroy(_id, document._rev, callback);
 			}
 		});
 	}
