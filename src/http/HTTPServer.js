@@ -9,7 +9,7 @@ const passport = require("passport");
 const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const AuthenticationRouter = require("./authentication/AuthenticationRouter");
+const AccountRouter = require("./authentication/AccountRouter");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -89,7 +89,7 @@ function setupExpressApp() {
 function setupAuthentication(app) {
 	setupSessionManagement(app);
 
-	app.use("/auth", AuthenticationRouter);
+	app.use("/auth", AccountRouter);
 }
 
 function setupSessionManagement(app) {
