@@ -1,0 +1,37 @@
+const passport = require("passport");
+const GoogleStrategy = require("passport-google-oauth").OAuth2Strategy;
+
+const Router = require("../Router");
+const HTTPServer = require("../../HTTPServer");
+const Logger = require("../../../Logger");
+const User = require("../../../db/User");
+
+class GoogleOAuth2Router extends Router {
+	static create(credentials) {
+		passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
+			process.nextTick(() => {
+				User.fromGoogleProfile(profile).store(error => {
+					if (error) {
+						Logger.error(`Unable to store user: ${error.message}`);
+					}
+				});
+				return done(null, profile.id);	// store profile.id in request.user
+			});
+		}));
+
+		let router = super.create();
+
+		router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
+
+		router.get("/callback", passport.authenticate("google"), (request, response) => {
+			if (request.user) {
+				Logger.log(`SIGNED IN WITH GOOGLE: ${request.user}`);
+			}
+			response.redirect(HTTPServer.WEBAPP_ROUTE);
+		});
+
+		return router;
+	}
+}
+
+module.exports = GoogleOAuth2Router;

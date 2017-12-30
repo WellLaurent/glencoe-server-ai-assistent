@@ -9,7 +9,7 @@ const passport = require("passport");
 const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const AccountRouter = require("./authentication/AccountRouter");
+const AccountRouter = require("./router/authentication/AccountRouter");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -20,7 +20,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration, oAuthClientIDFiles) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -39,7 +39,7 @@ exports.start = function (httpPort, httpsConfiguration = null) {
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration);
+		setupWorker(httpPort, httpsConfiguration, oAuthClientIDFiles);
 	}
 };
 
@@ -66,8 +66,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration) {
-	let app = setupExpressApp();
+function setupWorker(httpPort, httpsConfiguration, oAuthClientIDFiles) {
+	let app = setupExpressApp(oAuthClientIDFiles);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -76,20 +76,14 @@ function setupWorker(httpPort, httpsConfiguration) {
 	}
 }
 
-function setupExpressApp() {
+function setupExpressApp(oAuthClientIDFiles) {
 	let app = express();
 
-	setupAuthentication(app);
-	setupDynamicRoutes(app);
+	setupSessionManagement(app);
+	setupRouters(app, oAuthClientIDFiles);
 	setupStaticRoutes(app);
 
 	return app;
-}
-
-function setupAuthentication(app) {
-	setupSessionManagement(app);
-
-	app.use("/auth", AccountRouter);
 }
 
 function setupSessionManagement(app) {
@@ -112,8 +106,9 @@ function setupSessionManagement(app) {
 	});
 }
 
-function setupDynamicRoutes(app) {
-	app.use("/solver", SolverRouter);
+function setupRouters(app, oAuthClientIDFiles) {
+	app.use("/account", AccountRouter.create(oAuthClientIDFiles));
+	app.use("/solver", SolverRouter.create());
 }
 
 function setupStaticRoutes(app) {

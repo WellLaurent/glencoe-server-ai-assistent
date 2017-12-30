@@ -27,6 +27,3 @@ exports.getDatabase = function (databaseName) {
 
 	return client.use(databaseName);
 };
-
-exports.INIT_ERROR = "GLENCOE_SERVER_COUCHDB_INIT_ERROR";
-exports.INIT_SUCCESS = "GLENCOE_SERVER_COUCHDB_INIT_SUCCESS";
