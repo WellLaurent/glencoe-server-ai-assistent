@@ -1,4 +1,3 @@
-const Event = require("glencoe-lib").Event;
 const fs = require("fs");
 const parseArguments = require("minimist");
 
@@ -30,16 +29,15 @@ let args = null;
 		process.exit(1);
 	}
 
-	Event.once(CouchDB.INIT_ERROR, error => {
-		Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
-		process.exit(1);
+	CouchDB.init(couchDBConnectionFile, error => {
+		if (error) {
+			Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
+			process.exit(1);
+		}
+		else {
+			HTTPServer.start(httpPort, httpsConfiguration);
+		}
 	});
-
-	Event.once(CouchDB.INIT_SUCCESS, () => {
-		HTTPServer.start(httpPort, httpsConfiguration);
-	});
-
-	CouchDB.init(couchDBConnectionFile);
 })();
 
 function printUsage() {

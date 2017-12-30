@@ -1,19 +1,18 @@
-const Event = require("glencoe-lib").Event;
 const nano = require("nano");
 
 const User = require("./User");
 
 let client = null;
 
-exports.init = function (connectionFile) {
+exports.init = function (connectionFile, callback) {
 	client = nano(`${connectionFile.protocol}://${connectionFile.username}:${connectionFile.password}@${connectionFile.host}:${connectionFile.port}`);
 
 	client.use(User.DB_NAME).get("_security", error => {
 		if (error) {
-			Event.emit(exports.INIT_ERROR, new Error(`Unable to retrieve database '${User.DB_NAME}'.`));
+			callback(new Error(`Unable to retrieve database '${User.DB_NAME}'.`), null);
 		}
 		else {
-			Event.emit(exports.INIT_SUCCESS);
+			callback(null, client);
 		}
 	});
 };
