@@ -25,7 +25,7 @@ class GoogleOAuth2Router extends Router {
 
 		router.get("/callback", passport.authenticate("google"), (request, response) => {
 			if (request.user) {
-				Logger.log(`SIGNED IN WITH GOOGLE: ${request.user}`);
+				Logger.log(`Signed in with Google: ${request.user}`);
 			}
 			response.redirect(HTTPServer.WEBAPP_ROUTE);
 		});

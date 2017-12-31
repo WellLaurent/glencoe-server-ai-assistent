@@ -20,6 +20,10 @@ class SolverRouter extends Router {
 		router.post("/check", (request, response) => {
 			let message = request.body;
 
+			if (!message.solverId) {
+				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'solverId' not found."));
+				return;
+			}
 			if (!message.checkId) {
 				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'checkId' not found."));
 				return;
@@ -33,26 +37,15 @@ class SolverRouter extends Router {
 				return;
 			}
 
-			Logger.log(`REQUEST\t\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
+			Logger.log(`Check request:\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
 
-			if (message.solverId) {
-				SolverFarm.executeCheck(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
-					Logger.log(`CHECK: OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
-					response.json(new HTTPResponse(ResponseType.RESULT, result));
-				}).catch(reason => {
-					Logger.error(`CHECK: FAIL\t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
-					response.json(new HTTPResponse(ResponseType.ERROR, reason));
-				});
-			}
-			else {
-				SolverFarm.executeCheckRace(message.checkId, message.modelId, message.formulae).then(result => {
-					Logger.log(`RACE:  OK\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
-					response.json(new HTTPResponse(ResponseType.RESULT, result));
-				}).catch(reason => {
-					Logger.error(`RACE:  FAIL\t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
-					response.json(new HTTPResponse(ResponseType.ERROR, reason));
-				});
-			}
+			SolverFarm.executeCheck(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
+				Logger.log(`Check success:\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
+				response.json(new HTTPResponse(ResponseType.RESULT, result));
+			}).catch(reason => {
+				Logger.error(`Check fail:   \t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
+				response.json(new HTTPResponse(ResponseType.ERROR, reason));
+			});
 		});
 
 		return router;
