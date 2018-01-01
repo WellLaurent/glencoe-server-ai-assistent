@@ -1,29 +1,59 @@
+const bodyParser = require("body-parser");
+
 const GoogleOAuth2Router = require("./GoogleOAuth2Router");
 const Router = require("../Router");
 const HTTPServer = require("../../HTTPServer");
 const Logger = require("../../../Logger");
-const User = require("../../../db/User");
+const FeatureModel = require("../../../db/dao/FeatureModel");
+const User = require("../../../db/dao/User");
 
 class AccountRouter extends Router {
 	static create(oAuthClientIDFiles) {
 		let router = super.create();
 
+		router.use(bodyParser.json({ limit: HTTPServer.PAYLOAD_MAX_BYTES }));
+
 		router.use("/google", GoogleOAuth2Router.create(oAuthClientIDFiles.google));
 
 		router.get("/user", checkAuthentication, (request, response) => {
 			User.restore(request.user, (error, user) => {
-				response.json(error ? null : user);
+				if (error) {
+					Logger.error(`Unable to restore user: ${error.message}`);
+					response.status(500).json(null);
+				}
+				else {
+					response.json(user);
+				}
 			});
 		});
 
 		router.delete("/user", checkAuthentication, (request, response) => {
+			// TODO: delete feature models
 			User.delete(request.user, error => {
 				if (error) {
-					response.sendStatus(500);
+					Logger.error(`Unable to delete user: ${error.message}`);
+					response.status(500).json(error.message);
 				}
 				else {
-					Logger.log(`DELETED USER: ${request.user}`);
-					response.sendStatus(204);
+					Logger.log(`Deleted user: ${request.user}`);
+					request.logout();
+					response.status(204).json(null);
+				}
+			});
+		});
+
+		router.get("/featuremodel", checkAuthentication, (request, response) => {
+			// TODO: implement
+		});
+
+		router.post("/featuremodel", checkAuthentication, (request, response) => {
+			new FeatureModel(request.user, request.body).store(error => {
+				if (error) {
+					Logger.error(`Unable to store feature model: ${error.message}`);
+					response.status(500).json(error.message);
+				}
+				else {	//TODO: update feature models in User
+					response.status(204).json(null);
 				}
 			});
 		});

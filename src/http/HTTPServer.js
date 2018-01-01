@@ -9,7 +9,7 @@ const passport = require("passport");
 const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const AccountRouter = require("./router/authentication/AccountRouter");
+const AccountRouter = require("./router/authentication/AccountRouter");	// TODO: rename folder
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
