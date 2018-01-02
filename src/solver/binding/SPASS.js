@@ -1,6 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
-const FormulaType = glencoe.FormulaType;
+const FormulaField = glencoe.FormulaField;
 
 const Solver = require("../Solver");
 const TempFile = require("../../TempFile");
@@ -18,7 +18,7 @@ class SPASS extends Solver {
 
 	checkConsistency(formulae) {
 		return new Promise((resolve, reject) => {
-			let spass = formulae[FormulaType.SPASS];
+			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
 				reject("No SPASS formula found.");
 			}
@@ -35,12 +35,12 @@ class SPASS extends Solver {
 
 	checkDeadFeatures(formulae) {
 		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaType.VARIABLES];
+			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
 				reject("No variables found.");
 			}
 
-			let spass = formulae[FormulaType.SPASS];
+			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
 				reject("No SPASS formula found.");
 			}

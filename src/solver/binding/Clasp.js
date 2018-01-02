@@ -1,6 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
-const FormulaType = glencoe.FormulaType;
+const FormulaField = glencoe.FormulaField;
 
 const DIMACSSolver = require("../DIMACSSolver");
 const TempFile = require("../../TempFile");
@@ -28,7 +28,7 @@ class Clasp extends DIMACSSolver {
 
 	checkPossibleConfigurations(formulae) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaType.DIMACS];
+			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];	// TODO: test
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
