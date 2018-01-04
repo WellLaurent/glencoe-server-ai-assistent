@@ -79,7 +79,7 @@ class User {
 			else {
 				FeatureModel.deleteAll(user._id, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature models of user '${id}'.`), null);
+						callback(new Error(`Unable to delete feature models of user '${user._id}'.`), null);
 					}
 					else {
 						CouchDB.getDatabase(User.DB_NAME).destroy(user._id, user._rev, error => {
