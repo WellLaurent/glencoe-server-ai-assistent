@@ -28,7 +28,6 @@ class AccountRouter extends Router {
 		});
 
 		router.delete("/user", checkAuthentication, (request, response) => {
-			// TODO: delete feature models
 			User.delete(request.user, error => {
 				if (error) {
 					Logger.error(`Unable to delete user: ${error.message}`);

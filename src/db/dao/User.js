@@ -74,12 +74,19 @@ class User {
 				callback(new Error(`User '${id}' does not exist.`), null);
 			}
 			else {
-				CouchDB.getDatabase(User.DB_NAME).destroy(user._id, user._rev, error => {
+				FeatureModel.deleteAll(user._id, error => {
 					if (error) {
-						callback(error, null);
+						callback(new Error(`Unable to delete feature models of user '${id}'.`), null);
 					}
 					else {
-						callback(null, null);
+						CouchDB.getDatabase(User.DB_NAME).destroy(user._id, user._rev, error => {
+							if (error) {
+								callback(new Error(`Unable to delete user '${user._id}'.`), null);
+							}
+							else {
+								callback(null, null);
+							}
+						});
 					}
 				});
 			}

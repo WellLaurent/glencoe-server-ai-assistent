@@ -62,6 +62,10 @@ class FeatureModel {
 		});
 	}
 
+	static deleteAll(userId, callback) {
+		CouchDB.deleteDatabase(FeatureModel.getDatabaseName(userId), callback);
+	}
+
 	static fromDocument(document) {
 		let featureModel = new FeatureModel(document.userId, document.gfm);
 		featureModel._rev = document._rev;

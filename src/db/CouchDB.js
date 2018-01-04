@@ -71,3 +71,16 @@ exports.createDatabase = function (databaseName, callback) {
 		}
 	});
 };
+
+exports.deleteDatabase = function (databaseName, callback) {
+	testClient();
+
+	client.db.destroy(databaseName, error => {
+		if (error) {
+			callback(new Error(`Unable to delete database '${databaseName}'.`), null);
+		}
+		else {
+			callback(null, null);
+		}
+	});
+};
