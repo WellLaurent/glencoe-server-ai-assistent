@@ -30,10 +30,6 @@ class User {
 		return this.lastSignIn;
 	}
 
-	getFeatureModels() {
-		return this.featureModels;
-	}
-
 	store(callback) {
 		User.restore(this._id, (error, existingUser) => {
 			let now = new Date().toUTCString();
@@ -41,12 +37,10 @@ class User {
 
 			if (error) {
 				this.firstSignIn = now;
-				this.featureModels = [];
 			}
 			else {
 				this._rev = existingUser._rev;
 				this.firstSignIn = existingUser.firstSignIn;
-				this.featureModels = existingUser.featureModels;
 			}
 
 			CouchDB.getDatabase(User.DB_NAME).insert(this, error => {
@@ -101,7 +95,6 @@ class User {
 		user._rev = document._rev;
 		user.firstSignIn = document.firstSignIn;
 		user.lastSignIn = document.lastSignIn;
-		user.featureModels = document.featureModels;
 		return user;
 	}
 }

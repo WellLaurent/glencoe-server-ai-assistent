@@ -64,3 +64,14 @@ exports.deleteDatabase = function (databaseName, callback) {
 		}
 	});
 };
+
+exports.getAllDocuments = function (databaseName, callback) {
+	exports.getDatabase(databaseName).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
+		if (error) {
+			callback(null, []);
+		}
+		else {
+			callback(null, body.rows.map(row => row.doc));
+		}
+	});
+};

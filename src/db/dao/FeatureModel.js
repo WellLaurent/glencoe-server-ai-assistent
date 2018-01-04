@@ -63,6 +63,10 @@ class FeatureModel {
 		});
 	}
 
+	static restoreAll(userId, callback) {
+		CouchDB.getAllDocuments(FeatureModel.getDatabaseName(userId), callback);
+	}
+
 	static deleteAll(userId, callback) {
 		CouchDB.deleteDatabase(FeatureModel.getDatabaseName(userId), callback);
 	}

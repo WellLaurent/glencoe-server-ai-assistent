@@ -22,7 +22,16 @@ class AccountRouter extends Router {
 					response.status(500).json(error.message);
 				}
 				else {
-					response.json(user);
+					FeatureModel.restoreAll(request.user, (error, featureModels) => {
+						if (error) {
+							Logger.error(`Unable to get user: ${error.message}`);
+							response.status(500).json(error.message);
+						}
+						else {
+							user.featureModels = featureModels;
+							response.json(user);
+						}
+					});
 				}
 			});
 		});
@@ -51,7 +60,7 @@ class AccountRouter extends Router {
 					Logger.error(`Unable to post feature model: ${error.message}`);
 					response.status(500).json(error.message);
 				}
-				else {	//TODO: update feature models in User
+				else {
 					response.status(204).json(null);
 				}
 			});
