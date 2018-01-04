@@ -12,7 +12,7 @@ class GoogleOAuth2Router extends Router {
 			process.nextTick(() => {
 				new User(profile.id, profile.displayName, profile.emails[0].value).store(error => {
 					if (error) {
-						Logger.error(`Unable to store user: ${error.message}`);
+						Logger.error(`Unable to store authenticated user: ${error.message}`);
 					}
 				});
 				return done(null, profile.id);	// store profile.id in request.user

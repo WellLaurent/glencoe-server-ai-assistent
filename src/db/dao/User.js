@@ -1,3 +1,4 @@
+const FeatureModel = require("./FeatureModel");
 const CouchDB = require("../CouchDB");
 
 class User {
@@ -48,7 +49,7 @@ class User {
 
 			CouchDB.getDatabase(User.DB_NAME).insert(this, error => {
 				if (error) {
-					callback(error, null);
+					callback(new Error(`Unable to insert user '${this._id}'.`), null);
 				}
 				else {
 					callback(null, null);
@@ -60,7 +61,7 @@ class User {
 	static restore(id, callback) {
 		CouchDB.getDatabase(User.DB_NAME).get(id, (error, existingUserDocument) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to get user '${id}'.`), null);
 			}
 			else {
 				callback(null, User.fromDocument(existingUserDocument));

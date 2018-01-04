@@ -18,8 +18,8 @@ class AccountRouter extends Router {
 		router.get("/user", checkAuthentication, (request, response) => {
 			User.restore(request.user, (error, user) => {
 				if (error) {
-					Logger.error(`Unable to restore user: ${error.message}`);
-					response.status(500).json(null);
+					Logger.error(`Unable to get user: ${error.message}`);
+					response.status(500).json(error.message);
 				}
 				else {
 					response.json(user);
@@ -48,7 +48,7 @@ class AccountRouter extends Router {
 		router.post("/featuremodel", checkAuthentication, (request, response) => {
 			new FeatureModel(request.user, request.body).store(error => {
 				if (error) {
-					Logger.error(`Unable to store feature model: ${error.message}`);
+					Logger.error(`Unable to post feature model: ${error.message}`);
 					response.status(500).json(error.message);
 				}
 				else {	//TODO: update feature models in User
