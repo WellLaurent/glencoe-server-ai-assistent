@@ -4,12 +4,6 @@ const User = require("./dao/User");
 
 let client = null;
 
-function testClient() {
-	if (!client) {
-		throw new Error("CouchDB client not initialized.");
-	}
-}
-
 exports.init = function (connectionFile, callback) {
 	client = nano(`${connectionFile.protocol}://${connectionFile.username}:${connectionFile.password}@${connectionFile.host}:${connectionFile.port}`);
 
@@ -35,8 +29,6 @@ exports.testDatabase = function (databaseName, callback) {
 };
 
 exports.getDatabase = function (databaseName) {
-	testClient();
-
 	return client.use(databaseName);
 };
 
@@ -52,8 +44,6 @@ exports.getOrCreateDatabase = function (databaseName, callback) {
 };
 
 exports.createDatabase = function (databaseName, callback) {
-	testClient();
-
 	client.db.create(databaseName, error => {
 		if (error) {
 			callback(new Error(`Unable to create database '${databaseName}'.`), null);
@@ -65,8 +55,6 @@ exports.createDatabase = function (databaseName, callback) {
 };
 
 exports.deleteDatabase = function (databaseName, callback) {
-	testClient();
-
 	client.db.destroy(databaseName, error => {
 		if (error) {
 			callback(new Error(`Unable to delete database '${databaseName}'.`), null);
