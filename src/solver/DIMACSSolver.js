@@ -1,4 +1,4 @@
-const FormulaType = require("glencoe-lib").FormulaType;
+const FormulaField = require("glencoe-lib").FormulaField;
 
 const Solver = require("./Solver");
 const TempFile = require("../TempFile");
@@ -10,7 +10,7 @@ class DIMACSSolver extends Solver {
 
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaType.DIMACS];
+			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
@@ -27,12 +27,12 @@ class DIMACSSolver extends Solver {
 
 	checkDeadFeatures(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaType.VARIABLES];
+			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
 				reject("No variables found.");
 			}
 
-			let dimacs = formulae[FormulaType.DIMACS];
+			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
@@ -58,9 +58,7 @@ class DIMACSSolver extends Solver {
 
 		let writeFilePromises = [];
 		for (let i = 0; i < variables.length; i++) {
-			if (!this.constructor.isTseitinVariable(variables[i])) {
-				writeFilePromises.push(TempFile.write(`${dimacs}${i + 1} 0\n`));
-			}
+			writeFilePromises.push(TempFile.write(`${dimacs}${i + 1} 0\n`));
 		}
 		return writeFilePromises;
 	}
@@ -83,7 +81,7 @@ class DIMACSSolver extends Solver {
 
 	checkPossibleConfigurations(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaType.DIMACS];
+			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
@@ -96,10 +94,6 @@ class DIMACSSolver extends Solver {
 				reject(reason);
 			});
 		});
-	}
-
-	static isTseitinVariable(variable) {
-		return variable[0] === "[" && variable[variable.length - 1] === "]";
 	}
 
 	static parseSAT(output) {

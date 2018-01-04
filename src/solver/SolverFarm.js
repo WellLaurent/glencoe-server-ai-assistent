@@ -1,6 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
-const FormulaType = glencoe.FormulaType;
+const FormulaField = glencoe.FormulaField;
 
 const Clasp = require("./binding/Clasp");
 const CryptoMiniSat = require("./binding/CryptoMiniSat");
@@ -118,20 +118,12 @@ function solverExists(solverId) {
 }
 
 function selectSolver(solverId, checkId, formulae) {
-	if (!formulae.hasOwnProperty(FormulaType.DIMACS)) {
-		solverId = spass.getId();
-		if (checkId === Check.POSSIBLECONFIGURATIONS) {
-			solverId = null;
-		}
+	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
+		solverId = miniC2D.getId();
 	}
-	else {
-		if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaType.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
-			solverId = miniC2D.getId();
-		}
 
-		if (!solverSupportsCheck(solverId, checkId)) {
-			solverId = getSolverSupportingCheck(checkId);
-		}
+	if (!solverSupportsCheck(solverId, checkId)) {
+		solverId = getSolverSupportingCheck(checkId);
 	}
 
 	return solverId;
