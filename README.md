@@ -21,8 +21,24 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
+
 * [Node.js 8.x inkl. npm 5.x](https://nodejs.org/)
-* [CouchDB 2.x](http://couchdb.apache.org/) // TODO
+* [CouchDB 2.x](http://couchdb.apache.org/)
+
+Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
+
+```
+sudo npm install -g forever
+```
+
+Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
+
+### CouchDB
+// TODO
+
+### Solver
+Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen. Die Tools stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung.
+
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
@@ -32,14 +48,6 @@ Die folgende Software muss zunächst manuell installiert werden:
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 * [fmSAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
-
-Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
-
-```
-sudo npm install -g forever
-```
-
-Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
 ## Build-Prozess
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in dieses Verzeichnis wechseln:
@@ -86,7 +94,6 @@ npm run build
 Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *glencoe-server/dist*.
 
 ## Ausführung
-
 Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
 
 ```
@@ -94,7 +101,6 @@ node dist/Glencoe.js --help
 ```
 
 ### Konfigurationsdateien
-
 Die Kommandozeilenargumente *--couch* und *--google* sind obligatorisch. Nach diesen muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 ```
@@ -117,7 +123,7 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
 
-Auf dem Produktiv-Server liegen zwei entsprechende Konfigurationsdateien im Ordner */opt* bereit.
+Auf dem Produktiv-Server *glencoe.hochschule-trier.de* liegen zwei entsprechende Konfigurationsdateien im Ordner */opt* bereit.
 
 ### HTTP
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
