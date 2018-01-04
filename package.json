@@ -55,7 +55,7 @@
 		"copy:server": "cp -r src/. dist && cp -r node_modules/. dist/node_modules",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 		"copy:license": "cp LICENSE.md dist/webapp",
-		"start": "node dist/Glencoe.js --debug 8080 --google config/google-oauth2.debug.json --couch config/couchdb.debug.json",
+		"start": "node dist/Glencoe.js --debug 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
 		"update": "npm run pull && npm run build && npm run deploy",
 		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
 		"pull:lib": "cd ../glencoe-lib && git pull && cd ../glencoe-server",

@@ -1,7 +1,7 @@
 # Glencoe - Feature Model Visualization and Analysis
 
 ## Repositories
-Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier: 
+Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
 
 [GitLab Documentation: SSH](https://docs.gitlab.com/ce/ssh/README.html)
 
@@ -22,6 +22,7 @@ git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
 ## Voraussetzungen
 Die folgende Software muss zunächst manuell installiert werden:
 * [Node.js 8.x inkl. npm 5.x](https://nodejs.org/)
+* [CouchDB 2.x](http://couchdb.apache.org/) // TODO
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
@@ -47,22 +48,22 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 cd glencoe-server
 ```
 
-### Bereinigung der Projektordner:
+### Bereinigung der Projektordner
 ```
 npm run clean
 ```
 
-### Erstellung eines ESLint-Reports:
+### Erstellung eines ESLint-Reports
 ```
 npm run lint
 ```
 
-### Ausführung der Unit-Tests:
+### Ausführung der Unit-Tests
 ```
 npm run test
 ```
 
-### Erstellung eines Debug-Builds:
+### Erstellung eines Debug-Builds
 * Abhängigkeiten werden nicht neu installiert
 * JavaScript- und CSS-Dateien werden nicht minifiziert
 * ESLint-Report
@@ -72,7 +73,7 @@ npm run test
 npm run debug
 ```
 
-### Erstellung eines Release-Builds:
+### Erstellung eines Release-Builds
 * Abhängigkeiten werden neu installiert
 * Minifizierte JavaScript- und CSS-Dateien
 * ESLint-Report
@@ -86,34 +87,74 @@ Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *gl
 
 ## Ausführung
 
+Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
+
+```
+node dist/Glencoe.js --help
+```
+
+### Konfigurationsdateien
+
+Die Kommandozeilenargumente *--couch* und *--google* sind obligatorisch. Nach diesen muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+
+```
+node dist/Glencoe.js [...]
+   --couch config/couchdb.debug.json
+   --google config/google-oauth2.debug.json
+```
+
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. // TODO: Nutzer
+
+```
+{
+	"protocol": "http",
+	"host": "localhost",
+	"port": 5984,
+	"username": "glencoe-server",
+	"password": "g4NuVX02eJRO37xI"
+}
+```
+
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
+
+Auf dem Produktiv-Server liegen zwei entsprechende Konfigurationsdateien im Ordner */opt* bereit.
+
 ### HTTP
-Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
+Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
 
 ```
 node dist/Glencoe.js --debug
+   --couch config/couchdb.debug.json
+   --google config/google-oauth2.debug.json
 ```
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
 ```
 node dist/Glencoe.js --debug 8080
+   --couch config/couchdb.debug.json
+   --google config/google-oauth2.debug.json
 ```
 
-Alternativ startet auch das Build-Skript *start* Glencoe im HTTP-Modus an Port 8080:
+Um die Ausführung im Debug-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080 unter Verwendung der Konfigurationsdateien im Ordner *glencoe-server/config*:
 
 ```
 npm start
 ```
 
-### HTTPS + HTTP
-Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Die gesamte Kommunikation findet verschlüsselt über den HTTPS-Server statt, der HTTP-Server leitet lediglich alle Anfragen an den HTTPS-Server weiter.
+### HTTPS
+Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
 
 In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
 
 Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Testweise kann Glencoe wie folgt gestartet werden:
 
 ```
-node dist/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
+node dist/Glencoe.js
+   --cert /etc/cacert/glencoe/bundle.pem
+   --key /etc/cacert/glencoe/privkey.pem
+   --couch config/couchdb.debug.json
+   --google config/google-oauth2.debug.json
 ```
 
 ## Deployment
@@ -144,7 +185,7 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folge
 ```
 #!/bin/sh -e
 
-forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert "/etc/cacert/glencoe/bundle.pem" --key "/etc/cacert/glencoe/privkey.pem"
+forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
 
 exit 0
 ```
