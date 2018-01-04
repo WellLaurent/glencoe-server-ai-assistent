@@ -6,6 +6,8 @@ class User {
 		this._id = id;
 		this.name = name;
 		this.email = email;
+		this.firstSignIn = null;
+		this.lastSignIn = null;
 	}
 
 	getId() {
