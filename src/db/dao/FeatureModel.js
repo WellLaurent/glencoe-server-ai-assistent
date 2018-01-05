@@ -26,8 +26,7 @@ class FeatureModel {
 				this._rev = existingFeatureModel._rev;
 			}
 
-			let databaseName = FeatureModel.getDatabaseName(this.userId);
-			CouchDB.getOrCreateDatabase(databaseName, (error, database) => {
+			CouchDB.getOrCreateDatabase(FeatureModel.getDatabaseName(this.userId), (error, database) => {
 				if (error) {
 					callback(error, null);
 				}
@@ -46,19 +45,12 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
-		CouchDB.getDatabase(FeatureModel.getDatabaseName(userId), (error, database) => {
+		CouchDB.getDatabase(FeatureModel.getDatabaseName(userId)).get(featureModelId, (error, existingFeatureModelDocument) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to get feature model '${featureModelId}'.`), null);
 			}
 			else {
-				database.get(featureModelId, (error, existingFeatureModelDocument) => {
-					if (error) {
-						callback(new Error(`Unable to get feature model '${featureModelId}'.`), null);
-					}
-					else {
-						callback(null, FeatureModel.fromDocument(existingFeatureModelDocument));
-					}
-				});
+				callback(null, FeatureModel.fromDocument(existingFeatureModelDocument));
 			}
 		});
 	}
