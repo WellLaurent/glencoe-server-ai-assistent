@@ -46,7 +46,7 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
-		CouchDB.getOrCreateDatabase(FeatureModel.getDatabaseName(userId), (error, database) => {
+		CouchDB.getDatabase(FeatureModel.getDatabaseName(userId), (error, database) => {
 			if (error) {
 				callback(error, null);
 			}
