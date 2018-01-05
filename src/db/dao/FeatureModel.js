@@ -67,6 +67,24 @@ class FeatureModel {
 		CouchDB.getAllDocuments(FeatureModel.getDatabaseName(userId), callback);
 	}
 
+	static delete(userId, featureModelId, callback) {
+		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
+			if (error) {
+				callback(new Error(`Feature model '${featureModelId}' does not exist.`), null);
+			}
+			else {
+				CouchDB.getDatabase(FeatureModel.getDatabaseName(userId)).destroy(featureModel._id, featureModel._rev, error => {
+					if (error) {
+						callback(new Error(`Unable to delete feature model '${featureModel._id}'.`), null);
+					}
+					else {
+						callback(null, null);
+					}
+				});
+			}
+		});
+	}
+
 	static deleteAll(userId, callback) {
 		CouchDB.deleteDatabase(FeatureModel.getDatabaseName(userId), callback);
 	}
