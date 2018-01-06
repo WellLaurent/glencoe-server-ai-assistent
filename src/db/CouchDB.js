@@ -2,20 +2,35 @@ const nano = require("nano");
 
 const User = require("./dao/User");
 
+let requiredDatabases = new Set([User.DB_NAME]);	// TODO: compaction
+
 let client = null;
 
-exports.init = function (connectionFile, callback) {
+exports.init = function (connectionFile, requiredDatabaseNames, callback) {
+	for (let requiredDatabaseName of requiredDatabaseNames) {
+		requiredDatabases.add(requiredDatabaseName);
+	}
+
 	client = nano(`${connectionFile.protocol}://${connectionFile.username}:${connectionFile.password}@${connectionFile.host}:${connectionFile.port}`);
 
-	exports.testDatabase(User.DB_NAME, error => {
+	for (let databaseName of requiredDatabases) {
+		testRequiredDatabase(databaseName, callback);
+	}
+};
+
+function testRequiredDatabase(databaseName, callback) {
+	exports.testDatabase(databaseName, error => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			callback(null, client);
+			requiredDatabases.delete(databaseName);
+			if (requiredDatabases.size === 0) {
+				callback(null, client);
+			}
 		}
 	});
-};
+}
 
 exports.testDatabase = function (databaseName, callback) {
 	exports.getDatabase(databaseName).get("_security", error => {

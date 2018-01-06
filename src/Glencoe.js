@@ -34,7 +34,7 @@ let args = null;
 		process.exit(1);
 	}
 
-	CouchDB.init(couchDBConnectionFile, error => {
+	CouchDB.init(couchDBConnectionFile, [], error => {
 		if (error) {
 			Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
 			process.exit(1);
