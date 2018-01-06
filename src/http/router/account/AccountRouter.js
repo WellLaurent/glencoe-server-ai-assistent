@@ -63,7 +63,6 @@ class AccountRouter extends Router {
 		});
 
 		router.delete("/featuremodel/:id", checkAuthentication, (request, response) => {
-			// TODO: test param
 			if (request.params.id) {
 				FeatureModel.delete(request.user, request.params.id, error => {
 					if (error) {
