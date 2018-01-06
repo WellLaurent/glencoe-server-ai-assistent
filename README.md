@@ -31,10 +31,15 @@ Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.
 sudo npm install -g forever
 ```
 
-Weitere Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
+Weitere obligatorische Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
-### CouchDB
-// TODO
+### Einrichtung von CouchDB
+
+Es muss lediglich ein Server-Administrator angelegt werden, z.B. über die Web-Oberfläche Fauxton. Eine Anleitung findet sich hier:
+
+[Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
+
+Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher gespeichert werden.
 
 ### Solver
 Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen. Die Tools stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung.
@@ -109,7 +114,7 @@ node dist/Glencoe.js [...]
    --google config/google-oauth2.debug.json
 ```
 
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. // TODO: Nutzer
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere muss hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort angegeben werden.
 
 ```
 {
