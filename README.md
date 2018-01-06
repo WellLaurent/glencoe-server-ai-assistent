@@ -190,8 +190,14 @@ Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualis
 sudo npm run update
 ```
 
+Glencoe kann anschließend wie folgt gestartet werden:
+
+```
+forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+```
+
 ### Autostart
-Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folgende Aufruf in die Datei */etc/rc.local* aufgenommen werden:
+Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
 #!/bin/sh -e
@@ -199,10 +205,4 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der folge
 forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
 
 exit 0
-```
-
-Abschließender Neustart des Servers:
-
-```
-sudo shutdown -r now
 ```
