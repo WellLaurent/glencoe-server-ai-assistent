@@ -20,7 +20,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, oAuthClientIDFiles) {
+exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -39,7 +39,7 @@ exports.start = function (httpPort, httpsConfiguration, oAuthClientIDFiles) {
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration, oAuthClientIDFiles);
+		setupWorker(httpPort, httpsConfiguration, oAuthConfiguration);
 	}
 };
 
@@ -66,8 +66,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, oAuthClientIDFiles) {
-	let app = setupExpressApp(oAuthClientIDFiles);
+function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration) {
+	let app = setupExpressApp(oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -76,11 +76,11 @@ function setupWorker(httpPort, httpsConfiguration, oAuthClientIDFiles) {
 	}
 }
 
-function setupExpressApp(oAuthClientIDFiles) {
+function setupExpressApp(oAuthConfiguration) {
 	let app = express();
 
 	setupSessionManagement(app);
-	setupRouters(app, oAuthClientIDFiles);
+	setupRouters(app, oAuthConfiguration);
 	setupStaticRoutes(app);
 
 	return app;
@@ -106,8 +106,8 @@ function setupSessionManagement(app) {
 	});
 }
 
-function setupRouters(app, oAuthClientIDFiles) {
-	app.use("/account", AccountRouter.create(oAuthClientIDFiles));
+function setupRouters(app, oAuthConfiguration) {
+	app.use("/account", AccountRouter.create(oAuthConfiguration));
 	app.use("/solver", SolverRouter.create());
 }
 

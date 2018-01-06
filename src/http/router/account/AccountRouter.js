@@ -8,12 +8,12 @@ const FeatureModel = require("../../../db/dao/FeatureModel");
 const User = require("../../../db/dao/User");
 
 class AccountRouter extends Router {
-	static create(oAuthClientIDFiles) {
+	static create(oAuthConfiguration) {
 		let router = super.create();
 
 		router.use(bodyParser.json({ limit: HTTPServer.PAYLOAD_MAX_BYTES }));
 
-		router.use("/google", GoogleOAuth2Router.create(oAuthClientIDFiles.google));
+		router.use("/google", GoogleOAuth2Router.create(oAuthConfiguration.google));
 
 		router.get("/user", checkAuthentication, (request, response) => {
 			User.restore(request.user, (error, user) => {
