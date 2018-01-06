@@ -32,17 +32,6 @@ exports.getDatabase = function (databaseName) {
 	return client.use(databaseName);
 };
 
-exports.getOrCreateDatabase = function (databaseName, callback) {
-	exports.testDatabase(databaseName, (error, database) => {
-		if (error) {
-			exports.createDatabase(databaseName, callback);
-		}
-		else {
-			callback(null, database);
-		}
-	});
-};
-
 exports.createDatabase = function (databaseName, callback) {
 	client.db.create(databaseName, error => {
 		if (error) {

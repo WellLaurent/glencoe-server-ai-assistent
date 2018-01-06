@@ -26,19 +26,12 @@ class FeatureModel {
 				this._rev = existingFeatureModel._rev;
 			}
 
-			CouchDB.getOrCreateDatabase(FeatureModel.getDatabaseName(this.userId), (error, database) => {
+			CouchDB.getDatabase(FeatureModel.getDatabaseName(this.userId)).insert(this, error => {
 				if (error) {
-					callback(error, null);
+					callback(new Error(`Unable to insert feature model '${this._id}'.`), null);
 				}
 				else {
-					database.insert(this, error => {
-						if (error) {
-							callback(new Error(`Unable to insert feature model '${this._id}'.`), null);
-						}
-						else {
-							callback(null, null);
-						}
-					});
+					callback(null, null);
 				}
 			});
 		});
