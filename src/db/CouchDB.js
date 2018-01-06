@@ -2,38 +2,89 @@ const nano = require("nano");
 
 const User = require("./dao/User");
 
+const SECURITY_OBJECT_DOC_NAME = "_security";
+
 let requiredDatabases = new Set([User.DB_NAME]);	// TODO: compaction
 
 let client = null;
+let username = null;
 
-exports.init = function (connectionFile, requiredDatabaseNames, callback) {
+exports.init = function (connection, requiredDatabaseNames, callback) {
 	for (let requiredDatabaseName of requiredDatabaseNames) {
 		requiredDatabases.add(requiredDatabaseName);
 	}
 
-	client = nano(`${connectionFile.protocol}://${connectionFile.username}:${connectionFile.password}@${connectionFile.host}:${connectionFile.port}`);
+	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
+	username = connection.username;
 
 	for (let databaseName of requiredDatabases) {
-		testRequiredDatabase(databaseName, callback);
+		initRequiredDatabase(databaseName, callback);
 	}
 };
 
-function testRequiredDatabase(databaseName, callback) {
+function initRequiredDatabase(databaseName, callback) {
 	exports.testDatabase(databaseName, error => {
 		if (error) {
-			callback(error, null);
+			exports.createDatabase(databaseName, error => {
+				if (error) {
+					callback(error, null);
+				}
+				else {
+					if (error) {
+						callback(error, null);
+					}
+					else {
+						onInitializedRequiredDatabase(databaseName, () => {
+							callback(null, client);
+						});
+					}
+				}
+			});
 		}
 		else {
-			requiredDatabases.delete(databaseName);
-			if (requiredDatabases.size === 0) {
+			onInitializedRequiredDatabase(databaseName, () => {
 				callback(null, client);
-			}
+			});
 		}
 	});
 }
 
+function onInitializedRequiredDatabase(databaseName, callback) {
+	requiredDatabases.delete(databaseName);
+	if (requiredDatabases.size === 0) {
+		callback();
+	}
+}
+
+exports.addDatabaseMember = function (databaseName, callback) {
+	getSecurityObject(databaseName, (error, securityObject) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			securityObject.members = securityObject.members || {};
+			securityObject.members.names = securityObject.members.names || [];
+			securityObject.members.names.push(username);
+
+			client.request({
+				db: databaseName,
+				method: "PUT",
+				doc: SECURITY_OBJECT_DOC_NAME,
+				body: securityObject
+			}, error => {
+				if (error) {
+					callback(new Error(`Unable to update security object for database '${databaseName}'.`), null);
+				}
+				else {
+					callback(null, null);
+				}
+			});
+		}
+	});
+};
+
 exports.testDatabase = function (databaseName, callback) {
-	exports.getDatabase(databaseName).get("_security", error => {
+	getSecurityObject(databaseName, error => {
 		if (error) {
 			callback(new Error(`Unable to access database '${databaseName}'.`), null);
 		}
@@ -42,6 +93,17 @@ exports.testDatabase = function (databaseName, callback) {
 		}
 	});
 };
+
+function getSecurityObject(databaseName, callback) {
+	exports.getDatabase(databaseName).get(SECURITY_OBJECT_DOC_NAME, (error, securityObject) => {
+		if (error) {
+			callback(new Error(`Unable to get security object for database '${databaseName}'.`), null);
+		}
+		else {
+			callback(null, securityObject);
+		}
+	});
+}
 
 exports.getDatabase = function (databaseName) {
 	return client.use(databaseName);
@@ -53,7 +115,14 @@ exports.createDatabase = function (databaseName, callback) {
 			callback(new Error(`Unable to create database '${databaseName}'.`), null);
 		}
 		else {
-			callback(null, exports.getDatabase(databaseName));
+			exports.addDatabaseMember(databaseName, error => {
+				if (error) {
+					callback(new Error(`Unable to add member to database '${databaseName}'.`), null);
+				}
+				else {
+					callback(null, exports.getDatabase(databaseName));
+				}
+			});
 		}
 	});
 };
