@@ -51,7 +51,6 @@ class AccountRouter extends Router {
 		});
 
 		router.post("/featuremodel", checkAuthentication, (request, response) => {
-			// TODO: test body
 			new FeatureModel(request.user, request.body).store(error => {
 				if (error) {
 					Logger.error(`Unable to post feature model: ${error.message}`);
@@ -65,15 +64,20 @@ class AccountRouter extends Router {
 
 		router.delete("/featuremodel/:id", checkAuthentication, (request, response) => {
 			// TODO: test param
-			FeatureModel.delete(request.user, request.params.id, error => {
-				if (error) {
-					Logger.error(`Unable to delete feature model: ${error.message}`);
-					response.status(500).json(error.message);
-				}
-				else {
-					response.status(204).json(null);
-				}
-			});
+			if (request.params.id) {
+				FeatureModel.delete(request.user, request.params.id, error => {
+					if (error) {
+						Logger.error(`Unable to delete feature model: ${error.message}`);
+						response.status(500).json(error.message);
+					}
+					else {
+						response.status(204).json(null);
+					}
+				});
+			}
+			else {
+				response.status(400).json("Unable to delete feature model: Missing parameter 'id'.");
+			}
 		});
 
 		router.get("/signoff", (request, response) => {
