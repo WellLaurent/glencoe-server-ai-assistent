@@ -50,7 +50,7 @@ class AccountRouter extends Router {
 			});
 		});
 
-		router.post("/featuremodel", checkAuthentication, (request, response) => {
+		router.post("/featuremodel", checkAuthentication, (request, response) => {	// TODO: mehrfaches hochladen nach löschen???
 			new FeatureModel(request.user, request.body).store(error => {
 				if (error) {
 					Logger.error(`Unable to post feature model: ${error.message}`);

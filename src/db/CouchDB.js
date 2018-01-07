@@ -4,7 +4,7 @@ const User = require("./dao/User");
 
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
-let requiredDatabases = new Set([User.DB_NAME]);	// TODO: compaction
+let requiredDatabases = new Set([User.DB_NAME]);
 
 let client = null;
 let username = null;
