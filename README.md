@@ -193,7 +193,7 @@ sudo npm run update
 Glencoe kann anschließend wie folgt gestartet werden:
 
 ```
-forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
 ```
 
 ### Autostart
@@ -202,7 +202,7 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige
 ```
 #!/bin/sh -e
 
-forever start -a -l /opt/glencoe/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
 
 exit 0
 ```
