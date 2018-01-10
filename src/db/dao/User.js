@@ -8,52 +8,31 @@ class User {
 		this.email = email;
 		this.firstSignIn = null;
 		this.lastSignIn = null;
+		this.settings = null;
 	}
 
-	getId() {
-		return this._id;
-	}
-
-	getName() {
-		return this.name;
-	}
-
-	getEmail() {
-		return this.email;
-	}
-
-	getFirstSignIn() {
-		return this.firstSignIn;
-	}
-
-	getLastSignIn() {
-		return this.lastSignIn;
-	}
-
-	store(callback) {
-		User.restore(this._id, (error, existingUser) => {
+	static login(user, callback) {
+		User.restore(user._id, (error, existingUser) => {
 			let now = new Date().toUTCString();
-			this.lastSignIn = now;
+			user.lastSignIn = now;
 
-			if (error) {
-				this.firstSignIn = now;
-			}
-			else {
-				this._rev = existingUser._rev;
-				this.firstSignIn = existingUser.firstSignIn;
+			if (existingUser) {
+				user._rev = existingUser._rev;
+				user.firstSignIn = existingUser.firstSignIn;
+				user.settings = existingUser.settings;
 			}
 
-			CouchDB.getDatabase(User.DB_NAME).insert(this, error => {
+			CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 				if (error) {
-					callback(new Error(`Unable to insert user '${this._id}'.`), null);
+					callback(new Error(`Unable to insert user '${user._id}'.`), null);
 				}
 				else {
-					let userDatabaseName = FeatureModel.getDatabaseName(this._id);
+					let userDatabaseName = FeatureModel.getDatabaseName(user._id);
 					CouchDB.testDatabase(userDatabaseName, error => {
 						if (error) {
 							CouchDB.createDatabase(userDatabaseName, error => {
 								if (error) {
-									callback(new Error(`Unable to create database for user '${this._id}'.`), null);
+									callback(new Error(`Unable to create database for user '${user._id}'.`), null);
 								}
 								else {
 									callback(null, null);
@@ -66,6 +45,26 @@ class User {
 					});
 				}
 			});
+		});
+	}
+
+	static storeSettings(id, settings, callback) {
+		User.restore(id, (error, existingUser) => {
+			if (error) {
+				callback(new Error(`User '${id}' does not exist.`), null);
+			}
+			else {
+				existingUser.settings = settings;
+
+				CouchDB.getDatabase(User.DB_NAME).insert(existingUser, error => {
+					if (error) {
+						callback(new Error(`Unable to insert user '${existingUser._id}'.`), null);
+					}
+					else {
+						callback(null, null);
+					}
+				});
+			}
 		});
 	}
 
@@ -110,6 +109,7 @@ class User {
 		user._rev = document._rev;
 		user.firstSignIn = document.firstSignIn;
 		user.lastSignIn = document.lastSignIn;
+		user.settings = document.settings;
 		return user;
 	}
 }

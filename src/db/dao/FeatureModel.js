@@ -2,6 +2,7 @@ const CouchDB = require("../CouchDB");
 
 class FeatureModel {
 	constructor(userId, gfm) {
+		// CouchDB does not allow _id starting with underscore
 		let _id = gfm.id;
 		while (_id[0] === "_") {
 			_id = _id.substr(1);
@@ -12,23 +13,15 @@ class FeatureModel {
 		this.gfm = gfm;
 	}
 
-	getUserId() {
-		return this.userId;
-	}
-
-	getGFM() {
-		return this.gfm;
-	}
-
-	store(callback) {
-		FeatureModel.restore(this.userId, this._id, (error, existingFeatureModel) => {
-			if (!error) {
-				this._rev = existingFeatureModel._rev;
+	static store(featureModel, callback) {
+		FeatureModel.restore(featureModel.userId, featureModel._id, (error, existingFeatureModel) => {
+			if (existingFeatureModel) {
+				featureModel._rev = existingFeatureModel._rev;
 			}
 
-			CouchDB.getDatabase(FeatureModel.getDatabaseName(this.userId)).insert(this, error => {
+			CouchDB.getDatabase(FeatureModel.getDatabaseName(featureModel.userId)).insert(featureModel, error => {
 				if (error) {
-					callback(new Error(`Unable to insert feature model '${this._id}'.`), null);
+					callback(new Error(`Unable to insert feature model '${featureModel._id}'.`), null);
 				}
 				else {
 					callback(null, null);

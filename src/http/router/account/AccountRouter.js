@@ -50,8 +50,20 @@ class AccountRouter extends Router {
 			});
 		});
 
-		router.post("/featuremodel", checkAuthentication, (request, response) => {	// TODO: mehrfaches hochladen nach löschen???
-			new FeatureModel(request.user, request.body).store(error => {
+		router.post("/settings", checkAuthentication, (request, response) => {
+			User.storeSettings(request.user, request.body, error => {
+				if (error) {
+					Logger.error(`Unable to store settings: ${error.message}`);
+					response.status(500).json(error.message);
+				}
+				else {
+					response.status(204).json(null);
+				}
+			});
+		});
+
+		router.post("/featuremodel", checkAuthentication, (request, response) => {	// TODO: Testen: Mehrfaches Hochladen nach löschen???
+			FeatureModel.store(new FeatureModel(request.user, request.body), error => {
 				if (error) {
 					Logger.error(`Unable to post feature model: ${error.message}`);
 					response.status(500).json(error.message);
