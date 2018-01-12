@@ -19,13 +19,13 @@ class AccountRouter extends Router {
 			User.restore(request.user, (error, user) => {
 				if (error) {
 					Logger.error(`Unable to get user: ${error.message}`);
-					response.status(500).json(error.message);
+					sendError(response, error.message);
 				}
 				else {
 					FeatureModel.restoreAll(request.user, (error, featureModels) => {
 						if (error) {
 							Logger.error(`Unable to get user: ${error.message}`);
-							response.status(500).json(error.message);
+							sendError(response, error.message);
 						}
 						else {
 							user.featureModels = featureModels;
@@ -40,12 +40,12 @@ class AccountRouter extends Router {
 			User.delete(request.user, error => {
 				if (error) {
 					Logger.error(`Unable to delete user: ${error.message}`);
-					response.status(500).json(error.message);
+					sendError(response, error.message);
 				}
 				else {
 					Logger.log(`Deleted user: ${request.user}`);
 					request.logout();
-					response.status(204).json(null);
+					sendSuccess(response);
 				}
 			});
 		});
@@ -54,10 +54,10 @@ class AccountRouter extends Router {
 			User.storeSettings(request.user, request.body, error => {
 				if (error) {
 					Logger.error(`Unable to store settings: ${error.message}`);
-					response.status(500).json(error.message);
+					sendError(response, error.message);
 				}
 				else {
-					response.status(204).json(null);
+					sendSuccess(response);
 				}
 			});
 		});
@@ -66,10 +66,10 @@ class AccountRouter extends Router {
 			FeatureModel.store(new FeatureModel(request.user, request.body), error => {
 				if (error) {
 					Logger.error(`Unable to post feature model: ${error.message}`);
-					response.status(500).json(error.message);
+					sendError(response, error.message);
 				}
 				else {
-					response.status(204).json(null);
+					sendSuccess(response);
 				}
 			});
 		});
@@ -79,15 +79,15 @@ class AccountRouter extends Router {
 				FeatureModel.delete(request.user, request.params.id, error => {
 					if (error) {
 						Logger.error(`Unable to delete feature model: ${error.message}`);
-						response.status(500).json(error.message);
+						sendError(response, error.message);
 					}
 					else {
-						response.status(204).json(null);
+						sendSuccess(response);
 					}
 				});
 			}
 			else {
-				response.status(400).json("Unable to delete feature model: Missing parameter 'id'.");
+				sendError(response, "Unable to delete feature model: Missing parameter 'id'.", 400);
 			}
 		});
 
@@ -107,6 +107,17 @@ function checkAuthentication(request, response, next) {
 	else {
 		response.sendStatus(401);
 	}
+}
+
+function sendError(response, message, statusCode = 500) {
+	response.status(statusCode).json({
+		error: true,
+		message: message
+	});
+}
+
+function sendSuccess(response) {
+	response.status(200).json({ error: false });
 }
 
 module.exports = AccountRouter;
