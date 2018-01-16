@@ -19,6 +19,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * file-saver: Copyright © 2016 Eli Grey (<http://eligrey.com>)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * json-format: Copyright © 2014 by Luiz Estácio
+* markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors

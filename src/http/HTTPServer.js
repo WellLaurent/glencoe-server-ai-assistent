@@ -6,6 +6,7 @@ const https = require("https");
 const express = require("express");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
+const MarkdownRouter = require("./router/MarkdownRouter");
 const SolverRouter = require("./router/SolverRouter");
 const Logger = require("../Logger");
 
@@ -73,19 +74,12 @@ function setupWorker(httpPort, httpsConfiguration) {
 function setupExpressApp() {
 	let app = express();
 
-	setupDynamicRoutes(app);
-	setupStaticRoutes(app);
+	app.use("/solver", SolverRouter);
+	app.use("/webapp", MarkdownRouter);
+	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "webapp")));
+	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;
-}
-
-function setupDynamicRoutes(app) {
-	app.use("/solver", SolverRouter);
-}
-
-function setupStaticRoutes(app) {
-	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "/webapp")));
-	app.use("/", express.static(path.join(path.dirname(require.main.filename), "/webpage")));
 }
 
 function startHTTPServer(app, httpPort, redirectToHTTPS) {
