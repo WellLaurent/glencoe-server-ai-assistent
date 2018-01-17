@@ -75,7 +75,7 @@ function setupExpressApp() {
 	let app = express();
 
 	app.use("/solver", SolverRouter);
-	app.use("/webapp", MarkdownRouter);
+	app.use("/webapp/md", MarkdownRouter);
 	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "webapp")));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
