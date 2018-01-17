@@ -51,7 +51,7 @@
 		"copy": "npm run copy:server && npm run copy:webapp && npm run copy:markdown",
 		"copy:server": "cp -r src/. dist && cp -r node_modules/. dist/node_modules",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
-		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp PRIVACY.md dist/md",
+		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md",
 		"start": "node dist/Glencoe.js --debug 8080",
 		"update": "npm run pull && npm run build && npm run deploy",
 		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",

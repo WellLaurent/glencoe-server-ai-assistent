@@ -1,4 +1,4 @@
-# License
+# License information
 Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.de>)
 
 All rights reserved.
