@@ -1,31 +1,31 @@
 # License
-Copyright © 2012 Christian Bettinger et al. <[https://glencoe.hochschule-trier.de](https://glencoe.hochschule-trier.de)>
+Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.de>)
 
 All rights reserved.
 
 ## Third-party software
 The following third-party modules are used in accordance to *The MIT License* (see below):
 
-* babel: Copyright © 2014-2017 Sebastian McKenzie <[sebmck@gmail.com](mailto:sebmck@gmail.com)>
+* babel: Copyright © 2014-2017 Sebastian McKenzie (<sebmck@gmail.com>)
 * body-parser:
-	* Copyright © 2014 Jonathan Ong <[me@jongleberry.com](mailto:me@jongleberry.com)>
-	* Copyright © 2014-2015 Douglas Christopher Wilson <[doug@somethingdoug.com](mailto:doug@somethingdoug.com)>
+	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * bowser: Copyright © 2015 Dustin Diaz
 * browserify: Copyright © James Halliday
-* express:
-	* Copyright © 2009-2014 TJ Holowaychuk <[tj@vision-media.ca](mailto:tj@vision-media.ca)>
-	* Copyright © 2013-2014 Roman Shtylman <[shtylman+expressjs@gmail.com](mailto:shtylman+expressjs@gmail.com)>
-	* Copyright © 2014-2015 Douglas Christopher Wilson <[doug@somethingdoug.com](mailto:doug@somethingdoug.com)>
+* express
+	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
+	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * express-session:
 	* Copyright © 2010 Sencha Inc.
-	* Copyright © 2011 TJ Holowaychuk <[tj@vision-media.ca](mailto:tj@vision-media.ca)>
-	* Copyright © 2014-2015 Douglas Christopher Wilson <[doug@somethingdoug.com](mailto:doug@somethingdoug.com)>
-* file-saver: Copyright © 2016 Eli Grey <[http://eligrey.com](http://eligrey.com)>
+	* Copyright © 2011 TJ Holowaychuk (<tj@vision-media.ca>)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
+* file-saver: Copyright © 2016 Eli Grey (<http://eligrey.com>)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * json-format: Copyright © 2014 by Luiz Estácio
 * minimist: Copyright © 2014 James Halliday
-* passport: Copyright © 2011-2015 Jared Hanson <[http://jaredhanson.net](http://jaredhanson.net)>
-* passport-google-oauth: Copyright © 2012-2016 Jared Hanson <[http://jaredhanson.net](http://jaredhanson.net)>
+* passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
+* passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xml-formatter: Copyright © 2016 Chris Bottin
@@ -67,14 +67,14 @@ The following assets are used in accordance to *Apache License, Version 2.0* (se
 * Google Roboto font
 * Google Material Design icons
 
-## The MIT License ##
+## The MIT License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## The 2-Clause BSD License ##
+## The 2-Clause BSD License
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
@@ -82,7 +82,7 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## The 3-Clause BSD License ##
+## The 3-Clause BSD License
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
@@ -91,12 +91,12 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## Apache License, Version 2.0 ##
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+## Apache License, Version 2.0
+Apache License
+Version 2.0, January 2004
+<http://www.apache.org/licenses/>
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
    1. Definitions.
 
@@ -267,34 +267,34 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       incurred by, or claims asserted against, such Contributor by reason
       of your accepting any such warranty or additional liability.
 
-   END OF TERMS AND CONDITIONS
+END OF TERMS AND CONDITIONS
 
-   APPENDIX: How to apply the Apache License to your work.
+APPENDIX: How to apply the Apache License to your work.
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "{}"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+To apply the Apache License to your work, attach the following
+boilerplate notice, with the fields enclosed by brackets "{}"
+replaced with your own identifying information. (Don't include
+the brackets!)  The text should be enclosed in the appropriate
+comment syntax for the file format. We also recommend that a
+file or class name and description of purpose be included on the
+same "printed page" as the copyright notice for easier
+identification within third-party archives.
 
-   Copyright {yyyy} {name of copyright owner}
+Copyright {yyyy} {name of copyright owner}
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-       http://www.apache.org/licenses/LICENSE-2.0
+<http://www.apache.org/licenses/LICENSE-2.0>
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
-## Apache License, Version 2.0 ##
+## ISC License, Version 2.0
 
 ISC License (ISC)
 Copyright <YEAR> <OWNER>
