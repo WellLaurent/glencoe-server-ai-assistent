@@ -21,6 +21,9 @@ class User {
 				user.firstSignIn = existingUser.firstSignIn;
 				user.settings = existingUser.settings;
 			}
+			else {
+				user.firstSignIn = now;
+			}
 
 			CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 				if (error) {
