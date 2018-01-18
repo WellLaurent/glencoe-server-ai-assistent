@@ -32,7 +32,7 @@ datenschutz@hochschule-trier.de
 Your personal data are not disclosed, distributed, sold or communicated in any other way to third parties unless it is necessary in order to meet legal requirements or contractual obligations or you have given your explicit consent. If you have given your consent we only use these data for purposes explicitely determined by the consent. We will only store personal data for as long as it is needed to fulfil the purposes for which it was collected, subject to applicable data retention periods imposed upon us by legal requirements. Your data protection interests will be given due consideration during data processing in compliance with legal provisions. You may obtain all personal data stored by us from the responsible authority.
 
 ## Logging and stored data
-While using our web application we permanently store the following personal and non-personal data to a request log file for the purpose of continuously improving our services:
+While using our web application we permanently store the following non-personal data to a request log file for the purpose of continuously improving our services:
 
 * date and time of an analysis request
 * requested analysis
@@ -40,7 +40,6 @@ While using our web application we permanently store the following personal and 
 * result of the requested analysis
 * ID of the transmitted feature model
 * preferred solver
-* ID of your user account (if signed in)
 
 The content of a imported feature model file is only stored temporarily and gets deleted immediately after executing an analysis.
 
