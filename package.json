@@ -17,9 +17,13 @@
 	"dependencies": {
 		"body-parser": "latest",
 		"express": "latest",
+		"express-session": "latest",
 		"glencoe-lib": "file:../glencoe-lib/dist/glencoe-lib.tgz",
 		"markdown": "latest",
 		"minimist": "latest",
+		"nano": "latest",
+		"passport": "latest",
+		"passport-google-oauth": "latest",
 		"tmp": "latest"
 	},
 	"devDependencies": {
@@ -52,7 +56,7 @@
 		"copy:server": "cp -r src/. dist && cp -r node_modules/. dist/node_modules",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md",
-		"start": "node dist/Glencoe.js --debug 8080",
+		"start": "node dist/Glencoe.js --debug 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
 		"update": "npm run pull && npm run build && npm run deploy",
 		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
 		"pull:lib": "cd ../glencoe-lib && git pull && cd ../glencoe-server",

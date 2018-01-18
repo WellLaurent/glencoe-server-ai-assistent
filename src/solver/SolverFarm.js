@@ -142,13 +142,3 @@ function getSolverSupportingCheck(checkId) {
 
 	return solversSupportingCheck ? solversSupportingCheck[0] : null;
 }
-
-exports.executeCheckRace = function (checkId, modelId, formulae) {
-	return Promise.race(executeCheckForSupportingSolvers(checkId, modelId, formulae));
-};
-
-function executeCheckForSupportingSolvers(checkId, modelId, formulae) {
-	return SolversSupportingCheck[checkId].map(solverId => {
-		return exports.executeCheck(solverId, checkId, modelId, formulae);
-	});
-}

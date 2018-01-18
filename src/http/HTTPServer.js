@@ -1,13 +1,17 @@
+const bodyParser = require("body-parser");
 const cluster = require("cluster");
-const os = require("os");
-const path = require("path");
+const express = require("express");
 const http = require("http");
 const https = require("https");
-const express = require("express");
+const os = require("os");
+const path = require("path");
+const passport = require("passport");
+const session = require("express-session");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const MarkdownRouter = require("./router/MarkdownRouter");
 const SolverRouter = require("./router/SolverRouter");
+const AccountRouter = require("./router/account/AccountRouter");
 const Logger = require("../Logger");
 
 exports.DEFAULT_HTTP_PORT = 80;
@@ -15,7 +19,9 @@ exports.DEFAULT_HTTPS_PORT = 443;
 
 exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
-exports.start = function (httpPort, httpsConfiguration = null) {
+exports.WEBAPP_ROUTE = "/webapp";
+
+exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -34,7 +40,7 @@ exports.start = function (httpPort, httpsConfiguration = null) {
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration);
+		setupWorker(httpPort, httpsConfiguration, oAuthConfiguration);
 	}
 };
 
@@ -61,8 +67,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration) {
-	let app = setupExpressApp();
+function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration) {
+	let app = setupExpressApp(oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -71,15 +77,38 @@ function setupWorker(httpPort, httpsConfiguration) {
 	}
 }
 
-function setupExpressApp() {
+function setupExpressApp(oAuthConfiguration) {
 	let app = express();
 
-	app.use("/solver", SolverRouter);
-	app.use("/webapp/md", MarkdownRouter);
-	app.use("/webapp", express.static(path.join(path.dirname(require.main.filename), "webapp")));
+	setupSessionManagement(app);
+
+	app.use("/account", AccountRouter.create(oAuthConfiguration));
+	app.use("/solver", SolverRouter.create());
+	app.use(`${exports.WEBAPP_ROUTE}/md`, MarkdownRouter.create());
+	app.use(exports.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;
+}
+
+function setupSessionManagement(app) {
+	app.use(bodyParser.urlencoded({ extended: false }));
+	app.use(session({
+		secret: "BmrkDTMKX2MGYl69",
+		saveUninitialized: false,
+		resave: true
+	}));
+
+	app.use(passport.initialize());
+	app.use(passport.session());
+
+	passport.serializeUser((user, done) => {
+		done(null, user);
+	});
+
+	passport.deserializeUser((user, done) => {
+		done(null, user);
+	});
 }
 
 function startHTTPServer(app, httpPort, redirectToHTTPS) {

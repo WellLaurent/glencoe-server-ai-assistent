@@ -3,7 +3,7 @@ Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.
 
 All rights reserved.
 
-## Third-party modules
+## Third-party software
 The following third-party modules are used in accordance to *The MIT License* (see below):
 
 * babel: Copyright © 2014-2017 Sebastian McKenzie (<sebmck@gmail.com>)
@@ -16,18 +16,26 @@ The following third-party modules are used in accordance to *The MIT License* (s
 	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
 	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
+* express-session:
+	* Copyright © 2010 Sencha Inc.
+	* Copyright © 2011 TJ Holowaychuk (<tj@vision-media.ca>)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * file-saver: Copyright © 2016 Eli Grey (<http://eligrey.com>)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * json-format: Copyright © 2014 by Luiz Estácio
 * markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
+* passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
+* passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xml-formatter: Copyright © 2016 Chris Bottin
 
-The following third-party modules are used in accordance to *Apache License, Version 2.0* (see below):
+The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
 
+* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 * izitoast: Copyright © 2016 Marcelo Dolce
+* nano: Copyright © 2014 nuno job <nunojob.com>
 
 The following third-party modules are used in accordance to *ISC License* (see below):
 

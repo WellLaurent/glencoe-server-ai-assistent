@@ -1,0 +1,5 @@
+{
+	"clientID": "231114868289-2v9c9gckmfju8tip9749ep93cic1lpv8.apps.googleusercontent.com",
+	"clientSecret": "oJShDRLKsw4XYwOylj0nvYtJ",
+	"callbackURL": "http://localhost:8080/account/google/callback"
+}
