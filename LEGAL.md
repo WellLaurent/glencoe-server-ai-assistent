@@ -29,7 +29,7 @@ www.hochschule-trier.de/go/bettinger
 datenschutz@hochschule-trier.de
 
 ## Disclosure and appropriation
-Your personal data are not disclosed, distributed, sold or communicated in any other way to third parties unless it is necessary in order to meet legal requirements or contractual obligations or you have given your explicit consent. If you have given your consent we only use these data for purposes explicitely determined by the consent. We will only store personal data for as long as it is needed to fulfil the purposes for which it was collected, subject to applicable data retention periods imposed upon us by legal requirements. Your data protection interests will be given due consideration during data processing in compliance with legal provisions. You may obtain all personal data stored by us from the responsible authority.
+Your personal data are not disclosed, distributed, sold or communicated in any other way to third parties unless it is necessary in order to meet legal requirements or contractual obligations or you have given your explicit consent. If you have given your consent we only use these data for purposes explicitly determined by the consent. We will only store personal data for as long as it is needed to fulfill the purposes for which it was collected, subject to applicable data retention periods imposed upon us by legal requirements. Your data protection interests will be given due consideration during data processing in compliance with legal provisions. You may obtain all personal data stored by us from the responsible authority.
 
 ## Logging and stored data
 While using our web application we permanently store the following non-personal data to a request log file for the purpose of continuously improving our services:
@@ -63,12 +63,12 @@ If you choose to sign in our web application requires cookies. Therefore we reco
 
 Cookies are small text files your web browser can store on your computer. This action is called 'setting a cookie'. You can configure your web browser to let you decide upon, generally allow or disallow setting a cookie. Additionally you can configure your web browser to inform you about setting a cookie.
 
-Cookies can be utilized for different purposes, e.g. to detect whether your computer has been signed in to our web application before (permament cookie) or to recognize multiple sequential requests by the same computer (session cookies).
+Cookies can be utilized for different purposes, e.g. to detect whether your computer has been signed in to our web application before (permanent cookie) or to recognize multiple sequential requests by the same computer (session cookies).
 
 ## Data protection and data security
-By taking technical and organizational measures your data are stored inaccesible to third persons. Transmission of sensitive data is secured by cryptographic protocols, e.g. SSL/TLS.
+By taking technical and organizational measures your data are stored inaccessible to third persons. Transmission of sensitive data is secured by cryptographic protocols, e.g. SSL/TLS.
 
-When contacting us by e-mail data security cannot be fully ensured. Therefore we recommend communication by paper mail for stricly confidential information.
+When contacting us by e-mail data security cannot be fully ensured. Therefore we recommend communication by paper mail for strictly confidential information.
 
 ## Links
 This privacy policy applies to the website glencoe.hochschule-trier.de. When following links to external websites please note that processing and storing of your data may differ.
