@@ -25,6 +25,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * json-format: Copyright © 2014 by Luiz Estácio
 * markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
+* normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * tmp: Copyright © 2014 Karaszi István
