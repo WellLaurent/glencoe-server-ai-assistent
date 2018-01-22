@@ -1,9 +1,10 @@
 # Legal information and privacy policy
-Protecting your personal data is an important concern of us. Personal data are particulars concerning the personal or material circumstances of an identified or identifiable individual, including the full name, the postal address, the phone number and the date of birth. Since personal data deserve special protection these are only collected to the extent to which they are technically required. In accordance with our obligation we describe below which data we collect during your use of our website and how it will be used. Our data protection practices comply with the Bundesdatenschutzgesetz (BDSG, German Federal Data Protection Act), the Landesdatenschutzgesetz Rheinland-Pfalz (LDSG-RLP, Data Protection Act of Rhineland-Palatinate) as well as the Telemediengesetz (TMG, German Telemedia Act).
+While not signed in our web application does not collect, log or store any personal data. Only if you choose to sign in using the offered third-party authentication providers personal data are collected and stored to the extent to which they are technically required. 
+
+Protecting your personal data is an important concern of us. Personal data are particulars concerning the personal or material circumstances of an identified or identifiable individual, including the full name, the postal address, the phone number and the date of birth. In accordance with our obligation we describe below which data we collect during your use of our web application and how it will be used. Our data protection practices comply with the Datenschutz-Grundverordnung (EU-DSGVO, General Data Protection Regulation of the EU), the Bundesdatenschutzgesetz (BDSG, German Federal Data Protection Act), the Landesdatenschutzgesetz Rheinland-Pfalz (LDSG, Data Protection Act of Rhineland-Palatinate) as well as the Telemediengesetz (TMG, German Telemedia Act).
 
 ## Contact
-### Publisher according to § 5 TMG and responsible authority according to § 13 Abs. 1 TMG / § 3 Abs. 7 BDSG:
-
+### Publisher according to § 5 TMG and responsible authority according to § 13 Abs. 1 EU-DSGVO / § 3 Abs. 7 BDSG / § 13 Abs. 1 TMG:
 Hochschule Trier · Trier University of Applied Sciences  
 Department of Computer Science  
 Schneidershof  
@@ -23,7 +24,7 @@ www.hochschule-trier.de/go/georg_rock
 ### Lead engineer
 Christian Bettinger, M.Sc.  
 c.bettinger@hochschule-trier.de  
-www.hochschule-trier.de/go/bettinger
+www.hochschule-trier.de/go/bettinger 
 
 ### Data protection officer of Trier University of Applied Sciences
 datenschutz@hochschule-trier.de
@@ -31,32 +32,23 @@ datenschutz@hochschule-trier.de
 ## Disclosure and appropriation
 Your personal data are not disclosed, distributed, sold or communicated in any other way to third parties unless it is necessary in order to meet legal requirements or contractual obligations or you have given your explicit consent. If you have given your consent we only use these data for purposes explicitly determined by the consent. We will only store personal data for as long as it is needed to fulfill the purposes for which it was collected, subject to applicable data retention periods imposed upon us by legal requirements. Your data protection interests will be given due consideration during data processing in compliance with legal provisions. You may obtain all personal data stored by us from the responsible authority.
 
-## Logging and stored data
-While using our web application we permanently store the following non-personal data to a request log file for the purpose of continuously improving our services:
+## Stored data
+While not signed in the content of an imported feature model file is only stored temporarily on analysis requests and gets deleted immediately after executing the analysis.
 
-* date and time of an analysis request
-* requested analysis
-* success of the requested analysis
-* result of the requested analysis
-* ID of the transmitted feature model
-* preferred solver
-
-The content of a imported feature model file is only stored temporarily and gets deleted immediately after executing an analysis.
-
-If you choose to sign in using the offered third-party authentication providers the following personal data are passed to and permanently stored by our web application:
+If you choose to sign in the following personal data are passed to us by the authentication providers and are permanently stored by our web application:
 
 * ID of your user account
 * e-mail address
 * display name (usually your full name)
 
-Additionally we permanently store the following data linked to your user account:
+Additionally the following data linked to your user account are permanently stored:
 
 * date and time of the first sign in
 * date and time of the last sign in
 * personal application settings (display of demo feature model on startup, preferred solver)
 * imported featured models
 
-If you choose to delete your user account the aforementioned data are permanently deleted except for the request log files.
+If you choose to delete your user account the aforementioned data are permanently deleted.
 
 ## Cookies
 If you choose to sign in our web application requires cookies. Therefore we recommend allowing cookies for our website.
@@ -74,6 +66,6 @@ When contacting us by e-mail data security cannot be fully ensured. Therefore we
 This privacy policy applies to the website glencoe.hochschule-trier.de. When following links to external websites please note that processing and storing of your data may differ.
 
 ## Validity
-By using our website you accept the aforementioned use of your personal and non-personal data.
+By using our web application you accept the aforementioned use of your personal data.
 
 This privacy policy is dated 22.01.2018. We reserve the right to amend the privacy policy due to further development at any time with effect for the future. We recommend reading the privacy policy periodically.
