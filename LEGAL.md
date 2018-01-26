@@ -48,7 +48,7 @@ Additionally the following data linked to your user account are permanently stor
 * personal application settings (display of demo feature model on startup, preferred solver)
 * imported featured models
 
-If you choose to delete your user account the aforementioned data are permanently deleted.
+If you choose to delete your account data the aforementioned data are permanently deleted.
 
 ## Cookies
 If you choose to sign in our web application requires cookies. Therefore we recommend allowing cookies for our website.

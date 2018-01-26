@@ -36,7 +36,7 @@ The following third-party software components and modules are used in accordance
 
 * Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 * izitoast: Copyright © 2016 Marcelo Dolce
-* nano: Copyright © 2014 nuno job <nunojob.com>
+* nano: Copyright © 2014 nuno job <http://nunojob.com>
 
 The following third-party modules are used in accordance to *ISC License* (see below):
 
