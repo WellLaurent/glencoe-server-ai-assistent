@@ -1,4 +1,4 @@
-# Glencoe - Feature Model Visualization and Analysis
+# Glencoe - Specification, Visualization and Formal Analysis of Feature Models
 
 ## Repositories
 Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
