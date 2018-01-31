@@ -12,6 +12,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * bowser: Copyright © 2015 Dustin Diaz
 * browserify: Copyright © James Halliday
+* buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
 * express
 	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
 	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)
@@ -30,6 +31,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
+* xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
 * xml-formatter: Copyright © 2016 Chris Bottin
 
 The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
