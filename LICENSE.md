@@ -28,9 +28,9 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
+* pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
-* xml-formatter: Copyright © 2016 Chris Bottin
 
 The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
 
