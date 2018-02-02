@@ -23,16 +23,15 @@ The following third-party modules are used in accordance to *The MIT License* (s
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * file-saver: Copyright © 2016 Eli Grey (<http://eligrey.com>)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
-* json-format: Copyright © 2014 by Luiz Estácio
 * markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
+* pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
-* xml-formatter: Copyright © 2016 Chris Bottin
 
 The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
 
