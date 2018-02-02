@@ -1,6 +1,6 @@
 const proc = require("child_process");
 
-const TempFile = require("../TempFile");
+const TempFile = require("./TempFile");
 
 class Solver {
 	constructor(name, cmd) {
