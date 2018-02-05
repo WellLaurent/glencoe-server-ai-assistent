@@ -3,7 +3,7 @@ const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
 
 const Solver = require("../Solver");
-const TempFile = require("../../TempFile");
+const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SAT_ARGS = ["-DocProof"];

@@ -1,7 +1,7 @@
 const FormulaField = require("glencoe-lib").FormulaField;
 
 const Solver = require("./Solver");
-const TempFile = require("../TempFile");
+const TempFile = require("./TempFile");
 
 class DIMACSSolver extends Solver {
 	constructor(name, cmd) {

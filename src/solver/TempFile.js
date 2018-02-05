@@ -1,7 +1,7 @@
 const fs = require("fs");
 const tmp = require("tmp");
 
-const Logger = require("./Logger");
+const Logger = require("../Logger");
 
 tmp.setGracefulCleanup();
 

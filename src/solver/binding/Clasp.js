@@ -3,7 +3,7 @@ const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
 
 const DIMACSSolver = require("../DIMACSSolver");
-const TempFile = require("../../TempFile");
+const TempFile = require("../TempFile");
 
 const CMD = "clasp";
 const SAT_ARGS = ["--verbose=0"];
