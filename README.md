@@ -1,5 +1,7 @@
 # Glencoe - Specification, Visualization and Formal Analysis of Product Lines
 
+Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows kann hierzu z.B. [Cygwin](https://www.cygwin.com/) oder [Git BASH](https://gitforwindows.org/) eingesetzt werden.
+
 ## Repositories
 Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
 
