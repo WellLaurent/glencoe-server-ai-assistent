@@ -15,20 +15,20 @@
 		"url": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
 	},
 	"dependencies": {
-		"body-parser": "latest",
-		"express": "latest",
-		"express-session": "latest",
+		"body-parser": "^1.18.2",
+		"express": "^4.16.3",
+		"express-session": "^1.15.6",
 		"glencoe-lib": "file:../glencoe-lib/dist/glencoe-lib.tgz",
-		"markdown": "latest",
-		"minimist": "latest",
-		"nano": "latest",
-		"passport": "latest",
-		"passport-google-oauth": "latest",
-		"tmp": "latest"
+		"markdown": "^0.5.0",
+		"minimist": "^1.2.0",
+		"nano": "^6.4.3",
+		"passport": "^0.4.0",
+		"passport-google-oauth": "^1.0.0",
+		"tmp": "0.0.33"
 	},
 	"devDependencies": {
-		"eslint": "latest",
-		"mkdirp": "latest"
+		"eslint": "^4.19.1",
+		"mkdirp": "^0.5.1"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
