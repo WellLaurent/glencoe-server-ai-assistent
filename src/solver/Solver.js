@@ -54,15 +54,24 @@ class Solver {
 	}
 
 	spawnFile(file, args, parseOutput) {
+		const ERROR_MESSAGE = `Unable to execute '${this.cmd}'.`;
+
 		return new Promise((resolve, reject) => {
 			let stdout = "";
 			let childProcess = proc.spawn(this.cmd, args.concat([file]));
 			childProcess.on("error", () => {
 				TempFile.delete(file);
 
-				reject(`Unable to execute '${this.cmd}'.`);
+				reject(ERROR_MESSAGE);
 			});
-			childProcess.stdout.on("data", data => { stdout += data; });
+			childProcess.stdout.on("data", data => {
+				try {
+					stdout += data;
+				}
+				catch (error) {
+					reject(ERROR_MESSAGE);
+				}
+			});
 			childProcess.on("close", () => {
 				TempFile.delete(file);
 
@@ -71,7 +80,7 @@ class Solver {
 					resolve(result);
 				}
 				catch (error) {
-					reject(`Unable to execute '${this.cmd}'.`);
+					reject(ERROR_MESSAGE);
 				}
 			});
 		});
