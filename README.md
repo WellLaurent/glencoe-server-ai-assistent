@@ -186,16 +186,16 @@ sudo mkdir -p /opt/glencoe
 sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 ````
 
-Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build und kopiert den Release-Build nach */opt/glencoe*:
-
-```
-sudo npm run update
-```
-
 Glencoe kann anschließend wie folgt gestartet werden:
 
 ```
 sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+```
+
+Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build, kopiert diesen nach */opt/glencoe* und führt ihn aus:
+
+```
+sudo npm run update
 ```
 
 ### Autostart
