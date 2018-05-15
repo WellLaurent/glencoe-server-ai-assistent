@@ -8,6 +8,8 @@ const TempFile = require("../TempFile");
 const CMD = "SPASS";
 const SAT_ARGS = ["-DocProof"];
 
+const VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
+
 class SPASS extends Solver {
 	constructor() {
 		super("SPASS", CMD);
@@ -36,45 +38,28 @@ class SPASS extends Solver {
 
 	checkCommonFeatures(formulae) {
 		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaField.VARIABLES];
-			if (!variables) {
-				reject("No variables found.");
-			}
-
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
 				reject("No SPASS formula found.");
 			}
 
-			return Promise.all(this.writeCheckCommonFeaturesFiles(variables, spass)).then(files => {
-				return Promise.all(this.execFiles(files));
-			}).then(result => {
-				resolve(this.getFeatures(result, variables));
+			let formulaRegExp = /formula\((.*)\)\./;
+			let matches = spass.match(formulaRegExp);
+			let cnf = matches[1];
+
+			return this.checkConjectureForAllVariables(formulae, `implies(${cnf},${VARIABLE_PLACEHOLDER})`).then(result => {
+				resolve(result);
 			}).catch(reason => {
 				reject(reason);
 			});
 		});
 	}
 
-	writeCheckCommonFeaturesFiles(variables, spass) {
-		// extract CNF
-		let formulaRegExp = /formula\((.*)\)\./;
-		let matches = spass.match(formulaRegExp);
-		let cnf = matches[1];
-
-		// each Promise creates a SPASS file that checks one feature for being common
-		let insertPos = spass.indexOf("end_problem.");
-		let writeFilePromises = [];
-		for (let i = 0; i < variables.length; i++) {
-			// add conjecture
-			let conjecture = `list_of_formulae(conjectures).\nformula(implies(${cnf},${i + 1})).\nend_of_list.\n`;
-			let extendedSpass = spass.substring(0, insertPos) + conjecture + spass.substring(insertPos);
-			writeFilePromises.push(TempFile.write(extendedSpass));
-		}
-		return writeFilePromises;
+	checkDeadFeatures(formulae) {
+		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE_PLACEHOLDER})`);
 	}
 
-	checkDeadFeatures(formulae) {
+	checkConjectureForAllVariables(formulae, conjecture) {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
@@ -86,24 +71,22 @@ class SPASS extends Solver {
 				reject("No SPASS formula found.");
 			}
 
-			return Promise.all(this.writeCheckDeadFeaturesFiles(variables, spass)).then(files => {
+			return Promise.all(this.writeFiles(variables, spass, conjecture)).then(files => {
 				return Promise.all(this.execFiles(files));
 			}).then(result => {
-				resolve(this.getFeatures(result, variables));
+				resolve(this.getVariables(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});
 		});
 	}
 
-	writeCheckDeadFeaturesFiles(variables, spass) {
-		// each Promise creates a SPASS file that checks one feature for being dead
+	writeFiles(variables, spass, conjecture) {
 		let insertPos = spass.indexOf("end_problem.");
 		let writeFilePromises = [];
 		for (let i = 0; i < variables.length; i++) {
-			// add conjecture
-			let conjecture = `list_of_formulae(conjectures).\nformula(not(${i + 1})).\nend_of_list.\n`;
-			let extendedSpass = spass.substring(0, insertPos) + conjecture + spass.substring(insertPos);
+			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE_PLACEHOLDER, i + 1)}).\nend_of_list.\n`;
+			let extendedSpass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 			writeFilePromises.push(TempFile.write(extendedSpass));
 		}
 		return writeFilePromises;
@@ -115,7 +98,7 @@ class SPASS extends Solver {
 		});
 	}
 
-	getFeatures(results, variables) {
+	getVariables(results, variables) {
 		let features = [];
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
