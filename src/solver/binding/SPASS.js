@@ -37,6 +37,8 @@ class SPASS extends Solver {
 	}
 
 	checkCommonFeatures(formulae) {
+		// VAR is common iff implies(cnf,VAR) -> SAT
+		// iff and(cnf,not(implies(cnf,VAR))) -> UNSAT
 		return new Promise((resolve, reject) => {
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
@@ -56,6 +58,7 @@ class SPASS extends Solver {
 	}
 
 	checkDeadFeatures(formulae) {
+		// VAR is dead iff and(cnf,not(not(VAR))) -> UNSAT
 		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE_PLACEHOLDER})`);
 	}
 
