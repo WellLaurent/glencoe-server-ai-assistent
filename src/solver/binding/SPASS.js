@@ -8,7 +8,7 @@ const TempFile = require("../TempFile");
 const CMD = "SPASS";
 const SAT_ARGS = ["-DocProof"];
 
-const VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
+const VARIABLE = "{*VARIABLE*}";
 
 class SPASS extends Solver {
 	constructor() {
@@ -37,8 +37,8 @@ class SPASS extends Solver {
 	}
 
 	checkCommonFeatures(formulae) {
-		// VAR is common iff implies(cnf,VAR) -> SAT
-		// iff and(cnf,not(implies(cnf,VAR))) -> UNSAT
+		// VARIABLE is common iff implies(cnf,VARIABLE) -> SAT
+		// iff and(cnf,not(implies(cnf,VARIABLE))) -> UNSAT
 		return new Promise((resolve, reject) => {
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
@@ -49,7 +49,7 @@ class SPASS extends Solver {
 			let matches = spass.match(formulaRegExp);
 			let cnf = matches[1];
 
-			return this.checkConjectureForAllVariables(formulae, `implies(${cnf},${VARIABLE_PLACEHOLDER})`).then(result => {
+			return this.checkConjectureForAllVariables(formulae, `implies(${cnf},${VARIABLE})`).then(result => {
 				resolve(result);
 			}).catch(reason => {
 				reject(reason);
@@ -58,8 +58,8 @@ class SPASS extends Solver {
 	}
 
 	checkDeadFeatures(formulae) {
-		// VAR is dead iff and(cnf,not(not(VAR))) -> UNSAT
-		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE_PLACEHOLDER})`);
+		// VARIABLE is dead iff and(cnf,not(not(VARIABLE))) -> UNSAT
+		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE})`);
 	}
 
 	checkConjectureForAllVariables(formulae, conjecture) {
@@ -88,7 +88,7 @@ class SPASS extends Solver {
 		let insertPos = spass.indexOf("end_problem.");
 		let writeFilePromises = [];
 		for (let i = 0; i < variables.length; i++) {
-			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE_PLACEHOLDER, i + 1)}).\nend_of_list.\n`;
+			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE, i + 1)}).\nend_of_list.\n`;
 			let extendedSpass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 			writeFilePromises.push(TempFile.write(extendedSpass));
 		}
