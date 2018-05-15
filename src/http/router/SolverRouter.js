@@ -1,4 +1,5 @@
 const bodyParser = require("body-parser");
+
 const ResponseType = require("glencoe-lib").ResponseType;
 
 const Router = require("./Router");
@@ -18,33 +19,37 @@ class SolverRouter extends Router {
 		});
 
 		router.post("/check", (request, response) => {
-			let message = request.body;
+			let body = request.body;
 
-			if (!message.solverId) {
-				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'solverId' not found."));
+			if (!body.solverId) {
+				body.message = "Property 'solverId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
-			if (!message.checkId) {
-				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'checkId' not found."));
+			if (!body.checkId) {
+				body.message = "Property 'checkId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
-			if (!message.modelId) {
-				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'modelId' not found."));
+			if (!body.modelId) {
+				body.message = "Property 'modelId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
-			if (!message.formulae) {
-				response.json(new HTTPResponse(ResponseType.ERROR, "Property 'formulae' not found."));
+			if (!body.formulae) {
+				body.message = "Property 'formulae' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
 
-			Logger.log(`Check request:\t${message.modelId} / ${message.solverId} / ${message.checkId}`);
+			Logger.log(`Check request:\t${body.modelId} / ${body.solverId} / ${body.checkId}`);
 
-			SolverFarm.executeCheck(message.solverId, message.checkId, message.modelId, message.formulae).then(result => {
-				Logger.log(`Check success:\t${result.modelId} / ${result.solverId} / ${result.checkId}: ${result.result}`);
-				response.json(new HTTPResponse(ResponseType.RESULT, result));
-			}).catch(reason => {
-				Logger.error(`Check fail:   \t${reason.modelId} / ${reason.solverId} / ${reason.checkId}: ${reason.message}`);
-				response.json(new HTTPResponse(ResponseType.ERROR, reason));
+			SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae).then(data => {
+				Logger.log(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
+				response.json(new HTTPResponse(ResponseType.RESULT, data));
+			}).catch(data => {
+				Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
+				response.json(new HTTPResponse(ResponseType.ERROR, data));
 			});
 		});
 
