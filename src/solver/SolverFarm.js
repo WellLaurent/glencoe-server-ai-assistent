@@ -13,7 +13,6 @@ const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
 const TIMEOUT = 90000;
-const TIMEOUT_MESSAGE = "Timeout exceeded.";
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
@@ -81,40 +80,43 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		modelId: modelId
 	};
 
-	/* eslint-disable indent */
-	return Promise.race([new Promise((resolve, reject) => {
+	return new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
-			data.message = `Solver ${solverId} does not exist.`;
-			reject(data);
+			reject(`Solver ${solverId} does not exist.`);
+			return;
 		}
 
-		solverId = selectSolver(solverId, checkId, formulae);
+		if (!checkExists(checkId)) {
+			reject(`Check '${checkId}' does not exist.`);
+			return;
+		}
+
+		solverId = data.solverId = selectSolver(solverId, checkId, formulae);
 		if (!solverId) {
-			data.message = "No supporting solver found.";
-			reject(data);
+			reject("No supporting solver found.");
+			return;
 		}
 
-		data.solverId = solverId;
-
-		let solver = getSolver(solverId);
-		solver.executeCheck(checkId, formulae).then(result => {
-			data.result = result;
-			resolve(data);
+		return executeCheckWithTimeout(solverId, checkId, formulae).then(result => {	// eslint-disable-line consistent-return
+			resolve(result);
 		}).catch(reason => {
-			data.message = reason.toString();
-			reject(data);
+			reject(reason);
 		});
-	}), new Promise((resolve, reject) => {
-		setTimeout(() => {
-			data.message = TIMEOUT_MESSAGE;
-			reject(data);
-		}, TIMEOUT);
-	})]);
-	/* eslint-enable indent */
+	}).then(result => {
+		data.result = result;
+		return Promise.resolve(data);
+	}).catch(reason => {
+		data.message = reason.message;
+		return Promise.reject(data);
+	});
 };
 
 function solverExists(solverId) {
 	return Solvers.hasOwnProperty(solverId);
+}
+
+function checkExists(checkId) {
+	return Check.hasOwnProperty(checkId);
 }
 
 function selectSolver(solverId, checkId, formulae) {
@@ -129,16 +131,28 @@ function selectSolver(solverId, checkId, formulae) {
 	return solverId;
 }
 
-function getSolver(solverId) {
-	return solverExists(solverId) ? Solvers[solverId] : null;
-}
-
 function solverSupportsCheck(solverId, checkId) {
 	return solverExists(solverId) ? getSolver(solverId).supportsCheck(checkId) : false;
+}
+
+function getSolver(solverId) {
+	return solverExists(solverId) ? Solvers[solverId] : null;
 }
 
 function getSolverSupportingCheck(checkId) {
 	let solversSupportingCheck = SolversSupportingCheck[checkId];
 
 	return solversSupportingCheck ? solversSupportingCheck[0] : null;
+}
+
+function executeCheckWithTimeout(solverId, checkId, formulae) {
+	return Promise.race([getSolver(solverId).executeCheck(checkId, formulae), timeOut(TIMEOUT)]);
+}
+
+function timeOut(timeout) {
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			reject("Timeout exceeded.");
+		}, timeout);
+	});
 }
