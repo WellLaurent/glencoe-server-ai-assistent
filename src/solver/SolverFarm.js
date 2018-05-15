@@ -82,7 +82,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 
 	return new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
-			reject(`Solver ${solverId} does not exist.`);
+			reject(`Solver '${solverId}' does not exist.`);
 			return;
 		}
 
@@ -106,7 +106,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {
-		data.message = reason.message;
+		data.message = reason;
 		return Promise.reject(data);
 	});
 };
