@@ -37,28 +37,15 @@ class SPASS extends Solver {
 	}
 
 	checkCommonFeatures(formulae) {
-		// VARIABLE is common iff implies(cnf,VARIABLE) -> SAT
-		// iff and(cnf,not(implies(cnf,VARIABLE))) -> UNSAT
-		return new Promise((resolve, reject) => {
-			let spass = formulae[FormulaField.SPASS];
-			if (!spass) {
-				reject("No SPASS formula found.");
-			}
-
-			let formulaRegExp = /formula\((.*)\)\./;
-			let matches = spass.match(formulaRegExp);
-			let cnf = matches[1];
-
-			return this.checkConjectureForAllVariables(formulae, `implies(${cnf},${VARIABLE})`).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		// VARIABLE is common iff and(cnf,not(implies(cnf,VARIABLE))) -> UNSAT, or simplified:
+		// VARIABLE is common iff and(cnf,not(VARIABLE)) -> UNSAT,
+		// i.e. there is no satisfying assignment in which VARIABLE is false
+		return this.checkConjectureForAllVariables(formulae, `${VARIABLE}`);
 	}
 
 	checkDeadFeatures(formulae) {
-		// VARIABLE is dead iff and(cnf,not(not(VARIABLE))) -> UNSAT
+		// VARIABLE is dead iff and(cnf,not(not(VARIABLE))) -> UNSAT,
+		// i.e. there is no satisfying assignment in which VARIABLE is true
 		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE})`);
 	}
 
