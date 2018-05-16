@@ -3,7 +3,7 @@ const Check = require("glencoe-lib").Check;
 const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "miniC2D";
-const HASHSAT_ARGS = ["--count_models", "-c"];
+const SHARPSAT_ARGS = ["--count_models", "-c"];
 
 class MiniC2D extends DIMACSSolver {
 	constructor() {
@@ -16,31 +16,31 @@ class MiniC2D extends DIMACSSolver {
 	}
 
 	checkConsistency(formulae) {
-		return super.checkConsistency(formulae, HASHSAT_ARGS);
+		return super.checkConsistency(formulae, SHARPSAT_ARGS);
 	}
 
 	checkCommonFeatures(formulae) {
-		return super.checkCommonFeatures(formulae, HASHSAT_ARGS);
+		return super.checkCommonFeatures(formulae, SHARPSAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
-		return super.checkDeadFeatures(formulae, HASHSAT_ARGS);
+		return super.checkDeadFeatures(formulae, SHARPSAT_ARGS);
 	}
 
 	checkPossibleConfigurations(formulae) {
-		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
+		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
 	}
 
 	parseSAT(output) {
 		try {
-			return this.parseHASHSAT(output) > 0;
+			return this.parseSHARPSAT(output) > 0;
 		}
 		catch (error) {
 			return super.parseSAT(output);
 		}
 	}
 
-	parseHASHSAT(output) {
+	parseSHARPSAT(output) {
 		const COUNT_LINE_PREFIX = "Counting... ";
 		const COUNT_LINE_SUFFIX = " models /";
 
@@ -48,7 +48,7 @@ class MiniC2D extends DIMACSSolver {
 			return parseInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
-			return super.parseHASHSAT(output);
+			return super.parseSHARPSAT(output);
 		}
 	}
 }

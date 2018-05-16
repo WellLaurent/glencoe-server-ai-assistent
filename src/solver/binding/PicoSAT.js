@@ -4,7 +4,7 @@ const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "picosat";
 const SAT_ARGS = [];
-const HASHSAT_ARGS = ["--all", "-n"];
+const SHARPSAT_ARGS = ["--all", "-n"];
 
 class PicoSAT extends DIMACSSolver {
 	constructor() {
@@ -29,17 +29,17 @@ class PicoSAT extends DIMACSSolver {
 	}
 
 	checkPossibleConfigurations(formulae) {
-		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
+		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
 	}
 
-	parseHASHSAT(output) {
+	parseSHARPSAT(output) {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
 			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
 		else {
-			return super.parseHASHSAT(output);
+			return super.parseSHARPSAT(output);
 		}
 	}
 }

@@ -7,7 +7,7 @@ const TempFile = require("../TempFile");
 
 const CMD = "clasp";
 const SAT_ARGS = ["--verbose=0"];
-const HASHSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
+const SHARPSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
 
 class Clasp extends DIMACSSolver {
 	constructor() {
@@ -39,7 +39,7 @@ class Clasp extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.spawnFile(file, HASHSAT_ARGS, this.parseHASHSAT);
+				return this.spawnFile(file, SHARPSAT_ARGS, this.parseSHARPSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -48,14 +48,14 @@ class Clasp extends DIMACSSolver {
 		});
 	}
 
-	parseHASHSAT(output) {
+	parseSHARPSAT(output) {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {
 			return (output.match(/0$/gm) || []).length;
 		}
 		else {
-			return super.parseHASHSAT(output);
+			return super.parseSHARPSAT(output);
 		}
 	}
 }

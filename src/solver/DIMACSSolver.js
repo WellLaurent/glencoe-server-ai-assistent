@@ -79,7 +79,7 @@ class DIMACSSolver extends Solver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, args, this.parseHASHSAT);
+				return this.execFile(file, args, this.parseSHARPSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -103,7 +103,7 @@ class DIMACSSolver extends Solver {
 		}
 	}
 
-	parseHASHSAT(output) {	// eslint-disable-line no-unused-vars
+	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
 		throw new Error("Unable to determine the number of satisfying assignments.");
 	}
 }
