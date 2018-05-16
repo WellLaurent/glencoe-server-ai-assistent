@@ -27,7 +27,7 @@ class SPASS extends Solver {
 			}
 
 			TempFile.write(spass).then(file => {
-				return this.execFile(file, SAT_ARGS, this.constructor.parseSAT);
+				return this.execFile(file, SAT_ARGS);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -62,9 +62,9 @@ class SPASS extends Solver {
 			}
 
 			return Promise.all(this.writeFiles(variables, spass, conjecture)).then(files => {
-				return Promise.all(this.execFiles(files));
+				return Promise.all(this.execFiles(files, SAT_ARGS));
 			}).then(result => {
-				resolve(this.getVariables(result, variables));
+				resolve(this.getFalseVariables(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -82,23 +82,7 @@ class SPASS extends Solver {
 		return writeFilePromises;
 	}
 
-	execFiles(files) {
-		return files.map(file => {
-			return this.execFile(file, SAT_ARGS, this.constructor.parseSAT);
-		});
-	}
-
-	getVariables(results, variables) {
-		let features = [];
-		for (let i = 0; i < results.length; i++) {
-			if (results[i] === false) {
-				features.push(variables[i]);
-			}
-		}
-		return features;
-	}
-
-	static parseSAT(output) {
+	parseSAT(output) {
 		const SAT = "SPASS beiseite: Completion found.";
 		const UNSAT = "SPASS beiseite: Proof found.";
 
@@ -109,7 +93,7 @@ class SPASS extends Solver {
 			return false;
 		}
 		else {
-			throw new Error(Solver.UNABLE_TO_DETERMINE_SAT_MESSAGE);
+			return super.parseSAT(output);
 		}
 	}
 }

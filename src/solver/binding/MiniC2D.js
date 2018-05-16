@@ -10,12 +10,17 @@ class MiniC2D extends DIMACSSolver {
 		super("miniC2D", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, HASHSAT_ARGS);
+	}
+
+	checkCommonFeatures(formulae) {
+		return super.checkCommonFeatures(formulae, HASHSAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
@@ -26,16 +31,16 @@ class MiniC2D extends DIMACSSolver {
 		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
 	}
 
-	static parseSAT(output) {
+	parseSAT(output) {
 		try {
-			return MiniC2D.parseHASHSAT(output) > 0;
+			return this.parseHASHSAT(output) > 0;
 		}
 		catch (error) {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_SAT);
+			return super.parseSAT(output);
 		}
 	}
 
-	static parseHASHSAT(output) {
+	parseHASHSAT(output) {
 		const COUNT_LINE_PREFIX = "Counting... ";
 		const COUNT_LINE_SUFFIX = " models /";
 
@@ -43,7 +48,7 @@ class MiniC2D extends DIMACSSolver {
 			return parseInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
+			return super.parseHASHSAT(output);
 		}
 	}
 }

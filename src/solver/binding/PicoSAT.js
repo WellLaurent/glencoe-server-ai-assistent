@@ -11,12 +11,17 @@ class PicoSAT extends DIMACSSolver {
 		super("PicoSAT", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SAT_ARGS);
+	}
+
+	checkCommonFeatures(formulae) {
+		return super.checkCommonFeatures(formulae, SAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
@@ -27,14 +32,14 @@ class PicoSAT extends DIMACSSolver {
 		return super.checkPossibleConfigurations(formulae, HASHSAT_ARGS);
 	}
 
-	static parseHASHSAT(output) {
+	parseHASHSAT(output) {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
 			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
 		else {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
+			return super.parseHASHSAT(output);
 		}
 	}
 }

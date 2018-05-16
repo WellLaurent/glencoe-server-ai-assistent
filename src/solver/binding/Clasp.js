@@ -14,12 +14,17 @@ class Clasp extends DIMACSSolver {
 		super("clasp", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 	}
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SAT_ARGS);
+	}
+
+	checkCommonFeatures(formulae) {
+		return super.checkCommonFeatures(formulae, SAT_ARGS);
 	}
 
 	checkDeadFeatures(formulae) {
@@ -34,7 +39,7 @@ class Clasp extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.spawnFile(file, HASHSAT_ARGS, this.constructor.parseHASHSAT);
+				return this.spawnFile(file, HASHSAT_ARGS, this.parseHASHSAT);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
@@ -43,14 +48,14 @@ class Clasp extends DIMACSSolver {
 		});
 	}
 
-	static parseHASHSAT(output) {
+	parseHASHSAT(output) {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {
 			return (output.match(/0$/gm) || []).length;
 		}
 		else {
-			throw new Error(DIMACSSolver.UNABLE_TO_DETERMINE_HASHSAT);
+			return super.parseHASHSAT(output);
 		}
 	}
 }

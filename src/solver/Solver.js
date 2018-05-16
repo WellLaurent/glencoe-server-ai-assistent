@@ -32,12 +32,18 @@ class Solver {
 
 	executeCheck(checkId, formulae) {
 		if (!this.supportsCheck(checkId)) {
-			throw new Error(`Solver ${this.getName()} does not support check '${checkId}'.`);
+			throw new Error(`Solver '${this.getName()}' does not support check '${checkId}'.`);
 		}
 		return this.checks[checkId](formulae);
 	}
 
-	execFile(file, args, parseOutput) {
+	execFiles(files, args, parseOutput = this.parseSAT) {
+		return files.map(file => {
+			return this.execFile(file, args, parseOutput);
+		});
+	}
+
+	execFile(file, args, parseOutput = this.parseSAT) {
 		return new Promise((resolve, reject) => {
 			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
 				TempFile.delete(file);
@@ -53,7 +59,7 @@ class Solver {
 		});
 	}
 
-	spawnFile(file, args, parseOutput) {
+	spawnFile(file, args, parseOutput = this.parseSAT) {
 		const ERROR_MESSAGE = `Unable to execute '${this.cmd}'.`;
 
 		return new Promise((resolve, reject) => {
@@ -85,9 +91,20 @@ class Solver {
 			});
 		});
 	}
-}
 
-Solver.UNABLE_TO_DETERMINE_SAT = "Unable to determine satisfiability.";
-Solver.UNABLE_TO_DETERMINE_HASHSAT = "Unable to determine the number of satisfying assignments.";
+	getFalseVariables(results, variables) {
+		let features = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				features.push(variables[i]);
+			}
+		}
+		return features;
+	}
+
+	parseSAT(output) {	// eslint-disable-line no-unused-vars
+		throw new Error("Unable to determine satisfiability.");
+	}
+}
 
 module.exports = Solver;
