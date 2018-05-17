@@ -9,14 +9,12 @@ const User = require("../../../db/dao/User");
 class GoogleOAuth2Router extends Router {
 	static create(credentials) {
 		passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-			process.nextTick(() => {
-				User.login(new User(profile.id, profile.displayName, profile.emails[0].value), error => {
-					if (error) {
-						Logger.error(`Unable to store authenticated user: ${error.message}`);
-					}
-				}, true);
-				return done(null, profile.id);	// store profile.id in request.user
-			});
+			User.login(new User(profile.id, profile.displayName, profile.emails[0].value), error => {
+				if (error) {
+					Logger.error(`Unable to store authenticated user: ${error.message}`);
+				}
+			}, true);
+			return done(null, profile.id);	// store profile.id in request.user
 		}));
 
 		let router = super.create();
