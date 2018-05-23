@@ -13,6 +13,9 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * bowser: Copyright © 2015 Dustin Diaz
 * browserify: Copyright © James Halliday
 * buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
+* compression:
+	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * express
 	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
 	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)

@@ -1,4 +1,5 @@
 const bodyParser = require("body-parser");
+const compression = require("compression");
 const cluster = require("cluster");
 const express = require("express");
 const http = require("http");
@@ -79,6 +80,8 @@ function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration) {
 
 function setupExpressApp(oAuthConfiguration) {
 	let app = express();
+
+	app.use(compression());
 
 	setupSessionManagement(app);
 
