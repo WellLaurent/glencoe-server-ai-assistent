@@ -116,7 +116,7 @@ function solverExists(solverId) {
 }
 
 function checkExists(checkId) {
-	return Check.hasOwnProperty(checkId);
+	return Object.values(Check).includes(checkId);
 }
 
 function selectSolver(solverId, checkId, formulae) {
