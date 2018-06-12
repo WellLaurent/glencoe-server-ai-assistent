@@ -1,3 +1,6 @@
+const proc = require("child_process");
+const fs = require("fs");
+
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
@@ -7,6 +10,10 @@ const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SAT_ARGS = ["-DocProof"];
+const TO_CNF_ARGS = ["-Flotter"];
+
+const CMD_TO_DIMACS = "dfg2dimacs";
+const TO_DIMACS_ARGS = [];
 
 const VARIABLE = "{*VARIABLE*}";
 
@@ -96,6 +103,54 @@ class SPASS extends Solver {
 			return super.parseSAT(output);
 		}
 	}
+
+	static toDIMACS(spass) {
+		return toCNF(spass).then(cnf => {
+			return toDIMACS(cnf);
+		});
+	}
+}
+
+function toCNF(spass) {
+	return exec(CMD, TO_CNF_ARGS, spass);
+}
+
+function toDIMACS(cnf) {
+	return exec(CMD_TO_DIMACS, TO_DIMACS_ARGS, cnf);
+}
+
+function exec(cmd, args, inputFileContent) {
+	return new Promise((resolve, reject) => {
+		let outputFile = TempFile.create();
+
+		TempFile.write(inputFileContent).then(inputFile => {
+			return new Promise((resolve, reject) => {
+				proc.execFile(cmd, args.concat([inputFile, outputFile]), error => {
+					TempFile.delete(inputFile);
+
+					if (error) {
+						reject(`Unable to execute '${cmd}'.`);
+					}
+					else {
+						fs.readFile(outputFile, { encoding: "utf8" }, (error, outputFileContent) => {
+							TempFile.delete(outputFile);
+
+							if (error) {
+								reject("Unable to read output file.");
+							}
+							else {
+								resolve(outputFileContent);
+							}
+						});
+					}
+				});
+			});
+		}).then(result => {
+			resolve(result);
+		}).catch(reason => {
+			reject(reason);
+		});
+	});
 }
 
 module.exports = SPASS;
