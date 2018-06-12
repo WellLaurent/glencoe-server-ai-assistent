@@ -1,9 +1,14 @@
 const fs = require("fs");
+
 const tmp = require("tmp");
 
 const Logger = require("../Logger");
 
 tmp.setGracefulCleanup();
+
+exports.create = function () {
+	return tmp.tmpNameSync();
+};
 
 exports.write = function (content) {
 	return new Promise((resolve, reject) => {
