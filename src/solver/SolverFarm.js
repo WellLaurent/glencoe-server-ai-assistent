@@ -97,6 +97,8 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
+		SPASS.toDIMACS(formulae[FormulaField.SPASS]).then(dimacs => console.log(dimacs)).catch(reason => console.error(reason));
+
 		return executeCheckWithTimeout(solverId, checkId, formulae).then(result => {	// eslint-disable-line consistent-return
 			resolve(result);
 		}).catch(reason => {
