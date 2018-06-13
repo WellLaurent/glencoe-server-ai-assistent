@@ -3,7 +3,7 @@ const Check = require("glencoe-lib").Check;
 const DIMACSSolver = require("../DIMACSSolver");
 
 const CMD = "miniC2D";
-const SHARPSAT_ARGS = ["--count_models", "-c"];
+const SHARPSAT_ARGS = ["--count_models", "--in_memory", "-c"];
 
 class MiniC2D extends DIMACSSolver {
 	constructor() {
