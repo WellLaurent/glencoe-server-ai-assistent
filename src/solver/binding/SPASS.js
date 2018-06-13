@@ -6,7 +6,7 @@ const Solver = require("../Solver");
 const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
-const SAT_ARGS = ["-DocProof"];
+const SAT_ARGS = [];
 
 const VARIABLE = "{*VARIABLE*}";
 
