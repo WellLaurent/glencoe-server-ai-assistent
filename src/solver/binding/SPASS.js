@@ -1,6 +1,3 @@
-const proc = require("child_process");
-const fs = require("fs");
-
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
@@ -10,10 +7,7 @@ const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SAT_ARGS = [];
-const TO_CNF_ARGS = ["-Flotter"];
-
-const CMD_TO_DIMACS = "dfg2dimacs";
-const TO_DIMACS_ARGS = [];
+const CNF_ARGS = ["-Flotter"];
 
 const VARIABLE = "{*VARIABLE*}";
 
@@ -104,53 +98,47 @@ class SPASS extends Solver {
 		}
 	}
 
-	static toDIMACS(spass) {
-		return toCNF(spass).then(cnf => {
-			return toDIMACS(cnf);
-		});
+	toDIMACS(spass) {
+		return this.exec(spass, CNF_ARGS, this.parseCNF);
 	}
-}
 
-function toCNF(spass) {
-	return exec(CMD, TO_CNF_ARGS, spass);
-}
+	parseCNF(output) {
+		const PREDICATES_LIST_START = "predicates[";
+		const PREDICATES_LIST_END = "].";
 
-function toDIMACS(cnf) {
-	return exec(CMD_TO_DIMACS, TO_DIMACS_ARGS, cnf);
-}
+		const CLAUSE_LIST_START = "list_of_clauses(axioms, cnf).";
+		const CLAUSE_LIST_END = "end_of_list.";
 
-function exec(cmd, args, inputFileContent) {
-	return new Promise((resolve, reject) => {
-		let outputFile = TempFile.create();
+		let startOfPredicatesList = output.indexOf(PREDICATES_LIST_START) + PREDICATES_LIST_START.length;
+		let endOfPreciatesList = output.indexOf(PREDICATES_LIST_END, startOfPredicatesList);
+		let numberOfPredicates = output.substring(startOfPredicatesList, endOfPreciatesList).split("), ").length;
 
-		TempFile.write(inputFileContent).then(inputFile => {
-			return new Promise((resolve, reject) => {
-				proc.execFile(cmd, args.concat([inputFile, outputFile]), error => {
-					TempFile.delete(inputFile);
+		let startOfClauseList = output.indexOf(CLAUSE_LIST_START) + CLAUSE_LIST_START.length;
+		let endOfClauseList = output.indexOf(CLAUSE_LIST_END, startOfClauseList);
+		let clauses = output.substring(startOfClauseList, endOfClauseList).trim();
 
-					if (error) {
-						reject(`Unable to execute '${cmd}'.`);
-					}
-					else {
-						fs.readFile(outputFile, { encoding: "utf8" }, (error, outputFileContent) => {
-							TempFile.delete(outputFile);
+		clauses = clauses.split("\n").map(clause => {
+			clause = clause.trim().replace("clause( || ", "");
+			clause = clause.substring(0, clause.indexOf(","));
+			return clause.split(" -> ").map(implicationSide => implicationSide.split(" "));
+		}).map(clause => {
+			let dimacsLine = "";
 
-							if (error) {
-								reject("Unable to read output file.");
-							}
-							else {
-								resolve(outputFileContent);
-							}
-						});
-					}
-				});
+			let leftOperands = clause[0];
+			leftOperands.filter(operand => operand.length).forEach(operand => {
+				dimacsLine += `-${operand} `;
 			});
-		}).then(result => {
-			resolve(result);
-		}).catch(reason => {
-			reject(reason);
+
+			let rightOperands = clause[1];
+			rightOperands.filter(operand => operand.length).forEach(operand => {
+				dimacsLine += `${operand} `;
+			});
+
+			return dimacsLine.trim();
 		});
-	});
+
+		return `p cnf ${numberOfPredicates} ${clauses.length}\n${clauses.join("\n")}`;
+	}
 }
 
 module.exports = SPASS;

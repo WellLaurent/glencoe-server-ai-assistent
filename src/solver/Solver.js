@@ -37,6 +37,18 @@ class Solver {
 		return this.checks[checkId](formulae);
 	}
 
+	exec(fileContent, args, parseOutput = this.parseSAT) {
+		return new Promise((resolve, reject) => {
+			TempFile.write(fileContent).then(file => {
+				return this.execFile(file, args, parseOutput);
+			}).then(result => {
+				resolve(result);
+			}).catch(reason => {
+				reject(reason);
+			});
+		});
+	}
+
 	execFiles(files, args, parseOutput = this.parseSAT) {
 		return files.map(file => {
 			return this.execFile(file, args, parseOutput);
