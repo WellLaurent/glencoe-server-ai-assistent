@@ -49,7 +49,7 @@ class Solver {
 				TempFile.delete(file);
 
 				try {
-					let result = parseOutput(stdout);
+					let result = parseOutput.call(this, stdout);
 					resolve(result);
 				}
 				catch (error) {
@@ -82,7 +82,7 @@ class Solver {
 				TempFile.delete(file);
 
 				try {
-					let result = parseOutput(stdout);
+					let result = parseOutput.call(this, stdout);
 					resolve(result);
 				}
 				catch (error) {

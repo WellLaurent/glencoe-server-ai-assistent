@@ -9,7 +9,7 @@ const Solver = require("../Solver");
 const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
-const SAT_ARGS = ["-DocProof"];
+const SAT_ARGS = [];
 const TO_CNF_ARGS = ["-Flotter"];
 
 const CMD_TO_DIMACS = "dfg2dimacs";
