@@ -97,9 +97,9 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		spass.toDIMACS(formulae[FormulaField.SPASS]).then(dimacs => console.log(dimacs)).catch(reason => console.error(reason));	// TODO: check with anna, remove
-
-		return executeCheckWithTimeout(solverId, checkId, formulae).then(result => {	// eslint-disable-line consistent-return
+		return addDIMACS(formulae).then(formulae => {	// eslint-disable-line consistent-return
+			return executeCheckWithTimeout(solverId, checkId, formulae);
+		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
 			reject(reason);
@@ -145,6 +145,17 @@ function getSolverSupportingCheck(checkId) {
 	let solversSupportingCheck = SolversSupportingCheck[checkId];
 
 	return solversSupportingCheck ? solversSupportingCheck[0] : null;
+}
+
+function addDIMACS(formulae) {
+	return new Promise((resolve, reject) => {
+		spass.toDIMACS(formulae[FormulaField.SPASS]).then(dimacs => {
+			formulae[FormulaField.DIMACS] = dimacs;
+			resolve(formulae);
+		}).catch(reason => {
+			reject(reason);
+		});
+	});
 }
 
 function executeCheckWithTimeout(solverId, checkId, formulae) {

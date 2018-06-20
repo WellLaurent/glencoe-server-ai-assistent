@@ -12,7 +12,7 @@ class DIMACSSolver extends Solver {
 
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
+			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
@@ -42,7 +42,7 @@ class DIMACSSolver extends Solver {
 				reject("No variables found.");
 			}
 
-			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
+			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}
@@ -73,7 +73,7 @@ class DIMACSSolver extends Solver {
 
 	checkPossibleConfigurations(formulae, args) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
+			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}

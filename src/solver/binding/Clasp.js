@@ -33,7 +33,7 @@ class Clasp extends DIMACSSolver {
 
 	checkPossibleConfigurations(formulae) {
 		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS] || formulae[FormulaField.DIMACS_TSEITIN];
+			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
 				reject("No DIMACS formula found.");
 			}

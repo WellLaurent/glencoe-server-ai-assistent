@@ -121,7 +121,7 @@ class SPASS extends Solver {
 			clause = clause.trim().replace("clause( || ", "");
 			clause = clause.substring(0, clause.indexOf(","));
 			return clause.split(" -> ").map(implicationSide => implicationSide.split(" "));
-		}).map(clause => {
+		}).map(clause => {	// TODO: check with anna
 			let dimacsLine = "";
 
 			let leftOperands = clause[0];
@@ -134,10 +134,12 @@ class SPASS extends Solver {
 				dimacsLine += `${operand} `;
 			});
 
-			return dimacsLine.trim();
+			dimacsLine += "0";
+
+			return dimacsLine;
 		});
 
-		return `p cnf ${numberOfPredicates} ${clauses.length}\n${clauses.join("\n")}`;
+		return `p cnf ${numberOfPredicates} ${clauses.length}\n${clauses.join("\n")}\n`;
 	}
 }
 
