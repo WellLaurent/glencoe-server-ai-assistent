@@ -149,9 +149,25 @@ function getSolverSupportingCheck(checkId) {
 
 function addDIMACS(formulae) {
 	return new Promise((resolve, reject) => {
-		spass.toDIMACS(formulae[FormulaField.SPASS]).then(dimacs => {
+		spassToDIMACS(formulae).then(dimacs => {
 			formulae[FormulaField.DIMACS] = dimacs;
 			resolve(formulae);
+		}).catch(reason => {
+			reject(reason);
+		});
+	});
+}
+
+function spassToDIMACS(formulae) {
+	return new Promise((resolve, reject) => {
+		let spassFormulae = formulae[FormulaField.SPASS];
+		if (!spassFormulae) {
+			reject("No SPASS formula found.");
+			return;
+		}
+
+		spass.toDIMACS(spassFormulae).then(dimacs => {
+			resolve(dimacs);
 		}).catch(reason => {
 			reject(reason);
 		});
@@ -169,3 +185,19 @@ function timeOut(timeout) {
 		}, timeout);
 	});
 }
+
+exports.convertToDIMACS = function (modelId, formulae) {
+	let data = {
+		modelId: modelId
+	};
+
+	return new Promise((resolve, reject) => {
+		return spassToDIMACS(formulae).then(result => {
+			data.result = result;
+			resolve(result);
+		}).catch(reason => {
+			data.message = reason;
+			reject(reason);
+		});
+	});
+};

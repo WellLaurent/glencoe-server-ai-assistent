@@ -53,6 +53,31 @@ class SolverRouter extends Router {
 			});
 		});
 
+		router.post("/dimacs", (request, response) => {
+			let body = request.body;
+
+			if (!body.modelId) {
+				body.message = "Property 'modelId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+			if (!body.formulae) {
+				body.message = "Property 'formulae' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+
+			Logger.log(`DIMACS request:\t${body.modelId}`);
+
+			SolverFarm.convertToDIMACS(body.modelId, body.formulae).then(data => {
+				Logger.log(`DIMACS success:\t${data.modelId}: ${data.result.substr(0, 16)}{…}`);
+				response.json(new HTTPResponse(ResponseType.RESULT, data));
+			}).catch(data => {
+				Logger.error(`DIMACS fail:   \t${data.modelId}: ${data.message}`);
+				response.json(new HTTPResponse(ResponseType.ERROR, data));
+			});
+		});
+
 		return router;
 	}
 }
