@@ -70,7 +70,7 @@ class SolverRouter extends Router {
 			Logger.log(`DIMACS request:\t${body.modelId}`);
 
 			SolverFarm.convertToDIMACS(body.modelId, body.formulae).then(data => {
-				Logger.log(`DIMACS success:\t${data.modelId}: ${data.result.substr(0, 16)}{…}`);
+				Logger.log(`DIMACS success:\t${data.modelId}: ${data.result.substr(0, data.result.indexOf("\n"))}…`);
 				response.json(new HTTPResponse(ResponseType.RESULT, data));
 			}).catch(data => {
 				Logger.error(`DIMACS fail:   \t${data.modelId}: ${data.message}`);
