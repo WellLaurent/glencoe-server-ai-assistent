@@ -149,12 +149,17 @@ function getSolverSupportingCheck(checkId) {
 
 function addDIMACS(formulae) {
 	return new Promise((resolve, reject) => {
-		spassToDIMACS(formulae).then(dimacs => {
-			formulae[FormulaField.DIMACS] = dimacs;
+		if (formulae[FormulaField.DIMACS]) {
 			resolve(formulae);
-		}).catch(reason => {
-			reject(reason);
-		});
+		}
+		else {
+			spassToDIMACS(formulae).then(dimacs => {
+				formulae[FormulaField.DIMACS] = dimacs;
+				resolve(formulae);
+			}).catch(reason => {
+				reject(reason);
+			});
+		}
 	});
 }
 
@@ -194,10 +199,10 @@ exports.convertToDIMACS = function (modelId, formulae) {
 	return new Promise((resolve, reject) => {
 		return spassToDIMACS(formulae).then(result => {
 			data.result = result;
-			resolve(result);
+			resolve(data);
 		}).catch(reason => {
 			data.message = reason;
-			reject(reason);
+			reject(data);
 		});
 	});
 };
