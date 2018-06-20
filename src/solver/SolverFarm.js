@@ -149,17 +149,12 @@ function getSolverSupportingCheck(checkId) {
 
 function addDIMACS(formulae) {
 	return new Promise((resolve, reject) => {
-		if (formulae[FormulaField.DIMACS]) {
+		spassToDIMACS(formulae).then(dimacs => {
+			formulae[FormulaField.DIMACS] = dimacs;
 			resolve(formulae);
-		}
-		else {
-			spassToDIMACS(formulae).then(dimacs => {
-				formulae[FormulaField.DIMACS] = dimacs;
-				resolve(formulae);
-			}).catch(reason => {
-				reject(reason);
-			});
-		}
+		}).catch(reason => {
+			reject(reason);
+		});
 	});
 }
 
