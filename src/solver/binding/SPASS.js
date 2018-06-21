@@ -109,9 +109,17 @@ class SPASS extends Solver {
 		const CLAUSE_LIST_START = "list_of_clauses(axioms, cnf).";
 		const CLAUSE_LIST_END = "end_of_list.";
 
+		const RENAMING_PREDICATE_PREFIX = "SkC";
+
 		let startOfPredicatesList = output.indexOf(PREDICATES_LIST_START) + PREDICATES_LIST_START.length;
-		let endOfPreciatesList = output.indexOf(PREDICATES_LIST_END, startOfPredicatesList);
-		let numberOfPredicates = output.substring(startOfPredicatesList, endOfPreciatesList).split("), ").length;
+		let endOfPredicatesList = output.indexOf(PREDICATES_LIST_END, startOfPredicatesList);
+		let predicates = output.substring(startOfPredicatesList, endOfPredicatesList).split("), ").map(predicate => predicate.substring(0, predicate.indexOf(",")).trim().replace("(", ""));
+		let numberOfFeaturePredicates = predicates.filter(predicate => !predicate.startsWith(RENAMING_PREDICATE_PREFIX)).length;
+		let numberOfPredicates = predicates.length;
+
+		let replaceRenamingPredicate = predicate => {
+			return predicate.startsWith(RENAMING_PREDICATE_PREFIX) ? parseInt(predicate.substring(RENAMING_PREDICATE_PREFIX.length)) + numberOfFeaturePredicates + 1 : predicate;
+		};
 
 		let startOfClauseList = output.indexOf(CLAUSE_LIST_START) + CLAUSE_LIST_START.length;
 		let endOfClauseList = output.indexOf(CLAUSE_LIST_END, startOfClauseList);
@@ -121,17 +129,19 @@ class SPASS extends Solver {
 			clause = clause.trim().replace("clause( || ", "");
 			clause = clause.substring(0, clause.indexOf(","));
 			return clause.split(" -> ").map(implicationSide => implicationSide.split(" "));
-		}).map(clause => {	// TODO: check with anna
+		});
+
+		clauses = clauses.map(clause => {	// TODO: check with anna
 			let dimacsLine = "";
 
 			let leftOperands = clause[0];
 			leftOperands.filter(operand => operand.length).forEach(operand => {
-				dimacsLine += `-${operand} `;
+				dimacsLine += `-${replaceRenamingPredicate(operand)} `;
 			});
 
 			let rightOperands = clause[1];
 			rightOperands.filter(operand => operand.length).forEach(operand => {
-				dimacsLine += `${operand} `;
+				dimacsLine += `${replaceRenamingPredicate(operand)} `;
 			});
 
 			dimacsLine += "0";
