@@ -33,7 +33,7 @@ class MarkdownRouter extends Router {
 
 	static render(markdownText) {
 		let body = markdown.toHTML(markdownText);
-		return `<html><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Glencoe</title><link rel="icon" type="image/vnd.microsoft.icon" href="../glencoe.ico" /><link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet"><style>html {font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;font-weight: 300;font-size: 70%-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility;}body { padding: 1.618em; }</style></head><body>${body}</body></html>`;
+		return `<html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Glencoe</title><link rel="icon" type="image/vnd.microsoft.icon" href="../glencoe.ico" /><link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet"><style>html {font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;font-weight: 300;font-size: 70%-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility;}body { padding: 1.618em; }</style></head><body>${body}</body></html>`;
 	}
 }
 

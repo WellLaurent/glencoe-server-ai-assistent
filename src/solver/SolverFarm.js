@@ -11,6 +11,7 @@ const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
+const Z3 = require("./binding/Z3");
 
 const TIMEOUT = 90000;
 
@@ -29,6 +30,7 @@ const cryptoMiniSat = new CryptoMiniSat();
 const glucose = new Glucose();
 const clasp = new Clasp();
 const spass = new SPASS();
+const z3 = new Z3();
 const miniC2D = new MiniC2D();
 const fmSat = new FMSAT();
 
@@ -39,6 +41,7 @@ addSolver(cryptoMiniSat);
 addSolver(glucose);
 addSolver(clasp);
 addSolver(spass);
+addSolver(z3);
 addSolver(miniC2D);
 addSolver(fmSat);
 
