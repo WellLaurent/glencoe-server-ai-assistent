@@ -49,17 +49,18 @@ The following third-party modules are used in accordance to *ISC License* (see b
 ## Solvers
 The following third-party solvers are used in accordance to *The MIT License* (see below):
 
-* PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
-* MiniSat:
-	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
-	* Copyright © 2007-2010 Niklas Sorensson
-* MapleCOMSPS: Copyright © 2015 Chanseok Oh
+* clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * CryptoMiniSat: Copyright © Mate Soos
 	* ScalMC, ApproxMC and CUPS: Copyright © Supratik Chakraborty, Daniel J. Fremont, Kuldeep S. Meel, Sanjit A. Seshia, Moshe Y. Vardi
 * Glucose:
 	* Glucose: Copyright © 2009-2017 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, LRI  - Univ. Paris Sud, France (2009-2013), Labri - Univ. Bordeaux, France)
 	* Syrup (Glucose Parallel): Copyright © 2013-2014 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, Labri - Univ. Bordeaux, France)
-* clasp: Copyright © 2015-2017 Benjamin Kaufmann
+* MapleCOMSPS: Copyright © 2015 Chanseok Oh
+* MiniSat:
+	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
+	* Copyright © 2007-2010 Niklas Sorensson
+* PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
+* Z3: Copyright © 2012 Microsoft Corporation
 
 The following third-party solvers are used in accordance to *The 2-Clause BSD License* (see below):
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
