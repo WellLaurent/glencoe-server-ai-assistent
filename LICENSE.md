@@ -40,7 +40,7 @@ The following third-party software components and modules are used in accordance
 
 * Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 * izitoast: Copyright © 2016 Marcelo Dolce
-* nano: Copyright © 2014 nuno job <http://nunojob.com>
+* nano: Copyright © 2014 nuno job (<http://nunojob.com>)
 
 The following third-party modules are used in accordance to *ISC License* (see below):
 
@@ -63,9 +63,11 @@ The following third-party solvers are used in accordance to *The MIT License* (s
 * Z3: Copyright © 2012 Microsoft Corporation
 
 The following third-party solvers are used in accordance to *The 2-Clause BSD License* (see below):
+
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
 The following third-party solvers are used in accordance to *The 3-Clause BSD License* (see below):
+
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
 
 ## Assets
