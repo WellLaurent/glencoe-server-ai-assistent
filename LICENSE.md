@@ -35,6 +35,7 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
+* xxhashjs: Copyright © 2013 Pierre Curto
 
 The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
 
