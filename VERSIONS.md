@@ -1,0 +1,15 @@
+# Version history
+
+## 2018-07-10
+* Added option to pseudonymize feature models on export
+* Show distinct names for features with non-unique names where appropriate
+* Switched mouse wheel direction for zooming
+* Fixed a bug caused by concurrency that sometimes prevented succesful sign-ins
+* Minor improvements and fixes
+
+## 2018-06-25
+* Added lists of common and dead features to right sidebar
+* Added SVG export
+* Added Z3 solver to solver farm
+* Fixed bug that prevented importing v.control files containing constraints with nested n-ary terms
+* Minor improvements and fixes
