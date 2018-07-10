@@ -1,5 +1,10 @@
 # Version history
 
+## NEXT
+* Added metric *Optional features*
+* Renamed *Common constraints* to *Simple constraints*
+* Minor improvements and fixes
+
 ## 2018-07-10
 * Added option to pseudonymize feature models on export
 * Show distinct names for features with non-unique names where appropriate
