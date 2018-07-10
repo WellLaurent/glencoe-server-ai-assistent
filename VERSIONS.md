@@ -5,6 +5,7 @@
 * Show distinct names for features with non-unique names where appropriate
 * Switched mouse wheel direction for zooming
 * Fixed a bug caused by concurrency that sometimes prevented succesful sign-ins
+* Added version history
 * Minor improvements and fixes
 
 ## 2018-06-25
