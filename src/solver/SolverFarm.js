@@ -1,5 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
+const Common = glencoe.Common;
 const FormulaField = glencoe.FormulaField;
 
 const Clasp = require("./binding/Clasp");
@@ -17,10 +18,10 @@ const TIMEOUT = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
-const Solvers = {};
-const SolversSupportingCheck = {};
+const Solvers = new Map();
+const SolversSupportingCheck = new Map();
 
-const SolverInfo = {};
+const SolverInfo = new Map();
 const CheckInfo = new Set();
 
 const picoSat = new PicoSAT();
@@ -48,12 +49,15 @@ addSolver(fmSat);
 function addSolver(solver) {
 	let solverId = solver.getId();
 
-	Solvers[solverId] = solver;
+	if (Solvers.has(solverId)) {
+		throw new Error(`Solver '${this.getName()}' already added.`);
+	}
 
-	SolverInfo[solverId] = {
+	Solvers.set(solverId, solver);
+	SolverInfo.set(solverId, {
 		name: solver.getName(),
 		checks: solver.getSupportedChecks()
-	};
+	});
 
 	for (let checkId of solver.getSupportedChecks()) {
 		addCheck(solverId, checkId);
@@ -63,15 +67,15 @@ function addSolver(solver) {
 function addCheck(solverId, checkId) {
 	CheckInfo.add(checkId);
 
-	if (!SolversSupportingCheck[checkId]) {
-		SolversSupportingCheck[checkId] = [];
+	if (!SolversSupportingCheck.has(checkId)) {
+		SolversSupportingCheck.set(checkId, new Set());
 	}
-	SolversSupportingCheck[checkId].push(solverId);
+	SolversSupportingCheck.get(checkId).add(solverId);
 }
 
 exports.getList = function () {
 	return {
-		solvers: SolverInfo,
+		solvers: Common.mapToObject(SolverInfo),
 		checks: Array.from(CheckInfo)
 	};
 };
@@ -115,7 +119,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 };
 
 function solverExists(solverId) {
-	return Solvers.hasOwnProperty(solverId);
+	return Solvers.has(solverId);
 }
 
 function checkExists(checkId) {
@@ -135,17 +139,15 @@ function selectSolver(solverId, checkId, formulae) {
 }
 
 function solverSupportsCheck(solverId, checkId) {
-	return solverExists(solverId) ? getSolver(solverId).supportsCheck(checkId) : false;
+	return solverExists(solverId) && getSolver(solverId).supportsCheck(checkId);
 }
 
 function getSolver(solverId) {
-	return solverExists(solverId) ? Solvers[solverId] : null;
+	return solverExists(solverId) ? Solvers.get(solverId) : null;
 }
 
 function getSolverSupportingCheck(checkId) {
-	let solversSupportingCheck = SolversSupportingCheck[checkId];
-
-	return solversSupportingCheck ? solversSupportingCheck[0] : null;
+	return SolversSupportingCheck.has(checkId) ? SolversSupportingCheck.get(checkId).values().next().value : null;
 }
 
 function executeCheckWithTimeout(solverId, checkId, formulae) {

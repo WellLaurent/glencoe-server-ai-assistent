@@ -9,9 +9,9 @@ const MARKDOWN_EXTENSION = ".md";
 let mdDirectory = path.join(path.dirname(require.main.filename), "md");
 let mdFilenames = fs.readdirSync(mdDirectory).filter(fileName => path.extname(fileName) === MARKDOWN_EXTENSION);
 
-let mdFiles = {};
+let mdFiles = new Map();
 for (let mdFilename of mdFilenames) {
-	mdFiles[path.basename(mdFilename, MARKDOWN_EXTENSION)] = fs.readFileSync(path.join(mdDirectory, mdFilename), "utf8");
+	mdFiles.set(path.basename(mdFilename, MARKDOWN_EXTENSION), fs.readFileSync(path.join(mdDirectory, mdFilename), "utf8"));
 }
 
 class MarkdownRouter extends Router {
@@ -20,8 +20,8 @@ class MarkdownRouter extends Router {
 
 		router.get("/:id", (request, response) => {
 			let id = request.params.id;
-			if (mdFiles.hasOwnProperty(id)) {
-				response.send(MarkdownRouter.render(mdFiles[id]));
+			if (mdFiles.has(id)) {
+				response.send(MarkdownRouter.render(mdFiles.get(id)));
 			}
 			else {
 				response.sendStatus(404);
