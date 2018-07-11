@@ -96,13 +96,13 @@ class Solver {
 	}
 
 	getFalseVariables(results, variables) {
-		let features = [];
+		let features = new Set();
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				features.push(variables[i]);
+				features.add(variables[i]);
 			}
 		}
-		return features;
+		return Array.from(features);
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
