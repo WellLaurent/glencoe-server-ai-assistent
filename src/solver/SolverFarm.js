@@ -11,6 +11,7 @@ const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
+const SharpSAT = require("./binding/SharpSAT");
 const SPASS = require("./binding/SPASS");
 const Z3 = require("./binding/Z3");
 
@@ -24,27 +25,18 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
-const picoSat = new PicoSAT();
-const miniSat = new MiniSat();
-const mapleCOMSPS = new MapleCOMSPS();
-const cryptoMiniSat = new CryptoMiniSat();
-const glucose = new Glucose();
-const clasp = new Clasp();
-const spass = new SPASS();
-const z3 = new Z3();
-const miniC2D = new MiniC2D();
-const fmSat = new FMSAT();
+addSolver(new PicoSAT());
+addSolver(new MiniSat());
+addSolver(new MapleCOMSPS());
+addSolver(new CryptoMiniSat());
+addSolver(new Glucose());
+addSolver(new FMSAT());
+addSolver(new SPASS());
+addSolver(new Clasp());
+addSolver(new Z3());
 
-addSolver(picoSat);
-addSolver(miniSat);
-addSolver(mapleCOMSPS);
-addSolver(cryptoMiniSat);
-addSolver(glucose);
-addSolver(clasp);
-addSolver(spass);
-addSolver(z3);
-addSolver(miniC2D);
-addSolver(fmSat);
+const SHARPSAT_SOLVERS = [new SharpSAT(), new MiniC2D()];
+SHARPSAT_SOLVERS.forEach(solver => addSolver(solver));
 
 function addSolver(solver) {
 	let solverId = solver.getId();
@@ -128,7 +120,10 @@ function checkExists(checkId) {
 
 function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
-		solverId = miniC2D.getId();
+		let solver = SOLVERS.get(solverId);
+		if (!solver || !SHARPSAT_SOLVERS.includes(solver)) {
+			solverId = SHARPSAT_SOLVERS[0].getId();
+		}
 	}
 
 	if (!solverSupportsCheck(solverId, checkId)) {
