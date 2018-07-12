@@ -30,7 +30,7 @@ class Solver {
 	}
 
 	getSupportedChecks() {
-		return Array.from(this.checks.keys());
+		return this.checks.keys();
 	}
 
 	executeCheck(checkId, formulae) {

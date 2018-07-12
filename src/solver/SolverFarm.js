@@ -56,7 +56,7 @@ function addSolver(solver) {
 	SOLVERS.set(solverId, solver);
 	SOLVER_INFO.set(solverId, {
 		name: solver.getName(),
-		checks: solver.getSupportedChecks()
+		checks: Array.from(solver.getSupportedChecks())
 	});
 
 	for (let checkId of solver.getSupportedChecks()) {
