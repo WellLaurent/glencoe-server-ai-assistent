@@ -18,11 +18,11 @@ const TIMEOUT = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
-const Solvers = new Map();
-const SolversSupportingCheck = new Map();
+const SOLVERS = new Map();
+const SOLVERS_SUPPORTING_CHECK = new Map();
 
-const SolverInfo = new Map();
-const CheckInfo = new Set();
+const SOLVER_INFO = new Map();
+const CHECK_INFO = new Set();
 
 const picoSat = new PicoSAT();
 const miniSat = new MiniSat();
@@ -49,12 +49,12 @@ addSolver(fmSat);
 function addSolver(solver) {
 	let solverId = solver.getId();
 
-	if (Solvers.has(solverId)) {
+	if (SOLVERS.has(solverId)) {
 		throw new Error(`Solver '${this.getName()}' already added.`);
 	}
 
-	Solvers.set(solverId, solver);
-	SolverInfo.set(solverId, {
+	SOLVERS.set(solverId, solver);
+	SOLVER_INFO.set(solverId, {
 		name: solver.getName(),
 		checks: solver.getSupportedChecks()
 	});
@@ -65,18 +65,18 @@ function addSolver(solver) {
 }
 
 function addCheck(solverId, checkId) {
-	CheckInfo.add(checkId);
+	CHECK_INFO.add(checkId);
 
-	if (!SolversSupportingCheck.has(checkId)) {
-		SolversSupportingCheck.set(checkId, new Set());
+	if (!SOLVERS_SUPPORTING_CHECK.has(checkId)) {
+		SOLVERS_SUPPORTING_CHECK.set(checkId, new Set());
 	}
-	SolversSupportingCheck.get(checkId).add(solverId);
+	SOLVERS_SUPPORTING_CHECK.get(checkId).add(solverId);
 }
 
 exports.getList = function () {
 	return {
-		solvers: Common.mapToObject(SolverInfo),
-		checks: Array.from(CheckInfo)
+		solvers: Common.mapToObject(SOLVER_INFO),
+		checks: Array.from(CHECK_INFO)
 	};
 };
 
@@ -119,7 +119,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 };
 
 function solverExists(solverId) {
-	return Solvers.has(solverId);
+	return SOLVERS.has(solverId);
 }
 
 function checkExists(checkId) {
@@ -143,11 +143,11 @@ function solverSupportsCheck(solverId, checkId) {
 }
 
 function getSolver(solverId) {
-	return solverExists(solverId) ? Solvers.get(solverId) : null;
+	return solverExists(solverId) ? SOLVERS.get(solverId) : null;
 }
 
 function getSolverSupportingCheck(checkId) {
-	return SolversSupportingCheck.has(checkId) ? SolversSupportingCheck.get(checkId).values().next().value : null;
+	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
 function executeCheckWithTimeout(solverId, checkId, formulae) {
