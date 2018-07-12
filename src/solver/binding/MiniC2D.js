@@ -1,3 +1,5 @@
+const bigInt = require("big-integer");
+
 const Check = require("glencoe-lib").Check;
 
 const DIMACSSolver = require("../DIMACSSolver");
@@ -45,7 +47,7 @@ class MiniC2D extends DIMACSSolver {
 		const COUNT_LINE_SUFFIX = " models /";
 
 		if (output.includes(COUNT_LINE_PREFIX) && output.includes(COUNT_LINE_SUFFIX)) {
-			return parseInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
+			return bigInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
 			return super.parseSHARPSAT(output);

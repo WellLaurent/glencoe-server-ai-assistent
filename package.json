@@ -15,6 +15,7 @@
 		"url": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
 	},
 	"dependencies": {
+		"big-integer": "^1.6.32",
 		"body-parser": "^1.18.3",
 		"compression": "^1.7.2",
 		"express": "^4.16.3",

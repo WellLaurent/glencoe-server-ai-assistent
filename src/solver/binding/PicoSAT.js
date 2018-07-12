@@ -1,3 +1,5 @@
+const bigInt = require("big-integer");
+
 const Check = require("glencoe-lib").Check;
 
 const DIMACSSolver = require("../DIMACSSolver");
@@ -36,7 +38,7 @@ class PicoSAT extends DIMACSSolver {
 		const SOLUTIONS_LINE_PREFIX = "s SOLUTIONS ";
 
 		if (output.includes(SOLUTIONS_LINE_PREFIX)) {
-			return parseInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
+			return bigInt(output.substring(output.search(SOLUTIONS_LINE_PREFIX) + SOLUTIONS_LINE_PREFIX.length));
 		}
 		else {
 			return super.parseSHARPSAT(output);
