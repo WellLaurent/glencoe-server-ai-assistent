@@ -2,7 +2,7 @@ const Check = require("glencoe-lib").Check;
 
 const DIMACSSolver = require("../DIMACSSolver");
 
-const CMD = "cryptominisat5";
+const CMD = "cryptominisat";
 const SAT_ARGS = ["--verb=0"];
 
 class CryptoMiniSat extends DIMACSSolver {
