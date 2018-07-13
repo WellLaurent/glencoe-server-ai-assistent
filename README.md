@@ -1,6 +1,6 @@
 # Glencoe - Specification, Visualization and Formal Analysis of Product Lines
 
-Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows kann hierzu z.B. [Cygwin](https://www.cygwin.com/) oder [Git BASH](https://gitforwindows.org/) eingesetzt werden.
+Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows kann hierzu z.B. [Cygwin](https://www.cygwin.com/), [Git BASH](https://gitforwindows.org/) oder [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) eingesetzt werden.
 
 ## Repositories
 Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
@@ -51,11 +51,12 @@ Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erfor
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
 * [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
-* [clasp](https://potassco.org/clasp/)
-* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
-* [Z3](https://github.com/Z3Prover/z3)
-* [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 * [fmSAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
+* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [clasp](https://potassco.org/clasp/)
+* [Z3](https://github.com/Z3Prover/z3)
+* [sharpSAT](https://sites.google.com/site/marcthurley/sharpsat)
+* [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
 ## Build-Prozess
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in dieses Verzeichnis wechseln:
