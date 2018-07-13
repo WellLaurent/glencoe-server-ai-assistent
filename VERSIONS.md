@@ -1,7 +1,7 @@
 # Version history
 
 ## NEXT
-* Added visual indicator, list and metric for *False optional features*
+* Added visual indication, list and metric for *False optional features*
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
 * Added solver *sharpSAT*
