@@ -3,9 +3,14 @@ Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.
 
 All rights reserved.
 
-## Third-party software
-The following third-party modules are used in accordance to *The MIT License* (see below):
+For individual licensing requests, please [contact us](https://glencoe.hochschule-trier.de/#footer).
 
+## Third-party software
+
+### Dependencies
+The following third-party modules are redistributed and used in accordance to their respective license (see below):
+
+#### The MIT License
 * babel: Copyright © 2014-2017 Sebastian McKenzie (<sebmck@gmail.com>)
 * body-parser:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
@@ -37,23 +42,20 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
 * xxhashjs: Copyright © 2013 Pierre Curto
 
-The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
-
-* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
+#### Apache License, Version 2.0
 * izitoast: Copyright © 2016 Marcelo Dolce
 * nano: Copyright © 2014 nuno job (<http://nunojob.com>)
 
-The following third-party modules are used in accordance to *ISC License* (see below):
-
+#### ISC License
 * sanitize-filename: Copyright © 2013 Parsha Pourkhomami
 
-The following third-party modules are used in accordance to *The Unlicense* (see below):
-
+#### The Unlicense
 * big-integer: Peter Olson (https://github.com/peterolson)
 
-## Solvers
-The following third-party solvers are used in accordance to *The MIT License* (see below):
+### Prerequisites
+The following software products are *not* redistributed, but required for execution:
 
+#### The MIT License
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * CryptoMiniSat: Copyright © Mate Soos
 	* ScalMC, ApproxMC and CUPS: Copyright © Supratik Chakraborty, Daniel J. Fremont, Kuldeep S. Meel, Sanjit A. Seshia, Moshe Y. Vardi
@@ -67,17 +69,22 @@ The following third-party solvers are used in accordance to *The MIT License* (s
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * Z3: Copyright © 2012 Microsoft Corporation
 
-The following third-party solvers are used in accordance to *The 2-Clause BSD License* (see below):
-
+#### The 2-Clause BSD License
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
-The following third-party solvers are used in accordance to *The 3-Clause BSD License* (see below):
-
+#### The 3-Clause BSD License
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
 
-## Assets
-The following assets are used in accordance to *Apache License, Version 2.0* (see below):
+#### Apache License, Version 2.0
+* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 
+#### No explicit license
+* sharpSAT: Copyright © 2006 Marc Thurley (https://github.com/marcthurley/sharpSAT)
+
+## Media assets
+The following media assets are used in accordance to their respective license (see below):
+
+#### Apache License, Version 2.0
 * Google Roboto font
 * Google Material Design icons
 
@@ -308,7 +315,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-## ISC License, Version 2.0
+## ISC License
 ISC License (ISC)
 Copyright <YEAR> <OWNER>
 

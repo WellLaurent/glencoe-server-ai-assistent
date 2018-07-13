@@ -4,6 +4,7 @@
 * Added visual indicator, list and metric for *False optional features*
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
+* Added solver *sharpSAT*
 * Minor improvements and fixes
 
 ## 2018-07-10
