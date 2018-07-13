@@ -22,7 +22,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration) {
+exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -68,7 +68,7 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration) {
+function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
 	let app = setupExpressApp(oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
@@ -78,14 +78,16 @@ function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration) {
 	}
 }
 
-function setupExpressApp(oAuthConfiguration) {
+function setupExpressApp(oAuthConfiguration = null) {
 	let app = express();
 
 	app.use(compression());
 
-	setupSessionManagement(app);
+	if (oAuthConfiguration) {
+		setupSessionManagement(app);
+		app.use("/account", AccountRouter.create(oAuthConfiguration));
+	}
 
-	app.use("/account", AccountRouter.create(oAuthConfiguration));
 	app.use("/solver", SolverRouter.create());
 	app.use(`${exports.WEBAPP_ROUTE}/md`, MarkdownRouter.create());
 	app.use(exports.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));

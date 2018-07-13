@@ -24,29 +24,34 @@ let args = null;
 		process.exit(1);
 	}
 
-	let googleOAuthClientIDFile = getGoogleOAuthClientIDFile();
-	if (!googleOAuthClientIDFile) {
-		process.exit(1);
-	}
-
-	let couchDBConnectionFile = getCouchDBConnectionFile();
-	if (!couchDBConnectionFile) {
-		process.exit(1);
-	}
-
-	CouchDB.init(couchDBConnectionFile, [], error => {
-		if (error) {
-			Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
+	if (args.couch || args.google) {
+		let couchDBConnectionFile = getCouchDBConnectionFile();
+		if (!couchDBConnectionFile) {
 			process.exit(1);
 		}
-		else {
-			HTTPServer.start(httpPort, httpsConfiguration, { google: googleOAuthClientIDFile });
+
+		let googleOAuthClientIDFile = getGoogleOAuthClientIDFile();
+		if (!googleOAuthClientIDFile) {
+			process.exit(1);
 		}
-	});
+
+		CouchDB.init(couchDBConnectionFile, [], error => {
+			if (error) {
+				Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
+				process.exit(1);
+			}
+			else {
+				HTTPServer.start(httpPort, httpsConfiguration, { google: googleOAuthClientIDFile });
+			}
+		});
+	}
+	else {
+		HTTPServer.start(httpPort, httpsConfiguration);
+	}
 })();
 
 function printUsage() {
-	Logger.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] --couch PATH_TO_COUCHDB_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON\n", false);
+	Logger.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
 	Logger.log("   --help     Prints this usage information.", false);
 	Logger.log(`   --debug    Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
 	Logger.log(`              Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
@@ -117,48 +122,6 @@ function getHTTPSPrivateKey() {
 	return privateKey;
 }
 
-function getGoogleOAuthClientIDFile() {
-	let clientIDFile = null;
-
-	try {
-		if (!args.google) {
-			throw new Error("Argument --google is mandatory.");
-		}
-		else if (!fs.existsSync(args.google)) {
-			throw new Error(`'${args.google}' does not exist.`);
-		}
-		else {
-			clientIDFile = JSON.parse(fs.readFileSync(args.google).toString());
-
-			if (!clientIDFile.clientID) {
-				throw new Error("Attribute 'clientID' is mandatory.");
-			}
-			if (!clientIDFile.clientSecret) {
-				throw new Error("Attribute 'clientSecret' is mandatory.");
-			}
-			if (!clientIDFile.callbackURL) {
-				throw new Error("Attribute 'callbackURL' is mandatory.");
-			}
-
-			if (typeof clientIDFile.clientID !== "string") {
-				throw new TypeError("Attribute 'clientID' must be of type 'string'.");
-			}
-			if (typeof clientIDFile.clientSecret !== "string") {
-				throw new TypeError("Attribute 'clientSecret' must be of type 'string'.");
-			}
-			if (typeof clientIDFile.callbackURL !== "string") {
-				throw new TypeError("Attribute 'callbackURL' must be of type 'string'.");
-			}
-		}
-	}
-	catch (error) {
-		Logger.error(`Unable to read Google OAuth 2.0 client ID file: ${error.message}`, false);
-		return null;
-	}
-
-	return clientIDFile;
-}
-
 function getCouchDBConnectionFile() {
 	let connectionFile = null;
 
@@ -211,4 +174,46 @@ function getCouchDBConnectionFile() {
 	}
 
 	return connectionFile;
+}
+
+function getGoogleOAuthClientIDFile() {
+	let clientIDFile = null;
+
+	try {
+		if (!args.google) {
+			throw new Error("Argument --google is mandatory.");
+		}
+		else if (!fs.existsSync(args.google)) {
+			throw new Error(`'${args.google}' does not exist.`);
+		}
+		else {
+			clientIDFile = JSON.parse(fs.readFileSync(args.google).toString());
+
+			if (!clientIDFile.clientID) {
+				throw new Error("Attribute 'clientID' is mandatory.");
+			}
+			if (!clientIDFile.clientSecret) {
+				throw new Error("Attribute 'clientSecret' is mandatory.");
+			}
+			if (!clientIDFile.callbackURL) {
+				throw new Error("Attribute 'callbackURL' is mandatory.");
+			}
+
+			if (typeof clientIDFile.clientID !== "string") {
+				throw new TypeError("Attribute 'clientID' must be of type 'string'.");
+			}
+			if (typeof clientIDFile.clientSecret !== "string") {
+				throw new TypeError("Attribute 'clientSecret' must be of type 'string'.");
+			}
+			if (typeof clientIDFile.callbackURL !== "string") {
+				throw new TypeError("Attribute 'callbackURL' must be of type 'string'.");
+			}
+		}
+	}
+	catch (error) {
+		Logger.error(`Unable to read Google OAuth 2.0 client ID file: ${error.message}`, false);
+		return null;
+	}
+
+	return clientIDFile;
 }
