@@ -121,7 +121,7 @@ function checkExists(checkId) {
 function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
-		if (!solver || !SHARPSAT_SOLVERS.includes(solver)) {
+		if (!(solver && SHARPSAT_SOLVERS.includes(solver))) {
 			solverId = SHARPSAT_SOLVERS[0].getId();
 		}
 	}
