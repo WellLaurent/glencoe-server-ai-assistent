@@ -2,12 +2,12 @@ const bigInt = require("big-integer");
 
 const Check = require("glencoe-lib").Check;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SharpSATSolver = require("../SharpSATSolver");
 
 const CMD = "miniC2D";
 const SHARPSAT_ARGS = ["--count_models", "--in_memory", "-c"];
 
-class MiniC2D extends DIMACSSolver {
+class MiniC2D extends SharpSATSolver {
 	constructor() {
 		super("miniC2D", CMD);
 
@@ -31,15 +31,6 @@ class MiniC2D extends DIMACSSolver {
 
 	checkPossibleConfigurations(formulae) {
 		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
-	}
-
-	parseSAT(output) {
-		try {
-			return this.parseSHARPSAT(output) > 0;
-		}
-		catch (error) {
-			return super.parseSAT(output);
-		}
 	}
 
 	parseSHARPSAT(output) {
