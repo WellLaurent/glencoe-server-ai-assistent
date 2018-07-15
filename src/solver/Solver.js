@@ -108,6 +108,10 @@ class Solver {
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
 		throw new Error("Unable to determine satisfiability.");
 	}
+
+	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
+		throw new Error("Unable to determine the number of satisfying assignments.");
+	}
 }
 
 module.exports = Solver;
