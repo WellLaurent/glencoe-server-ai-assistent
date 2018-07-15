@@ -1,4 +1,4 @@
-const DIMACSSolver = require("../DIMACSSolver");
+const DIMACSSolver = require("./DIMACSSolver");
 
 class SharpSATSolver extends DIMACSSolver {
 	parseSAT(output) {
