@@ -42,7 +42,7 @@ function addSolver(solver) {
 	let solverId = solver.getId();
 
 	if (SOLVERS.has(solverId)) {
-		throw new Error(`Solver '${this.getName()}' already added.`);
+		throw new Error(`Solver '${solverId}' already added.`);
 	}
 
 	SOLVERS.set(solverId, solver);
