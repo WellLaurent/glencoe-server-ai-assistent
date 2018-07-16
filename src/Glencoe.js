@@ -117,7 +117,7 @@ function getCouchDBConnectionFile() {
 	return getConfigurationFile("couch", {
 		protocol: "string",
 		host: "string",
-		port: "integer",
+		port: "number",
 		username: "string",
 		password: "string"
 	});
