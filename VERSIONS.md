@@ -5,6 +5,7 @@
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
 * Added solver *sharpSAT*
+* Improved CNF generation using *SPASS*/*Flotter*.
 * Minor improvements and fixes
 
 ## 2018-07-10
