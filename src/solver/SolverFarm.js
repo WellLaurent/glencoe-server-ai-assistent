@@ -1,5 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
+const Common = glencoe.Common;
 const FormulaField = glencoe.FormulaField;
 
 const Clasp = require("./binding/Clasp");
@@ -10,6 +11,7 @@ const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
+const SharpSAT = require("./binding/SharpSAT");
 const SPASS = require("./binding/SPASS");
 const Z3 = require("./binding/Z3");
 
@@ -17,43 +19,37 @@ const TIMEOUT = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
-const Solvers = {};
-const SolversSupportingCheck = {};
+const SOLVERS = new Map();
+const SOLVERS_SUPPORTING_CHECK = new Map();
 
-const SolverInfo = {};
-const CheckInfo = new Set();
+const SOLVER_INFO = new Map();
+const CHECK_INFO = new Set();
 
-const picoSat = new PicoSAT();
-const miniSat = new MiniSat();
-const mapleCOMSPS = new MapleCOMSPS();
-const cryptoMiniSat = new CryptoMiniSat();
-const glucose = new Glucose();
-const clasp = new Clasp();
-const spass = new SPASS();
-const z3 = new Z3();
-const miniC2D = new MiniC2D();
-const fmSat = new FMSAT();
+addSolver(new PicoSAT());
+addSolver(new MiniSat());
+addSolver(new MapleCOMSPS());
+addSolver(new CryptoMiniSat());
+addSolver(new Glucose());
+addSolver(new FMSAT());
+addSolver(new SPASS());
+addSolver(new Clasp());
+addSolver(new Z3());
 
-addSolver(picoSat);
-addSolver(miniSat);
-addSolver(mapleCOMSPS);
-addSolver(cryptoMiniSat);
-addSolver(glucose);
-addSolver(clasp);
-addSolver(spass);
-addSolver(z3);
-addSolver(miniC2D);
-addSolver(fmSat);
+const SHARPSAT_SOLVERS = [new SharpSAT(), new MiniC2D()];
+SHARPSAT_SOLVERS.forEach(solver => addSolver(solver));
 
 function addSolver(solver) {
 	let solverId = solver.getId();
 
-	Solvers[solverId] = solver;
+	if (SOLVERS.has(solverId)) {
+		throw new Error(`Solver '${solverId}' already added.`);
+	}
 
-	SolverInfo[solverId] = {
+	SOLVERS.set(solverId, solver);
+	SOLVER_INFO.set(solverId, {
 		name: solver.getName(),
-		checks: solver.getSupportedChecks()
-	};
+		checks: Array.from(solver.getSupportedChecks())
+	});
 
 	for (let checkId of solver.getSupportedChecks()) {
 		addCheck(solverId, checkId);
@@ -61,18 +57,18 @@ function addSolver(solver) {
 }
 
 function addCheck(solverId, checkId) {
-	CheckInfo.add(checkId);
+	CHECK_INFO.add(checkId);
 
-	if (!SolversSupportingCheck[checkId]) {
-		SolversSupportingCheck[checkId] = [];
+	if (!SOLVERS_SUPPORTING_CHECK.has(checkId)) {
+		SOLVERS_SUPPORTING_CHECK.set(checkId, new Set());
 	}
-	SolversSupportingCheck[checkId].push(solverId);
+	SOLVERS_SUPPORTING_CHECK.get(checkId).add(solverId);
 }
 
 exports.getList = function () {
 	return {
-		solvers: SolverInfo,
-		checks: Array.from(CheckInfo)
+		solvers: Common.mapToObject(SOLVER_INFO),
+		checks: Array.from(CHECK_INFO)
 	};
 };
 
@@ -117,7 +113,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 };
 
 function solverExists(solverId) {
-	return Solvers.hasOwnProperty(solverId);
+	return SOLVERS.has(solverId);
 }
 
 function checkExists(checkId) {
@@ -126,7 +122,10 @@ function checkExists(checkId) {
 
 function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
-		solverId = miniC2D.getId();
+		let solver = SOLVERS.get(solverId);
+		if (!(solver && SHARPSAT_SOLVERS.includes(solver))) {
+			solverId = SHARPSAT_SOLVERS[0].getId();
+		}
 	}
 
 	if (!solverSupportsCheck(solverId, checkId)) {
@@ -137,17 +136,15 @@ function selectSolver(solverId, checkId, formulae) {
 }
 
 function solverSupportsCheck(solverId, checkId) {
-	return solverExists(solverId) ? getSolver(solverId).supportsCheck(checkId) : false;
+	return solverExists(solverId) && getSolver(solverId).supportsCheck(checkId);
 }
 
 function getSolver(solverId) {
-	return solverExists(solverId) ? Solvers[solverId] : null;
+	return solverExists(solverId) ? SOLVERS.get(solverId) : null;
 }
 
 function getSolverSupportingCheck(checkId) {
-	let solversSupportingCheck = SolversSupportingCheck[checkId];
-
-	return solversSupportingCheck ? solversSupportingCheck[0] : null;
+	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
 function addDIMACS(formulae) {

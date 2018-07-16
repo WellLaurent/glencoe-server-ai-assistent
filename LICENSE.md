@@ -3,9 +3,14 @@ Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.
 
 All rights reserved.
 
-## Third-party software
-The following third-party modules are used in accordance to *The MIT License* (see below):
+For individual licensing requests, please [contact us](https://glencoe.hochschule-trier.de/#footer).
 
+## Third-party software
+
+### Dependencies
+The following third-party modules are redistributed and used in accordance to their respective license (see below):
+
+#### The MIT License
 * babel: Copyright © 2014-2017 Sebastian McKenzie (<sebmck@gmail.com>)
 * body-parser:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
@@ -35,20 +40,22 @@ The following third-party modules are used in accordance to *The MIT License* (s
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
+* xxhashjs: Copyright © 2013 Pierre Curto
 
-The following third-party software components and modules are used in accordance to *Apache License, Version 2.0* (see below):
-
-* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
+#### Apache License, Version 2.0
 * izitoast: Copyright © 2016 Marcelo Dolce
-* nano: Copyright © 2014 nuno job <http://nunojob.com>
+* nano: Copyright © 2014 nuno job (<http://nunojob.com>)
 
-The following third-party modules are used in accordance to *ISC License* (see below):
-
+#### ISC License
 * sanitize-filename: Copyright © 2013 Parsha Pourkhomami
 
-## Solvers
-The following third-party solvers are used in accordance to *The MIT License* (see below):
+#### The Unlicense
+* big-integer: Peter Olson (https://github.com/peterolson)
 
+### Prerequisites
+The following software products are *not* redistributed, but required for execution:
+
+#### The MIT License
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * CryptoMiniSat: Copyright © Mate Soos
 	* ScalMC, ApproxMC and CUPS: Copyright © Supratik Chakraborty, Daniel J. Fremont, Kuldeep S. Meel, Sanjit A. Seshia, Moshe Y. Vardi
@@ -62,15 +69,22 @@ The following third-party solvers are used in accordance to *The MIT License* (s
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * Z3: Copyright © 2012 Microsoft Corporation
 
-The following third-party solvers are used in accordance to *The 2-Clause BSD License* (see below):
+#### The 2-Clause BSD License
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
-The following third-party solvers are used in accordance to *The 3-Clause BSD License* (see below):
+#### The 3-Clause BSD License
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
 
-## Assets
-The following assets are used in accordance to *Apache License, Version 2.0* (see below):
+#### Apache License, Version 2.0
+* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 
+#### No explicit license
+* sharpSAT: Copyright © 2006 Marc Thurley (https://github.com/marcthurley/sharpSAT)
+
+## Media assets
+The following media assets are used in accordance to their respective license (see below):
+
+#### Apache License, Version 2.0
 * Google Roboto font
 * Google Material Design icons
 
@@ -301,11 +315,36 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-## ISC License, Version 2.0
-
+## ISC License
 ISC License (ISC)
 Copyright <YEAR> <OWNER>
 
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+## The Unlicense
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org/>

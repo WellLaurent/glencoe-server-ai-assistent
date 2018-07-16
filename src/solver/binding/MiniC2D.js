@@ -1,11 +1,13 @@
+const bigInt = require("big-integer");
+
 const Check = require("glencoe-lib").Check;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SharpSATSolver = require("../SharpSATSolver");
 
 const CMD = "miniC2D";
 const SHARPSAT_ARGS = ["--count_models", "--in_memory", "-c"];
 
-class MiniC2D extends DIMACSSolver {
+class MiniC2D extends SharpSATSolver {
 	constructor() {
 		super("miniC2D", CMD);
 
@@ -31,21 +33,12 @@ class MiniC2D extends DIMACSSolver {
 		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
 	}
 
-	parseSAT(output) {
-		try {
-			return this.parseSHARPSAT(output) > 0;
-		}
-		catch (error) {
-			return super.parseSAT(output);
-		}
-	}
-
 	parseSHARPSAT(output) {
 		const COUNT_LINE_PREFIX = "Counting... ";
 		const COUNT_LINE_SUFFIX = " models /";
 
 		if (output.includes(COUNT_LINE_PREFIX) && output.includes(COUNT_LINE_SUFFIX)) {
-			return parseInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
+			return bigInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
 			return super.parseSHARPSAT(output);

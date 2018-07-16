@@ -6,10 +6,6 @@ const TempFile = require("./TempFile");
 const VARIABLE = "{*VARIABLE*}";
 
 class DIMACSSolver extends Solver {
-	constructor(name, cmd) {
-		super(name, cmd);
-	}
-
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
@@ -50,7 +46,7 @@ class DIMACSSolver extends Solver {
 			return Promise.all(this.writeFiles(variables, dimacs, conjecture)).then(files => {
 				return Promise.all(this.execFiles(files, args));
 			}).then(result => {
-				resolve(this.getFalseVariables(result, variables));
+				resolve(this.getVariablesAssignedFalse(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -101,10 +97,6 @@ class DIMACSSolver extends Solver {
 		else {
 			return super.parseSAT(output);
 		}
-	}
-
-	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to determine the number of satisfying assignments.");
 	}
 }
 

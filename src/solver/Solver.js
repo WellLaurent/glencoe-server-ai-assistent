@@ -7,7 +7,7 @@ class Solver {
 		this.name = name;
 		this.cmd = cmd;
 
-		this.checks = {};
+		this.checks = new Map();
 	}
 
 	getId() {
@@ -19,22 +19,25 @@ class Solver {
 	}
 
 	addCheck(checkId, checkFunction) {
-		this.checks[checkId] = checkFunction.bind(this);
+		if (this.checks.has(checkId)) {
+			throw new Error(`Check '${checkId}' already added to solver '${this.getName()}'.`);
+		}
+		this.checks.set(checkId, checkFunction.bind(this));
 	}
 
 	supportsCheck(checkId) {
-		return this.checks.hasOwnProperty(checkId);
+		return this.checks.has(checkId);
 	}
 
 	getSupportedChecks() {
-		return Object.keys(this.checks);
+		return this.checks.keys();
 	}
 
 	executeCheck(checkId, formulae) {
 		if (!this.supportsCheck(checkId)) {
 			throw new Error(`Solver '${this.getName()}' does not support check '${checkId}'.`);
 		}
-		return this.checks[checkId](formulae);
+		return this.checks.get(checkId)(formulae);
 	}
 
 	exec(fileContent, args, parseOutput = this.parseSAT) {
@@ -104,18 +107,22 @@ class Solver {
 		});
 	}
 
-	getFalseVariables(results, variables) {
-		let features = [];
+	getVariablesAssignedFalse(results, variables) {
+		let features = new Set();
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				features.push(variables[i]);
+				features.add(variables[i]);
 			}
 		}
-		return features;
+		return Array.from(features);
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
 		throw new Error("Unable to determine satisfiability.");
+	}
+
+	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
+		throw new Error("Unable to determine the number of satisfying assignments.");
 	}
 }
 
