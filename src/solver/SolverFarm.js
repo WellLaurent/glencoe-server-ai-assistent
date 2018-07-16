@@ -25,13 +25,15 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
+const spass = new SPASS();
+
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
 addSolver(new MapleCOMSPS());
 addSolver(new CryptoMiniSat());
 addSolver(new Glucose());
 addSolver(new FMSAT());
-addSolver(new SPASS());
+addSolver(spass);
 addSolver(new Clasp());
 addSolver(new Z3());
 
