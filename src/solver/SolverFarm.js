@@ -3,6 +3,7 @@ const Check = glencoe.Check;
 const Common = glencoe.Common;
 const FormulaField = glencoe.FormulaField;
 
+const SharpSATSolver = require("./SharpSATSolver");
 const Clasp = require("./binding/Clasp");
 const CryptoMiniSat = require("./binding/CryptoMiniSat");
 const FMSAT = require("./binding/FMSAT");
@@ -20,6 +21,7 @@ const TIMEOUT = 90000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
+const SHARPSAT_SOLVERS = new Set();
 const SOLVERS_SUPPORTING_CHECK = new Map();
 
 const SOLVER_INFO = new Map();
@@ -36,9 +38,8 @@ addSolver(new FMSAT());
 addSolver(spass);
 addSolver(new Clasp());
 addSolver(new Z3());
-
-const SHARPSAT_SOLVERS = [new SharpSAT(), new MiniC2D()];
-SHARPSAT_SOLVERS.forEach(solver => addSolver(solver));
+addSolver(new SharpSAT());
+addSolver(new MiniC2D());
 
 function addSolver(solver) {
 	let solverId = solver.getId();
@@ -52,6 +53,10 @@ function addSolver(solver) {
 		name: solver.getName(),
 		checks: Array.from(solver.getSupportedChecks())
 	});
+
+	if (solver instanceof SharpSATSolver) {
+		SHARPSAT_SOLVERS.add(solver);
+	}
 
 	for (let checkId of solver.getSupportedChecks()) {
 		addCheck(solverId, checkId);
@@ -125,8 +130,8 @@ function checkExists(checkId) {
 function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
-		if (!(solver && SHARPSAT_SOLVERS.includes(solver))) {
-			solverId = SHARPSAT_SOLVERS[0].getId();
+		if (!(solver && SHARPSAT_SOLVERS.has(solver))) {
+			solverId = SHARPSAT_SOLVERS.values().next().value.getId();
 		}
 	}
 
