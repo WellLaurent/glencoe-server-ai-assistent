@@ -131,7 +131,7 @@ class SPASS extends Solver {
 			return clause.split(" -> ").map(implicationSide => implicationSide.split(" "));
 		});
 
-		clauses = clauses.map(clause => {	// TODO: check with anna
+		clauses = clauses.map(clause => {
 			let dimacsLine = "";
 
 			let leftOperands = clause[0];
