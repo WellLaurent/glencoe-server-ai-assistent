@@ -1,6 +1,6 @@
 # Version history
 
-## NEXT
+## 2018-07-20
 * Added visual indication, list and metric for *False optional features*
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
