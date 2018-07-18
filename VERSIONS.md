@@ -4,7 +4,6 @@
 * Added visual indication, list and metric for *False optional features*
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
-* Added solver *sharpSAT*
 * Improved CNF generation using *SPASS*/*Flotter*.
 * Minor improvements and fixes
 

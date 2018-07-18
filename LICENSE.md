@@ -78,9 +78,6 @@ The following software products are *not* redistributed, but required for execut
 #### Apache License, Version 2.0
 * Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 
-#### No explicit license
-* sharpSAT: Copyright © 2006 Marc Thurley (https://github.com/marcthurley/sharpSAT)
-
 ## Media assets
 The following media assets are used in accordance to their respective license (see below):
 

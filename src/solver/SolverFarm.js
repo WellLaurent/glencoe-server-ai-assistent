@@ -12,7 +12,6 @@ const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
-const SharpSAT = require("./binding/SharpSAT");
 const SPASS = require("./binding/SPASS");
 const Z3 = require("./binding/Z3");
 
@@ -38,7 +37,6 @@ addSolver(new FMSAT());
 addSolver(spass);
 addSolver(new Clasp());
 addSolver(new Z3());
-addSolver(new SharpSAT());
 addSolver(new MiniC2D());
 
 function addSolver(solver) {
