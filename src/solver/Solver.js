@@ -4,23 +4,23 @@ const TempFile = require("./TempFile");
 
 class Solver {
 	constructor(name, cmd) {
-		this.name = name;
+		this._name = name;
 		this.cmd = cmd;
 
 		this.checks = new Map();
 	}
 
-	getId() {
+	get id() {
 		return this.name.toUpperCase();
 	}
 
-	getName() {
-		return this.name;
+	get name() {
+		return this._name;
 	}
 
 	addCheck(checkId, checkFunction) {
 		if (this.checks.has(checkId)) {
-			throw new Error(`Check '${checkId}' already added to solver '${this.getName()}'.`);
+			throw new Error(`Check '${checkId}' already added to solver '${this.name}'.`);
 		}
 		this.checks.set(checkId, checkFunction.bind(this));
 	}
@@ -29,13 +29,13 @@ class Solver {
 		return this.checks.has(checkId);
 	}
 
-	getSupportedChecks() {
+	get supportedChecks() {
 		return this.checks.keys();
 	}
 
 	executeCheck(checkId, formulae) {
 		if (!this.supportsCheck(checkId)) {
-			throw new Error(`Solver '${this.getName()}' does not support check '${checkId}'.`);
+			throw new Error(`Solver '${this.name}' does not support check '${checkId}'.`);
 		}
 		return this.checks.get(checkId)(formulae);
 	}

@@ -40,7 +40,7 @@ addSolver(new Z3());
 addSolver(new MiniC2D());
 
 function addSolver(solver) {
-	let solverId = solver.getId();
+	let solverId = solver.id;
 
 	if (SOLVERS.has(solverId)) {
 		throw new Error(`Solver '${solverId}' already added.`);
@@ -48,15 +48,15 @@ function addSolver(solver) {
 
 	SOLVERS.set(solverId, solver);
 	SOLVER_INFO.set(solverId, {
-		name: solver.getName(),
-		checks: Array.from(solver.getSupportedChecks())
+		name: solver.name,
+		checks: Array.from(solver.supportedChecks)
 	});
 
 	if (solver instanceof SharpSATSolver) {
 		SHARPSAT_SOLVERS.add(solver);
 	}
 
-	for (let checkId of solver.getSupportedChecks()) {
+	for (let checkId of solver.supportedChecks) {
 		addCheck(solverId, checkId);
 	}
 }
@@ -129,7 +129,7 @@ function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
 		if (!(solver && SHARPSAT_SOLVERS.has(solver))) {
-			solverId = SHARPSAT_SOLVERS.values().next().value.getId();
+			solverId = SHARPSAT_SOLVERS.values().next().value.id;
 		}
 	}
 
