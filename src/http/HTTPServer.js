@@ -131,11 +131,11 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 }
 
 function startHTTPSServer(app, configuration) {
-	let httpsPort = configuration.getPort();
+	let httpsPort = configuration.port;
 
 	let serverOptions = {
-		cert: configuration.getCredentials().getPublicCertificate(),
-		key: configuration.getCredentials().getPrivateKey()
+		cert: configuration.credentials.publicCertificate,
+		key: configuration.credentials.privateKey
 	};
 
 	let httpsServer = https.createServer(serverOptions, app);

@@ -7,16 +7,16 @@ class HTTPSServerCredentials {
 			throw new TypeError("Argument 'privateKey' must be of type 'string'.");
 		}
 
-		this.publicCertificate = publicCertificate;
-		this.privateKey = privateKey;
+		this._publicCertificate = publicCertificate;
+		this._privateKey = privateKey;
 	}
 
-	getPublicCertificate() {
-		return this.publicCertificate;
+	get publicCertificate() {
+		return this._publicCertificate;
 	}
 
-	getPrivateKey() {
-		return this.privateKey;
+	get privateKey() {
+		return this._privateKey;
 	}
 }
 

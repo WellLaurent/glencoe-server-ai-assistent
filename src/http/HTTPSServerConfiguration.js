@@ -9,16 +9,16 @@ class HTTPSServerConfiguration {
 			throw new TypeError("Argument 'credentials' must be of type 'HTTPSServerCredentials'.");
 		}
 
-		this.port = port;
-		this.credentials = credentials;
+		this._port = port;
+		this._credentials = credentials;
 	}
 
-	getPort() {
-		return this.port;
+	get port() {
+		return this._port;
 	}
 
-	getCredentials() {
-		return this.credentials;
+	get credentials() {
+		return this._credentials;
 	}
 }
 
