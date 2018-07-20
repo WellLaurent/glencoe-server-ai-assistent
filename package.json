@@ -72,6 +72,10 @@
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {
-		"assets": "dist/md/*.md"
+		"assets": [
+			"dist/md/*.md",
+			"dist/webapp/*",
+			"dist/webpage/**/*"
+		]
 	}
 }
