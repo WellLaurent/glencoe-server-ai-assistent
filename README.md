@@ -44,7 +44,7 @@ Anschließend muss ein Server-Administrator angelegt werden, z.B. über die Web-
 Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher gespeichert werden.
 
 ### Solver
-Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen. Die Tools stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung.
+Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen. Die Tools stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung:
 
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
@@ -79,8 +79,12 @@ npm run lint
 npm run test
 ```
 
+### Aktualisierung aller Entwicklungs- und Laufzeitabhängigkeiten
+```
+npm run update
+```
+
 ### Erstellung eines Debug-Builds
-* Abhängigkeiten werden nicht neu installiert
 * JavaScript- und CSS-Dateien werden nicht minifiziert
 * ESLint-Report
 * Keine Unit-Tests
@@ -90,7 +94,6 @@ npm run debug
 ```
 
 ### Erstellung eines Release-Builds
-* Abhängigkeiten werden neu installiert
 * Minifizierte JavaScript- und CSS-Dateien
 * ESLint-Report
 * Unit-Tests
