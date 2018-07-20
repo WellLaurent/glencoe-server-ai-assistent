@@ -11,12 +11,10 @@ For individual licensing requests please [contact us](https://glencoe.hochschule
 The following third-party modules are redistributed and used in accordance to their respective license (see below):
 
 #### The MIT License
-* babel: Copyright © 2014-2017 Sebastian McKenzie (<sebmck@gmail.com>)
 * body-parser:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * bowser: Copyright © 2015 Dustin Diaz
-* browserify: Copyright © James Halliday
 * buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
 * compression:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
