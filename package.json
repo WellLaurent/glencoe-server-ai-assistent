@@ -56,7 +56,7 @@
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --debug 8080",
 		"start:db": "node dist/Glencoe.js --debug 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
-		"update": "npm run pull && npm run build && npm run deploy",
+		"upgrade": "npm run pull && npm run build && npm run deploy",
 		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
 		"pull:lib": "cd ../glencoe-lib && git fetch --all && git reset --hard origin/master && git pull && cd ../glencoe-server",
 		"pull:webapp": "cd ../glencoe-webapp && git fetch --all && git reset --hard origin/master && git pull && cd ../glencoe-server",
