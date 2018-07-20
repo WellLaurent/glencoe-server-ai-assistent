@@ -68,7 +68,7 @@
 		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
 		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json",
-		"pkg": "pkg --debug --targets=node8-macos-x64 . > pkg.log"
+		"pkg": "pkg --targets=node8-macos-x64 ."
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {
