@@ -67,6 +67,6 @@
 		"pull:server": "git fetch --all && git reset --hard origin/master && git pull",
 		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
-		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json"
+		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /etc/glencoe/couchdb.release.json --google /etc/glencoe/google-oauth2.release.json"
 	}
 }

@@ -172,7 +172,7 @@ Alternativ kann auch das Build-Skript *start:db* verwendet werden. Es startet Gl
 npm run start:db
 ```
 
-Auf dem Produktiv-Server *glencoe.hochschule-trier.de* liegen zwei entsprechende Konfigurationsdateien im Ordner */opt* bereit.
+Auf dem Produktiv-Server *glencoe.hochschule-trier.de* liegen zwei entsprechende Konfigurationsdateien im Ordner */etc/glencoe* bereit.
 
 ## Deployment
 Als Installationsordner auf einem Produktiv-Server wird */opt/glencoe* empfohlen.
@@ -193,7 +193,11 @@ sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
 Glencoe kann anschließend wie folgt gestartet werden:
 
 ```
-sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js
+   --cert /etc/cacert/glencoe/bundle.pem
+   --key /etc/cacert/glencoe/privkey.pem
+   --couch /etc/glencoe/couchdb.release.json
+   --google /etc/glencoe/google-oauth2.release.json
 ```
 
 Alternativ kann auch das Build-Skript *upgrade* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build, kopiert diesen nach */opt/glencoe* und führt ihn aus:
@@ -208,7 +212,7 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige
 ```
 #!/bin/sh -e
 
-forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /etc/glencoe/couchdb.release.json --google /etc/glencoe/google-oauth2.release.json
 
 exit 0
 ```
