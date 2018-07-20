@@ -101,7 +101,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		return addDIMACS(formulae).then(formulae => {	// eslint-disable-line consistent-return
+		return addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {	// eslint-disable-line consistent-return
 			return executeCheckWithTimeout(solverId, checkId, formulae);
 		}).then(result => {
 			resolve(result);
@@ -152,27 +152,11 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
-function addDIMACS(formulae) {
+function addDIMACS(formulae, preserveSharpSat) {
 	return new Promise((resolve, reject) => {
-		spassToDIMACS(formulae).then(dimacs => {
+		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
 			formulae[FormulaField.DIMACS] = dimacs;
 			resolve(formulae);
-		}).catch(reason => {
-			reject(reason);
-		});
-	});
-}
-
-function spassToDIMACS(formulae) {
-	return new Promise((resolve, reject) => {
-		let spassFormulae = formulae[FormulaField.SPASS];
-		if (!spassFormulae) {
-			reject("No SPASS formula found.");
-			return;
-		}
-
-		spass.toDIMACS(spassFormulae).then(dimacs => {
-			resolve(dimacs);
 		}).catch(reason => {
 			reject(reason);
 		});
@@ -197,7 +181,7 @@ exports.convertToDIMACS = function (modelId, formulae) {
 	};
 
 	return new Promise((resolve, reject) => {
-		return spassToDIMACS(formulae).then(result => {
+		return spassToDIMACS(formulae, false).then(result => {
 			data.result = result;
 			resolve(data);
 		}).catch(reason => {
@@ -206,3 +190,19 @@ exports.convertToDIMACS = function (modelId, formulae) {
 		});
 	});
 };
+
+function spassToDIMACS(formulae, preserveSharpSat) {
+	return new Promise((resolve, reject) => {
+		let spassFormulae = formulae[FormulaField.SPASS];
+		if (!spassFormulae) {
+			reject("No SPASS formula found.");
+			return;
+		}
+
+		spass.toDIMACS(spassFormulae, preserveSharpSat).then(dimacs => {
+			resolve(dimacs);
+		}).catch(reason => {
+			reject(reason);
+		});
+	});
+}

@@ -7,7 +7,8 @@ const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SAT_ARGS = [];
-const CNF_ARGS = ["-Flotter"];
+const CNF_SAT_ARGS = ["-Flotter"];
+const CNF_SHARPSAT_ARGS = CNF_SAT_ARGS.concat(["-CNFRenaming=0"]);
 
 const VARIABLE = "{*VARIABLE*}";
 
@@ -98,8 +99,8 @@ class SPASS extends Solver {
 		}
 	}
 
-	toDIMACS(spass) {
-		return this.exec(spass, CNF_ARGS, this.parseCNF);
+	toDIMACS(spass, preserveSharpSat) {
+		return this.exec(spass, preserveSharpSat ? CNF_SHARPSAT_ARGS : CNF_SAT_ARGS, this.parseCNF);
 	}
 
 	parseCNF(output) {
