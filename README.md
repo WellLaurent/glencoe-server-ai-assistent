@@ -115,16 +115,16 @@ node dist/Glencoe.js --help
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
 
 ```
-node dist/Glencoe.js --debug
+node dist/Glencoe.js --http
 ```
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
 ```
-node dist/Glencoe.js --debug 8080
+node dist/Glencoe.js --http 8080
 ```
 
-Um die Ausführung im Debug-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080:
+Um die Ausführung im HTTP-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080:
 
 ```
 npm start

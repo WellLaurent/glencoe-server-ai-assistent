@@ -51,12 +51,12 @@ let args = null;
 })();
 
 function printUsage() {
-	Logger.log("Usage: node Glencoe.js [--debug [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
+	Logger.log("Usage: node Glencoe.js [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
 	Logger.log("   --help     Prints this usage information.", false);
-	Logger.log(`   --debug    Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
+	Logger.log(`   --http     Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
 	Logger.log(`              Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
-	Logger.log("   --cert     Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --debug is not set.", false);
-	Logger.log("   --key      Path to SSL private key file for HTTPS in PEM format. Mandatory if --debug is not set.", false);
+	Logger.log("   --cert     Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --http is not set.", false);
+	Logger.log("   --key      Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
 	Logger.log("   --couch    Path to CouchDB connection file in JSON format. Mandatory attributes: protocol, host, port, username, password.", false);
 	Logger.log("   --google   Path to Google OAuth 2.0 client ID file in JSON format. Mandatory attributes: clientID, clientSecret, callbackURL.", false);
 }
@@ -100,7 +100,7 @@ function getSSLFile(argument) {
 	if (!args.debug) {
 		let filePath = args[argument];
 		if (!filePath) {
-			throw new Error(`Argument --${argument} is mandatory if --debug is not set.`);
+			throw new Error(`Argument --${argument} is mandatory if --http is not set.`);
 		}
 		else if (!fs.existsSync(filePath)) {
 			throw new Error(`File '${filePath}' does not exist.`);
