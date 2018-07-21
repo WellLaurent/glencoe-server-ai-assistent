@@ -55,8 +55,6 @@ The following software products are *not* redistributed, but required for execut
 
 #### The MIT License
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
-* CryptoMiniSat: Copyright © Mate Soos
-	* ScalMC, ApproxMC and CUPS: Copyright © Supratik Chakraborty, Daniel J. Fremont, Kuldeep S. Meel, Sanjit A. Seshia, Moshe Y. Vardi
 * Glucose:
 	* Glucose: Copyright © 2009-2017 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, LRI  - Univ. Paris Sud, France (2009-2013), Labri - Univ. Bordeaux, France)
 	* Syrup (Glucose Parallel): Copyright © 2013-2014 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, Labri - Univ. Bordeaux, France)
