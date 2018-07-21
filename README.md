@@ -44,7 +44,6 @@ Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erfor
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
-* [Z3](https://github.com/Z3Prover/z3)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
 ## Build-Prozess

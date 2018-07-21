@@ -11,7 +11,6 @@ const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
-const Z3 = require("./binding/Z3");
 
 const TIMEOUT = 90000;
 
@@ -32,7 +31,6 @@ addSolver(new MapleCOMSPS());
 addSolver(new Glucose());
 addSolver(spass);
 addSolver(new Clasp());
-addSolver(new Z3());
 addSolver(new MiniC2D());
 
 function addSolver(solver) {

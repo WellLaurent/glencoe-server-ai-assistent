@@ -63,7 +63,6 @@ The following software products are *not* redistributed, but required for execut
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
 	* Copyright © 2007-2010 Niklas Sorensson
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
-* Z3: Copyright © 2012 Microsoft Corporation
 
 #### The 2-Clause BSD License
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
