@@ -134,7 +134,7 @@ function startHTTPSServer(app, configuration) {
 	let httpsPort = configuration.port;
 
 	let serverOptions = {
-		cert: configuration.credentials.publicKey,
+		cert: configuration.credentials.publicCertificate,
 		key: configuration.credentials.privateKey
 	};
 
