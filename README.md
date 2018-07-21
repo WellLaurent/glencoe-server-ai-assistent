@@ -139,8 +139,8 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Testweise kann Glencoe 
 
 ```
 node dist/Glencoe.js
-   --cert /etc/cacert/glencoe/bundle.pem
-   --key /etc/cacert/glencoe/privkey.pem
+   --public /etc/cacert/glencoe/bundle.pem
+   --private /etc/cacert/glencoe/privkey.pem
 ```
 
 ### Datenbankanbindung
@@ -194,8 +194,8 @@ Glencoe kann anschließend wie folgt gestartet werden:
 
 ```
 sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js
-   --cert /etc/cacert/glencoe/bundle.pem
-   --key /etc/cacert/glencoe/privkey.pem
+   --public /etc/cacert/glencoe/bundle.pem
+   --private /etc/cacert/glencoe/privkey.pem
    --couch /etc/glencoe/couchdb.release.json
    --google /etc/glencoe/google-oauth2.release.json
 ```
@@ -212,7 +212,7 @@ Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige
 ```
 #!/bin/sh -e
 
-forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /etc/glencoe/couchdb.release.json --google /etc/glencoe/google-oauth2.release.json
+forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --public /etc/cacert/glencoe/bundle.pem --private /etc/cacert/glencoe/privkey.pem --couch /etc/glencoe/couchdb.release.json --google /etc/glencoe/google-oauth2.release.json
 
 exit 0
 ```
