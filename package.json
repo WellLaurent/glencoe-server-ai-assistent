@@ -8,9 +8,9 @@
 	"private": true,
 	"repository": {
 		"type": "git",
-		"url": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
+		"url": "https://github.com/cbettinger/glencoe-server.git"
 	},
-	"bugs": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server/issues",
+	"bugs": "https://github.com/cbettinger/glencoe-server/issues",
 	"dependencies": {
 		"big-integer": "^1.6.32",
 		"body-parser": "^1.18.3",

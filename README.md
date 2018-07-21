@@ -3,22 +3,14 @@
 Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows kann hierzu z.B. [Cygwin](https://www.cygwin.com/), [Git BASH](https://gitforwindows.org/) oder [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) eingesetzt werden.
 
 ## Repositories
-Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
-
-[GitLab Documentation: SSH](https://docs.gitlab.com/ce/ssh/README.html)
-
-Der öffentliche SSH-Schlüssel muss dann im eigenen GitLab-Profil hinterlegt werden:
-
-[GitLab: SSH Keys](https://fbicode.hochschule-trier.de/profile/keys)
-
-Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen nun jeweils in einen gleichlautenden Ordner geklont werden. Diese drei Ordner müssen in einem beliebigen Verzeichnis zusammengefasst werden:
+Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese drei Ordner müssen in einem beliebigen Verzeichnis zusammengefasst werden:
 
 ```
 mkdir ~/glencoe
 cd ~/glencoe
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-lib.git
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-webapp.git
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
+git clone https://github.com/cbettinger/glencoe-lib.git
+git clone https://github.com/cbettinger/glencoe-webapp.git
+git clone https://github.com/cbettinger/glencoe-server.git
 ```
 
 ## Voraussetzungen
