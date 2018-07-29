@@ -20,7 +20,7 @@ let args = null;
 	let httpPort = getHTTPPort();
 
 	let httpsConfiguration = getHTTPSConfiguration();
-	if (!args.debug && !httpsConfiguration) {
+	if (!args.http && !httpsConfiguration) {
 		process.exit(1);
 	}
 
@@ -62,13 +62,13 @@ function printUsage() {
 }
 
 function getHTTPPort() {
-	return args.debug && Number.isInteger(args.debug) ? args.debug : HTTPServer.DEFAULT_HTTP_PORT;
+	return args.http && Number.isInteger(args.http) ? args.http : HTTPServer.DEFAULT_HTTP_PORT;
 }
 
 function getHTTPSConfiguration() {
 	let configuration = null;
 
-	if (!args.debug) {
+	if (!args.http) {
 		try {
 			let credentials = new HTTPSServerCredentials(getSSLPublicCertificate(), getSSLPrivateKey());
 			configuration = new HTTPSServerConfiguration(getHTTPSPort(), credentials);
@@ -97,7 +97,7 @@ function getSSLPrivateKey() {
 function getSSLFile(argument) {
 	let sslFile = "";
 
-	if (!args.debug) {
+	if (!args.http) {
 		let filePath = args[argument];
 		if (!filePath) {
 			throw new Error(`Argument --${argument} is mandatory if --http is not set.`);

@@ -30,9 +30,9 @@ exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = nul
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let debugMode = httpsConfiguration === null;
+	let httpMode = httpsConfiguration === null;
 
-	if (!debugMode && cluster.isMaster) {
+	if (!httpMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
 
 		let numberOfCPUCores = os.cpus().length;
