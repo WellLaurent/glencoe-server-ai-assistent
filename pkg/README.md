@@ -24,24 +24,23 @@ Anschließend muss ein Server-Administrator angelegt werden, z.B. über die Web-
 
 Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher notiert werden.
 
-### Java
-TODO
-
 ### Solver
-Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen vorausgesetzt: 
+Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden mitausgeliefert:
 
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
-* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
-* [fmSAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
-* [Z3](https://github.com/Z3Prover/z3)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
-Nicht alle werden zwingend als Binärpakete über die Paketverwaltungssysteme der jeweiligen Linux-Distribution (z.B. *apt-get* unter Ubuntu) zur Verfügung gestellt.
+Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten zu installieren, steht ein einfaches Shell-Skript zur Verfügung:
+
+```
+cd solvers
+sudo sh install.sh
+```
 
 ### Supervisor
 Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
@@ -53,7 +52,7 @@ sudo npm install -g forever
 TODO
 
 ## Deployment
-Als Installationsordner auf einem Produktiv-Server wird */opt/glencoe* empfohlen.
+Als Installationsordner wird */opt/glencoe* empfohlen.
 
 Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
 
@@ -102,13 +101,13 @@ Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste 
 Falls die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
 
 ```
-./glencoe-server --debug
+./glencoe-server --http
 ```
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
 ```
-./glencoe-server --debug 8080
+./glencoe-server --http 8080
 ```
 
 ### HTTPS
@@ -133,16 +132,24 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Kommandozeilen
    --google /etc/glencoe/google-oauth2.json
 ```
 
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei ist im Installationsarchiv enthalten. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere muss hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort angegeben werden.
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei *couchdb.example.json* liegt im Ordner *config*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
 
 ```
 {
 	"protocol": "http",
 	"host": "localhost",
 	"port": 5984,
-	"username": "glencoe-server",
-	"password": "g4NuVX02eJRO37xI"
+	"username": "YOUR_COUCHDB_ADMIN_ACCOUNT_NAME",
+	"password": "YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD"
 }
 ```
 
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig. TODO
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei *couchdb.example.json* liegt im Ordner *config*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+
+```
+{
+	"clientID": "YOUR_GOOGLE_CLIENT_ID",
+	"clientSecret": "YOUR_GOOGLE_CLIENT_SECRET",
+	"callbackURL": "https://YOUR-DOMAIN.COM/account/google/callback"
+}
+```

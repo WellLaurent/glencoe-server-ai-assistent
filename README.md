@@ -1,32 +1,29 @@
 # Glencoe - Specification, Visualization and Formal Analysis of Product Lines
 
-Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows kann hierzu z.B. [Cygwin](https://www.cygwin.com/), [Git BASH](https://gitforwindows.org/) oder [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) eingesetzt werden.
+Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Unter Microsoft Windows können dazu die folgenden Tools eingesetzt werden:
+
+* [Cygwin](https://www.cygwin.com/)
+* [Git BASH](https://gitforwindows.org/)
+* [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Repositories
-Um die Git-Repositories klonen zu können, muss zunächst ein SSH-Schlüsselpaar erzeugt werden. Eine Anleitung findet sich hier:
-
-[GitLab Documentation: SSH](https://docs.gitlab.com/ce/ssh/README.html)
-
-Der öffentliche SSH-Schlüssel muss dann im eigenen GitLab-Profil hinterlegt werden:
-
-[GitLab: SSH Keys](https://fbicode.hochschule-trier.de/profile/keys)
-
-Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen nun jeweils in einen gleichlautenden Ordner geklont werden. Diese drei Ordner müssen in einem beliebigen Verzeichnis zusammengefasst werden:
+Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese vier Ordner müssen in einem beliebigen Verzeichnis zusammengefasst werden:
 
 ```
 mkdir ~/glencoe
 cd ~/glencoe
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-lib.git
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-webapp.git
-git clone git@fbicode.hochschule-trier.de:glencoe/glencoe-server.git
+git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-lib.git
+git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-webapp.git
+git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-solvers.git
+git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git
 ```
 
 ## Voraussetzungen
-Die folgende Software muss zunächst manuell installiert werden:
+Die Laufzeitumgebung muss zunächst manuell installiert werden:
 
-* [Node.js 8.x inkl. npm 5.x (oder neuer)](https://nodejs.org/)
+[Node.js 8.x inkl. npm 5.x (oder neuer)](https://nodejs.org/)
 
-Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
+Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Das Modul muss global installiert werden:
 
 ```
 sudo npm install -g forever
@@ -35,30 +32,39 @@ sudo npm install -g forever
 Weitere obligatorische Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
 ### Datenbank
-Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss zudem [CouchDB 2.x](http://couchdb.apache.org/) installiert werden.
+Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
+
+[CouchDB 2.x](http://couchdb.apache.org/)
 
 Anschließend muss ein Server-Administrator angelegt werden, z.B. über die Web-Oberfläche Fauxton. Eine Anleitung findet sich hier:
 
 [Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
 
-Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher gespeichert werden.
+Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher notiert werden.
 
 ### Solver
-Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen. Die Tools stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung.
+Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erforderlich, wenn während der Entwicklung die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen:
 
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
 * [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
-* [CryptoMiniSat](https://github.com/msoos/cryptominisat/)
 * [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
-* [fmSAT](https://fbicode.hochschule-trier.de/glencoe/FM-SAT)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
-* [Z3](https://github.com/Z3Prover/z3)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
+Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
+
+Für Ubuntu (getestet unter Ubuntu 16.04 LTS) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw installieren:
+
+```
+cd glencoe-solvers
+sudo sh build.sh
+sudo sh install.sh
+```
+
 ## Build-Prozess
-Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um diese ausführen zu können, zunächst in dieses Verzeichnis wechseln:
+Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um sie ausführen zu können, zunächst in das Verzeichnis wechseln:
 
 ```
 cd glencoe-server
@@ -112,13 +118,13 @@ node dist/Glencoe.js --help
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
 
 ```
-node dist/Glencoe.js --debug
+node dist/Glencoe.js --http
 ```
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
 ```
-node dist/Glencoe.js --debug 8080
+node dist/Glencoe.js --http 8080
 ```
 
 Um die Ausführung im Debug-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080:
@@ -149,7 +155,7 @@ node dist/Glencoe.js [...]
    --google config/google-oauth2.debug.json
 ```
 
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere muss hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort angegeben werden.
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
 
 ```
 {

@@ -1,0 +1,5 @@
+{
+	"clientID": "YOUR_GOOGLE_CLIENT_ID",
+	"clientSecret": "YOUR_GOOGLE_CLIENT_SECRET",
+	"callbackURL": "https://YOUR-DOMAIN.COM/account/google/callback"
+}

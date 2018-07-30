@@ -39,7 +39,7 @@
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
 		"clean:server": "npm run clean:dist && npm run clean:pkg && npm run clean:modules",
 		"clean:dist": "rm -rf dist",
-		"clean:pkg": "rm -rf pkg",
+		"clean:pkg": "rm -f pkg/glencoe-server",
 		"clean:modules": "rm -rf node_modules",
 		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
 		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
@@ -70,9 +70,7 @@
 		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
 		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json",
-		"prepkg": "mkdirp pkg",
-		"pkg": "pkg --targets=node8-macos-x64,node8-linux-x64 --out-path=pkg . && npm run copy:readme-pkg",
-		"copy:readme-pkg": "cp README-PKG.md pkg/README.md"
+		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && mv pkg/glencoe-server-linux pkg/glencoe-server"
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {
