@@ -55,7 +55,7 @@ Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erfor
 
 Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
-Für Ubuntu 16.04 LTS (*xenial*) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw. installieren und anschließend testen:
+Für Ubuntu 16.04 LTS (*Xenial Xerus*) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw. installieren und anschließend testen:
 
 ```
 cd glencoe-solvers
@@ -156,7 +156,7 @@ node dist/Glencoe.js [...]
    --google config/google-oauth2.debug.json
 ```
 
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*:
 
 ```
 {
@@ -168,7 +168,9 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 }
 ```
 
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
+Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-Schnittstelle von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
 
 Alternativ kann auch das Build-Skript *start:db* verwendet werden. Es startet Glencoe mit Datenbankanbindung im HTTP-Modus an Port 8080:
 

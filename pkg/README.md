@@ -4,14 +4,13 @@ In den folgenden Abschnitten wird die Installation und Konfiguration von Glencoe
 
 Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbarungen.
 
-## Download
-TODO
-
 ## Voraussetzungen
 ### Betriebssystem
 Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus.
 
-Im Folgenden wird die Installation und Konfiguration unter Ubuntu 16.04 LTS beschrieben. Auf anderen kompatiblen Betriebsysstemen kann die Einrichtung abweichen.
+Im Folgenden wird die Installation und Konfiguration unter Ubuntu 16.04 LTS (*Xenial Xerus*) beschrieben. Auf anderen kompatiblen Betriebsysstemen kann die Einrichtung abweichen.
+
+**TODO**: test with 18.04, im erfolgsfall hier hinzufügen
 
 ### Datenbank
 Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
@@ -35,23 +34,24 @@ Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modell
 * [clasp](https://potassco.org/clasp/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
-Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten zu installieren, steht ein einfaches Shell-Skript zur Verfügung:
+Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten der Werkzeuge zu installieren, steht ein einfaches Shell-Skript zur Verfügung:
 
 ```
 cd solvers
 sudo sh install.sh
+cd ..
 ```
 
 ### Supervisor
+**TODO**
+
 Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
 
 ```
 sudo npm install -g forever
 ```
 
-TODO
-
-## Deployment
+## Installation
 Als Installationsordner wird */opt/glencoe* empfohlen.
 
 Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
@@ -73,22 +73,6 @@ Glencoe kann anschließend wie folgt gestartet werden:
 sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
 ```
 
-Alternativ kann auch das Build-Skript *update* verwendet werden. Dieses aktualisiert die Quell-Dateien aus den Git-Respositories, erstellt einen Release-Build, kopiert diesen nach */opt/glencoe* und führt ihn aus:
-
-```
-sudo npm run update
-```
-
-### Autostart
-Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
-
-```
-#!/bin/sh -e
-
-forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
-
-exit 0
-```
 
 ## Ausführung
 Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
@@ -132,7 +116,7 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Kommandozeilen
    --google /etc/glencoe/google-oauth2.json
 ```
 
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei *couchdb.example.json* liegt im Ordner *config*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei liegt unter *config/couchdb.example.json*:
 
 ```
 {
@@ -144,7 +128,9 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 }
 ```
 
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth-Schnittstelle von Google muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei *couchdb.example.json* liegt im Ordner *config*. Die Werte der Eigenschaften können an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-Schnittstelle von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein. Eine Beispieldatei liegt unter *config/google-oauth2.example.json*:
 
 ```
 {
@@ -152,4 +138,19 @@ Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth
 	"clientSecret": "<YOUR_GOOGLE_CLIENT_SECRET>",
 	"callbackURL": "https://<YOUR-DOMAIN.COM>/account/google/callback"
 }
+```
+
+Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
+
+**TODO**: Anleitung Google API Console
+
+### Autostart
+Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
+
+```
+#!/bin/sh -e
+
+forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+
+exit 0
 ```
