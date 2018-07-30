@@ -139,8 +139,8 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 	"protocol": "http",
 	"host": "localhost",
 	"port": 5984,
-	"username": "YOUR_COUCHDB_ADMIN_ACCOUNT_NAME",
-	"password": "YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD"
+	"username": "<YOUR_COUCHDB_ADMIN_ACCOUNT_NAME>",
+	"password": "<YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD>"
 }
 ```
 
@@ -148,8 +148,8 @@ Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth
 
 ```
 {
-	"clientID": "YOUR_GOOGLE_CLIENT_ID",
-	"clientSecret": "YOUR_GOOGLE_CLIENT_SECRET",
-	"callbackURL": "https://YOUR-DOMAIN.COM/account/google/callback"
+	"clientID": "<YOUR_GOOGLE_CLIENT_ID>",
+	"clientSecret": "<YOUR_GOOGLE_CLIENT_SECRET>",
+	"callbackURL": "https://<YOUR-DOMAIN.COM>/account/google/callback"
 }
 ```

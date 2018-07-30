@@ -2,6 +2,6 @@
 	"protocol": "http",
 	"host": "localhost",
 	"port": 5984,
-	"username": "YOUR_COUCHDB_ADMIN_ACCOUNT_NAME",
-	"password": "YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD"
+	"username": "<YOUR_COUCHDB_ADMIN_ACCOUNT_NAME>",
+	"password": "<YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD>"
 }
