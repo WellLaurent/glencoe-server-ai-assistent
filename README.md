@@ -55,12 +55,13 @@ Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erfor
 
 Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
-Für Ubuntu (getestet unter Ubuntu 16.04 LTS) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw installieren:
+Für Ubuntu 16.04 LTS (*xenial*) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw. installieren und anschließend testen:
 
 ```
 cd glencoe-solvers
 sudo sh build.sh
 sudo sh install.sh
+sudo sh test.sh
 ```
 
 ## Build-Prozess
