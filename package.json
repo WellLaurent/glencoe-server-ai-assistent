@@ -71,7 +71,7 @@
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
 		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json",
 		"prepkg": "mkdirp pkg",
-		"pkg": "pkg --targets=node8-macos-x64,node8-linux-x64 --out-path=pkg . && copy:readme-pkg",
+		"pkg": "pkg --targets=node8-macos-x64,node8-linux-x64 --out-path=pkg . && npm run copy:readme-pkg",
 		"copy:readme-pkg": "cp README-PKG.md pkg/README.md"
 	},
 	"bin": "dist/Glencoe.js",
