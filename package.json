@@ -39,7 +39,7 @@
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
 		"clean:server": "npm run clean:dist && npm run clean:pkg && npm run clean:modules",
 		"clean:dist": "rm -rf dist",
-		"clean:pkg": "rm -f pkg/glencoe-server",
+		"clean:pkg": "rm -f pkg/glencoe-server && rm -f pkg/LEGAL.md && rm -rf pkg/LICENSE.md && rm -f pkg/VERSIONS.md",
 		"clean:modules": "rm -rf node_modules",
 		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
 		"lint:lib": "cd ../glencoe-lib && npm run lint && cd ../glencoe-server",
@@ -59,7 +59,7 @@
 		"copy": "npm run copy:server && npm run copy:webapp && npm run copy:markdown",
 		"copy:server": "cp -r src/. dist && cp -r node_modules/. dist/node_modules",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
-		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
+		"copy:markdown": "mkdirp dist/md && cp LEGAL.md dist/md && cp LICENSE.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --debug 8080",
 		"start:db": "node dist/Glencoe.js --debug 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
 		"update": "npm run pull && npm run build && npm run deploy",
@@ -70,7 +70,8 @@
 		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
 		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json",
-		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && mv pkg/glencoe-server-linux pkg/glencoe-server"
+		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && npm run copy:markdown-pkg",
+		"copy:markdown-pkg": "cp LEGAL.md pkg && cp LICENSE.md pkg && cp VERSIONS.md pkg"
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {
