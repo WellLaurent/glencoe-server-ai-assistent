@@ -1,5 +1,7 @@
 # Glencoe - Specification, Visualization and Formal Analysis of Product Lines
 
+![Glencoe](./assets/banner.png)
+
 In den folgenden Abschnitten wird die Installation und Konfiguration von Glencoe für den On-premise-Betrieb erläutert.
 
 Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbarungen.

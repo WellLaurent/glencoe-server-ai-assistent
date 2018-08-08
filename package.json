@@ -70,8 +70,8 @@
 		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
 		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
 		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json",
-		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && npm run copy:markdown-pkg",
-		"copy:markdown-pkg": "cp LEGAL.md pkg && cp LICENSE.md pkg && cp VERSIONS.md pkg"
+		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && npm run copy:pkg",
+		"copy:pkg": "cp LEGAL.md pkg && cp LICENSE.md pkg && cp VERSIONS.md pkg && cp ../glencoe-webapp/webpage/images/banner.png pkg/assets"
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {
