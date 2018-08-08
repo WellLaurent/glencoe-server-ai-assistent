@@ -52,7 +52,7 @@ sudo apt install supervisor
 Um sicherzustellen, dass der Dienst aktiv ist, kann dieser manuell (neu-)gestartet werden:
 
 ```
-sudo service supervisor restart
+service supervisor restart
 ```
 
 ## Installation
@@ -64,41 +64,30 @@ Als Installationsordner wird */opt/glencoe* empfohlen.
 sudo pkill -f /opt/glencoe/Glencoe.js
 ```
 
-Der Release-Build kann anschließend in das Installationsverzeichnis kopiert werden:
+Die Anwendung und alle Konfigurationsdateien können anschließend kopiert werden:
 
 ```
 sudo mkdir -p /opt/glencoe
-sudo cp -r -a --no-preserve=owner ~/glencoe/glencoe-server/dist/. /opt/glencoe
+sudo cp glencoe-server /opt/glencoe
+sudo chmod +x /opt/glencoe/glencoe-server
+
+sudo mkdir -p /etc/supervisor/conf.d
+sudo cp config/glencoe-server.supervisor.conf /etc/supervisor/conf.d/glencoe-server.conf
+
+sudo mkdir -p /etc/glencoe
+sudo cp config/couchdb.example.json /etc/glencoe/couchdb.json
+sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
 ````
 
-Glencoe kann anschließend wie folgt gestartet werden:
+Glencoe kann anschließend mithilfe des Prozesskontrollsystems wie folgt gestartet werden:
 
 ```
-sudo forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
+supervisorctl reread
+supervisorctl update
 ```
 
 
 ## Ausführung
-Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
-
-```
-./glencoe-server --help
-```
-
-### HTTP
-Falls die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird außerdem nur ein Prozess gestartet:
-
-```
-./glencoe-server --http
-```
-
-Optional kann eine abweichende Portnummer angegeben werden:
-
-```
-./glencoe-server --http 8080
-```
-
-### HTTPS
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
 
 In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
