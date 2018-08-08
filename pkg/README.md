@@ -114,6 +114,8 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Kommandozeilen
    --google /etc/glencoe/google-oauth2.json
 ```
 
+#### CouchDB-Konfigurationsdatei
+
 Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei liegt unter *config/couchdb.example.json*:
 
 ```
@@ -128,19 +130,30 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 
 Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
 
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-Schnittstelle von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein. Eine Beispieldatei liegt unter *config/google-oauth2.example.json*:
+#### Google OAuth 2.0-Konfigurationsdatei
+
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein. Eine Beispieldatei liegt unter *config/google-oauth2.example.json*:
 
 ```
 {
 	"clientID": "<YOUR_GOOGLE_CLIENT_ID>",
 	"clientSecret": "<YOUR_GOOGLE_CLIENT_SECRET>",
-	"callbackURL": "https://<YOUR-DOMAIN.COM>/account/google/callback"
+	"callbackURL": "https://<YOUR-GLENCOE-HOST>/account/google/callback"
 }
 ```
 
-Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
+Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten (siehe unten) angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
 
-**TODO**: Anleitung Google API Console
+#### Google OAuth 2.0 API-Anmeldedaten
+
+Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Anschließend können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
+
+![Google OAuth 2.0 API-Anmeldedaten](./assets/google-oauth2-ids.png)
+![Neue Google OAuth 2.0-Client-ID anlegen](./assets/google-oauth2-create.png)
+
+Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
+
+Der Host, auf dem Glencoe betrieben wird, muss in diesem Dialog zwei Mal eingetragen werden - einmal als *Autorisierte JavaScript-Quelle* nach dem Schema ```https://<YOUR_GLENCOE_HOST>``` nach dem Schema ```https://<YOUR_GLENCOE_HOST>/account/google/callback```. Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in der o.g. Konfigurationsdatei eingetragen werden.
 
 ### Autostart
 Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
