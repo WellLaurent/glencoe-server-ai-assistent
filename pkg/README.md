@@ -42,11 +42,17 @@ sudo sh install.sh
 cd ..
 ```
 
-### Supervisor
-**TODO** Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
+### Prozesskontrollsystem
+Auf einem Produktiv-Server kann das Prozesskontrollsystem [supervisor](http://supervisord.org) eingesetzt, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet wird und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
 
 ```
-sudo npm install -g forever
+sudo apt install supervisor
+```
+
+Um sicherzustellen, dass der Dienst aktiv ist, kann dieser manuell (neu-)gestartet werden:
+
+```
+sudo service supervisor restart
 ```
 
 ## Installation
