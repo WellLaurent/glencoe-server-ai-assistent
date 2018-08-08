@@ -10,7 +10,7 @@ Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbar
 ### Betriebssystem
 Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 16.04 LTS (*Xenial Xerus*) sowie unter Ubuntu 18.04 LTS (*Bionic Beaver*) wurde erfolgreich getestet.
 
-Im Folgenden wird die Installation und Konfiguration unter den genannten Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsysstemen kann die Einrichtung abweichen.
+Im Folgenden wird die Installation und Konfiguration unter den genannten Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
 
 ### Datenbank
 Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
@@ -43,9 +43,7 @@ cd ..
 ```
 
 ### Supervisor
-**TODO**
-
-Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
+**TODO** Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.com/package/forever) eingesetzt, um sicher zu stellen, dass Glencoe im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dies muss global installiert werden:
 
 ```
 sudo npm install -g forever
@@ -54,7 +52,7 @@ sudo npm install -g forever
 ## Installation
 Als Installationsordner wird */opt/glencoe* empfohlen.
 
-Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
+**TODO** Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
 
 ```
 sudo pkill -f /opt/glencoe/Glencoe.js
@@ -148,17 +146,19 @@ Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmelded
 
 #### Google OAuth 2.0 API-Anmeldedaten
 
-Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Anschließend können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
+Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
 
 ![Google OAuth 2.0 API-Anmeldedaten](./assets/google-oauth2-ids.png)
 ![Neue Google OAuth 2.0-Client-ID anlegen](./assets/google-oauth2-create.png)
 
-Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
+Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in der o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
 
-Der Host, auf dem Glencoe betrieben wird, muss in diesem Dialog zwei Mal eingetragen werden - einmal als *Autorisierte JavaScript-Quelle* nach dem Schema ```https://<YOUR_GLENCOE_HOST>``` nach dem Schema ```https://<YOUR_GLENCOE_HOST>/account/google/callback```. Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in der o.g. Konfigurationsdatei eingetragen werden.
+Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zwei Mal eingetragen werden - einmal als *Autorisierte JavaScript-Quelle* nach dem Schema ```https://<YOUR_GLENCOE_HOST>``` und zudem als *Autorisierte Weiterleitungs-URI* nach dem Schema ```https://<YOUR_GLENCOE_HOST>/account/google/callback```.
+
+Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
 
 ### Autostart
-Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
+**TODO** Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
 
 ```
 #!/bin/sh -e
