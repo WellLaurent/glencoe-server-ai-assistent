@@ -6,11 +6,9 @@ Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbar
 
 ## Voraussetzungen
 ### Betriebssystem
-Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus.
+Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 16.04 LTS (*Xenial Xerus*) sowie unter Ubuntu 18.04 LTS (*Bionic Beaver*) wurde erfolgreich getestet.
 
-Im Folgenden wird die Installation und Konfiguration unter Ubuntu 16.04 LTS (*Xenial Xerus*) beschrieben. Auf anderen kompatiblen Betriebsysstemen kann die Einrichtung abweichen.
-
-**TODO**: test with 18.04, im erfolgsfall hier hinzufügen
+Im Folgenden wird die Installation und Konfiguration unter den genannten Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsysstemen kann die Einrichtung abweichen.
 
 ### Datenbank
 Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
