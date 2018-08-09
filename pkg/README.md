@@ -1,16 +1,11 @@
 # Glencoe - Specification, Visualization and Formal Analysis of Product Lines
-
-![Glencoe](./assets/banner.png)
-
 In den folgenden Abschnitten wird die Installation und Konfiguration von Glencoe für den On-premise-Betrieb erläutert.
 
 Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbarungen.
 
 ## Voraussetzungen
 ### Betriebssystem
-Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 16.04 LTS (*Xenial Xerus*) sowie unter Ubuntu 18.04 LTS (*Bionic Beaver*) wurde erfolgreich getestet.
-
-Im Folgenden wird die Installation und Konfiguration unter den genannten Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
+Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 16.04 LTS (*xenial*) sowie unter Ubuntu 18.04 LTS (*bionic*) wurde erfolgreich getestet. Im Folgenden wird die Installation und Konfiguration unter diesen Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
 
 ### Datenbank
 Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
@@ -24,7 +19,7 @@ Anschließend muss ein Server-Administrator angelegt werden, z.B. über die Web-
 Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher notiert werden.
 
 ### Solver
-Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden mitausgeliefert:
+Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden als kompilierte Anwendungen für 64 Bit-Linux-Betriebssystemex mitausgeliefert:
 
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
@@ -48,51 +43,82 @@ Auf einem Produktiv-Server kann das Prozesskontrollsystem [supervisor](http://su
 ```
 sudo apt install supervisor
 ```
+**TODO** sudo für supervisorctl?
 
-Um sicherzustellen, dass der Dienst aktiv ist, kann dieser manuell (neu-)gestartet werden:
+Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist, kann dieser manuell (neu-)gestartet werden:
 
 ```
 service supervisor restart
 ```
 
 ## Installation
-Als Installationsordner wird */opt/glencoe* empfohlen.
-
-**TODO** Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden:
-
-```
-sudo pkill -f /opt/glencoe/Glencoe.js
-```
-
-Die Anwendung und alle Konfigurationsdateien können anschließend kopiert werden:
+Als Installationsverzeichnis für Glencoe wird das Verzeichnis */opt/glencoe* empfohlen. Die Anwendung muss erstmalig dorthin kopiert werden und als ausführbar markiert werden:
 
 ```
 sudo mkdir -p /opt/glencoe
 sudo cp glencoe-server /opt/glencoe
 sudo chmod +x /opt/glencoe/glencoe-server
+```
 
-sudo mkdir -p /etc/supervisor/conf.d
-sudo cp config/glencoe-server.supervisor.conf /etc/supervisor/conf.d/glencoe-server.conf
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Datenbank-Konfigurationsdateivorlagen in das Verzeichnis */etc/glencoe* kopiert werden:
 
+```
 sudo mkdir -p /etc/glencoe
 sudo cp config/couchdb.example.json /etc/glencoe/couchdb.json
 sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
-````
-
-Glencoe kann anschließend mithilfe des Prozesskontrollsystems wie folgt gestartet werden:
-
-```
-supervisorctl reread
-supervisorctl update
 ```
 
+Wird das Prozesskontrollsystem eingesetzt, muss dessen Konfigurationsdateivorlage in das Verzeichnis */etc/supervisor/conf.d* kopiert werden:
 
-## Ausführung
+```
+sudo mkdir -p /etc/supervisor/conf.d
+sudo cp config/glencoe-server.conf /etc/supervisor/conf.d
+```
+
+Zudem wird für den Betrieb im HTTPS-Modus ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Diese sollten in das Verzeichnis */etc/glencoe* kopiert werden:
+
+```
+sudo mkdir -p /etc/glencoe
+sudo cp ~/public.pem /etc/glencoe
+sudo cp ~/private.pem /etc/glencoe
+```
+
+## Update
+Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden. Anschließend muss lediglich die ausführbare Anwendung ausgetauscht und neu gestartet werden (hier mithilfe des Prozesskontrollsystem):
+
+```
+supervisorctl stop glencoe-server
+
+sudo cp glencoe-server /opt/glencoe
+sudo chmod +x /opt/glencoe/glencoe-server
+
+supervisorctl start glencoe-server
+```
+
+**TODO**: chmod nach überschreiben nötig?
+
+## Ausführung ohne Prozesskontrollsystem
+Um die Installation zu testen, Glencoe zunächst manuell, d.h. ohne Prozesskontrollsystem, gestartet werden.
+
+### HTTP
+Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
+
+```
+./glencoe-server --http
+```
+
+Optional kann eine abweichende Portnummer angegeben werden:
+
+```
+./glencoe-server --http 8080
+```
+
+### HTTPS
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
 
-In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
+Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.).
 
-Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Testweise kann Glencoe wie folgt gestartet werden:
+In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
 
 ```
 ./glencoe-server
@@ -110,8 +136,7 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Kommandozeilen
 ```
 
 #### CouchDB-Konfigurationsdatei
-
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei liegt unter *config/couchdb.example.json*:
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein:
 
 ```
 {
@@ -126,8 +151,7 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
 
 #### Google OAuth 2.0-Konfigurationsdatei
-
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein. Eine Beispieldatei liegt unter *config/google-oauth2.example.json*:
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein:
 
 ```
 {
@@ -140,7 +164,6 @@ Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth
 Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten (siehe unten) angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
 
 #### Google OAuth 2.0 API-Anmeldedaten
-
 Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
 
 ![Google OAuth 2.0 API-Anmeldedaten](./assets/google-oauth2-ids.png)
@@ -152,13 +175,10 @@ Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zwei Mal 
 
 Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
 
-### Autostart
-**TODO** Um Glencoe bei jedem Neustart des Servers automatisch zu starten, muss der obige Aufruf in die Datei */etc/rc.local* aufgenommen werden:
+## Ausführung mit Prozesskontrollsystem
+Wurde die Installation bzw. das Update wie oben beschrieben durchgeführt, kann Glencoe auch mithilfe des Prozesskontrolsystems ausgeführt werden:
 
 ```
-#!/bin/sh -e
-
-forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /opt/couchdb.release.json --google /opt/google-oauth2.release.json
-
-exit 0
+supervisorctl reread
+supervisorctl update
 ```

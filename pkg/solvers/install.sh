@@ -10,6 +10,6 @@ cd bin
 
 for FILENAME in *; do
 	cp $FILENAME $DEST_FOLDER
-	chmod 0755 "$DEST_FOLDER/$FILENAME"
+	chmod +x "$DEST_FOLDER/$FILENAME"
 	echo "Installed '$FILENAME' in '$DEST_FOLDER'."
 done
