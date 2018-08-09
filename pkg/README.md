@@ -83,7 +83,7 @@ sudo cp ~/private.pem /etc/glencoe
 ```
 
 ## Ausführung ohne Prozesskontrollsystem
-Um die Installation zu testen, Glencoe zunächst manuell, d.h. ohne Prozesskontrollsystem, gestartet werden.
+Um die Installation zu testen, kann Glencoe zunächst manuell, d.h. ohne Prozesskontrollsystem, gestartet werden.
 
 ### HTTP
 Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
@@ -166,6 +166,8 @@ Wurde die Installation wie oben beschrieben durchgeführt, kann Glencoe auch mit
 sudo supervisorctl reread
 sudo supervisorctl start glencoe-server
 ```
+
+Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurationsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zuvor angepasst werden.
 
 ## Update
 Vor einem Versionsupdate müssen ggf. laufende Glencoe-Prozesse zunächst beendet werden. Anschließend kann die ausführbare Anwendung ausgetauscht und neu gestartet werden (hier mithilfe des Prozesskontrollsystem):
