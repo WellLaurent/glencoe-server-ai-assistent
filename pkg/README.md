@@ -43,12 +43,11 @@ Auf einem Produktiv-Server kann das Prozesskontrollsystem [supervisor](http://su
 ```
 sudo apt install supervisor
 ```
-**TODO** sudo für supervisorctl?
 
 Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist, kann dieser manuell (neu-)gestartet werden:
 
 ```
-service supervisor restart
+sudo service supervisor restart
 ```
 
 ## Installation
@@ -82,20 +81,6 @@ sudo mkdir -p /etc/glencoe
 sudo cp ~/public.pem /etc/glencoe
 sudo cp ~/private.pem /etc/glencoe
 ```
-
-## Update
-Vor einem Versionsupdate sollten ggf. laufende Glencoe-Prozesse zunächst beendet werden. Anschließend muss lediglich die ausführbare Anwendung ausgetauscht und neu gestartet werden (hier mithilfe des Prozesskontrollsystem):
-
-```
-supervisorctl stop glencoe-server
-
-sudo cp glencoe-server /opt/glencoe
-sudo chmod +x /opt/glencoe/glencoe-server
-
-supervisorctl start glencoe-server
-```
-
-**TODO**: chmod nach überschreiben nötig?
 
 ## Ausführung ohne Prozesskontrollsystem
 Um die Installation zu testen, Glencoe zunächst manuell, d.h. ohne Prozesskontrollsystem, gestartet werden.
@@ -161,9 +146,8 @@ Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth
 }
 ```
 
-Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten (siehe unten) angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
+Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
 
-#### Google OAuth 2.0 API-Anmeldedaten
 Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
 
 ![Google OAuth 2.0 API-Anmeldedaten](./assets/google-oauth2-ids.png)
@@ -176,9 +160,20 @@ Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zwei Mal 
 Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
 
 ## Ausführung mit Prozesskontrollsystem
-Wurde die Installation bzw. das Update wie oben beschrieben durchgeführt, kann Glencoe auch mithilfe des Prozesskontrolsystems ausgeführt werden:
+Wurde die Installation wie oben beschrieben durchgeführt, kann Glencoe auch mithilfe des Prozesskontrolsystems ausgeführt werden:
 
 ```
-supervisorctl reread
-supervisorctl update
+sudo supervisorctl reread
+sudo supervisorctl start glencoe-server
+```
+
+## Update
+Vor einem Versionsupdate müssen ggf. laufende Glencoe-Prozesse zunächst beendet werden. Anschließend kann die ausführbare Anwendung ausgetauscht und neu gestartet werden (hier mithilfe des Prozesskontrollsystem):
+
+```
+sudo supervisorctl stop glencoe-server
+
+sudo cp glencoe-server /opt/glencoe
+
+sudo supervisorctl start glencoe-server
 ```
