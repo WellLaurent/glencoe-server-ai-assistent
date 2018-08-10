@@ -54,7 +54,7 @@ Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist,
 	sudo service supervisor restart
 
 ## Installation
-Als Installationsverzeichnis für Glencoe wird das Verzeichnis */opt/glencoe* empfohlen. Die Anwendung muss erstmalig dorthin kopiert werden und mit Ausführrechten versehen werden werden:
+Als Installationsverzeichnis für Glencoe wird das Verzeichnis */opt/glencoe* empfohlen. Die Anwendung muss erstmalig dorthin kopiert werden und mit Ausführrechten versehen werden:
 
 	sudo mkdir -p /opt/glencoe
 	sudo cp glencoe-server /opt/glencoe
@@ -101,7 +101,7 @@ In diesem Modus können die Ports nicht gewählt werden und es werden so viele P
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	./glencoe-server [...]
 		--couch /etc/glencoe/couchdb.json
