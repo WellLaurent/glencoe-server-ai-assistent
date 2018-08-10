@@ -33,10 +33,10 @@ Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modell
 * [clasp](https://potassco.org/clasp/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 
-Glencoe wird als tar.gz-Archiv ausgeliefert. Das Archiv muss zunächst entpackt werden:
+Glencoe wird als Archivdatei ausgeliefert. Das Archiv muss zunächst entpackt werden:
 
 	mkdir glencoe
-	tar -xzf glencoe.tar.gz -C glencoe
+	tar -xzf glencoe.tgz -C glencoe
 	cd glencoe
 
 Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten der Werkzeuge zu installieren, steht im Verzeichnis *solvers* des entpackten Archivs ein einfaches Shell-Skript zur Verfügung:
