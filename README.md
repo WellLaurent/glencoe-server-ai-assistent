@@ -7,7 +7,7 @@ Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden She
 * [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Repositories
-Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese vier Ordner müssen in einem beliebigen Verzeichnis (hier: *~*) zusammengefasst werden:
+Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese vier Ordner müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
 
 	mkdir ~/glencoe
 	cd ~/glencoe
