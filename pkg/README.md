@@ -16,11 +16,7 @@ Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst inst
 
 [CouchDB 2.x](http://couchdb.apache.org/)
 
-Anschließend muss ein Server-Administrator angelegt werden, z.B. über die Web-Oberfläche Fauxton. Eine Anleitung findet sich hier:
-
-[Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
-
-Der Benutzername (z.B. *glencoe-server*) und das Passwort werden später benötigt und sollten daher notiert werden.
+Folgt man dieser Anleitung wird automatisch ein CouchDB-Administrator mit dem Benutzernamen *admin* angelegt. Das dabei gewählte Passwort wird später benötigt und sollte daher notiert werden.
 
 ### Solver
 Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden als kompilierte Anwendungen für 64 Bit-Linux-Betriebssysteme mitausgeliefert:
