@@ -11,10 +11,10 @@ Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und
 
 	mkdir ~/glencoe
 	cd ~/glencoe
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-lib.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-webapp.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-solvers.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git
+	git clone https://github.com/cbettinger/glencoe-lib.git
+	git clone https://github.com/cbettinger/glencoe-webapp.git
+	git clone https://github.com/cbettinger/glencoe-server.git
+	git clone https://github.com/cbettinger/glencoe-solvers.git
 
 ## Voraussetzungen
 Die Laufzeitumgebung muss zunächst manuell installiert werden:
@@ -51,7 +51,7 @@ Die Installation von einem oder mehrerer der folgenden Solver ist nur dann erfor
 
 Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
-Für Ubuntu 16.04 LTS (*Xenial Xerus*) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw. installieren und anschließend testen:
+Für Ubuntu 16.04 LTS (*xenial*) stehen Shell-Skripte zur Verfügung, die die Solver aus den Quellen kompilieren bzw. installieren und anschließend testen:
 
 	cd glencoe-solvers
 	sudo sh build.sh
