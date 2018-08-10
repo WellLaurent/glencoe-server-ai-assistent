@@ -14,7 +14,7 @@ Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank
 
 Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
 
-[CouchDB 2.x](http://couchdb.apache.org/)
+[CouchDB 2.x](http://docs.couchdb.org/en/stable/install/unix.html)
 
 Folgt man dieser Anleitung wird automatisch ein CouchDB-Administrator mit dem Benutzernamen *admin* angelegt. Das dabei gewählte Passwort wird später benötigt und sollte daher notiert werden.
 
