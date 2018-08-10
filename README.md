@@ -57,7 +57,7 @@ Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die 
 	cd glencoe-solvers
 	sudo sh build.sh
 	sudo sh install.sh
-	sudo sh test.sh
+	sh test.sh
 	cd ..
 
 Der Kompilieren ist nur unter Ubuntu 16.04 LTS (*xenial*) möglich. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
