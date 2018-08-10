@@ -15,7 +15,7 @@
 		"url": "https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git"
 	},
 	"dependencies": {
-		"big-integer": "^1.6.32",
+		"big-integer": "^1.6.34",
 		"body-parser": "^1.18.3",
 		"compression": "^1.7.2",
 		"express": "^4.16.3",
@@ -31,7 +31,7 @@
 	"devDependencies": {
 		"eslint": "^4.19.1",
 		"mkdirp": "^0.5.1",
-		"pkg": "^4.3.3"
+		"pkg": "^4.3.4"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
