@@ -1,5 +1,11 @@
 # Version history
 
+## 2018-08-14
+* Unified look and feel of web application, web site and referenced documents
+* Removed CryptoMiniSat, fmSAT and Z3 solvers
+* Improved performance
+* Minor improvements and fixes
+
 ## 2018-07-20
 * Added visual indication, list and metric for *False optional features*
 * Added metric *Optional features*
