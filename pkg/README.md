@@ -5,7 +5,7 @@ Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbar
 
 ## Voraussetzungen
 ### Betriebssystem
-Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 16.04 LTS (*xenial*) sowie unter Ubuntu 18.04 LTS (*bionic*) wurde erfolgreich getestet. Im Folgenden wird die Installation und Konfiguration unter diesen Ubuntu-Versionen beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
+Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 18.04 LTS (*bionic*) wurde erfolgreich getestet. Im Folgenden wird die Installation und Konfiguration auf diesem Betriebssystem beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
 
 Für die Installation werden root-Rechte (z.B. mithilfe von *sudo*) benötigt.
 
