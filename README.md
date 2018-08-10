@@ -28,7 +28,7 @@ Auf einem Produktiv-Server wird zudem das npm-Modul [forever](https://www.npmjs.
 Weitere obligatorische Entwicklungs- und Laufzeitabhängigkeiten werden automatisch durch den Build-Prozess installiert.
 
 ### Datenbank
-Glencoe kann mit oder ohne Datenbankanbindung (zur Verwaltung von Nutzern und deren Feature-Modellen) gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
 
 [CouchDB 2.x](http://couchdb.apache.org/)
 
@@ -109,7 +109,7 @@ Um die Ausführung im Debug-Modus zu vereinfachen kann auch das Build-Skript *st
 	npm start
 
 ### HTTPS
-Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server stark empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
+Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
 
 In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind.
 
@@ -120,7 +120,7 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt. Testweise kann Glencoe 
 		--key /etc/cacert/glencoe/privkey.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Kommandozeilenargumente *--couch* und *--google* gesetzt werden werden. Nach diesen muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node dist/Glencoe.js [...]
 		--couch config/couchdb.debug.json
