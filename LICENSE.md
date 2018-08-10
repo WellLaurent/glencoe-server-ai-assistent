@@ -3,7 +3,7 @@ Copyright © 2012 Christian Bettinger et al. (<https://glencoe.hochschule-trier.
 
 All rights reserved.
 
-For individual licensing requests please [contact us](https://glencoe.hochschule-trier.de/#footer).
+On-premise operation and use is subject to individual licensing agreements. For individual licensing requests please [contact us](https://glencoe.hochschule-trier.de/#footer).
 
 ## Third-party software
 
