@@ -7,16 +7,25 @@ Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbar
 ### Betriebssystem
 Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einrichtung und der Betrieb unter Ubuntu 18.04 LTS (*bionic*) wurde erfolgreich getestet. Im Folgenden wird die Installation und Konfiguration auf diesem Betriebssystem beschrieben. Auf anderen kompatiblen Betriebsystemen kann die Einrichtung abweichen.
 
-Für die Installation werden root-Rechte (z.B. mithilfe von *sudo*) benötigt.
+Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 
 ### Datenbank
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
 
-Soll die Datenbankanbindung eingesetzt werden, muss die Datenbank zunächst installiert werden:
+Soll die Datenbankanbindung eingesetzt werden, muss die dokumentenorientierte Datenbank CouchDB 2.x zunächst installiert werden:
 
-[CouchDB 2.x](http://docs.couchdb.org/en/stable/install/unix.html)
+[CouchDB: Installation](http://docs.couchdb.org/en/stable/install/unix.html)
 
-Folgt man dieser Anleitung wird automatisch ein CouchDB-Administrator mit dem Benutzernamen *admin* angelegt. Das dabei gewählte Passwort wird später benötigt und sollte daher notiert werden.
+Folgt man dieser Anleitung wird automatisch ein Datenbank-Administrator mit dem Benutzernamen *admin* angelegt. Das dabei gewählte Passwort wird später benötigt und sollte daher notiert werden.
+
+### Prozesskontrollsystem
+Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet wird und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
+
+	sudo apt install supervisor
+
+Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist, kann dieser manuell (neu-)gestartet werden:
+
+	sudo service supervisor restart
 
 ### Solver
 Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden als kompilierte Anwendungen für 64 Bit-Linux-Betriebssysteme mitausgeliefert:
@@ -35,20 +44,11 @@ Glencoe wird als Archivdatei ausgeliefert. Das Archiv muss zunächst entpackt we
 	tar -xzf glencoe.tgz -C glencoe
 	cd glencoe
 
-Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten der Werkzeuge zu installieren, steht im Verzeichnis *solvers* des entpackten Archivs ein einfaches Shell-Skript zur Verfügung:
+Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten der Werkzeuge zu installieren, steht im Unterverzeichnis *solvers* des entpackten Archivs ein einfaches Shell-Skript zur Verfügung:
 
 	cd solvers
 	sudo sh install.sh
 	cd ..
-
-### Prozesskontrollsystem
-Auf einem Produktiv-Server kann das Prozesskontrollsystem [supervisor](http://supervisord.org) eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet wird und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
-
-	sudo apt install supervisor
-
-Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist, kann dieser manuell (neu-)gestartet werden:
-
-	sudo service supervisor restart
 
 ## Installation
 Als Installationsverzeichnis für Glencoe wird das Verzeichnis */opt/glencoe* empfohlen. Die Anwendung muss erstmalig dorthin kopiert werden und mit Ausführrechten versehen werden:
@@ -80,11 +80,12 @@ Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozess
 ### HTTP
 Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
 
-	./glencoe-server --http
+	cd /opt/glencoe
+	sudo ./glencoe-server --http
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
-	./glencoe-server --http 8080
+	sudo ./glencoe-server --http 8080
 
 ### HTTPS
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
@@ -93,14 +94,14 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.).
 
 In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
 
-	./glencoe-server
+	sudo ./glencoe-server
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
 Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
-	./glencoe-server [...]
+	sudo ./glencoe-server [...]
 		--couch /etc/glencoe/couchdb.json
 		--google /etc/glencoe/google-oauth2.json
 
@@ -115,7 +116,7 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 		"password": "<YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD>"
 	}
 
-Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator (Standard: *admin*) und das dazugehörige Passwort eingetragen werden.
 
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein:
@@ -140,14 +141,14 @@ Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zweimal e
 Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
 
 ## Ausführung mit Prozesskontrollsystem
-Wurde die Installation wie oben beschrieben durchgeführt, kann Glencoe auch mithilfe des Prozesskontrolsystems gestartet werden:
+Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
+
+Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die beiden Argumente *--couch* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
+
+Anschließend kann Glencoe auch mithilfe des Prozesskontrolsystems gestartet werden:
 
 	sudo supervisorctl reread
-	sudo supervisorctl start glencoe-server
-
-Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zuvor angepasst werden.
-
-Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die Argumente *--couch* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
+	sudo supervisorctl update
 
 ## Update
 Vor einem Versionsupdate müssen ggf. laufende Glencoe-Prozesse zunächst beendet werden. Anschließend kann die ausführbare Anwendung ausgetauscht und neu gestartet werden (hier mithilfe des Prozesskontrollsystem):
