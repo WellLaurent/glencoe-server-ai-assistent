@@ -35,8 +35,9 @@ Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modell
 
 Glencoe wird als tar.gz-Archiv ausgeliefert. Das Archiv muss zunächst entpackt werden:
 
-	tar -zxvf glencoe-server.tar.gz
-	cd glencoe-server
+	mkdir glencoe
+	tar -xzf glencoe.tar.gz -C glencoe
+	cd glencoe
 
 Um die Werkzeuge in das Verzeichnis */usr/local/bin* zu kopieren und weitere Abhängigkeiten der Werkzeuge zu installieren, steht im Verzeichnis *solvers* des entpackten Archivs ein einfaches Shell-Skript zur Verfügung:
 
