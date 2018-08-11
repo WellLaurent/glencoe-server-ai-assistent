@@ -36,7 +36,7 @@
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
 		"clean:server": "npm run clean:dist && npm run clean:pkg && npm run clean:modules",
 		"clean:dist": "rm -rf dist",
-		"clean:pkg": "rm -f pkg/glencoe-server && rm -f pkg/LEGAL.md && rm -rf pkg/LICENSE.md && rm -f pkg/VERSIONS.md && rm -f glencoe.tgz",
+		"clean:pkg": "rm -f pkg/content/glencoe-server && rm -f pkg/content/LEGAL.md && rm -rf pkg/content/LICENSE.md && rm -f pkg/content/VERSIONS.md && rm -f pkg/glencoe.tgz",
 		"clean:modules": "rm -rf node_modules",
 		"update": "npm run update:lib && npm run update:webapp && npm run update:server",
 		"update:lib": "cd ../glencoe-lib && npm update --dev && cd ../glencoe-server",
@@ -64,9 +64,9 @@
 		"start": "node dist/Glencoe.js --http 8080",
 		"start:db": "node dist/Glencoe.js --http 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run build",
-		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg . && npm run copy:pkg && npm run tar:pkg",
-		"copy:pkg": "cp LEGAL.md pkg && cp LICENSE.md pkg && cp VERSIONS.md pkg",
-		"tar:pkg": "cd pkg && tar -czf ../glencoe.tgz . && cd .."
+		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run copy:pkg && npm run tar:pkg",
+		"copy:pkg": "cp LEGAL.md pkg/content && cp LICENSE.md pkg/content && cp VERSIONS.md pkg/content",
+		"tar:pkg": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	},
 	"bin": "dist/Glencoe.js",
 	"pkg": {

@@ -1,9 +1,8 @@
 dist/
 node_modules/
-pkg/glencoe-server
-pkg/LEGAL.md
-pkg/LICENSE.md
-pkg/VERSIONS.md
-pkg/assets/banner.png
-glencoe.tgz
+pkg/content/glencoe-server
+pkg/content/LEGAL.md
+pkg/content/LICENSE.md
+pkg/content/VERSIONS.md
+pkg/glencoe.tgz
 data.out
