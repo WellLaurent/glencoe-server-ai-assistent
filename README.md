@@ -98,9 +98,6 @@ Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *gl
 ### Erstellung eines binären Installationspaketes
 	npm run pkg
 
-### Aktualisierung der Version auf dem Produktiv-System *glencoe.hochschule-trier.de*
-	sudo npm run upgrade
-
 ## Ausführung
 Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
 
@@ -130,8 +127,6 @@ In diesem Modus können die Ports nicht gewählt werden und es werden so viele P
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 
-Auf dem Produktiv-System *glencoe.hochschule-trier.de* liegen zwei Zertifikatsdateien */etc/cacert/glencoe/bundle.pem* und */etc/cacert/glencoe/privkey.pem* bereit.
-
 ### Datenbankanbindung
 Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
@@ -156,9 +151,5 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 
 Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
 
-Auf dem Produktiv-System *glencoe.hochschule-trier.de* liegt eine Konfigurationsdatei im Ordner */etc/glencoe* bereit.
-
 #### Google OAuth 2.0-Konfigurationsdatei
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google liegt im Ordner *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
-
-Auf dem Produktiv-System *glencoe.hochschule-trier.de* liegt eine Konfigurationsdatei im Ordner */etc/glencoe* bereit.
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google liegt im Verzeichnis *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
