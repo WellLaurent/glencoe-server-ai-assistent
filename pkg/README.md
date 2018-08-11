@@ -72,7 +72,7 @@ Zudem wird für den Betrieb im HTTPS-Modus ein SSL-Schlüsselpaar im PEM-Format 
 
 [Ubuntu: Certificates](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html.en)
 
-Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Ordner */etc/ssl* liegen.
+Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichnis */etc/ssl* liegen.
 
 ## Ausführung ohne Prozesskontrollsystem
 Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden.

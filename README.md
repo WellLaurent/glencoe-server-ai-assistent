@@ -7,7 +7,7 @@ Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden She
 * [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Repositories
-Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und *glencoe-server* müssen jeweils in einen gleichlautenden Ordner geklont werden. Diese vier Ordner müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
+Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-solvers* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
 
 	mkdir ~/glencoe
 	cd ~/glencoe
@@ -37,7 +37,7 @@ Je nach Installationsart wird automatisch ein Datenbank-Administrator mit dem Be
 
 [Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
 
-Der Benutzername (Standard: *admin*) und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
+Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
 ### Solver
 Die Installation der folgenden Solver ist nur dann erforderlich, wenn während der Entwicklung die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen:
@@ -67,7 +67,7 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 
 	cd glencoe-server
 
-### Bereinigung der Projektordner
+### Bereinigung des Projektverzeichnis
 	npm run clean
 
 ### Aktualisierung aller Entwicklungs- und Laufzeitabhängigkeiten
@@ -93,7 +93,7 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 
 	npm run build
 
-Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Unterordner *glencoe-server/dist*.
+Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *glencoe-server/dist*.
 
 ### Erstellung eines binären Installationspaketes
 	npm run pkg
