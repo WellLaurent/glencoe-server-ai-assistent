@@ -12,7 +12,7 @@
 	},
 	"bugs": "https://github.com/cbettinger/glencoe-server/issues",
 	"dependencies": {
-		"big-integer": "^1.6.32",
+		"big-integer": "^1.6.34",
 		"body-parser": "^1.18.3",
 		"compression": "^1.7.2",
 		"express": "^4.16.3",
@@ -27,14 +27,17 @@
 	},
 	"devDependencies": {
 		"eslint": "^4.19.1",
-		"mkdirp": "^0.5.1"
+		"mkdirp": "^0.5.1",
+		"pkg": "^4.3.4"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
 		"clean:lib": "cd ../glencoe-lib && npm run clean && cd ../glencoe-server",
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean && cd ../glencoe-server",
-		"clean:server": "npm run clean:dist && rm -rf node_modules",
+		"clean:server": "npm run clean:dist && npm run clean:pkg && npm run clean:modules",
 		"clean:dist": "rm -rf dist",
+		"clean:pkg": "rm -f pkg/content/glencoe-server && rm -f pkg/content/LEGAL.md && rm -rf pkg/content/LICENSE.md && rm -f pkg/content/VERSIONS.md && rm -f pkg/glencoe.tgz",
+		"clean:modules": "rm -rf node_modules",
 		"update": "npm run update:lib && npm run update:webapp && npm run update:server",
 		"update:lib": "cd ../glencoe-lib && npm update --dev && cd ../glencoe-server",
 		"update:webapp": "cd ../glencoe-webapp && npm update --dev && cd ../glencoe-server",
@@ -60,13 +63,17 @@
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --http 8080",
 		"start:db": "node dist/Glencoe.js --http 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
-		"upgrade": "npm run pull && npm run build && npm run deploy",
-		"pull": "npm run pull:lib && npm run pull:webapp && npm run pull:server",
-		"pull:lib": "cd ../glencoe-lib && git fetch --all && git reset --hard origin/master && git pull && cd ../glencoe-server",
-		"pull:webapp": "cd ../glencoe-webapp && git fetch --all && git reset --hard origin/master && git pull && cd ../glencoe-server",
-		"pull:server": "git fetch --all && git reset --hard origin/master && git pull",
-		"predeploy": "pkill -f ^/usr/bin/node.*/opt/glencoe/Glencoe.js.*",
-		"deploy": "rm -rf /opt/glencoe && mkdirp /opt/glencoe && cp -r -a --no-preserve=owner dist/. /opt/glencoe",
-		"postdeploy": "forever start -a -l /var/log/glencoe.log /opt/glencoe/Glencoe.js --cert /etc/cacert/glencoe/bundle.pem --key /etc/cacert/glencoe/privkey.pem --couch /etc/glencoe/couchdb.release.json --google /etc/glencoe/google-oauth2.release.json"
+		"prepkg": "npm run build",
+		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run copy:pkg && npm run tar:pkg",
+		"copy:pkg": "cp LEGAL.md pkg/content && cp LICENSE.md pkg/content && cp VERSIONS.md pkg/content",
+		"tar:pkg": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
+	},
+	"bin": "dist/Glencoe.js",
+	"pkg": {
+		"assets": [
+			"dist/md/*.md",
+			"dist/webapp/*",
+			"dist/webpage/**/*"
+		]
 	}
 }
