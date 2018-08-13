@@ -28,6 +28,7 @@
 	"devDependencies": {
 		"eslint": "^4.19.1",
 		"mkdirp": "^0.5.1",
+		"mocha": "^5.2.0",
 		"pkg": "^4.3.4"
 	},
 	"scripts": {
@@ -47,8 +48,9 @@
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
 		"prelint:server": "npm install --only=dev",
 		"lint:server": "eslint -c .eslintrc.json src/**",
-		"test": "npm run test:lib",
+		"test": "npm run test:lib && npm run test:server",
 		"test:lib": "cd ../glencoe-lib && npm test && cd ../glencoe-server",
+		"test:server": "mocha --recursive",
 		"prebuild": "npm run predebug && npm run test",
 		"predebug": "npm run build:lib && npm install glencoe-lib && npm install && npm run create:dist && npm run lint",
 		"build:lib": "cd ../glencoe-lib && npm run build && cd ../glencoe-webapp",
