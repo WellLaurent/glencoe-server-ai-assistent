@@ -14,6 +14,74 @@ describe("Simple root feature with no optional child", () => {
 	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 0, FeatureType.FEATURE), true, [0, 1, 2, 3], [], 1);
 });
 
+describe("Simple root feature with 1 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 1, FeatureType.FEATURE), true, [0, 2, 3], [], 2);
+});
+
+describe("Simple root feature with 2 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 2, FeatureType.FEATURE), true, [0, 3], [], 4);
+});
+
+describe("Simple root feature with 3 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.FEATURE), true, [0], [], 8);
+});
+
+describe("XOR root feature with no optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 0, FeatureType.XOR), false);
+});
+
+describe("XOR root feature with 1 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 1, FeatureType.XOR), false);
+});
+
+describe("XOR root feature with 2 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 2, FeatureType.XOR), true, [0, 3], [1, 2], 1);
+});
+
+describe("XOR root feature with 3 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.XOR), true, [0], [], 3);
+});
+
+describe("OR root feature with no optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 0, FeatureType.OR), true, [0, 1, 2, 3], [], 1);
+});
+
+describe("OR root feature with 1 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 1, FeatureType.OR), true, [0, 2, 3], [], 2);
+});
+
+describe("OR root feature with 2 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 2, FeatureType.OR), true, [0, 3], [], 4);
+});
+
+describe("OR root feature with 3 optional children", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.OR), true, [0], [], 7);
+});
+
+describe("GENOR root feature with cardinalities 1-1 and 3 optional child", () => {	// = XOR
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 1), true, [0], [], 3);
+});
+
+describe("GENOR root feature with cardinalities 2-2 and 3 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 2), true, [0], [], 3); // TODO: 3 -> 6 ???
+});
+
+describe("GENOR root feature with cardinalities 3-3 and 3 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], [], 1);
+});
+
+describe("GENOR root feature with cardinalities 1-2 and 3 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 2), true, [0], [], 6);
+});
+
+describe("GENOR root feature with cardinalities 2-3 and 3 optional child", () => {
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 3), true, [0], [], 4);	// TODO: 4 -> 7 ???
+});
+
+describe("GENOR root feature with cardinalities 1-3 and 3 optional child", () => {	// = OR
+	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 3), true, [0], [], 7);
+});
+
 function buildSimpleModel(numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType, genorMin, genorMax);
 
@@ -25,13 +93,13 @@ function buildSimpleModel(numberOfChildren, numberOfOptionalChildren, rootFeatur
 	return new FeatureModel(uuid(), uuid(), rootFeature);
 }
 
-function assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations) {
+function assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	for (let solverId in SolverFarm.getList().solvers) {
 		assertCheckResults(solverId, featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations);
 	}
 }
 
-function assertCheckResults(solverId, featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations) {
+function assertCheckResults(solverId, featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	let supportedChecks = SolverFarm.getList().solvers[solverId].checks;
 
 	if (supportedChecks.includes(Check.CONSISTENCY)) {
@@ -42,7 +110,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures,
 		});
 	}
 
-	if (supportedChecks.includes(Check.COMMONFEATURES)) {
+	if (consistency && supportedChecks.includes(Check.COMMONFEATURES)) {
 		it(`${solverId} should return correct common feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(index => index.toString())));
@@ -50,7 +118,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures,
 		});
 	}
 
-	if (supportedChecks.includes(Check.DEADFEATURES)) {
+	if (consistency && supportedChecks.includes(Check.DEADFEATURES)) {
 		it(`${solverId} should return correct dead feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(index => index.toString())));
@@ -61,7 +129,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures,
 	if (supportedChecks.includes(Check.POSSIBLECONFIGURATIONS)) {
 		it(`${solverId} should return correct number of possible configurations`, () => {
 			return SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(data.result, possibleConfigurations);
+				assert.strictEqual(data.result, consistency ? possibleConfigurations : 0, featureModel.getFormulae().DIMACS);
 			});
 		});
 	}
