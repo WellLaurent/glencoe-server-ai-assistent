@@ -12,7 +12,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-const TIMEOUT = 90000;
+let timeout = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
@@ -69,6 +69,12 @@ exports.getList = function () {
 		solvers: Common.mapToObject(SOLVER_INFO),
 		checks: Array.from(CHECK_INFO)
 	};
+};
+
+exports.setTimeout = function (value) {
+	if (Common.isNaturalNumber(value)) {
+		timeout = value;
+	}
 };
 
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
@@ -158,7 +164,7 @@ function addDIMACS(formulae, preserveSharpSat) {
 }
 
 function executeCheckWithTimeout(solverId, checkId, formulae) {
-	return Promise.race([getSolver(solverId).executeCheck(checkId, formulae), timeOut(TIMEOUT)]);
+	return Promise.race([getSolver(solverId).executeCheck(checkId, formulae), timeOut(timeout)]);
 }
 
 function timeOut(timeout) {
