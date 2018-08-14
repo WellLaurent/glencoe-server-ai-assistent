@@ -1,4 +1,5 @@
 const assert = require("assert");
+const bigInt = require("big-integer");
 
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
@@ -129,7 +130,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures 
 	if (supportedChecks.includes(Check.POSSIBLECONFIGURATIONS)) {
 		it(`${solverId} should return correct number of possible configurations`, () => {
 			return SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(data.result, consistency ? possibleConfigurations : 0, featureModel.getFormulae().DIMACS);
+				assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
 			});
 		});
 	}
