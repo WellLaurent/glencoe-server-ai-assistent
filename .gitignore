@@ -1,8 +1,6 @@
 dist/
 node_modules/
 pkg/content/glencoe-server
-pkg/content/LEGAL.md
-pkg/content/LICENSE.md
-pkg/content/VERSIONS.md
+pkg/content/*.pdf
 pkg/glencoe.tgz
 data.out
