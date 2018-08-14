@@ -1,5 +1,8 @@
 # Version history
 
+## Next release
+* Added metrics *Maximal constraints per feature* and *Average constraints per feature*
+
 ## 2018-08-14
 * Unified look and feel of web application, web site and referenced documents
 * Removed CryptoMiniSat, fmSAT and Z3 solvers
