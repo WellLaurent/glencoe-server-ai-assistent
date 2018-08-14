@@ -59,7 +59,7 @@ describe("OR root feature with 3 optional children", () => {
 	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.OR), true, [0], [], 7);
 });
 
-describe("GENOR root feature with cardinalities 1-1 and 3 optional child", () => {	// = XOR
+/*describe("GENOR root feature with cardinalities 1-1 and 3 optional child", () => {	// = XOR
 	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 1), true, [0], [], 3);
 });
 
@@ -81,6 +81,30 @@ describe("GENOR root feature with cardinalities 2-3 and 3 optional child", () =>
 
 describe("GENOR root feature with cardinalities 1-3 and 3 optional child", () => {	// = OR
 	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 3), true, [0], [], 7);
+});*/
+
+describe("Feature model from bachelor thesis by Anna Schmitt", () => {
+	let b = new Feature("B", "B", false, FeatureType.OR);
+	let b1 = new Feature("B1", "B1");
+	let b2 = new Feature("B2", "B2");
+	b.addChild(b1);
+	b.addChild(b2);
+
+	let c = new Feature("C", "C", true, FeatureType.XOR);
+	let c1 = new Feature("C1", "C1");
+	let c2 = new Feature("C2", "C2");
+	c.addChild(c1);
+	c.addChild(c2);
+
+	let a = new Feature("A", "A", false);
+	a.addChild(b);
+	a.addChild(c);
+
+	let featureModel = new FeatureModel(uuid(), uuid(), a);
+	featureModel.addConstraint(new glencoe.Constraint(uuid(), new glencoe.ExcludesTerm(new glencoe.FeatureTerm(b), new glencoe.FeatureTerm(c1))));
+	featureModel.addConstraint(new glencoe.Constraint(uuid(), new glencoe.ImpliesTerm(new glencoe.FeatureTerm(b2), new glencoe.FeatureTerm(c2))));
+
+	assertCheckResultsOfAllSolvers(featureModel, true, ["A", "B"], ["C1"], 4);
 });
 
 function buildSimpleModel(numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
@@ -114,7 +138,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures 
 	if (consistency && supportedChecks.includes(Check.COMMONFEATURES)) {
 		it(`${solverId} should return correct common feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(index => index.toString())));
+				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
 			});
 		});
 	}
@@ -122,7 +146,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures 
 	if (consistency && supportedChecks.includes(Check.DEADFEATURES)) {
 		it(`${solverId} should return correct dead feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(index => index.toString())));
+				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
 			});
 		});
 	}
