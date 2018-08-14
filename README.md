@@ -7,18 +7,18 @@ Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden She
 * [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Repositories
-Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese drei Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
+Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-md* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
 
 	mkdir ~/glencoe
 	cd ~/glencoe
 	git clone https://github.com/cbettinger/glencoe-lib.git
 	git clone https://github.com/cbettinger/glencoe-webapp.git
+	git clone https://github.com/cbettinger/glencoe-md.git
 	git clone https://github.com/cbettinger/glencoe-server.git
 
 Darüber hinaus gibt es weitere Git-Repositories, die für den Build-Prozess aber nicht benötigt werden:
 
 * https://github.com/cbettinger/glencoe-solvers.git: Die von *glencoe-server* verwendeten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
-* https://github.com/cbettinger/glencoe-md.git: Markdown-to-HTML-Konverter für die Erstellung von HTML-/PDF-Dokumenten im Corporate Design von Glencoe
 
 ## Voraussetzungen
 ### Laufzeitumgebung
