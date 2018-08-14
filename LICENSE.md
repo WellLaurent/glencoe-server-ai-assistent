@@ -41,6 +41,7 @@ The following third-party software products and media assets are redistributed a
 * passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
+* pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
