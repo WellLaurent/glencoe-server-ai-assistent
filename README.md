@@ -1,4 +1,4 @@
-# Glencoe - Specification, Visualization and Formal Analysis of Product Lines
+# Einrichtung eines Entwicklungssystems
 In den folgenden Abschnitten wird die Einrichtung eines Systems zur Weiterentwicklung von Glencoe erläutert.
 
 Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Für die Entwicklung unter Microsoft Windows können dazu die folgenden Tools eingesetzt werden:
