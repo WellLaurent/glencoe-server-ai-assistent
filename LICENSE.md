@@ -31,6 +31,7 @@ The following third-party software products and media assets are redistributed a
 	* Glucose: Copyright © 2009-2017 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, LRI  - Univ. Paris Sud, France (2009-2013), Labri - Univ. Bordeaux, France)
 	* Syrup (Glucose Parallel): Copyright © 2013-2014 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, Labri - Univ. Bordeaux, France)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
+* html-pdf: Copyright © 2016 Contributors (<https://github.com/marcbachmann/node-html-pdf/graphs/contributors>)
 * MapleCOMSPS: Copyright © 2015 Chanseok Oh
 * markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
@@ -41,7 +42,9 @@ The following third-party software products and media assets are redistributed a
 * passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
 * passport-google-oauth: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
+* pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
+* pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
