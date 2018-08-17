@@ -15,6 +15,7 @@ The following third-party software products and media assets are redistributed a
 * bowser: Copyright © 2015 Dustin Diaz
 * buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
+* cradle: Copyright © 2009 cloudhead
 * compression:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
@@ -45,6 +46,7 @@ The following third-party software products and media assets are redistributed a
 * pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
+* sessionstore: Copyright © 2018 Adriano Raiano
 * tmp: Copyright © 2014 Karaszi István
 * uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)

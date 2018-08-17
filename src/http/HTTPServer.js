@@ -1,13 +1,14 @@
 const bodyParser = require("body-parser");
-const compression = require("compression");
 const cluster = require("cluster");
+const compression = require("compression");
 const express = require("express");
 const http = require("http");
 const https = require("https");
 const os = require("os");
-const path = require("path");
 const passport = require("passport");
+const path = require("path");
 const session = require("express-session");
+const sessionStore = require("sessionstore");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const MarkdownRouter = require("./router/MarkdownRouter");
@@ -22,7 +23,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration, couchDBConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -41,7 +42,7 @@ exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = nul
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration, oAuthConfiguration);
+		setupWorker(httpPort, httpsConfiguration, couchDBConfiguration, oAuthConfiguration);
 	}
 };
 
@@ -68,8 +69,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
-	let app = setupExpressApp(oAuthConfiguration);
+function setupWorker(httpPort, httpsConfiguration, couchDBConfiguration = null, oAuthConfiguration = null) {
+	let app = setupExpressApp(couchDBConfiguration, oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -78,13 +79,13 @@ function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
 	}
 }
 
-function setupExpressApp(oAuthConfiguration = null) {
+function setupExpressApp(couchDBConfiguration = null, oAuthConfiguration = null) {
 	let app = express();
 
 	app.use(compression());
 
-	if (oAuthConfiguration) {
-		setupSessionManagement(app);
+	if (couchDBConfiguration && oAuthConfiguration) {
+		setupSessionManagement(app, couchDBConfiguration);
 		app.use("/account", AccountRouter.create(oAuthConfiguration));
 	}
 
@@ -96,12 +97,24 @@ function setupExpressApp(oAuthConfiguration = null) {
 	return app;
 }
 
-function setupSessionManagement(app) {
+function setupSessionManagement(app, couchDBConfiguration) {
 	app.use(bodyParser.urlencoded({ extended: false }));
 	app.use(session({
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
-		resave: true
+		resave: true,
+		store: sessionStore.createSessionStore({
+			type: "couchdb",
+			host: `${couchDBConfiguration.protocol}://${couchDBConfiguration.host}`,
+			port: couchDBConfiguration.port,
+			dbName: "glencoe-sessions",
+			options: {
+				auth: {
+					username: couchDBConfiguration.username,
+					password: couchDBConfiguration.password
+				}
+			}
+		})
 	}));
 
 	app.use(passport.initialize());
