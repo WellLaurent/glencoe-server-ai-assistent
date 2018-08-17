@@ -91,12 +91,15 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 
 * Minifizierte JavaScript- und CSS-Dateien
 * ESLint-Report
-* Unit-Tests
+* Keine Unit-Tests
 
 Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *glencoe-server/dist*.
 
 ### Erstellung eines binären Installationsarchivs
 	npm run pkg
+
+* Unit-Tests
+* Release-Build
 
 Das so erzeugte Installationsarchiv liegt anschließend im Verzeichnis *glencoe-server/pkg*.
 

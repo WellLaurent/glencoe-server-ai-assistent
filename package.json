@@ -52,7 +52,7 @@
 		"test:lib": "cd ../glencoe-lib && npm test && cd ../glencoe-server",
 		"pretest:server": "npm install",
 		"test:server": "mocha --recursive",
-		"prebuild": "npm run predebug && npm run test",
+		"prebuild": "npm run predebug",
 		"predebug": "npm run build:lib && npm install glencoe-lib && npm install && npm run create:dist && npm run lint",
 		"build:lib": "cd ../glencoe-lib && npm run build && cd ../glencoe-webapp",
 		"create:dist": "npm run clean:dist && mkdirp dist",
@@ -66,7 +66,7 @@
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --http 8080",
 		"start:db": "node dist/Glencoe.js --http 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
-		"prepkg": "npm run build",
+		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run copy:pkg && npm run tar:pkg",
 		"copy:pkg": "cp LEGAL.md pkg/content && cp LICENSE.md pkg/content && cp VERSIONS.md pkg/content",
 		"tar:pkg": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
