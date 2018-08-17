@@ -1,0 +1,105 @@
+{
+  "id": "03382a39-bf2e-4fa0-81e3-872aa9a83b5c",
+  "name": "Bachelor thesis by Anna Schmitt (4 configurations)",
+  "timestamp": "2018-07-14T19:10:52.304Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "OR"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "XOR"
+    },
+    "B1": {
+      "name": "B1",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "B2": {
+      "name": "B2",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C1": {
+      "name": "C1 (dead)",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C2": {
+      "name": "C2",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "B1"
+          },
+          {
+            "id": "B2"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "children": [
+          {
+            "id": "C1"
+          },
+          {
+            "id": "C2"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "41884dc7-a9cd-4b50-b513-421bfe5d3a39": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "e50327ed-41ba-4361-9344-48c9f7f8d1dc": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B2"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C2"
+          ]
+        }
+      ]
+    }
+  }
+}
