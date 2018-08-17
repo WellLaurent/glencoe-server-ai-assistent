@@ -1,5 +1,6 @@
 const assert = require("assert");
 const bigInt = require("big-integer");
+const fs = require("fs");
 
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
@@ -9,7 +10,7 @@ const FeatureType = glencoe.FeatureType;
 const uuid = glencoe.Common.generateUUID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
-SolverFarm.setTimeout(500);
+SolverFarm.setTimeout(2000);
 
 describe("Simple root feature with no optional child", () => {
 	assertCheckResultsOfAllSolvers(buildSimpleModel(3, 0, FeatureType.FEATURE), true, [0, 1, 2, 3], [], 1);
@@ -105,6 +106,18 @@ describe("Feature model from bachelor thesis by Anna Schmitt", () => {
 	featureModel.addConstraint(new glencoe.Constraint(uuid(), new glencoe.ImpliesTerm(new glencoe.FeatureTerm(b2), new glencoe.FeatureTerm(c2))));
 
 	assertCheckResultsOfAllSolvers(featureModel, true, ["A", "B"], ["C1"], 4);
+});
+
+describe("Demo feature model 'Truck'", () => {
+	let importer = new glencoe.GFMImporter();
+
+	importer.on(glencoe.Importer.COMPLETE, () => {
+		let featureModel = importer.getModels().values().next().value;
+
+		assertCheckResultsOfAllSolvers(featureModel, true, ["a3833ade-712e-4c95-9c5f-0df95e246d88", "53576684-1ede-475a-9619-30793c28c92d", "2a05f21d-98bc-47e8-815b-355c112acf03", "ff16afd2-8a27-4ba8-9af4-4ba99f57a8c8", "efd0a5b8-49dc-4257-96b3-c5a7799b0ea0", "f4fe95da-139d-4858-a373-e755102dfe3a", "c89b064d-74a1-43d7-aa99-b9937b7b2572", "d722464b-95c7-4fa4-9948-3353a0060b96"], ["2beds"], 361);
+	});
+
+	importer.import(fs.readFileSync("./test/models/Truck.gfm.json"));
 });
 
 function buildSimpleModel(numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
