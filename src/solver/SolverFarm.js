@@ -101,9 +101,9 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		return addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {	// eslint-disable-line consistent-return
-			return executeCheckWithTimeout(solverId, checkId, formulae);
-		}).then(result => {
+		executePromiseWithTimeout(addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {
+			return getSolver(solverId).executeCheck(checkId, formulae);
+		})).then(result => {
 			resolve(result);
 		}).catch(reason => {
 			reject(reason);
@@ -152,6 +152,18 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
+function executePromiseWithTimeout(promise) {
+	return Promise.race([promise, timeOut(timeout)]);
+}
+
+function timeOut(timeout) {
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			reject("Timeout exceeded.");
+		}, timeout);
+	});
+}
+
 function addDIMACS(formulae, preserveSharpSat) {
 	return new Promise((resolve, reject) => {
 		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
@@ -163,32 +175,18 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-function executeCheckWithTimeout(solverId, checkId, formulae) {
-	return Promise.race([getSolver(solverId).executeCheck(checkId, formulae), timeOut(timeout)]);
-}
-
-function timeOut(timeout) {
-	return new Promise((resolve, reject) => {
-		setTimeout(() => {
-			reject("Timeout exceeded.");
-		}, timeout);
-	});
-}
-
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
 		modelId: modelId
 	};
 
-	return new Promise((resolve, reject) => {
-		return spassToDIMACS(formulae, false).then(result => {
-			data.result = result;
-			resolve(data);
-		}).catch(reason => {
-			data.message = reason;
-			reject(data);
-		});
-	});
+	return executePromiseWithTimeout(spassToDIMACS(formulae, false).then(result => {
+		data.result = result;
+		return Promise.resolve(data);
+	}).catch(reason => {
+		data.message = reason;
+		return Promise.reject(data);
+	}));
 };
 
 function spassToDIMACS(formulae, preserveSharpSat) {
