@@ -97,7 +97,7 @@ describe("GENOR root feature with cardinalities 3-3 and 2 optional children", ()
 });
 
 describe("GENOR root feature with cardinalities 1-2 and 2 optional children", () => {
-	//testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 1, 2), true, [0, 3], [], 3); // TODO: timeout
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 1, 2), true, [0, 3], [], 3);
 });
 
 describe("GENOR root feature with cardinalities 2-3 and 2 optional children", () => {
@@ -121,7 +121,7 @@ describe("GENOR root feature with cardinalities 3-3 and 1 optional child", () =>
 });
 
 describe("GENOR root feature with cardinalities 1-2 and 1 optional child", () => {
-	//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], [1], 1);	// TODO: timeout, check expected consistency
+	//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], [1], 1);	// TODO: check expected consistency
 });
 
 describe("GENOR root feature with cardinalities 2-3 and 1 optional child", () => {
@@ -145,7 +145,7 @@ describe("GENOR root feature with cardinalities 3-3 and no optional child", () =
 });
 
 describe("GENOR root feature with cardinalities 1-2 and no optional child", () => {
-	//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 2), false);	// TODO: timeout
+	testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 2), false);
 });
 
 describe("GENOR root feature with cardinalities 2-3 and no optional child", () => {
