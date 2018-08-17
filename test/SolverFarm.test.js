@@ -12,7 +12,7 @@ const uuid = glencoe.Common.generateUUID;
 const SolverFarm = require("../src/solver/SolverFarm");
 SolverFarm.setTimeout(2000);
 
-/*describe("Simple root feature with no optional child", () => {
+describe("Simple root feature with no optional child", () => {
 	testModel(buildSimpleModel(3, 0, FeatureType.FEATURE), true, [0, 1, 2, 3], [], 1);
 });
 
@@ -58,7 +58,7 @@ describe("OR root feature with 2 optional children", () => {
 
 describe("OR root feature with 3 optional children", () => {
 	testModel(buildSimpleModel(3, 3, FeatureType.OR), true, [0], [], 7);
-});*/
+});
 
 /*describe("GENOR root feature with cardinalities 1-1 and 3 optional child", () => {	// = XOR
 	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 1), true, [0], [], 3);
@@ -126,17 +126,13 @@ function assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeature
 }
 
 function assertCheckResults(solverId, featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-	let supportedChecks = SolverFarm.getList().solvers[solverId].checks;
-
-	if (supportedChecks.includes(Check.CONSISTENCY)) {
-		it(`Request to ${solverId} should return correct consistency`, () => {
-			return SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(data.result, consistency);
-			});
+	it(`Request to ${solverId} should return correct consistency`, () => {
+		return SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			assert.strictEqual(data.result, consistency);
 		});
-	}
+	});
 
-	if (consistency && supportedChecks.includes(Check.COMMONFEATURES)) {
+	if (consistency) {
 		it(`Request to ${solverId} should return correct common feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
@@ -144,7 +140,7 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures 
 		});
 	}
 
-	if (consistency && supportedChecks.includes(Check.DEADFEATURES)) {
+	if (consistency) {
 		it(`Request to ${solverId} should return correct dead feature set`, () => {
 			return SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
@@ -152,11 +148,9 @@ function assertCheckResults(solverId, featureModel, consistency, commonFeatures 
 		});
 	}
 
-	if (supportedChecks.includes(Check.POSSIBLECONFIGURATIONS)) {
-		it(`Request to ${solverId} should return correct number of possible configurations`, () => {
-			return SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
-			});
+	it(`Request to ${solverId} should return correct number of possible configurations`, () => {
+		return SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
 		});
-	}
+	});
 }
