@@ -6,3 +6,4 @@ pkg/content/LICENSE.md
 pkg/content/VERSIONS.md
 pkg/glencoe.tgz
 data.out
+*.tmp
