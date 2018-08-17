@@ -8,7 +8,6 @@ const os = require("os");
 const passport = require("passport");
 const path = require("path");
 const session = require("express-session");
-const sessionStore = require("sessionstore");
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const MarkdownRouter = require("./router/MarkdownRouter");
@@ -23,7 +22,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, couchDBConfiguration = null, oAuthConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -31,7 +30,7 @@ exports.start = function (httpPort, httpsConfiguration, couchDBConfiguration = n
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let httpMode = false; //httpsConfiguration === null;	// TODO
+	let httpMode = httpsConfiguration === null;
 
 	if (!httpMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
@@ -42,12 +41,14 @@ exports.start = function (httpPort, httpsConfiguration, couchDBConfiguration = n
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration, couchDBConfiguration, oAuthConfiguration);
+		setupWorker(httpPort, httpsConfiguration, oAuthConfiguration);
 	}
 };
 
 function forkWorkers(count) {
 	cluster.on("exit", onWorkerExit);
+
+	count = 1;	// always create only one worker as long as no reliable session store is integrated
 
 	for (let i = 0; i < count; i++) {
 		cluster.fork();
@@ -69,8 +70,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, couchDBConfiguration = null, oAuthConfiguration = null) {
-	let app = setupExpressApp(couchDBConfiguration, oAuthConfiguration);
+function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
+	let app = setupExpressApp(oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -79,13 +80,13 @@ function setupWorker(httpPort, httpsConfiguration, couchDBConfiguration = null, 
 	}
 }
 
-function setupExpressApp(couchDBConfiguration = null, oAuthConfiguration = null) {
+function setupExpressApp(oAuthConfiguration = null) {
 	let app = express();
 
 	app.use(compression());
 
-	if (couchDBConfiguration && oAuthConfiguration) {
-		setupSessionManagement(app, couchDBConfiguration);
+	if (oAuthConfiguration) {
+		setupSessionManagement(app);
 		app.use("/account", AccountRouter.create(oAuthConfiguration));
 	}
 
@@ -97,28 +98,12 @@ function setupExpressApp(couchDBConfiguration = null, oAuthConfiguration = null)
 	return app;
 }
 
-function setupSessionManagement(app, couchDBConfiguration) {
+function setupSessionManagement(app) {
 	app.use(bodyParser.urlencoded({ extended: false }));
 	app.use(session({
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
-		resave: false,
-		store: sessionStore.createSessionStore({
-			type: "couchdb",
-			host: `${couchDBConfiguration.protocol}://${couchDBConfiguration.host}`,
-			port: couchDBConfiguration.port,
-			dbName: "glencoe-sessions",
-			options: {
-				auth: {
-					username: couchDBConfiguration.username,
-					password: couchDBConfiguration.password
-				}
-			}
-		}, error => {
-			if (error) {
-				Logger.log(error.reason);
-			}
-		})
+		resave: true
 	}));
 
 	app.use(passport.initialize());

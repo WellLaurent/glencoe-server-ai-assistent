@@ -41,7 +41,7 @@ let args = null;
 				process.exit(1);
 			}
 			else {
-				HTTPServer.start(httpPort, httpsConfiguration, couchDBConnectionFile, { google: googleOAuthClientIDFile });
+				HTTPServer.start(httpPort, httpsConfiguration, { google: googleOAuthClientIDFile });
 			}
 		});
 	}

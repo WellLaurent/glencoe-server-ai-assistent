@@ -110,7 +110,7 @@ Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste 
 	node dist/Glencoe.js --help
 
 ### HTTP
-Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
+Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
 
 	node dist/Glencoe.js --http
 
@@ -123,11 +123,9 @@ Um die Ausführung im HTTP-Modus zu vereinfachen kann auch das Build-Skript *sta
 	npm start
 
 ### HTTPS
-Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
+Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten. In diesem Modus können die Ports nicht gewählt werden.
 
-Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt.
-
-In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
+Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 
 	node dist/Glencoe.js
 		--cert /etc/ssl/public.pem
