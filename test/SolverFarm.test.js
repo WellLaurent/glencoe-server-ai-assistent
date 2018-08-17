@@ -60,29 +60,101 @@ describe("OR root feature with 3 optional children", () => {
 	testModel(buildSimpleModel(3, 3, FeatureType.OR), true, [0], [], 7);
 });
 
-/*describe("GENOR root feature with cardinalities 1-1 and 3 optional child", () => {	// = XOR
+describe("GENOR root feature with cardinalities 1-1 and 3 optional children", () => {	// = XOR
 	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 1), true, [0], [], 3);
 });
 
-describe("GENOR root feature with cardinalities 2-2 and 3 optional child", () => {
-	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 2), true, [0], [], 3); // TODO: 3 -> 6 ???
+describe("GENOR root feature with cardinalities 2-2 and 3 optional children", () => {
+	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 2), true, [0], [], 3);
 });
 
-describe("GENOR root feature with cardinalities 3-3 and 3 optional child", () => {
+describe("GENOR root feature with cardinalities 3-3 and 3 optional children", () => {
 	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], [], 1);
 });
 
-describe("GENOR root feature with cardinalities 1-2 and 3 optional child", () => {
+describe("GENOR root feature with cardinalities 1-2 and 3 optional children", () => {
 	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 2), true, [0], [], 6);
 });
 
-describe("GENOR root feature with cardinalities 2-3 and 3 optional child", () => {
-	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 3), true, [0], [], 4);	// TODO: 4 -> 7 ???
+describe("GENOR root feature with cardinalities 2-3 and 3 optional children", () => {
+	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 2, 3), true, [0], [], 4);
 });
 
-describe("GENOR root feature with cardinalities 1-3 and 3 optional child", () => {	// = OR
+describe("GENOR root feature with cardinalities 1-3 and 3 optional children", () => {	// = OR
 	testModel(buildSimpleModel(3, 3, FeatureType.GENOR, 1, 3), true, [0], [], 7);
-});*/
+});
+
+describe("GENOR root feature with cardinalities 1-1 and 2 optional children", () => {	// = XOR
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 1, 1), true, [0, 3], [1, 2], 1);
+});
+
+describe("GENOR root feature with cardinalities 2-2 and 2 optional children", () => {
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 2, 2), true, [0, 3], [], 2);
+});
+
+describe("GENOR root feature with cardinalities 3-3 and 2 optional children", () => {
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], [], 1);
+});
+
+describe("GENOR root feature with cardinalities 1-2 and 2 optional children", () => {
+	//testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 1, 2), true, [0, 3], [], 3); // TODO: timeout
+});
+
+describe("GENOR root feature with cardinalities 2-3 and 2 optional children", () => {
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 2, 3), true, [0, 3], [], 3);
+});
+
+describe("GENOR root feature with cardinalities 1-3 and 2 optional children", () => {	// = OR
+	testModel(buildSimpleModel(3, 2, FeatureType.GENOR, 1, 3), true, [0, 3], [], 4);
+});
+
+describe("GENOR root feature with cardinalities 1-1 and 1 optional child", () => {	// = XOR
+	testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 1), false);
+});
+
+describe("GENOR root feature with cardinalities 2-2 and 1 optional child", () => {
+	testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 2, 2), true, [0, 2, 3], [1], 1);
+});
+
+describe("GENOR root feature with cardinalities 3-3 and 1 optional child", () => {
+	testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], [], 1);
+});
+
+describe("GENOR root feature with cardinalities 1-2 and 1 optional child", () => {
+	//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], [1], 1);	// TODO: timeout, check expected consistency
+});
+
+describe("GENOR root feature with cardinalities 2-3 and 1 optional child", () => {
+	testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 2, 3), true, [0, 2, 3], [], 2);
+});
+
+describe("GENOR root feature with cardinalities 1-3 and 1 optional child", () => {	// = OR
+	//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 3), true, [0, 2, 3], [], 2);	// TODO: check expected consistency
+});
+
+describe("GENOR root feature with cardinalities 1-1 and no optional child", () => {	// = XOR
+	testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 1), false);
+});
+
+describe("GENOR root feature with cardinalities 2-2 and no optional child", () => {
+	testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 2, 2), false);
+});
+
+describe("GENOR root feature with cardinalities 3-3 and no optional child", () => {
+	testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], [], 1);
+});
+
+describe("GENOR root feature with cardinalities 1-2 and no optional child", () => {
+	//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 2), false);	// TODO: timeout
+});
+
+describe("GENOR root feature with cardinalities 2-3 and no optional child", () => {
+	//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 2, 3), true, [0, 1, 2, 3], [], 1);	// TODO: check expected consistency
+});
+
+describe("GENOR root feature with cardinalities 1-3 and no optional child", () => {	// = OR
+	//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 3), true, [0, 1, 2, 3], [], 1);	// TODO: check expected consistency
+});
 
 function buildSimpleModel(numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType, genorMin, genorMax);
