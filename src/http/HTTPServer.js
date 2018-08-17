@@ -31,7 +31,7 @@ exports.start = function (httpPort, httpsConfiguration, couchDBConfiguration = n
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let httpMode = httpsConfiguration === null;
+	let httpMode = false; //httpsConfiguration === null;	// TODO
 
 	if (!httpMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
@@ -102,7 +102,7 @@ function setupSessionManagement(app, couchDBConfiguration) {
 	app.use(session({
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
-		resave: true,
+		resave: false,
 		store: sessionStore.createSessionStore({
 			type: "couchdb",
 			host: `${couchDBConfiguration.protocol}://${couchDBConfiguration.host}`,
@@ -113,6 +113,10 @@ function setupSessionManagement(app, couchDBConfiguration) {
 					username: couchDBConfiguration.username,
 					password: couchDBConfiguration.password
 				}
+			}
+		}, error => {
+			if (error) {
+				Logger.log(error.reason);
 			}
 		})
 	}));
