@@ -7,3 +7,4 @@ pkg/content/VERSIONS.md
 pkg/glencoe.tgz
 data.out
 *.tmp
+*.log

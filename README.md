@@ -79,6 +79,10 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 ### Ausführung der Unit-Tests
 	npm run test
 
+Um auch jene Unit-Tests auszuführen, die Analysen abdecken, die der Nutzer gar nicht auslösen kann, steht das Build-Skript *test:all* zur Verfügung. Die Ausführung kann sehr lange dauern.
+
+	npm run test:all
+
 ### Erstellung eines Debug-Builds
 	npm run debug
 
