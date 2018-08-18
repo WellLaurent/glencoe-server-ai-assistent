@@ -11,24 +11,30 @@ const uuid = glencoe.Common.generateUUID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const TIMEOUT = 3 * 60 * 1000;
+const TIMEOUT = 4 * 60 * 1000;
 
 describe("SolverFarm (this could take a while...)", function () {
 	SolverFarm.setTimeout(TIMEOUT);
-	this.timeout(TIMEOUT);
+	this.timeout(TIMEOUT * 1.1);
 
 	describe("convertToDIMACS()", () => {
-		it("should convert a simple model", () => {
+		it("should convert a simple model", (done) => {
 			let featureModel = buildModel(3, 0, FeatureType.FEATURE);
-			return SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.ok(data.result);
+			SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.ok(typeof data.result !== "undefined");
+				done();
+			}).catch(() => {
+				done(createExpectedResolvedError());
 			});
 		});
 
-		it("should reject request on complex GENOR feature after timeout", () => {
-			let featureModel = buildModel(10, 10, FeatureType.GENOR, 1, 10);
-			return SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae()).catch(reason => {
-				assert.ok(reason.message);
+		it("should convert a complex GENOR feature (with renaming)", (done) => {
+			let featureModel = buildModel(5, 5, FeatureType.GENOR, 2, 4);
+			SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.ok(typeof data.result !== "undefined");
+				done();
+			}).catch(() => {
+				done(createExpectedResolvedError());
 			});
 		});
 	});
@@ -37,25 +43,34 @@ describe("SolverFarm (this could take a while...)", function () {
 		describe("Invalid request parameters", () => {
 			let featureModel = buildModel(3, 0, FeatureType.FEATURE);
 
-			it("should reject request on unknown solver", () => {
-				return SolverFarm.executeCheck("UNKNOWN_SOLVER", Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).catch(reason => {
-					assert.ok(reason.message);
+			it("should reject request on unknown solver", (done) => {
+				SolverFarm.executeCheck("UNKNOWN_SOLVER", Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(() => {
+					done(createExpectedRejectedError());
+				}).catch(data => {
+					assert.ok(data.message);
+					done();
 				});
 			});
 
-			it("should reject request on unknown check", () => {
-				return SolverFarm.executeCheck("CLASP", "UNKNOWN_CHECK", featureModel.getId(), featureModel.getFormulae()).catch(reason => {
-					assert.ok(reason.message);
+			it("should reject request on unknown check", (done) => {
+				SolverFarm.executeCheck("CLASP", "UNKNOWN_CHECK", featureModel.getId(), featureModel.getFormulae()).then(() => {
+					done(createExpectedRejectedError());
+				}).catch(data => {
+					assert.ok(data.message);
+					done();
 				});
 			});
 		});
 
 		describe("Complex GENOR feature", () => {
-			let featureModel = buildModel(10, 10, FeatureType.GENOR, 1, 10);
+			let featureModel = buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
-			it("should reject request after timeout", () => {
-				return SolverFarm.executeCheck("CLASP", Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).catch(reason => {
-					assert.ok(reason.message);
+			it("should reject request after timeout", (done) => {
+				SolverFarm.executeCheck("CLASP", Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(() => {
+					done(createExpectedRejectedError());
+				}).catch(data => {
+					assert.ok(data.message);
+					done();
 				});
 			});
 		});
@@ -235,31 +250,43 @@ describe("SolverFarm (this could take a while...)", function () {
 		}
 
 		function assertCheckResults(solverId, featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-			it(`Request to ${solverId} should return correct consistency`, () => {
-				return SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			it(`Request to ${solverId} should return correct consistency`, (done) => {
+				SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
 					assert.strictEqual(data.result, consistency);
+					done();
+				}).catch(() => {
+					done(createExpectedResolvedError());
 				});
 			});
 
 			if (consistency) {
-				it(`Request to ${solverId} should return correct common feature set`, () => {
-					return SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				it(`Request to ${solverId} should return correct common feature set`, (done) => {
+					SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 						assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
+						done();
+					}).catch(() => {
+						done(createExpectedResolvedError());
 					});
 				});
 			}
 
 			if (consistency) {
-				it(`Request to ${solverId} should return correct dead feature set`, () => {
-					return SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				it(`Request to ${solverId} should return correct dead feature set`, (done) => {
+					SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 						assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
+						done();
+					}).catch(() => {
+						done(createExpectedResolvedError());
 					});
 				});
 			}
 
-			it(`Request to ${solverId} should return correct number of possible configurations`, () => {
-				return SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			it(`Request to ${solverId} should return correct number of possible configurations`, (done) => {
+				SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
 					assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
+					done();
+				}).catch(() => {
+					done(createExpectedResolvedError());
 				});
 			});
 		}
@@ -274,5 +301,13 @@ describe("SolverFarm (this could take a while...)", function () {
 		}
 
 		return new FeatureModel(uuid(), uuid(), rootFeature);
+	}
+
+	function createExpectedResolvedError() {
+		return new Error("Expected resolved promise.");
+	}
+
+	function createExpectedRejectedError() {
+		return new Error("Expected rejected promise.");
 	}
 });
