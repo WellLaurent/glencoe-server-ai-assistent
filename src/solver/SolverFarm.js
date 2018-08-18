@@ -84,7 +84,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		modelId: modelId
 	};
 
-	return new Promise((resolve, reject) => {
+	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
 			reject(`Solver '${solverId}' does not exist.`);
 			return;
@@ -101,14 +101,14 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		executePromiseWithTimeout(addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {
+		addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {
 			return getSolver(solverId).executeCheck(checkId, formulae);
-		})).then(result => {
+		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
 			reject(reason);
 		});
-	}).then(result => {
+	})).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {

@@ -45,7 +45,7 @@ exports.assertCheckResultsOfAllSolvers = function (featureModel, consistency, co
 };
 
 exports.assertCheckResults = function (solverId, featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-	it(`Request to ${solverId} should return correct consistency`, (done) => {
+	it(`Request to ${solverId} should return correct consistency`, done => {
 		SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
 			assert.strictEqual(data.result, consistency);
 			done();
@@ -55,7 +55,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 	});
 
 	if (consistency) {
-		it(`Request to ${solverId} should return correct common feature set`, (done) => {
+		it(`Request to ${solverId} should return correct common feature set`, done => {
 			SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
 				done();
@@ -66,7 +66,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 	}
 
 	if (consistency) {
-		it(`Request to ${solverId} should return correct dead feature set`, (done) => {
+		it(`Request to ${solverId} should return correct dead feature set`, done => {
 			SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
 				done();
@@ -76,14 +76,16 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 		});
 	}
 
-	it(`Request to ${solverId} should return correct number of possible configurations`, (done) => {
-		SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-			assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
-			done();
-		}).catch(data => {
-			done(exports.createExpectedResolvedError(data));
+	if (!featureModel.containsGENORGroup()) {
+		it(`Request to ${solverId} should return correct number of possible configurations`, done => {
+			SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
+				done();
+			}).catch(data => {
+				done(exports.createExpectedResolvedError(data));
+			});
 		});
-	});
+	}
 };
 
 exports.createExpectedResolvedError = function (data) {
