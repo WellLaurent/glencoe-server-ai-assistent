@@ -7,7 +7,7 @@ const FeatureType = glencoe.FeatureType;
 const Utils = require("./Utils");
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const TIMEOUT = 4000;
+const TIMEOUT = 10000;
 
 describe("SolverFarm.executeCheck()", function () {
 	SolverFarm.setTimeout(TIMEOUT);
