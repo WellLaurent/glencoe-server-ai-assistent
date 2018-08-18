@@ -12,7 +12,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-const TIMEOUT = 90000;
+let timeout = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
@@ -71,6 +71,12 @@ exports.getList = function () {
 	};
 };
 
+exports.setTimeout = function (value) {
+	if (Common.isNaturalNumber(value)) {
+		timeout = value;
+	}
+};
+
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
 		solverId: solverId,
@@ -78,7 +84,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		modelId: modelId
 	};
 
-	return new Promise((resolve, reject) => {
+	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!solverExists(solverId)) {
 			reject(`Solver '${solverId}' does not exist.`);
 			return;
@@ -95,14 +101,14 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		return addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {	// eslint-disable-line consistent-return
-			return executeCheckWithTimeout(solverId, checkId, formulae);
+		addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {
+			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
 			reject(reason);
 		});
-	}).then(result => {
+	})).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {
@@ -146,6 +152,18 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
+function executePromiseWithTimeout(promise) {
+	return Promise.race([promise, timeOut(timeout)]);
+}
+
+function timeOut(timeout) {
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			reject("Timeout exceeded.");
+		}, timeout);
+	});
+}
+
 function addDIMACS(formulae, preserveSharpSat) {
 	return new Promise((resolve, reject) => {
 		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
@@ -157,32 +175,18 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-function executeCheckWithTimeout(solverId, checkId, formulae) {
-	return Promise.race([getSolver(solverId).executeCheck(checkId, formulae), timeOut(TIMEOUT)]);
-}
-
-function timeOut(timeout) {
-	return new Promise((resolve, reject) => {
-		setTimeout(() => {
-			reject("Timeout exceeded.");
-		}, timeout);
-	});
-}
-
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
 		modelId: modelId
 	};
 
-	return new Promise((resolve, reject) => {
-		return spassToDIMACS(formulae, false).then(result => {
-			data.result = result;
-			resolve(data);
-		}).catch(reason => {
-			data.message = reason;
-			reject(data);
-		});
-	});
+	return executePromiseWithTimeout(spassToDIMACS(formulae, false).then(result => {
+		data.result = result;
+		return Promise.resolve(data);
+	}).catch(reason => {
+		data.message = reason;
+		return Promise.reject(data);
+	}));
 };
 
 function spassToDIMACS(formulae, preserveSharpSat) {

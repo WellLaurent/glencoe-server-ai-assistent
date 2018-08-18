@@ -4,3 +4,5 @@ pkg/content/glencoe-server
 pkg/content/*.pdf
 pkg/glencoe.tgz
 data.out
+*.tmp
+*.log

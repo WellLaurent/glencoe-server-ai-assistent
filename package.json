@@ -27,6 +27,7 @@
 	"devDependencies": {
 		"eslint": "^4.19.1",
 		"mkdirp": "^0.5.1",
+		"mocha": "^5.2.0",
 		"pkg": "^4.3.4"
 	},
 	"scripts": {
@@ -46,9 +47,11 @@
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint && cd ../glencoe-server",
 		"prelint:server": "npm install --only=dev",
 		"lint:server": "eslint -c .eslintrc.json src/**",
-		"test": "npm run test:lib",
+		"test": "npm run test:lib && npm run test:server",
 		"test:lib": "cd ../glencoe-lib && npm test && cd ../glencoe-server",
-		"prebuild": "npm run predebug && npm run test",
+		"pretest:server": "npm install",
+		"test:server": "mocha --recursive --exit",
+		"prebuild": "npm run predebug",
 		"predebug": "npm install && npm run link:lib && npm run link:md && npm run create:dist && npm run lint",
 		"link:lib": "cd ../glencoe-lib && npm link && cd ../glencoe-server && npm link glencoe-lib",
 		"link:md": "cd ../glencoe-md && npm link && cd ../glencoe-server && npm link glencoe-md",
@@ -63,7 +66,7 @@
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --http 8080",
 		"start:db": "node dist/Glencoe.js --http 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
-		"prepkg": "npm run build",
+		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISE.md --output pkg/content/README.pdf && glencoe-md VERSIONS.md --output pkg/content/VERSIONS.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
