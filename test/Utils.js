@@ -39,7 +39,7 @@ exports.testModel = function (featureModel, consistency, commonFeatures = null, 
 };
 
 exports.assertCheckResultsOfAllSolvers = function (featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-	for (let solverId in SolverFarm.getList().solvers) {
+	for (let solverId of ["CLASP", "MINIC2D", "MINISAT", "PICOSAT", "SPASS"]) {
 		exports.assertCheckResults(solverId, featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations);
 	}
 };
