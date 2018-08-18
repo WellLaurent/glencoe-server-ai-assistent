@@ -184,7 +184,7 @@ describe("SolverFarm (this could take a while...)", function () {
 		});
 
 		describe("GENOR root feature with cardinalities 1-2 and 1 optional child", () => {
-			//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], [1], 1);	// TODO: check expected consistency
+			testModel(buildModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], [1], 1);
 		});
 
 		describe("GENOR root feature with cardinalities 2-3 and 1 optional child", () => {
@@ -192,7 +192,7 @@ describe("SolverFarm (this could take a while...)", function () {
 		});
 
 		describe("GENOR root feature with cardinalities 1-3 and 1 optional child", () => {	// = OR
-			//testModel(buildSimpleModel(3, 1, FeatureType.GENOR, 1, 3), true, [0, 2, 3], [], 2);	// TODO: check expected consistency
+			testModel(buildModel(3, 1, FeatureType.GENOR, 1, 3), true, [0, 2, 3], [], 2);
 		});
 
 		describe("GENOR root feature with cardinalities 1-1 and no optional child", () => {	// = XOR
@@ -212,11 +212,11 @@ describe("SolverFarm (this could take a while...)", function () {
 		});
 
 		describe("GENOR root feature with cardinalities 2-3 and no optional child", () => {
-			//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 2, 3), true, [0, 1, 2, 3], [], 1);	// TODO: check expected consistency
+			testModel(buildModel(3, 0, FeatureType.GENOR, 2, 3), true, [0, 1, 2, 3], [], 1);
 		});
 
 		describe("GENOR root feature with cardinalities 1-3 and no optional child", () => {	// = OR
-			//testModel(buildSimpleModel(3, 0, FeatureType.GENOR, 1, 3), true, [0, 1, 2, 3], [], 1);	// TODO: check expected consistency
+			testModel(buildModel(3, 0, FeatureType.GENOR, 1, 3), true, [0, 1, 2, 3], [], 1);
 		});
 
 		describe("Feature model from Bachelor thesis by Anna Schmitt", () => {
