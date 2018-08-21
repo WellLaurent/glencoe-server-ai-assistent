@@ -1,7 +1,11 @@
 # Version history
 
 ## Next release
+* Added *Run all checks*
 * Added metrics *Maximal constraints per feature* and *Average constraints per feature*
+* Highlight selected features in feature lists
+* Merged lists of *Common features* and *False optional features*
+* Minor improvements and fixes
 
 ## 2018-08-14
 * Unified look and feel of web application, web site and referenced documents
