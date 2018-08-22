@@ -1,7 +1,7 @@
-# Installation und Konfiguration für den On-premise-Betrieb
-In den folgenden Abschnitten wird die Installation und Konfiguration von Glencoe für den On-premise-Betrieb erläutert.
+# Installation und Konfiguration für den On-premises-Betrieb
+In den folgenden Abschnitten wird die Installation und Konfiguration von Glencoe für den On-premises-Betrieb erläutert.
 
-Der On-premise-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbarungen.
+Der On-premises-Betrieb und die Nutzung unterliegen individuellen Lizenzvereinbarungen.
 
 ## Voraussetzungen
 ### Betriebssystem

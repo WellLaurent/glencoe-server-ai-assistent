@@ -68,7 +68,7 @@
 		"start:db": "node dist/Glencoe.js --http 8080 --couch config/couchdb.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
-		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISE.md --output pkg/content/README.pdf && glencoe-md VERSIONS.md --output pkg/content/VERSIONS.pdf",
+		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.md --output pkg/content/README.pdf && glencoe-md VERSIONS.md --output pkg/content/VERSIONS.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	},
 	"bin": "dist/Glencoe.js",

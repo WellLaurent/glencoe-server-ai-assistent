@@ -3,7 +3,7 @@
 	Important notice:
 	
 	The following privacy policy only applies if you use Glencoe as a web application provided by Trier University of Applied Sciences and served via glencoe.hochschule-trier.de.
-	If you use this web application as on-premise software provided by one of our licensed customers other policies and regal regulations may apply. Please contact the provider for further information.
+	If you use this web application as on-premises software provided by one of our licensed customers other policies and regal regulations may apply. Please contact the provider for further information.
 
 While not signed in our web application does not collect, log or store any personal data. Only if you choose to sign in using the offered third-party authentication providers personal data are collected and stored to the extent to which they are technically required. 
 
