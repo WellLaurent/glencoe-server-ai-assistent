@@ -93,6 +93,7 @@ class AccountRouter extends Router {
 
 		router.get("/signoff", (request, response) => {
 			request.logout();
+			request.session.destroy();
 			response.redirect(HTTPServer.WEBAPP_ROUTE);
 		});
 
