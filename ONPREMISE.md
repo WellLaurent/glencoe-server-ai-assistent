@@ -9,14 +9,25 @@ Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einri
 
 Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 
-### Datenbank
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
+### Datenbankanbindung
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
 
-Soll die Datenbankanbindung eingesetzt werden, muss die dokumentenorientierte Datenbank CouchDB 2.x zunächst installiert werden:
+#### CouchDB
+Zunächst muss die dokumentenorientierte Datenbank CouchDB 2.x installiert werden:
 
 [CouchDB: Installation](http://docs.couchdb.org/en/stable/install/unix.html)
 
 Folgt man dieser Anleitung wird automatisch ein Datenbank-Administrator mit dem Benutzernamen *admin* angelegt. Das dabei gewählte Passwort wird später benötigt und sollte daher notiert werden.
+
+#### Redis
+Zur Speicherung von Sessions kommt der Key-Value-Store Redis 4.x zum Einsatz. Dieser muss installiert und ggf. konfiguriert werden:
+
+[Redis: Quick Start](https://redis.io/topics/quickstart)
+
+Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
+
+#### Google OAuth 2.0 API
+Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
 
 ### Prozesskontrollsystem
 Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet wird und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
@@ -61,6 +72,7 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Datenbank-Konf
 
 	sudo mkdir -p /etc/glencoe
 	sudo cp config/couchdb.example.json /etc/glencoe/couchdb.json
+	sudo cp config/redis.example.json /etc/glencoe/redis.json
 	sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
 
 Wird das Prozesskontrollsystem eingesetzt, muss dessen Konfigurationsdateivorlage in das Verzeichnis */etc/supervisor/conf.d* kopiert werden:
@@ -99,14 +111,15 @@ In diesem Modus können die Ports nicht gewählt werden und es werden so viele P
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	sudo ./glencoe-server [...]
 		--couch /etc/glencoe/couchdb.json
+		--redis /etc/glencoe/redis.json
 		--google /etc/glencoe/google-oauth2.json
 
 #### CouchDB-Konfigurationsdatei
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein:
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
 
 	{
 		"protocol": "http",
@@ -117,6 +130,17 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 	}
 
 Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator (Standard: *admin*) und das dazugehörige Passwort eingetragen werden.
+
+#### Redis-Konfigurationsdatei
+Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
+
+	{
+		"host": "localhost",
+		"port": 6379,
+		"pass": "<YOUR_REDIS_PASSWORD>"
+	}
+
+Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *pass* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.
 
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein:

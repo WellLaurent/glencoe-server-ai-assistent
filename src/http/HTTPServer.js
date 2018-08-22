@@ -23,7 +23,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration, redisConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -42,14 +42,12 @@ exports.start = function (httpPort, httpsConfiguration, oAuthConfiguration = nul
 		forkWorkers(numberOfCPUCores);
 	}
 	else {
-		setupWorker(httpPort, httpsConfiguration, oAuthConfiguration);
+		setupWorker(httpPort, httpsConfiguration, redisConfiguration, oAuthConfiguration);
 	}
 };
 
 function forkWorkers(count) {
 	cluster.on("exit", onWorkerExit);
-
-	count = 1;	// always create only one worker as long as no reliable session store is integrated
 
 	for (let i = 0; i < count; i++) {
 		cluster.fork();
@@ -71,8 +69,8 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
-	let app = setupExpressApp(oAuthConfiguration);
+function setupWorker(httpPort, httpsConfiguration, redisConfiguration = null, oAuthConfiguration = null) {
+	let app = setupExpressApp(redisConfiguration, oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -81,13 +79,13 @@ function setupWorker(httpPort, httpsConfiguration, oAuthConfiguration = null) {
 	}
 }
 
-function setupExpressApp(oAuthConfiguration = null) {
+function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 	let app = express();
 
 	app.use(compression());
 
-	if (oAuthConfiguration) {
-		setupSessionManagement(app);
+	if (redisConfiguration && oAuthConfiguration) {
+		setupSessionManagement(app, redisConfiguration);
 		app.use("/account", AccountRouter.create(oAuthConfiguration));
 	}
 
@@ -99,13 +97,10 @@ function setupExpressApp(oAuthConfiguration = null) {
 	return app;
 }
 
-function setupSessionManagement(app) {
+function setupSessionManagement(app, redisConfiguration) {
 	app.use(bodyParser.urlencoded({ extended: false }));
 	app.use(session({
-		store: new RedisStore({
-			host: "localhost",
-			port: 6379
-		}),
+		store: new RedisStore(redisConfiguration),
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
 		resave: false
