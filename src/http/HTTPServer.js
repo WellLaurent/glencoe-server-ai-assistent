@@ -8,6 +8,7 @@ const os = require("os");
 const passport = require("passport");
 const path = require("path");
 const session = require("express-session");
+const RedisStore = require("connect-redis")(session);
 
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const MarkdownRouter = require("./router/MarkdownRouter");
@@ -101,9 +102,13 @@ function setupExpressApp(oAuthConfiguration = null) {
 function setupSessionManagement(app) {
 	app.use(bodyParser.urlencoded({ extended: false }));
 	app.use(session({
+		store: new RedisStore({
+			host: "localhost",
+			port: 6379
+		}),
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
-		resave: true
+		resave: false
 	}));
 
 	app.use(passport.initialize());
