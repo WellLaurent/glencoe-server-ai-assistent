@@ -1,4 +1,10 @@
 # Legal information and privacy policy
+	
+	Important notice:
+	
+	The following privacy policy only applies if you use Glencoe as a web application provided by Trier University of Applied Sciences and served via glencoe.hochschule-trier.de.
+	If you use this web application as on-premise software provided by one of our licensed customers other policies and regal regulations may apply. Please contact the provider for further information.
+
 While not signed in our web application does not collect, log or store any personal data. Only if you choose to sign in using the offered third-party authentication providers personal data are collected and stored to the extent to which they are technically required. 
 
 Protecting your personal data is an important concern of us. Personal data are particulars concerning the personal or material circumstances of an identified or identifiable individual, including the full name, the postal address, the phone number and the date of birth. In accordance with our obligation we describe below which data we collect during your use of our web application and how it will be used. Our data protection practices comply with the Datenschutz-Grundverordnung (EU-DSGVO, General Data Protection Regulation of the EU), the Bundesdatenschutzgesetz (BDSG, German Federal Data Protection Act), the Landesdatenschutzgesetz Rheinland-Pfalz (LDSG, Data Protection Act of Rhineland-Palatinate) as well as the Telemediengesetz (TMG, German Telemedia Act).
