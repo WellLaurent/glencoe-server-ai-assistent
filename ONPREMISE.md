@@ -30,7 +30,7 @@ Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenf
 Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
 
 ### Prozesskontrollsystem
-Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet wird und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
+Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
 
 	sudo apt install supervisor
 
@@ -167,7 +167,7 @@ Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g
 ## Ausführung mit Prozesskontrollsystem
 Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
 
-Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die beiden Argumente *--couch* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
+Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die Argumente *--couch*, *--redis* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
 
 Anschließend kann Glencoe auch mithilfe des Prozesskontrolsystems gestartet werden:
 
