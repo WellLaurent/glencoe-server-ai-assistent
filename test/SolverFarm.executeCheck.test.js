@@ -179,6 +179,22 @@ describe("SolverFarm.executeCheck()", function () {
 		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 1, 3), true, [0, 1, 2, 3], [], 1);
 	});
 
+	describe("GENOR root feature with cardinalities 2-4 and 4 optional children", () => {
+		Utils.testModel(Utils.buildModel(5, 4, FeatureType.GENOR, 2, 4), true, [0, 5], [], 14);
+	});
+
+	describe("GENOR root feature with cardinalities 2-4 and 3 optional children", () => {
+		Utils.testModel(Utils.buildModel(5, 3, FeatureType.GENOR, 2, 4), true, [0, 4, 5], [], 7);
+	});
+
+	describe("GENOR root feature with cardinalities 2-4 and 2 optional children", () => {
+		Utils.testModel(Utils.buildModel(5, 2, FeatureType.GENOR, 2, 4), true, [0, 3, 4, 5], [], 3);
+	});
+
+	describe("GENOR root feature with cardinalities 1-3 and 1 optional children", () => {
+		Utils.testModel(Utils.buildModel(5, 1, FeatureType.GENOR, 1, 3), false);
+	});
+
 	describe("Feature model from Bachelor thesis by Anna Schmitt", () => {
 		Utils.importAndTestModel("./test/models/BachelorThesisAnnaSchmitt.gfm.json", true, ["A", "B"], ["C1"], 4);
 	});
