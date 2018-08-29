@@ -207,7 +207,6 @@ describe("SolverFarm.executeCheck()", function () {
 			SolverFarm.executeCheck("CLASP", Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				done(Utils.createExpectedRejectedError(data));
 			}).catch(data => {
-				console.dir(data);
 				assert.ok(data.message);
 				done();
 			});
