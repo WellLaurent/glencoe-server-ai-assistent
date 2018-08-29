@@ -1,6 +1,6 @@
 # Version history
 
-## Next release
+## 2018-08-29
 * Added *Run all checks*
 * Added metrics *Maximal constraints per feature* and *Average constraints per feature*
 * Highlight selected features in feature lists
