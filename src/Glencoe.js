@@ -1,6 +1,7 @@
 const fs = require("fs");
 const parseArguments = require("minimist");
 
+const License = require("./License");
 const Logger = require("./Logger");
 const CouchDB = require("./db/CouchDB");
 const HTTPServer = require("./http/HTTPServer");
@@ -15,6 +16,10 @@ let args = null;
 	if (args.help) {
 		printUsage();
 		process.exit();
+	}
+
+	if (!License.isValid(getLicense())) {
+		process.exit(1);
 	}
 
 	let httpPort = getHTTPPort();
@@ -56,12 +61,15 @@ let args = null;
 })();
 
 function printUsage() {
-	Logger.log("Usage: node Glencoe.js [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
+	Logger.log("Usage: node Glencoe.js --license PATH_TO_LICENSE [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
 	Logger.log("   --help     Prints this usage information.", false);
+	Logger.log("", false);
+	Logger.log("   --license  Path to license file.", false);
 	Logger.log(`   --http     Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
 	Logger.log(`              Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
 	Logger.log("   --cert     Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --http is not set.", false);
 	Logger.log("   --key      Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
+	Logger.log("", false);
 	Logger.log("   --couch    Path to CouchDB connection file in JSON format. Mandatory attributes: protocol, host, port, username, password.", false);
 	Logger.log("   --redis    Path to Redis connection file in JSON format. Mandatory attributes: host, port.", false);
 	Logger.log("   --google   Path to Google OAuth 2.0 client ID file in JSON format. Mandatory attributes: clientID, clientSecret, callbackURL.", false);
@@ -92,31 +100,43 @@ function getHTTPSPort() {
 	return HTTPServer.DEFAULT_HTTPS_PORT;
 }
 
+function getLicense() {
+	let license = null;
+
+	try {
+		license = getFile("license");
+	}
+	catch (error) {
+		Logger.error(`Unable to read license file: ${error.message}`, false);
+		license = null;
+	}
+
+	return license;
+}
+
 function getSSLPublicCertificate() {
-	return getSSLFile("cert");
+	return getFile("cert");
 }
 
 function getSSLPrivateKey() {
-	return getSSLFile("key");
+	return getFile("key");
 }
 
-function getSSLFile(argument) {
-	let sslFile = "";
+function getFile(argument) {
+	let file = null;
 
-	if (!args.http) {
-		let filePath = args[argument];
-		if (!filePath) {
-			throw new Error(`Argument --${argument} is mandatory if --http is not set.`);
-		}
-		else if (!fs.existsSync(filePath)) {
-			throw new Error(`File '${filePath}' does not exist.`);
-		}
-		else {
-			sslFile = fs.readFileSync(filePath).toString();
-		}
+	let filePath = args[argument];
+	if (!filePath) {
+		throw new Error(`Argument --${argument} is mandatory.`);
+	}
+	else if (!fs.existsSync(filePath)) {
+		throw new Error(`File '${filePath}' does not exist.`);
+	}
+	else {
+		file = fs.readFileSync(filePath).toString();
 	}
 
-	return sslFile;
+	return file;
 }
 
 function getCouchDBConnectionFile() {
@@ -172,7 +192,7 @@ function getConfigurationFile(argument, mandatoryAttributes) {
 	}
 	catch (error) {
 		Logger.error(`Unable to read file '${argument}': ${error.message}`, false);
-		return null;
+		configurationFile = null;
 	}
 
 	return configurationFile;

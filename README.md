@@ -120,14 +120,21 @@ Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste 
 
 	node dist/Glencoe.js --help
 
+### Lizenzdatei
+Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:
+
+	node dist/Glencoe.js --license config/glencoe.key [...]
+
+Eine gültige Lizendatei findet sich unter *glencoe-server/config/glencoe.key*.
+
 ### HTTP
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
 
-	node dist/Glencoe.js --http
+	node dist/Glencoe.js [...] --http
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
-	node dist/Glencoe.js --http 8080
+	node dist/Glencoe.js [...] --http 8080
 
 Um die Ausführung im HTTP-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080:
 
@@ -138,7 +145,7 @@ Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüs
 
 Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 
-	node dist/Glencoe.js
+	node dist/Glencoe.js [...]
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 
@@ -184,4 +191,4 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 	}
 
 #### Google OAuth 2.0-Konfigurationsdatei
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google liegt im Verzeichnis *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.

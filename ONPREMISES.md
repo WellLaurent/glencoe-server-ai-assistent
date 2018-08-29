@@ -80,6 +80,12 @@ Wird das Prozesskontrollsystem eingesetzt, muss dessen Konfigurationsdateivorlag
 	sudo mkdir -p /etc/supervisor/conf.d
 	sudo cp config/glencoe-server.conf /etc/supervisor/conf.d
 
+### Lizenzdatei
+Für den Betrieb von Glencoe wird eine gültige, individuelle Lizenzdatei vorausgesetzt. Diese Datei *glencoe.key* erhalten Sie unabhängig vom Installationsarchiv. Sie muss in das Verzeichnis */etc/glencoe* kopiert werden:
+
+	sudo cp ~/glencoe.key /etc/glencoe/glencoe.key
+
+### SSL-Schlüsselpaar
 Zudem wird für den Betrieb im HTTPS-Modus ein SSL-Schlüsselpaar im PEM-Format vorausgesetzt:
 
 [Ubuntu: Certificates](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html.en)
@@ -89,15 +95,20 @@ Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichni
 ## Ausführung ohne Prozesskontrollsystem
 Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden.
 
+### Lizenzdatei
+Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:
+
+	node dist/Glencoe.js --license config/glencoe.key [...]
+
 ### HTTP
 Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
 
 	cd /opt/glencoe
-	sudo ./glencoe-server --http
+	sudo ./glencoe-server [...] --http
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
-	sudo ./glencoe-server --http 8080
+	sudo ./glencoe-server [...] --http 8080
 
 ### HTTPS
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
@@ -106,9 +117,9 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.).
 
 In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
 
-	sudo ./glencoe-server
+	sudo ./glencoe-server [...]
 		--cert /etc/ssl/public.pem
-		--key /etc/ssl/private.pem
+		--key /etc/ssl/private.pem	
 
 ### Datenbankanbindung
 Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
@@ -165,7 +176,7 @@ Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zweimal e
 Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
 
 ## Ausführung mit Prozesskontrollsystem
-Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
+Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations-, Lizenz- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
 
 Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die Argumente *--couch*, *--redis* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
 

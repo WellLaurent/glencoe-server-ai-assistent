@@ -33,6 +33,7 @@ The following third-party software products and media assets are redistributed a
 	* Syrup (Glucose Parallel): Copyright © 2013-2014 Gilles Audemard, Laurent Simon (CRIL - Univ. Artois, France, Labri - Univ. Bordeaux, France)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * html-pdf: Copyright © 2016 Contributors (<https://github.com/marcbachmann/node-html-pdf/graphs/contributors>)
+* js-sha3: Copyright © 2015-2018 Chen, Yi-Cyuan
 * MapleCOMSPS: Copyright © 2015 Chanseok Oh
 * markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
 * minimist: Copyright © 2014 James Halliday
