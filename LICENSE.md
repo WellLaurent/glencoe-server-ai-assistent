@@ -18,6 +18,7 @@ The following third-party software products and media assets are redistributed a
 * compression:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
+* connect-redis: Copyright © 2010 TJ Holowaychuk (<tj@vision-media.ca>)
 * express
 	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
 	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)
@@ -58,6 +59,7 @@ The following third-party software products and media assets are redistributed a
 
 #### The 3-Clause BSD License
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
+* Redis: Copyright © 2006-2015 Salvatore Sanfilippo
 
 #### The Unlicense
 * big-integer: Peter Olson (https://github.com/peterolson)

@@ -30,10 +30,11 @@ Der automatisch mitinstallierte Paketmanager npm sollte anschließend auf die ne
 
 	npm update -g npm
 
-### Datenbank
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
+### Datenbankanbindung
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
 
-Soll die Datenbankanbindung eingesetzt werden, muss die dokumentenorientierte Datenbank CouchDB 2.x zunächst installiert werden:
+#### CouchDB
+Zunächst muss die dokumentenorientierte Datenbank CouchDB 2.x installiert werden:
 
 [CouchDB: Installation](http://docs.couchdb.org/en/stable/install)
 
@@ -42,6 +43,13 @@ Je nach Installationsart wird automatisch ein Datenbank-Administrator mit dem Be
 [Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
 
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
+
+#### Redis
+Zur Speicherung von Sessions kommt der Key-Value-Store Redis 4.x zum Einsatz. Dieser muss installiert und ggf. konfiguriert werden:
+
+[Redis: Quick Start](https://redis.io/topics/quickstart)
+
+Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
 ### Solver
 Die Installation der folgenden Solver ist nur dann erforderlich, wenn während der Entwicklung die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen:
@@ -113,7 +121,7 @@ Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste 
 	node dist/Glencoe.js --help
 
 ### HTTP
-Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
+Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
 
 	node dist/Glencoe.js --http
 
@@ -126,21 +134,20 @@ Um die Ausführung im HTTP-Modus zu vereinfachen kann auch das Build-Skript *sta
 	npm start
 
 ### HTTPS
-Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
+Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten. In diesem Modus können die Ports nicht gewählt werden.
 
-Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt.
-
-In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
+Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 
 	node dist/Glencoe.js
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node dist/Glencoe.js [...]
 		--couch config/couchdb.debug.json
+		--redis config/redis.debug.json
 		--google config/google-oauth2.debug.json
 
 Alternativ kann auch das Build-Skript *start:db* verwendet werden. Es startet Glencoe mit Datenbankanbindung im HTTP-Modus an Port 8080:
@@ -148,7 +155,7 @@ Alternativ kann auch das Build-Skript *start:db* verwendet werden. Es startet Gl
 	npm run start:db
 
 #### CouchDB-Konfigurationsdatei
-Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Datenbankverbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*:
+Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*:
 
 	{
 		"protocol": "http",
@@ -159,6 +166,22 @@ Die mit dem Argument *--couch* referenzierte Datei muss eine JSON-Datei mit den 
 	}
 
 Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername für den Server-Administrator und das dazugehörige Passwort eingetragen werden.
+
+#### Redis-Konfigurationsdatei
+Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/redis.debug.json*:
+
+	{
+		"host": "localhost",
+		"port": 6379
+	}
+
+Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der zusätzlichen Eigenschaft *pass* eingetragen werden:
+
+	{
+		"host": "localhost",
+		"port": 6379,
+		"pass": "<YOUR_REDIS_PASSWORD>"
+	}
 
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google liegt im Verzeichnis *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
