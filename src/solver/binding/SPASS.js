@@ -13,8 +13,10 @@ const CNF_SHARPSAT_ARGS = CNF_SAT_ARGS.concat(["-CNFRenaming=0"]);
 const VARIABLE = "{*VARIABLE*}";
 
 class SPASS extends Solver {
-	constructor() {
+	constructor(timeout) {
 		super("SPASS", CMD);
+
+		this.timeout = (timeout / 1000) * 1.1;
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
@@ -100,7 +102,7 @@ class SPASS extends Solver {
 	}
 
 	toDIMACS(spass, preserveSharpSat) {
-		return this.exec(spass, preserveSharpSat ? CNF_SHARPSAT_ARGS : CNF_SAT_ARGS, this.parseCNF);
+		return this.exec(spass, (preserveSharpSat ? CNF_SHARPSAT_ARGS : CNF_SAT_ARGS).concat([`-TimeLimit=${this.timeout}`]), this.parseCNF);
 	}
 
 	parseCNF(output) {

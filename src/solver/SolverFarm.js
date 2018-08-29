@@ -12,8 +12,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-let timeout = 90000;
-
+const TIMEOUT = 20000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
@@ -23,7 +22,7 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
-const spass = new SPASS();
+const spass = new SPASS(TIMEOUT);
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
@@ -71,11 +70,7 @@ exports.getList = function () {
 	};
 };
 
-exports.setTimeout = function (value) {
-	if (Common.isNaturalNumber(value)) {
-		timeout = value;
-	}
-};
+exports.getTimeout = () => TIMEOUT;
 
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
@@ -153,14 +148,14 @@ function getSolverSupportingCheck(checkId) {
 }
 
 function executePromiseWithTimeout(promise) {
-	return Promise.race([promise, timeOut(timeout)]);
+	return Promise.race([promise, timeout()]);
 }
 
-function timeOut(timeout) {
+function timeout() {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
 			reject("Timeout exceeded.");
-		}, timeout);
+		}, TIMEOUT);
 	});
 }
 
