@@ -20,12 +20,23 @@ let args = null;
 		process.exit();
 	}
 
-	if (!License.isValid(getLicense())) {
+	let license = getLicense();
+	if (!license) {
+		process.exit(1);
+	}
+
+	if (!License.isValid(license)) {
+		Logger.error(License.ERROR_MESSAGE, false);
 		process.exit(1);
 	}
 	else {
 		setInterval(() => {
-			License.isValid(getLicense());	// TODO: test hot-swap
+			try {
+				License.check(getFile("license"));	// TODO: test hot-swap
+			}
+			catch (error) {
+				Logger.error(`Unable to read license file: ${error.message}`);
+			}
 		}, CHECK_LICENSE_INTERVAL);
 	}
 
