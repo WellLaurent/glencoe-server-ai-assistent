@@ -8,6 +8,8 @@ const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
 const HTTPSServerCredentials = require("./http/HTTPSServerCredentials");
 
+const CHECK_LICENSE_INTERVAL = 3 * 60 * 60 * 1000;
+
 let args = null;
 
 (function main() {
@@ -20,6 +22,11 @@ let args = null;
 
 	if (!License.isValid(getLicense())) {
 		process.exit(1);
+	}
+	else {
+		setInterval(() => {
+			License.isValid(getLicense());	// TODO: test hot-swap
+		}, CHECK_LICENSE_INTERVAL);
 	}
 
 	let httpPort = getHTTPPort();

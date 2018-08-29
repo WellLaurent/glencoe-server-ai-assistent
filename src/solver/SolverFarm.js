@@ -12,6 +12,8 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
+const License = require("../License");
+
 let timeout = 90000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
@@ -85,6 +87,11 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
+		if (!License.isValid()) {
+			reject(License.ERROR_MESSAGE);
+			return;
+		}
+
 		if (!solverExists(solverId)) {
 			reject(`Solver '${solverId}' does not exist.`);
 			return;

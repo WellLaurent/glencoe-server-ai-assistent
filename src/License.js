@@ -2,30 +2,53 @@ const hash = require("js-sha3").sha3_512;
 
 const Logger = require("./Logger");
 
-exports.isValid = function (license) {	// TODO: check once in a while, maybe toggle logger flag then
+let awaitingFirstCheck = true;
+let lastCheckSucceeded = false;
+
+exports.ERROR_MESSAGE = "Invalid license. Please contact the publisher.";
+
+exports.isValid = function (license = null) {
 	if (!license) {
-		return false;
-	}
-
-	let now = new Date();
-	let currentYear = now.getFullYear().toString();
-
-	if (checkHash(currentYear, license)) {
-		return true;
-	}
-	else {
-		let firstQuarter = now.getMonth() < 3;
-		let lastYear = (now.getFullYear() - 1).toString();
-
-		if (firstQuarter && checkHash(lastYear, license)) {
+		if (awaitingFirstCheck) {
+			return false;
+		}
+		else if (lastCheckSucceeded) {
 			return true;
 		}
 	}
 
-	Logger.error("Invalid license. Please contact the publisher to renew your license.", false);
-	return false;
+	if (check(license)) {
+		return true;
+	}
+	else {
+		Logger.error(exports.ERROR_MESSAGE, !license);
+		return false;
+	}
 };
 
-function checkHash(year, license) {
+function check(license) {
+	let now = new Date();
+	let currentYear = now.getFullYear().toString();
+
+	let success = false;
+
+	if (compareHashes(currentYear, license)) {
+		success = true;
+	}
+	else {
+		let firstQuarter = now.getMonth() < 3;
+		let lastYear = (now.getFullYear() - 1).toString();
+		if (firstQuarter && compareHashes(lastYear, license)) {
+			success = true;
+		}
+	}
+
+	awaitingFirstCheck = false;
+	lastCheckSucceeded = success;
+
+	return success;
+}
+
+function compareHashes(year, license) {
 	return hash(`Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;
 }
