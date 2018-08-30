@@ -3,7 +3,7 @@ const hash = require("js-sha3").sha3_512;
 let disabled = false;
 let lastCheckSucceeded = null;
 
-exports.ERROR_MESSAGE = "Invalid license. Please contact the publisher.";
+exports.ERROR_MESSAGE = "\u0049\u006e\u0076\u0061\u006c\u0069\u0064 \u006c\u0069\u0063\u0065\u006e\u0073\u0065\u002e \u0050\u006c\u0065\u0061\u0073\u0065 \u0063\u006f\u006e\u0074\u0061\u0063\u0074 \u0074\u0068\u0065 \u0070\u0075\u0062\u006c\u0069\u0073\u0068\u0065\u0072\u002e";
 
 exports.disable = function () {
 	disabled = true;
@@ -44,5 +44,5 @@ exports.check = function (license) {
 };
 
 function compareHashes(year, license) {
-	return hash(`Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;	// TODO: search for obvious text in pkg
+	return hash(`Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;
 }
