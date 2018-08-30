@@ -1,4 +1,4 @@
-const BigNumber = require("bignumber.js");
+const bigInt = require("big-integer");
 
 const Check = require("glencoe-lib").Check;
 
@@ -38,7 +38,7 @@ class MiniC2D extends SharpSATSolver {
 		const COUNT_LINE_SUFFIX = " models /";
 
 		if (output.includes(COUNT_LINE_PREFIX) && output.includes(COUNT_LINE_SUFFIX)) {
-			return new BigNumber(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
+			return bigInt(output.substring(output.search(COUNT_LINE_PREFIX) + COUNT_LINE_PREFIX.length, output.search(COUNT_LINE_SUFFIX)));
 		}
 		else {
 			return super.parseSHARPSAT(output);
