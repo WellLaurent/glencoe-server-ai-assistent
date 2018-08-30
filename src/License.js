@@ -1,10 +1,19 @@
 const hash = require("js-sha3").sha3_512;
 
+let disabled = false;
 let lastCheckSucceeded = null;
 
 exports.ERROR_MESSAGE = "Invalid license. Please contact the publisher.";
 
+exports.disable = function () {
+	disabled = true;
+};
+
 exports.isValid = function (license = null) {
+	if (disabled) {
+		return true;
+	}
+
 	if (!license) {
 		return lastCheckSucceeded;
 	}

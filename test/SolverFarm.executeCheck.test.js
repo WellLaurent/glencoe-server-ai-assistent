@@ -7,6 +7,9 @@ const FeatureType = glencoe.FeatureType;
 const Utils = require("./Utils");
 const SolverFarm = require("../src/solver/SolverFarm");
 
+const License = require("../src/License");
+License.disable();
+
 describe("SolverFarm.executeCheck()", function () {
 	this.timeout(SolverFarm.getTimeout() * 1.1);
 

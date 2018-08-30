@@ -5,6 +5,9 @@ const FeatureType = require("glencoe-lib").FeatureType;
 const Utils = require("./Utils");
 const SolverFarm = require("../src/solver/SolverFarm");
 
+const License = require("../src/License");
+License.disable();
+
 describe("SolverFarm.convertToDIMACS()", function () {
 	this.timeout(SolverFarm.getTimeout() * 1.1);
 
