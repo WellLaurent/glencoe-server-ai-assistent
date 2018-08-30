@@ -30,14 +30,7 @@ let args = null;
 		process.exit(1);
 	}
 	else {
-		setInterval(() => {
-			try {
-				License.check(getFile("license"));	// TODO: test hot-swap
-			}
-			catch (error) {
-				Logger.error(`Unable to read license file: ${error.message}`);
-			}
-		}, CHECK_LICENSE_INTERVAL);
+		setInterval(checkLicense, CHECK_LICENSE_INTERVAL);
 	}
 
 	let httpPort = getHTTPPort();
@@ -91,6 +84,18 @@ function printUsage() {
 	Logger.log("   --couch    Path to CouchDB connection file in JSON format. Mandatory attributes: protocol, host, port, username, password.", false);
 	Logger.log("   --redis    Path to Redis connection file in JSON format. Mandatory attributes: host, port.", false);
 	Logger.log("   --google   Path to Google OAuth 2.0 client ID file in JSON format. Mandatory attributes: clientID, clientSecret, callbackURL.", false);
+}
+
+function checkLicense() {
+	try {
+		if (!License.check(getFile("license"))) {
+			Logger.error(License.ERROR_MESSAGE);
+		}
+	}
+	catch (error) {
+		License.invalidate();
+		Logger.error(`Unable to read license file: ${error.message}`);
+	}
 }
 
 function getHTTPPort() {
