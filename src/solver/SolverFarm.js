@@ -1,10 +1,12 @@
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const Common = glencoe.Common;
+const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
 const SharpSATSolver = require("./SharpSATSolver");
 const Clasp = require("./binding/Clasp");
+const FMSAT = require("./binding/FMSAT");
 const Glucose = require("./binding/Glucose");
 const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
@@ -24,6 +26,7 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
+const fmSAT = new FMSAT();
 const spass = new SPASS(TIMEOUT);
 
 addSolver(new PicoSAT());
@@ -32,6 +35,7 @@ addSolver(new MapleCOMSPS());
 addSolver(new Glucose());
 addSolver(spass);
 addSolver(new Clasp());
+addSolver(fmSAT);
 addSolver(new MiniC2D());
 
 function addSolver(solver) {
@@ -127,6 +131,10 @@ function checkExists(checkId) {
 	return Object.values(Check).includes(checkId);
 }
 
+function modeExists(mode) {
+	return Object.values(ConfigurationMode).includes(mode);
+}
+
 function selectSolver(solverId, checkId, formulae) {
 	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
@@ -176,6 +184,45 @@ function addDIMACS(formulae, preserveSharpSat) {
 		});
 	});
 }
+
+exports.executeConfiguration = function (solverId, mode, modelId, formulae) {
+	let data = {
+		solverId: solverId,
+		mode: mode,
+		modelId: modelId
+	};
+
+	return executePromiseWithTimeout(new Promise((resolve, reject) => {
+		if (!License.isValid()) {
+			reject(License.ERROR_MESSAGE);
+			return;
+		}
+
+		if (!solverExists(solverId)) {
+			reject(`Solver '${solverId}' does not exist.`);
+			return;
+		}
+
+		if (!modeExists(mode)) {
+			reject(`Configuration mode '${mode}' does not exist.`);
+			return;
+		}
+
+		addDIMACS(formulae, true).then(formulae => {	// TODO: preservesharpsat = false?
+			return fmSAT.executeConfiguration(mode, formulae);
+		}).then(result => {
+			resolve(result);
+		}).catch(reason => {
+			reject(reason);
+		});
+	})).then(result => {
+		data.result = result;
+		return Promise.resolve(data);
+	}).catch(reason => {
+		data.message = reason;
+		return Promise.reject(data);
+	});
+};
 
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {

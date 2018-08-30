@@ -42,13 +42,48 @@ class SolverRouter extends Router {
 				return;
 			}
 
-			Logger.log(`Check request:\t${body.modelId} / ${body.solverId} / ${body.checkId}`);
+			Logger.log(`Check request: \t${body.modelId} / ${body.solverId} / ${body.checkId}`);
 
 			SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae).then(data => {
-				Logger.log(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
+				Logger.log(`Check success: \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
 				response.json(new HTTPResponse(ResponseType.RESULT, data));
 			}).catch(data => {
-				Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
+				Logger.error(`Check fail:    \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
+				response.json(new HTTPResponse(ResponseType.ERROR, data));
+			});
+		});
+
+		router.post("/config", (request, response) => {
+			let body = request.body;
+
+			if (!body.solverId) {
+				body.message = "Property 'solverId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+			if (!body.mode) {
+				body.message = "Property 'mode' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+			if (!body.modelId) {
+				body.message = "Property 'modelId' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+			if (!body.formulae) {
+				body.message = "Property 'formulae' not found.";
+				response.json(new HTTPResponse(ResponseType.ERROR, body));
+				return;
+			}
+
+			Logger.log(`Config request:\t${body.modelId} / ${body.solverId} / ${body.mode}`);
+
+			SolverFarm.executeConfiguration(body.solverId, body.mode, body.modelId, body.formulae).then(result => {
+				Logger.log(`Config success:\t${result.modelId} / ${result.solverId} / ${result.mode}: ${result.result}`);	// TODO: format in both modes
+				response.json(new HTTPResponse(ResponseType.RESULT, result));
+			}).catch(data => {
+				Logger.error(`Config fail:   \t${data.modelId} / ${data.solverId} / ${data.mode}: ${data.message}`);
 				response.json(new HTTPResponse(ResponseType.ERROR, data));
 			});
 		});
