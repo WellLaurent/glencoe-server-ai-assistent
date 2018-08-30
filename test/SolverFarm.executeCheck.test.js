@@ -7,11 +7,8 @@ const FeatureType = glencoe.FeatureType;
 const Utils = require("./Utils");
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const TIMEOUT = 10000;
-
 describe("SolverFarm.executeCheck()", function () {
-	SolverFarm.setTimeout(TIMEOUT);
-	this.timeout(TIMEOUT * 1.1);
+	this.timeout(SolverFarm.getTimeout() * 1.1);
 
 	describe("Invalid request parameters", () => {
 		let featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);

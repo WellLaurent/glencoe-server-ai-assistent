@@ -5,7 +5,7 @@ class FeatureModel {
 		// CouchDB does not allow _id starting with underscore
 		let _id = gfm.id;
 		while (_id[0] === "_") {
-			_id = _id.substr(1);
+			_id = _id.substring(1);
 		}
 
 		this._id = _id;

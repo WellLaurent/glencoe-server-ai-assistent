@@ -5,11 +5,8 @@ const FeatureType = require("glencoe-lib").FeatureType;
 const Utils = require("./Utils");
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const TIMEOUT = 1000;
-
 describe("SolverFarm.convertToDIMACS()", function () {
-	SolverFarm.setTimeout(TIMEOUT);
-	this.timeout(TIMEOUT * 1.1);
+	this.timeout(SolverFarm.getTimeout() * 1.1);
 
 	it("should convert a simple model", done => {
 		let featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
