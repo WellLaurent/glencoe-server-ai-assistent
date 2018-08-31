@@ -50,7 +50,7 @@ class FMSAT extends DIMACSSolver {
 
 			let configuration = formulae[FormulaField.CONFIGURATION];
 			if (configuration) {
-				dimacs = `${configuration}${dimacs}`; // TODO: newline?
+				dimacs = `${configuration}${dimacs}`;
 			}
 
 			TempFile.write(dimacs).then(file => {
