@@ -76,8 +76,6 @@ exports.getList = function () {
 	};
 };
 
-exports.getTimeout = () => TIMEOUT;
-
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
 		solverId: solverId,
@@ -162,18 +160,6 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
-function executePromiseWithTimeout(promise) {
-	return Promise.race([promise, timeout()]);
-}
-
-function timeout() {
-	return new Promise((resolve, reject) => {
-		setTimeout(() => {
-			reject("Timeout exceeded.");
-		}, TIMEOUT);
-	});
-}
-
 function addDIMACS(formulae, preserveSharpSat) {
 	return new Promise((resolve, reject) => {
 		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
@@ -245,5 +231,19 @@ function spassToDIMACS(formulae, preserveSharpSat) {
 		}).catch(reason => {
 			reject(reason);
 		});
+	});
+}
+
+exports.getTimeout = () => TIMEOUT;
+
+function executePromiseWithTimeout(promise) {
+	return Promise.race([promise, timeout()]);
+}
+
+function timeout() {
+	return new Promise((resolve, reject) => {
+		setTimeout(() => {
+			reject("Timeout exceeded.");
+		}, TIMEOUT);
 	});
 }
