@@ -56,7 +56,7 @@ class FMSAT extends DIMACSSolver {
 			TempFile.write(dimacs).then(file => {
 				return this.execFile(file, CONFIG_STRICT_ARGS, this.parseStrictConfigurationStatus);
 			}).then(result => {
-				resolve(this.getConfiguration(result, variables));
+				resolve(this.getStrictConfigurationStatus(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});
@@ -69,7 +69,7 @@ class FMSAT extends DIMACSSolver {
 		if (decisions) {
 			return {
 				decisions: decisions,
-				buildable: this.parseCompletion(output)	//TODO: rename?
+				buildable: this.parseBuildability(output)	// TODO: rename?
 			};
 		}
 		else {
@@ -89,7 +89,7 @@ class FMSAT extends DIMACSSolver {
 		}
 	}
 
-	getConfiguration(result, variables) {
+	getStrictConfigurationStatus(result, variables) {
 		// TODO: refactor
 		let configuration = [];
 
@@ -137,11 +137,11 @@ class FMSAT extends DIMACSSolver {
 	parseFreeConfigurationStatus(output) {
 		return {
 			valid: super.parseSAT(output),	// TODO: rename? -> concept
-			buildable: this.parseCompletion(output)
+			buildable: this.parseBuildability(output)
 		};
 	}
 
-	parseCompletion(output) {
+	parseBuildability(output) {
 		return output.search(/\bBUILDABLE\b/) > -1;
 	}
 }
