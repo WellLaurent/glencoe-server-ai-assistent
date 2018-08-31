@@ -8,7 +8,7 @@ const TempFile = require("../TempFile");
 
 const CMD = "java";
 const SAT_ARGS = ["-jar", "/opt/fmSAT.jar"];
-const CONFIG_SUPPORTED_ARGS = ["-jar", "/opt/fmSAT.jar", "-c"];
+const CONFIG_STRICT_ARGS = ["-jar", "/opt/fmSAT.jar", "-c"];
 const CONFIG_FREE_ARGS = ["-jar", "/Users/anna/Desktop/GlencoeTest/fmSATC.jar", "-c_sat"];
 
 class FMSAT extends DIMACSSolver {
@@ -33,10 +33,10 @@ class FMSAT extends DIMACSSolver {
 	}
 
 	executeConfiguration(mode, formulae) {
-		return mode === ConfigurationMode.SUPPORTED ? this.executeSupportedConfiguration(formulae) : this.executeFreeConfiguration(formulae);
+		return mode === ConfigurationMode.STRICT ? this.executeStrictConfiguration(formulae) : this.executeFreeConfiguration(formulae);
 	}
 
-	executeSupportedConfiguration(formulae) {
+	executeStrictConfiguration(formulae) {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
@@ -54,7 +54,7 @@ class FMSAT extends DIMACSSolver {
 			}
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, CONFIG_SUPPORTED_ARGS, this.parseSupportedConfigurationStatus);
+				return this.execFile(file, CONFIG_STRICT_ARGS, this.parseStrictConfigurationStatus);
 			}).then(result => {
 				resolve(this.getConfiguration(result, variables));
 			}).catch(reason => {
@@ -63,7 +63,7 @@ class FMSAT extends DIMACSSolver {
 		});
 	}
 
-	parseSupportedConfigurationStatus(output) {
+	parseStrictConfigurationStatus(output) {
 		let decisions = this.parseDecisions(output);
 
 		if (decisions) {
