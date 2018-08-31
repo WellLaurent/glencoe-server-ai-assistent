@@ -137,12 +137,12 @@ class FMSAT extends DIMACSSolver {
 	parseFreeConfigurationStatus(output) {
 		return {
 			valid: super.parseSAT(output),	// TODO: rename? -> concept
-			complete: this.parseCompletion(output)
+			buildable: this.parseCompletion(output)
 		};
 	}
 
 	parseCompletion(output) {
-		return output.search(/\bCOMPLETE\b/) > -1;
+		return output.search(/\bBUILDABLE\b/) > -1;
 	}
 }
 
