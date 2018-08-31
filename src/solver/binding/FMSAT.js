@@ -69,7 +69,7 @@ class FMSAT extends DIMACSSolver {
 		if (decisions) {
 			return {
 				decisions: decisions,
-				complete: this.parseCompletion(output)
+				buildable: this.parseCompletion(output)	//TODO: rename?
 			};
 		}
 		else {

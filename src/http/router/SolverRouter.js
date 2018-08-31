@@ -56,11 +56,6 @@ class SolverRouter extends Router {
 		router.post("/config", (request, response) => {
 			let body = request.body;
 
-			if (!body.solverId) {
-				body.message = "Property 'solverId' not found.";
-				response.json(new HTTPResponse(ResponseType.ERROR, body));
-				return;
-			}
 			if (!body.mode) {
 				body.message = "Property 'mode' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
@@ -77,13 +72,13 @@ class SolverRouter extends Router {
 				return;
 			}
 
-			Logger.log(`Config request:\t${body.modelId} / ${body.solverId} / ${body.mode}`);
+			Logger.log(`Config request:\t${body.modelId} / ${body.mode}`);
 
-			SolverFarm.executeConfiguration(body.solverId, body.mode, body.modelId, body.formulae).then(result => {
-				Logger.log(`Config success:\t${result.modelId} / ${result.solverId} / ${result.mode}: ${result.result}`);	// TODO: format in both modes
+			SolverFarm.executeConfiguration(body.mode, body.modelId, body.formulae).then(result => {
+				Logger.log(`Config success:\t${result.modelId} / ${result.mode}: ${result.result}`);	// TODO: format result.result
 				response.json(new HTTPResponse(ResponseType.RESULT, result));
 			}).catch(data => {
-				Logger.error(`Config fail:   \t${data.modelId} / ${data.solverId} / ${data.mode}: ${data.message}`);
+				Logger.error(`Config fail:   \t${data.modelId} / ${data.mode}: ${data.message}`);
 				response.json(new HTTPResponse(ResponseType.ERROR, data));
 			});
 		});

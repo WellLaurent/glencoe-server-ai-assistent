@@ -26,8 +26,8 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
-const fmSAT = new FMSAT();
 const spass = new SPASS(TIMEOUT);
+const fmSAT = new FMSAT();
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
@@ -185,9 +185,8 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-exports.executeConfiguration = function (solverId, mode, modelId, formulae) {
+exports.executeConfiguration = function (mode, modelId, formulae) {
 	let data = {
-		solverId: solverId,
 		mode: mode,
 		modelId: modelId
 	};
@@ -195,11 +194,6 @@ exports.executeConfiguration = function (solverId, mode, modelId, formulae) {
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!License.isValid()) {
 			reject(License.ERROR_MESSAGE);
-			return;
-		}
-
-		if (!solverExists(solverId)) {
-			reject(`Solver '${solverId}' does not exist.`);
 			return;
 		}
 
