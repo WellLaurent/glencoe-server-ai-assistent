@@ -8,9 +8,9 @@
 	"private": true,
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/cbettinger/glencoe-server.git"
+		"url": "https://github.com/glnc/glencoe-server.git"
 	},
-	"bugs": "https://github.com/cbettinger/glencoe-server/issues",
+	"bugs": "https://github.com/glnc/glencoe/issues",
 	"dependencies": {
 		"big-integer": "^1.6.34",
 		"body-parser": "^1.18.3",
