@@ -1,6 +1,6 @@
 # Version history
 
-## NEXT RELEASE
+## 2018-09-28
 * Added metrics *Depth* and *Variability*
 * Added display of metric description to metrics table
 * Removed Glucose and MapleCOMSPS solvers
