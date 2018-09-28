@@ -44,7 +44,7 @@ exports.check = function (license) {
 };
 
 function compareHashes(year, license) {
-	return hash(`Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;
+	return hash(`return Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;
 }
 
 exports.invalidate = function () {
