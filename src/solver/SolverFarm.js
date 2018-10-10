@@ -24,8 +24,8 @@ const SOLVERS_SUPPORTING_CHECK = new Map();
 const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
-const spass = new SPASS(TIMEOUT);
 const microsat = new Microsat();
+const spass = new SPASS(TIMEOUT);
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
