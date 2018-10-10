@@ -7,8 +7,6 @@ const FormulaField = glencoe.FormulaField;
 const SharpSATSolver = require("./SharpSATSolver");
 const Clasp = require("./binding/Clasp");
 const FMSAT = require("./binding/FMSAT");
-const Glucose = require("./binding/Glucose");
-const MapleCOMSPS = require("./binding/MapleCOMSPS");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
@@ -31,8 +29,6 @@ const fmSAT = new FMSAT();
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
-addSolver(new MapleCOMSPS());
-addSolver(new Glucose());
 addSolver(spass);
 addSolver(new Clasp());
 addSolver(fmSAT);

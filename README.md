@@ -11,14 +11,14 @@ Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-md* und *gle
 
 	mkdir ~/glencoe
 	cd ~/glencoe
-	git clone https://github.com/cbettinger/glencoe-lib.git
-	git clone https://github.com/cbettinger/glencoe-webapp.git
-	git clone https://github.com/cbettinger/glencoe-md.git
-	git clone https://github.com/cbettinger/glencoe-server.git
+	git clone https://github.com/glnc/glencoe-lib.git
+	git clone https://github.com/glnc/glencoe-webapp.git
+	git clone https://github.com/glnc/glencoe-md.git
+	git clone https://github.com/glnc/glencoe-server.git
 
 Darüber hinaus gibt es weitere Git-Repositories, die für den Build-Prozess aber nicht benötigt werden:
 
-* https://github.com/cbettinger/glencoe-solvers.git: Die von *glencoe-server* verwendeten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
+* https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* verwendeten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
 
 ## Voraussetzungen
 ### Laufzeitumgebung
@@ -56,8 +56,6 @@ Die Installation der folgenden Solver ist nur dann erforderlich, wenn während d
 
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [MiniSat](http://minisat.se/)
-* [MapleCOMSPS](https://sites.google.com/a/gsd.uwaterloo.ca/maplesat/)
-* [Glucose](http://www.labri.fr/perso/lsimon/glucose/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)

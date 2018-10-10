@@ -1,5 +1,11 @@
 # Version history
 
+## 2018-09-28
+* Added metrics *Depth* and *Variability*
+* Added display of metric description to metrics table
+* Removed Glucose and MapleCOMSPS solvers
+* Minor improvements and fixes
+
 ## 2018-08-29
 * Added *Run all checks*
 * Added metrics *Maximal constraints per feature* and *Average constraints per feature*
