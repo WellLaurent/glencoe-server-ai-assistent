@@ -33,7 +33,7 @@ class Microsat extends DIMACSSolver {
 	}
 
 	configure(mode, formulae) {
-		return mode === ConfigurationMode.FREE ? this.checkConfiguration(formulae) : this.updateConfiguration(formulae);
+		return mode === ConfigurationMode.MANUAL ? this.checkConfiguration(formulae) : this.updateConfiguration(formulae);
 	}
 
 	checkConfiguration(formulae) {
