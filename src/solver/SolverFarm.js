@@ -6,7 +6,7 @@ const FormulaField = glencoe.FormulaField;
 
 const SharpSATSolver = require("./SharpSATSolver");
 const Clasp = require("./binding/Clasp");
-const FMSAT = require("./binding/FMSAT");
+const Microsat = require("./binding/Microsat");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
@@ -25,13 +25,13 @@ const SOLVER_INFO = new Map();
 const CHECK_INFO = new Set();
 
 const spass = new SPASS(TIMEOUT);
-const fmSAT = new FMSAT();
+const microsat = new Microsat();
 
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
+addSolver(microsat);
 addSolver(spass);
 addSolver(new Clasp());
-addSolver(fmSAT);
 addSolver(new MiniC2D());
 
 function addSolver(solver) {
@@ -167,7 +167,7 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-exports.executeConfiguration = function (mode, modelId, formulae) {
+exports.configure = function (mode, modelId, formulae) {
 	let data = {
 		mode: mode,
 		modelId: modelId
@@ -184,8 +184,8 @@ exports.executeConfiguration = function (mode, modelId, formulae) {
 			return;
 		}
 
-		addDIMACS(formulae, true).then(formulae => {	// TODO: preservesharpsat = false?
-			return fmSAT.executeConfiguration(mode, formulae);
+		addDIMACS(formulae, true).then(formulae => {	// TODO: GENOR? preservesharpsat=false?
+			return microsat.configure(mode, formulae);
 		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
