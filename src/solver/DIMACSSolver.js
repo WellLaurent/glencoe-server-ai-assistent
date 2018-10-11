@@ -46,7 +46,7 @@ class DIMACSSolver extends Solver {
 			return Promise.all(this.writeFiles(variables, dimacs, conjecture)).then(files => {
 				return Promise.all(this.execFiles(files, args));
 			}).then(result => {
-				resolve(this.getVariablesAssignedFalse(result, variables));
+				resolve(this.getVariablesWithRejectedConjecture(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});

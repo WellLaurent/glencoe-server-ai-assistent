@@ -68,7 +68,7 @@ class SPASS extends Solver {
 			return Promise.all(this.writeFiles(variables, spass, conjecture)).then(files => {
 				return Promise.all(this.execFiles(files, SAT_ARGS));
 			}).then(result => {
-				resolve(this.getVariablesAssignedFalse(result, variables));
+				resolve(this.getVariablesWithRejectedConjecture(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});

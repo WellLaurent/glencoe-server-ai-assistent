@@ -107,7 +107,7 @@ class Solver {
 		});
 	}
 
-	getVariablesAssignedFalse(results, variables) {
+	getVariablesWithRejectedConjecture(results, variables) {
 		let features = new Set();
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
