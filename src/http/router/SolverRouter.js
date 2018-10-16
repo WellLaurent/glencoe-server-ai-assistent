@@ -74,9 +74,9 @@ class SolverRouter extends Router {
 
 			Logger.log(`Config request:\t${body.modelId} / ${body.mode}`);
 
-			SolverFarm.configure(body.mode, body.modelId, body.formulae).then(result => {
-				Logger.log(`Config success:\t${result.modelId} / ${result.mode}: ${result.result.status}`);
-				response.json(new HTTPResponse(ResponseType.RESULT, result));
+			SolverFarm.configure(body.mode, body.modelId, body.formulae).then(data => {
+				Logger.log(`Config success:\t${data.modelId} / ${data.mode}: ${data.result.status}`);
+				response.json(new HTTPResponse(ResponseType.RESULT, data));
 			}).catch(data => {
 				Logger.error(`Config fail:   \t${data.modelId} / ${data.mode}: ${data.message}`);
 				response.json(new HTTPResponse(ResponseType.ERROR, data));
