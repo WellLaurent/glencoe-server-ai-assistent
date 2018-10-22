@@ -94,8 +94,8 @@ class Microsat extends DIMACSSolver {
 	}
 
 	parseConfigurationStatus(output) {
-		let status = output.match(/^s ([A-Z])+$/m);
-		if (!status || status.length !== 4) {
+		let status = output.match(/^s ([A-Z]+)$/m);
+		if (!status || status.length !== 2) {
 			throw new Error("Unable to determine configuration status.");
 		}
 		return {
@@ -104,13 +104,15 @@ class Microsat extends DIMACSSolver {
 	}
 
 	parseConfigurationDecisions(output) {
-		const DECISIONS_LINE_PREFIX = "v ";
 		const SEPARATOR = " ";
 
-		if (!output.includes(DECISIONS_LINE_PREFIX)) {
+		let decisions = output.match(/^v (.*)$/m);
+		if (!decisions || decisions.length !== 2) {
 			throw new Error("Unable to determine configuration decisions.");
 		}
-		let decisions = ((output.substring(output.search(DECISIONS_LINE_PREFIX) + DECISIONS_LINE_PREFIX.length)).split(SEPARATOR)).map(variableIndex => parseInt(variableIndex));
+
+		decisions = decisions[1].split(SEPARATOR).map(variableIndex => parseInt(variableIndex));
+
 		return {
 			selected: decisions.filter(decision => decision > 0),
 			deselected: decisions.filter(decision => decision < 0).map(decision => Math.abs(decision))
