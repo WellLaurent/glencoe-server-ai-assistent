@@ -167,10 +167,11 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-exports.configure = function (mode, modelId, formulae) {
+exports.executeConfiguration = function (modelId, configurationId, mode, formulae) {
 	let data = {
-		mode: mode,
-		modelId: modelId
+		modelId: modelId,
+		configurationId: configurationId,
+		mode: mode
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
