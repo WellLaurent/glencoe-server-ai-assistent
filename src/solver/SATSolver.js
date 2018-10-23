@@ -5,7 +5,7 @@ const TempFile = require("./TempFile");
 
 const VARIABLE = "{*VARIABLE*}";
 
-class DIMACSSolver extends Solver {
+class SATSolver extends Solver {
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
@@ -100,4 +100,4 @@ class DIMACSSolver extends Solver {
 	}
 }
 
-module.exports = DIMACSSolver;
+module.exports = SATSolver;

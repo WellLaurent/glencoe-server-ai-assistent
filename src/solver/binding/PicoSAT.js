@@ -2,13 +2,13 @@ const bigInt = require("big-integer");
 
 const Check = require("glencoe-lib").Check;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SATSolver = require("../SATSolver");
 
 const CMD = "picosat";
 const SAT_ARGS = [];
 const SHARPSAT_ARGS = ["--all", "-n"];
 
-class PicoSAT extends DIMACSSolver {
+class PicoSAT extends SATSolver {
 	constructor() {
 		super("PicoSAT", CMD);
 

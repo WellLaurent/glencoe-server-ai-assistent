@@ -2,14 +2,14 @@ const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SATSolver = require("../SATSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "clasp";
 const SAT_ARGS = ["--verbose=0"];
 const SHARPSAT_ARGS = SAT_ARGS.concat(["--models=0"]);
 
-class Clasp extends DIMACSSolver {
+class Clasp extends SATSolver {
 	constructor() {
 		super("clasp", CMD);
 

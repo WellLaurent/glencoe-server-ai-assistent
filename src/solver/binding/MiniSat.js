@@ -1,11 +1,11 @@
 const Check = require("glencoe-lib").Check;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SATSolver = require("../SATSolver");
 
 const CMD = "minisat";
 const SAT_ARGS = ["-verb=0"];
 
-class MiniSat extends DIMACSSolver {
+class MiniSat extends SATSolver {
 	constructor() {
 		super("MiniSat", CMD);
 

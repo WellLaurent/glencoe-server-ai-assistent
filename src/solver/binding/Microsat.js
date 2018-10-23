@@ -3,7 +3,7 @@ const Check = glencoe.Check;
 const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SATSolver = require("../SATSolver");
 const TempFile = require("../TempFile");
 
 const CMD = "microsat";
@@ -11,7 +11,7 @@ const SAT_ARGS = [];
 const CHECK_CONFIG_ARGS = ["--status"];
 const UPDATE_CONFIG_ARGS = ["--propagate"];
 
-class Microsat extends DIMACSSolver {
+class Microsat extends SATSolver {
 	constructor() {
 		super("microsat", CMD);
 

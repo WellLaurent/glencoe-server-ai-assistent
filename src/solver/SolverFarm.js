@@ -203,7 +203,7 @@ exports.executeConfiguration = function (modelId, configurationId, mode, formula
 
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
-		modelId: modelId
+		modelId: modelId	// TODO: move to SolverRouter
 	};
 
 	return executePromiseWithTimeout(spassToDIMACS(formulae, false).then(result => {
