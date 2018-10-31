@@ -23,7 +23,7 @@ exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.start = function (httpPort, httpsConfiguration, redisConfiguration = null, oAuthConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
 		throw new TypeError("Argument 'httpPort' must be an integer.");
 	}
@@ -31,7 +31,7 @@ exports.start = function (httpPort, httpsConfiguration, redisConfiguration = nul
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let httpMode = httpsConfiguration === null;
+	let httpMode = !httpsConfiguration;
 
 	if (!httpMode && cluster.isMaster) {
 		Logger.log(`${getProcessType()} process is running.`);
@@ -69,7 +69,7 @@ function getProcessType() {
 	return cluster.isMaster ? "Master" : "Worker";
 }
 
-function setupWorker(httpPort, httpsConfiguration, redisConfiguration = null, oAuthConfiguration = null) {
+function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	let app = setupExpressApp(redisConfiguration, oAuthConfiguration);
 
 	startHTTPServer(app, httpPort, httpsConfiguration);
