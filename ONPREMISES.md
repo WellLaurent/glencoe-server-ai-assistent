@@ -91,7 +91,17 @@ Zudem wird für den Betrieb im HTTPS-Modus ein SSL-Schlüsselpaar im PEM-Format 
 Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichnis */etc/ssl* liegen.
 
 ## Ausführung ohne Prozesskontrollsystem
-Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden.
+Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden:
+
+	node dist/Glencoe.js
+		--license config/glencoe.key
+		--cert /etc/ssl/public.pem
+		--key /etc/ssl/private.pem
+		--couch /etc/glencoe/couchdb.json
+		--redis /etc/glencoe/redis.json
+		--google /etc/glencoe/google-oauth2.json
+
+Die folgenden Abschnitte erläutern die dargestellten Kommandozeilenargumente.
 
 ### Lizenzdatei
 Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:

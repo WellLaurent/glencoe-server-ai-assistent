@@ -68,9 +68,9 @@
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
 		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --license config/glencoe.key --http 8080",
-		"start:db": "node dist/Glencoe.js --license config/glencoe.key --http 8080 --couch config/couchdb.debug.json --redis config/redis.debug.json --google config/google-oauth2.debug.json",
+		"start:db": "echo 'IMPORTANT NOTE: Please run redis-server before logging in.\n' && node dist/Glencoe.js --license config/glencoe.key --http 8080 --couch config/couchdb.debug.json --redis config/redis.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
-		"pkg": "pkg --targets=node8-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
+		"pkg": "pkg --targets=node10-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.md --output pkg/content/README.pdf && glencoe-md VERSIONS.md --output pkg/content/VERSIONS.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	},
