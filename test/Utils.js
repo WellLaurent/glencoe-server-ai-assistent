@@ -12,11 +12,16 @@ const uuid = glencoe.Common.generateUUID;
 const SolverFarm = require("../src/solver/SolverFarm");
 
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
-	let rootFeature = new Feature("0", "0", false, rootFeatureType, genorMin, genorMax);
+	let rootFeature = new Feature("0", "0", false, rootFeatureType);
 
 	for (let featureId = 1; featureId <= numberOfChildren; featureId++) {
 		let feature = new Feature(featureId.toString(), featureId.toString(), featureId <= numberOfOptionalChildren, FeatureType.FEATURE);
 		rootFeature.addChild(feature);
+	}
+
+	if (rootFeatureType === FeatureType.GENOR) {
+		rootFeature.setMinimal(genorMin);
+		rootFeature.setMaximal(genorMax);
 	}
 
 	return new FeatureModel(uuid(), uuid(), rootFeature);
