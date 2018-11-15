@@ -7,7 +7,7 @@ const Check = glencoe.Check;
 const Feature = glencoe.Feature;
 const FeatureModel = glencoe.FeatureModel;
 const FeatureType = glencoe.FeatureType;
-const uuid = glencoe.Common.generateUUID;
+const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
@@ -24,7 +24,7 @@ exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootF
 		rootFeature.setMaximal(genorMax);
 	}
 
-	return new FeatureModel(uuid(), uuid(), rootFeature);
+	return new FeatureModel(generateUniqueID(), generateUniqueID(), rootFeature);
 };
 
 exports.importAndTestModel = function (featureModelFile, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
