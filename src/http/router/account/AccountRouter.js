@@ -43,7 +43,7 @@ class AccountRouter extends Router {
 					sendError(response, error.message);
 				}
 				else {
-					Logger.log(`Deleted user: ${request.user}`);
+					Logger.success(`Deleted user: ${request.user}`);
 					request.logout();
 					sendSuccess(response);
 				}
