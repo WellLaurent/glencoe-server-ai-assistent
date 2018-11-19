@@ -1,5 +1,14 @@
 # Version history
 
+## 2018-11-19
+* Updated Glencoe's corporate design
+* Moved export functionalities from header bar to new sidebar tab on the left
+* Errors during import will now be displayed
+* Fixed a bug that allowed to import invalid constraints
+* Fixed a bug that caused dialogs to overflow the window
+* Fixed a bug that caused dialogs to be invisible in fullscreen mode
+* Minor improvements and fixes
+
 ## 2018-09-28
 * Added metrics *Depth* and *Variability*
 * Added display of metric description to metrics table
