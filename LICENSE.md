@@ -13,7 +13,8 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * bowser: Copyright © 2015 Dustin Diaz
-* buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
+* buffer: Copyright © 2012 Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
+* chalk: Copyright © 2013 Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * compression:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)

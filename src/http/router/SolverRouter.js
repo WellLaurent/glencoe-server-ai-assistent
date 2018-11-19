@@ -45,7 +45,7 @@ class SolverRouter extends Router {
 			Logger.log(`Check request:\t${body.modelId} / ${body.solverId} / ${body.checkId}`);
 
 			SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae).then(data => {
-				Logger.log(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
+				Logger.success(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
 				response.json(new HTTPResponse(ResponseType.RESULT, data));
 			}).catch(data => {
 				Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
@@ -70,7 +70,7 @@ class SolverRouter extends Router {
 			Logger.log(`DIMACS request:\t${body.modelId}`);
 
 			SolverFarm.convertToDIMACS(body.modelId, body.formulae).then(data => {
-				Logger.log(`DIMACS success:\t${data.modelId}: ${data.result.substring(0, data.result.indexOf("\n"))}…`);
+				Logger.success(`DIMACS success:\t${data.modelId}: ${data.result.substring(0, data.result.indexOf("\n"))}…`);
 				response.json(new HTTPResponse(ResponseType.RESULT, data));
 			}).catch(data => {
 				Logger.error(`DIMACS fail:   \t${data.modelId}: ${data.message}`);

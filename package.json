@@ -14,6 +14,7 @@
 	"dependencies": {
 		"big-integer": "^1.6.34",
 		"body-parser": "^1.18.3",
+		"chalk": "^2.4.1",
 		"compression": "^1.7.2",
 		"connect-redis": "^3.3.3",
 		"express": "^4.16.3",
