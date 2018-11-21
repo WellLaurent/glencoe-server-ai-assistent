@@ -18,7 +18,7 @@ Phone: +49 (0)651 8103 345
 Fax: +49 (0)651 8103 454  
 E-Mail: sek@informatik.hochschule-trier.de
 
-www.informatik.hochschule-trier.de
+www.hochschule-trier.de/informatik
 
 ### Project supervisor
 Prof. Dr. Georg Rock  
