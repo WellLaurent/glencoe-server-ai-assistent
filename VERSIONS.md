@@ -1,5 +1,10 @@
 # Version history
 
+## RELEASE 8
+* Fixed a bug that included non-pseudonymized feature IDs and names when exporting check results to GFM files
+* Fixed a bug that caused a non-working search in Firefox and Edge
+* Minor improvements and fixes
+
 ## 2018-11-19
 * Updated Glencoe's corporate design
 * Moved export functionalities from header bar to new sidebar tab on the left
