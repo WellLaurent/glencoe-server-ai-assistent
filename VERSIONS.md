@@ -1,6 +1,7 @@
 # Version history
 
 ## RELEASE 8
+* Added an Excel exporter
 * Fixed a bug that included non-pseudonymized feature IDs and names when exporting check results to GFM files
 * Fixed a bug that caused a non-working search in Firefox and Edge
 * Minor improvements and fixes
