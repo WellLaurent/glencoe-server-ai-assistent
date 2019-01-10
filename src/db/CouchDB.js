@@ -30,14 +30,9 @@ function initRequiredDatabase(databaseName, callback) {
 					callback(error, null);
 				}
 				else {
-					if (error) {
-						callback(error, null);
-					}
-					else {
-						onInitializedRequiredDatabase(databaseName, () => {
-							callback(null, client);
-						});
-					}
+					onInitializedRequiredDatabase(databaseName, () => {
+						callback(null, client);
+					});
 				}
 			});
 		}

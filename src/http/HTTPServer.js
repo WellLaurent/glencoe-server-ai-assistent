@@ -16,6 +16,8 @@ const SolverRouter = require("./router/SolverRouter");
 const AccountRouter = require("./router/account/AccountRouter");
 const Logger = require("../Logger");
 
+const MINIMAL_NUMBER_OF_WORKERS = 2;
+
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
@@ -33,10 +35,16 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 
 	let httpMode = !httpsConfiguration;
 
-	if (!httpMode && cluster.isMaster) {
-		Logger.success(`${getProcessType()} process is running.`);
+	if (cluster.isMaster) {
+		Logger.log("STARTING GLENCOE...");
+		Logger.log(`Node.js version: ${process.version}`);
+		Logger.log(`Mode: ${httpMode ? "Single process HTTP" : "Multiple process HTTPS"}`);
+	}
 
-		let numberOfCPUCores = os.cpus().length;
+	if (cluster.isMaster && !httpMode) {
+		Logger.success("Master process is running.");
+
+		let numberOfCPUCores = Math.max(os.cpus().length, MINIMAL_NUMBER_OF_WORKERS);
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
 		forkWorkers(numberOfCPUCores);
@@ -55,18 +63,12 @@ function forkWorkers(count) {
 }
 
 function onWorkerExit(worker, code) {
-	let message = `${getProcessType()} process exited with code ${code}`;
+	let message = `Worker process ${worker.process.pid} exited with code ${code}.`;
 
-	if (code === 0) {
-		Logger.log(message);
-	}
-	else {
-		Logger.error(message);
-	}
-}
+	Logger.error(message);
 
-function getProcessType() {
-	return cluster.isMaster ? "Master" : "Worker";
+	Logger.log("Restarting worker process...");
+	cluster.fork();
 }
 
 function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
@@ -146,4 +148,8 @@ function startHTTPSServer(app, configuration) {
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});
+}
+
+function getProcessType() {
+	return cluster.isMaster ? "Master" : "Worker";
 }

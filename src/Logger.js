@@ -11,18 +11,18 @@ exports.success = function (message, addContext = true) {
 };
 
 exports.error = function (message, addContext = true) {
-	log(message, addContext, chalk.red);
+	log(message, addContext, chalk.red, console.error);
 };
 
-function log(message, addContext = true, colorFunction = null) {
+function log(message, addContext = true, colorFunction = null, logFunction = console.log) {
 	if (typeof colorFunction === "function") {
 		message = colorFunction(message);
 	}
 
 	if (addContext) {
-		console.log(FORMAT, new Date().toUTCString(), process.pid, message);
+		logFunction(FORMAT, new Date().toUTCString(), process.pid, message);
 	}
 	else {
-		console.log(message);
+		logFunction(message);
 	}
 }
