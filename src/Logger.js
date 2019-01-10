@@ -10,7 +10,7 @@ exports.success = function (message, addContext = true) {
 	log(message, addContext, chalk.green);
 };
 
-exports.error = function (message, addContext = true) {
+exports.error = function (message, addContext = true) {	// TODO: does not write to stderr?
 	log(message, addContext, chalk.red);
 };
 

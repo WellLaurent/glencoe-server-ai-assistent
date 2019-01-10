@@ -31,9 +31,12 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
-	let httpMode = !httpsConfiguration;
+	if (cluster.isMaster) {
+		Logger.log("STARTING GLENCOE");
+	}
 
-	if (!httpMode && cluster.isMaster) {
+	let httpMode = !httpsConfiguration;
+	if (cluster.isMaster && !httpMode) {
 		Logger.success(`${getProcessType()} process is running.`);
 
 		let numberOfCPUCores = os.cpus().length;
@@ -56,6 +59,7 @@ function forkWorkers(count) {
 
 function onWorkerExit(worker, code) {
 	let message = `${getProcessType()} process exited with code ${code}`;
+	// TODO: kill on error in master process?
 
 	if (code === 0) {
 		Logger.log(message);
