@@ -63,15 +63,10 @@ function forkWorkers(count) {
 function onWorkerExit(worker, code) {
 	let message = `Worker process ${worker.process.pid} exited with code ${code}.`;
 
-	if (code === 0) {
-		Logger.log(message);
-	}
-	else {
-		Logger.error(message);
+	Logger.error(message);
 
-		Logger.log("Restarting worker process...");
-		cluster.fork();
-	}
+	Logger.log("Restarting worker process...");
+	cluster.fork();
 }
 
 function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
