@@ -31,12 +31,14 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
 	}
 
+	let httpMode = !httpsConfiguration;
+
 	if (cluster.isMaster) {
-		Logger.log("STARTING GLENCOE");
+		Logger.log("STARTING GLENCOE...");
 		Logger.log(`Node.js version: ${process.version}`);
+		Logger.log(`Mode: ${httpMode ? "Single process HTTP" : "Multiple process HTTPS"}`);
 	}
 
-	let httpMode = !httpsConfiguration;
 	if (cluster.isMaster && !httpMode) {
 		Logger.success(`${getProcessType()} process is running.`);
 
@@ -59,7 +61,7 @@ function forkWorkers(count) {
 }
 
 function onWorkerExit(worker, code) {
-	let message = `${getProcessType()} process exited with code ${code}`;
+	let message = `${getProcessType()} process exited with code ${code}.`;
 	// TODO: kill on error in master process?
 
 	if (code === 0) {
