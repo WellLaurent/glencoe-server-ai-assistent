@@ -40,9 +40,9 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 	}
 
 	if (cluster.isMaster && !httpMode) {
-		Logger.success(`${getProcessType()} process is running.`);
+		Logger.success("Master process is running.");
 
-		let numberOfCPUCores = os.cpus().length;
+		let numberOfCPUCores = Math.max(os.cpus().length, 2);
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
 		forkWorkers(numberOfCPUCores);
