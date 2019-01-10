@@ -61,19 +61,17 @@ function forkWorkers(count) {
 }
 
 function onWorkerExit(worker, code) {
-	let message = `${getProcessType()} process exited with code ${code}.`;
-	// TODO: kill on error in master process?
+	let message = `Worker process ${worker.process.pid} exited with code ${code}.`;
 
 	if (code === 0) {
 		Logger.log(message);
 	}
 	else {
 		Logger.error(message);
-	}
-}
 
-function getProcessType() {
-	return cluster.isMaster ? "Master" : "Worker";
+		Logger.log("Restarting worker process...");
+		cluster.fork();
+	}
 }
 
 function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
@@ -153,4 +151,8 @@ function startHTTPSServer(app, configuration) {
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});
+}
+
+function getProcessType() {
+	return cluster.isMaster ? "Master" : "Worker";
 }
