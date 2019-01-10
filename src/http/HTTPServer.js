@@ -16,6 +16,8 @@ const SolverRouter = require("./router/SolverRouter");
 const AccountRouter = require("./router/account/AccountRouter");
 const Logger = require("../Logger");
 
+const MINIMAL_NUMBER_OF_WORKERS = 2;
+
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
@@ -42,7 +44,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 	if (cluster.isMaster && !httpMode) {
 		Logger.success("Master process is running.");
 
-		let numberOfCPUCores = Math.max(os.cpus().length, 2);
+		let numberOfCPUCores = Math.max(os.cpus().length, MINIMAL_NUMBER_OF_WORKERS);
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
 
 		forkWorkers(numberOfCPUCores);
