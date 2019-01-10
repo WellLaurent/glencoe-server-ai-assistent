@@ -12,9 +12,9 @@
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
 	"dependencies": {
-		"big-integer": "^1.6.34",
+		"big-integer": "^1.6.40",
 		"body-parser": "^1.18.3",
-		"chalk": "^2.4.1",
+		"chalk": "^2.4.2",
 		"compression": "^1.7.2",
 		"connect-redis": "^3.4.0",
 		"express": "^4.16.4",
@@ -31,7 +31,7 @@
 		"eslint": "^4.19.1",
 		"mkdirp": "^0.5.1",
 		"mocha": "^5.2.0",
-		"pkg": "^4.3.4"
+		"pkg": "^4.3.6"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
