@@ -33,6 +33,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 
 	if (cluster.isMaster) {
 		Logger.log("STARTING GLENCOE");
+		Logger.log(`Node.js version: ${process.version}`);
 	}
 
 	let httpMode = !httpsConfiguration;
