@@ -5,12 +5,14 @@ const TempFile = require("./TempFile");
 
 const VARIABLE = "{*VARIABLE*}";
 
+DIMACSSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
+
 class DIMACSSolver extends Solver {
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(DIMACSSolver.DIMACS_NOT_FOUND);
 			}
 
 			TempFile.write(dimacs).then(file => {
@@ -40,7 +42,7 @@ class DIMACSSolver extends Solver {
 
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(DIMACSSolver.DIMACS_NOT_FOUND);
 			}
 
 			return Promise.all(this.writeFiles(variables, dimacs, conjecture)).then(files => {
@@ -71,7 +73,7 @@ class DIMACSSolver extends Solver {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(DIMACSSolver.DIMACS_NOT_FOUND);
 			}
 
 			TempFile.write(dimacs).then(file => {
