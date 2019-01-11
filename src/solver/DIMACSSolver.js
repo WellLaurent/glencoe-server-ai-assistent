@@ -5,8 +5,6 @@ const TempFile = require("./TempFile");
 
 const VARIABLE = "{*VARIABLE*}";
 
-DIMACSSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
-
 class DIMACSSolver extends Solver {
 	checkConsistency(formulae, args) {
 		return new Promise((resolve, reject) => {
@@ -101,5 +99,7 @@ class DIMACSSolver extends Solver {
 		}
 	}
 }
+
+DIMACSSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
 
 module.exports = DIMACSSolver;
