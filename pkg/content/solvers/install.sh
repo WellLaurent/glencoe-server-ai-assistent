@@ -2,9 +2,6 @@
 
 DEST_FOLDER="/usr/local/bin"
 
-# install 32 bit dependencies for hgr2htree
-apt install -y libc6-i386 lib32stdc++6
-
 # copy binaries to DEST_FOLDER
 cd bin
 
