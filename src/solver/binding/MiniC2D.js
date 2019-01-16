@@ -5,7 +5,7 @@ const Check = require("glencoe-lib").Check;
 const SharpSATSolver = require("../SharpSATSolver");
 
 const CMD = "miniC2D";
-const SHARPSAT_ARGS = ["--count_models", "--in_memory", "-c"];
+const SHARPSAT_ARGS = ["--count_models", "-m", "4", "--in_memory", "-c"];
 
 class MiniC2D extends SharpSATSolver {
 	constructor() {
