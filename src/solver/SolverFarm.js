@@ -72,11 +72,11 @@ exports.getList = function () {
 	};
 };
 
-exports.executeCheck = function (solverId, checkId, modelId, formulae) {
+exports.executeCheck = function (modelId, formulae, solverId, checkId) {
 	let data = {
+		modelId: modelId,
 		solverId: solverId,
-		checkId: checkId,
-		modelId: modelId
+		checkId: checkId
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -167,7 +167,7 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-exports.executeConfiguration = function (modelId, configurationId, mode, formulae) {
+exports.executeConfiguration = function (modelId, configurationId, formulae, mode) {
 	let data = {
 		modelId: modelId,
 		configurationId: configurationId,
