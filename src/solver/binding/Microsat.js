@@ -32,7 +32,7 @@ class Microsat extends SATSolver {
 		return super.checkDeadFeatures(formulae, SAT_ARGS);
 	}
 
-	configure(mode, formulae) {
+	configure(modeId, formulae) {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
@@ -54,7 +54,7 @@ class Microsat extends SATSolver {
 			dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
 
 			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : UPDATE_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
+				return this.execFile(file, modeId === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : UPDATE_CONFIG_ARGS, modeId === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
 			}).then(result => {
 				resolve(result);
 			}).catch(reason => {
