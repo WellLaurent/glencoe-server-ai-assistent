@@ -10,7 +10,7 @@ class SATSolver extends Solver {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(SATSolver.DIMACS_NOT_FOUND);
 			}
 
 			TempFile.write(dimacs).then(file => {
@@ -40,7 +40,7 @@ class SATSolver extends Solver {
 
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(SATSolver.DIMACS_NOT_FOUND);
 			}
 
 			return Promise.all(this.writeFiles(variables, dimacs, conjecture)).then(files => {
@@ -71,7 +71,7 @@ class SATSolver extends Solver {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(SATSolver.DIMACS_NOT_FOUND);
 			}
 
 			TempFile.write(dimacs).then(file => {
@@ -99,5 +99,7 @@ class SATSolver extends Solver {
 		}
 	}
 }
+
+SATSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
 
 module.exports = SATSolver;

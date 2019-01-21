@@ -13,12 +13,14 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * bowser: Copyright © 2015 Dustin Diaz
-* buffer: Copyright © Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
+* buffer: Copyright © 2012 Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
+* chalk: Copyright © 2013 Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * compression:
 	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
 * connect-redis: Copyright © 2010 TJ Holowaychuk (<tj@vision-media.ca>)
+* cuid: Copyright © 2012 Eric Elliott
 * exorcist: Copyright © 2014 Thorsten Lorenz
 * express
 	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
@@ -45,7 +47,6 @@ The following third-party software products and media assets are redistributed a
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
 * tmp: Copyright © 2014 Karaszi István
-* uuid: Copyright © 2010-2016 Robert Kieffer and other contributors
 * xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
 * xxhashjs: Copyright © 2013 Pierre Curto
 

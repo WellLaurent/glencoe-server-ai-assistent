@@ -36,7 +36,7 @@ class Microsat extends SATSolver {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(SATSolver.DIMACS_NOT_FOUND);
 			}
 
 			let selectedVariables = formulae[FormulaField.SELECTED_VARIABLES];

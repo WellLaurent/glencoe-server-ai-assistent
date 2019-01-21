@@ -1,9 +1,25 @@
 # Version history
 
+## 2019-01-11
+* Added a *Issues* list
+* Added an *Excel* exporter
+* Fixed a bug that included non-pseudonymized feature IDs and names when exporting check results to GFM files
+* Fixed a bug that caused a non-working search in Firefox and Edge
+* Minor improvements and fixes
+
+## 2018-11-19
+* Updated Glencoe's corporate design
+* Moved export functionalities from header bar to new sidebar tab on the left
+* Errors during import will now be displayed
+* Fixed a bug that allowed to import invalid constraints
+* Fixed a bug that caused dialogs to overflow the window
+* Fixed a bug that caused dialogs to be invisible in fullscreen mode
+* Minor improvements and fixes
+
 ## 2018-09-28
 * Added metrics *Depth* and *Variability*
 * Added display of metric description to metrics table
-* Removed Glucose and MapleCOMSPS solvers
+* Removed *Glucose* and *MapleCOMSPS* solvers
 * Minor improvements and fixes
 
 ## 2018-08-29
@@ -15,7 +31,7 @@
 
 ## 2018-08-14
 * Unified look and feel of web application, web site and referenced documents
-* Removed CryptoMiniSat, fmSAT and Z3 solvers
+* Removed *CryptoMiniSat*, *fmSAT* and *Z3* solvers
 * Improved performance
 * Minor improvements and fixes
 
@@ -36,7 +52,7 @@
 
 ## 2018-06-25
 * Added lists of common and dead features to right sidebar
-* Added SVG export
-* Added Z3 solver to solver farm
+* Added *SVG* export
+* Added *Z3* solver to solver farm
 * Fixed bug that prevented importing v.control files containing constraints with nested n-ary terms
 * Minor improvements and fixes
