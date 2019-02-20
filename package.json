@@ -12,7 +12,7 @@
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
 	"dependencies": {
-		"big-integer": "^1.6.40",
+		"big-integer": "^1.6.41",
 		"body-parser": "^1.18.3",
 		"chalk": "^2.4.2",
 		"compression": "^1.7.2",
@@ -32,7 +32,7 @@
 		"eslint-plugin-sonarjs": "^0.2.0",
 		"mkdirp": "^0.5.1",
 		"mocha": "^5.2.0",
-		"pkg": "^4.3.6"
+		"pkg": "^4.3.7"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:webapp && npm run clean:server",
