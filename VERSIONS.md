@@ -1,5 +1,12 @@
 # Version history
 
+## 2019-02-28
+* Improved performance of check *Number of possible configurations*
+* Allowed to set all feature properties on feature creation
+* Disabled resetting a feature's type on deletion of its last child feature
+* Handled Google+ API shutdown
+* Minor improvements and fixes
+
 ## 2019-01-11
 * Added a *Issues* list
 * Added an *Excel* exporter
