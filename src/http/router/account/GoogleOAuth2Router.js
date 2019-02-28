@@ -1,5 +1,5 @@
 const passport = require("passport");
-const GoogleStrategy = require("passport-google-oauth").OAuth2Strategy;
+const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 const Router = require("../Router");
 const HTTPServer = require("../../HTTPServer");
@@ -8,6 +8,8 @@ const User = require("../../../db/dao/User");
 
 class GoogleOAuth2Router extends Router {
 	static create(credentials) {
+		credentials.userProfileURL = "https://www.googleapis.com/oauth2/v3/userinfo";	// TODO: Hotfix as suggested in https://github.com/jaredhanson/passport-google-oauth2/pull/51 to fix hhttps://github.com/jaredhanson/passport-google-oauth2/issues/50
+
 		passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
 			User.login(new User(profile.id, profile.displayName, profile.emails[0].value), error => {
 				if (error) {
