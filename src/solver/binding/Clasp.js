@@ -35,7 +35,7 @@ class Clasp extends DIMACSSolver {
 		return new Promise((resolve, reject) => {
 			let dimacs = formulae[FormulaField.DIMACS];
 			if (!dimacs) {
-				reject("No DIMACS formula found.");
+				reject(DIMACSSolver.DIMACS_NOT_FOUND);
 			}
 
 			TempFile.write(dimacs).then(file => {
