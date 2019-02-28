@@ -46,7 +46,7 @@
 		"update:lib": "cd ../glencoe-lib && npm update --dev && cd ../glencoe-server",
 		"update:webapp": "cd ../glencoe-webapp && npm update --dev && cd ../glencoe-server",
 		"update:server": "npm update --dev",
-		"prepublish": "npm run link:lib && npm run link:md",
+		"prepare": "npm run link:lib && npm run link:md",
 		"link:lib": "cd ../glencoe-lib && npm link && cd ../glencoe-server && npm link glencoe-lib",
 		"link:md": "cd ../glencoe-md && npm link && cd ../glencoe-server && npm link glencoe-md",
 		"lint": "npm run lint:lib && npm run lint:webapp && npm run lint:server",
