@@ -2,6 +2,7 @@
 
 ## 2019-02-28
 * Improved performance of check *Number of possible configurations*
+* Added issue detectors for invalid or curious selection cardinalities
 * Allowed to set all feature properties on feature creation
 * Disabled resetting a feature's type on deletion of its last child feature
 * Handled Google+ API shutdown
