@@ -20,8 +20,7 @@ exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootF
 	}
 
 	if (rootFeatureType === FeatureType.GENOR) {
-		rootFeature.setMinimal(genorMin);
-		rootFeature.setMaximal(genorMax);
+		rootFeature.setCardinalities(genorMin, genorMax);
 	}
 
 	return new FeatureModel(generateUniqueID(), generateUniqueID(), rootFeature);
