@@ -125,8 +125,8 @@ function checkExists(checkId) {
 	return Object.values(Check).includes(checkId);
 }
 
-function modeExists(modeId) {
-	return Object.values(ConfigurationMode).includes(modeId);
+function modeExists(mode) {
+	return Object.values(ConfigurationMode).includes(mode);
 }
 
 function selectSolver(solverId, checkId, formulae) {
@@ -167,11 +167,11 @@ function addDIMACS(formulae, preserveSharpSat) {
 	});
 }
 
-exports.executeConfiguration = function (modelId, configurationId, formulae, modeId) {
+exports.executeConfiguration = function (modelId, configurationId, formulae, mode) {
 	let data = {
 		modelId: modelId,
 		configurationId: configurationId,
-		modeId: modeId
+		mode: mode
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -180,13 +180,13 @@ exports.executeConfiguration = function (modelId, configurationId, formulae, mod
 			return;
 		}
 
-		if (!modeExists(modeId)) {
-			reject(`Configuration mode '${modeId}' does not exist.`);
+		if (!modeExists(mode)) {
+			reject(`Configuration mode '${mode}' does not exist.`);
 			return;
 		}
 
 		addDIMACS(formulae, true).then(formulae => {	// TODO: GENOR? preservesharpsat=false?
-			return microsat.configure(modeId, formulae);
+			return microsat.configure(mode, formulae);
 		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
