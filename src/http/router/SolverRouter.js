@@ -8,9 +8,6 @@ const HTTPServer = require("../HTTPServer");
 const Logger = require("../../Logger");
 const SolverFarm = require("../../solver/SolverFarm");
 
-const MESSAGE_MODELID_NOT_FOUND = "Property 'modelId' not found.";
-const MESSAGE_FORMULAE_NOT_FOUND = "Property 'formulae' not found.";
-
 class SolverRouter extends Router {
 	static create() {
 		let router = super.create();
@@ -25,12 +22,12 @@ class SolverRouter extends Router {
 			let body = request.body;
 
 			if (!body.modelId) {
-				body.message = MESSAGE_MODELID_NOT_FOUND;
+				body.message = "Property 'modelId' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
 			if (!body.formulae) {
-				body.message = MESSAGE_FORMULAE_NOT_FOUND;
+				body.message = "Property 'formulae' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
@@ -60,7 +57,7 @@ class SolverRouter extends Router {
 			let body = request.body;
 
 			if (!body.modelId) {
-				body.message = MESSAGE_MODELID_NOT_FOUND;
+				body.message = "Property 'modelId' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
@@ -70,7 +67,7 @@ class SolverRouter extends Router {
 				return;
 			}
 			if (!body.formulae) {
-				body.message = MESSAGE_FORMULAE_NOT_FOUND;
+				body.message = "Property 'formulae' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
@@ -95,12 +92,12 @@ class SolverRouter extends Router {
 			let body = request.body;
 
 			if (!body.modelId) {
-				body.message = MESSAGE_MODELID_NOT_FOUND;
+				body.message = "Property 'modelId' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
 			if (!body.formulae) {
-				body.message = MESSAGE_FORMULAE_NOT_FOUND;
+				body.message = "Property 'formulae' not found.";
 				response.json(new HTTPResponse(ResponseType.ERROR, body));
 				return;
 			}
