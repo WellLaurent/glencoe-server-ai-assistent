@@ -1,10 +1,10 @@
 # Einrichtung eines Entwicklungssystems
-In den folgenden Abschnitten wird die Einrichtung eines Systems zur Weiterentwicklung von Glencoe erläutert.
+In den folgenden Abschnitten wird die Einrichtung eines Entwicklungssystems für Glencoe erläutert.
 
-Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Für die Entwicklung unter Microsoft Windows können dazu die folgenden Tools eingesetzt werden:
+Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Für die Entwicklung unter Microsoft Windows können dazu die folgenden Anwendungen eingesetzt werden:
+* [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 * [Cygwin](https://www.cygwin.com/)
 * [Git BASH](https://gitforwindows.org/)
-* [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Repositories
 Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-md* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
@@ -16,13 +16,25 @@ Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-md* und *gle
 	git clone https://github.com/glnc/glencoe-md.git
 	git clone https://github.com/glnc/glencoe-server.git
 
-Darüber hinaus gibt es weitere Git-Repositories, die für den Build-Prozess aber nicht benötigt werden:
+Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe aber nicht benötigt werden:
 
-* https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* verwendeten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
+* https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* vorausgesetzten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
+* https://github.com/glnc/glencoe-keygen.git: Ein Kommandozeilenwerkzeug zur Erstellung von Lizenzschlüsseldateien für *glencoe-server*
+
+### Studentische Projekte
+
+Studierende der Hochschule Trier arbeiten auf einem separaten Git-Server (https://fbicode.hochschule-trier.de). Die Pfade zu den Git-Repositories müssen beim initialen Klonen dementsprechend angepasst werden:
+
+	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-lib.git
+	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-webapp.git
+	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-md.git
+	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git
+
+Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf FBICode synchronisiert. Neue Feature-Branches sollten daher stets vom master-Branch abzweigen.
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 8.x LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 10.15.x LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
@@ -51,14 +63,17 @@ Zur Speicherung von Sessions kommt der Key-Value-Store Redis 4.x zum Einsatz. Di
 
 Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
+**Wichtiger Hinweis**: Redis ist lediglich auf unixoiden Betriebssystemen verfügbar. Soll die Datenbankanbindung eingesetzt werden, ist die Entwicklung auf Microsoft Windows ausgeschlossen.
+
 ### Solver
 Die Installation der folgenden Solver ist nur dann erforderlich, wenn während der Entwicklung die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen:
 
-* [PicoSAT](http://fmv.jku.at/picosat/)
-* [MiniSat](http://minisat.se/)
-* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
+* [microsat](https://github.com/glnc/microsat/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
+* [MiniSat](http://minisat.se/)
+* [PicoSAT](http://fmv.jku.at/picosat/)
+* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 
 Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
@@ -92,16 +107,18 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 ### Erstellung eines Debug-Builds
 	npm run debug
 
-* JavaScript- und CSS-Dateien werden nicht minifiziert
 * ESLint-Report
 * Keine Unit-Tests
+* JavaScript- und CSS-Dateien werden nicht minifiziert
+* Source Maps für JavaScript- und CSS-Dateien
 
 ### Erstellung eines Release-Builds
 	npm run build
 
-* Minifizierte JavaScript- und CSS-Dateien
 * ESLint-Report
 * Keine Unit-Tests
+* Minifizierte JavaScript- und CSS-Dateien
+* Keine Source Maps
 
 Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *glencoe-server/dist*.
 
