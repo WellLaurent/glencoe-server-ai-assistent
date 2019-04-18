@@ -85,7 +85,7 @@ Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die 
 	sh test.sh
 	cd ..
 
-Der Kompilieren ist nur unter Ubuntu 16.04 LTS (*xenial*) möglich. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
+Das Kompilieren unter Ubuntu 18.04 LTS (*bionic*) wurde erfolgreich getestet. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
 
 ## Build-Prozess
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um sie ausführen zu können, muss zunächst in das Verzeichnis gewechselt werden:
