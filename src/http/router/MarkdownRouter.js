@@ -21,7 +21,7 @@ class MarkdownRouter extends Router {
 		router.get("/:id", (request, response) => {
 			let id = request.params.id;
 			if (mdFiles.has(id)) {
-				response.send(md2html(mdFiles.get(id)));
+				response.send(md2html(mdFiles.get(id), id));
 			}
 			else {
 				response.sendStatus(404);
