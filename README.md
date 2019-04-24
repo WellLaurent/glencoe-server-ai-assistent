@@ -20,6 +20,7 @@ Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe 
 
 * https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* vorausgesetzten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
 * https://github.com/glnc/glencoe-keygen.git: Ein Kommandozeilenwerkzeug zur Erstellung von Lizenzschlüsseldateien für *glencoe-server*
+* https://github.com/glnc/glencoe-models.git: Eine Sammlung von Feature-Modellen
 
 ### Studentische Projekte
 
