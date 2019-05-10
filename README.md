@@ -96,6 +96,9 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 ### Bereinigung des Projektverzeichnis
 	npm run clean
 
+### Download aller Entwicklungs- und Laufzeitabhängigkeiten
+	npm install
+
 ### Aktualisierung aller Entwicklungs- und Laufzeitabhängigkeiten
 	npm run update
 
