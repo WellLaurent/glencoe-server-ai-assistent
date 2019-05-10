@@ -114,7 +114,6 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 * ESLint-Report
 * Keine Unit-Tests
 * JavaScript- und CSS-Dateien werden nicht minifiziert
-* Source Maps für JavaScript- und CSS-Dateien
 
 ### Erstellung eines Release-Builds
 	npm run build
@@ -122,7 +121,6 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 * ESLint-Report
 * Keine Unit-Tests
 * Minifizierte JavaScript- und CSS-Dateien
-* Keine Source Maps
 
 Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *glencoe-server/dist*.
 
