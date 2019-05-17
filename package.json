@@ -61,7 +61,7 @@
 		"lint:server": "eslint -c .eslintrc.json src/**",
 		"test": "npm run test:lib && npm run test:server",
 		"test:lib": "cd ../glencoe-lib && npm test && cd ../glencoe-server",
-		"test:server": "mocha --recursive --exit",
+		"test:server": "mocha --ui tdd --recursive --exit",
 		"prebuild": "npm run predebug",
 		"predebug": "npm run create:dist && npm run lint",
 		"create:dist": "npm run clean:dist && mkdirp dist",
