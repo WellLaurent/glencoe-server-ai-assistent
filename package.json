@@ -12,13 +12,13 @@
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
 	"dependencies": {
-		"big-integer": "^1.6.42",
-		"body-parser": "^1.18.3",
+		"big-integer": "^1.6.43",
+		"body-parser": "^1.19.0",
 		"chalk": "^2.4.2",
-		"compression": "^1.7.2",
-		"connect-redis": "^3.4.0",
-		"express": "^4.16.4",
-		"express-session": "^1.15.6",
+		"compression": "^1.7.4",
+		"connect-redis": "^3.4.1",
+		"express": "^4.17.0",
+		"express-session": "^1.16.1",
 		"js-sha3": "^0.8.0",
 		"markdown": "^0.5.0",
 		"minimist": "^1.2.0",
@@ -32,7 +32,7 @@
 		"eslint-plugin-sonarjs": "^0.2.0",
 		"mkdirp": "^0.5.1",
 		"mocha": "^5.2.0",
-		"pkg": "^4.3.7"
+		"pkg": "^4.4.0"
 	},
 	"scripts": {
 		"clean": "npm run clean:lib && npm run clean:md && npm run clean:webapp && npm run clean:server",
