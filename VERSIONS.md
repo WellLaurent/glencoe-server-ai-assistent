@@ -1,5 +1,10 @@
 # Version history
 
+## TODO RELEASE 10
+* Added possibility to edit simple as well as advanced constraints
+* Added tutorial *Introduction to Feature Modeling with Glencoe*
+* Minor improvements and fixes
+
 ## 2019-02-28
 * Improved performance of check *Number of possible configurations*
 * Added issue detectors for invalid or curious selection cardinalities
