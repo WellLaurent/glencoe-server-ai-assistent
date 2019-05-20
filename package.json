@@ -30,7 +30,6 @@
 	"devDependencies": {
 		"eslint": "^4.19.1",
 		"eslint-plugin-sonarjs": "^0.2.0",
-		"mkdirp": "^0.5.1",
 		"mocha": "^5.2.0",
 		"pkg": "^4.4.0"
 	},
@@ -64,7 +63,7 @@
 		"test:server": "mocha --ui tdd --recursive --exit",
 		"prebuild": "npm run predebug",
 		"predebug": "npm run create:dist && npm run lint",
-		"create:dist": "npm run clean:dist && mkdirp dist",
+		"create:dist": "npm run clean:dist && mkdir -p dist",
 		"build": "npm run build:webapp && npm run copy",
 		"debug": "npm run debug:webapp && npm run copy",
 		"build:webapp": "cd ../glencoe-webapp && npm run build && cd ../glencoe-server",
@@ -72,7 +71,7 @@
 		"copy": "npm run copy:server && npm run copy:webapp && npm run copy:markdown",
 		"copy:server": "cp -r src/. dist",
 		"copy:webapp": "cp -r ../glencoe-webapp/dist/. dist",
-		"copy:markdown": "mkdirp dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
+		"copy:markdown": "mkdir -p dist/md && cp LICENSE.md dist/md && cp LEGAL.md dist/md && cp VERSIONS.md dist/md",
 		"start": "node dist/Glencoe.js --license config/glencoe.key --http 8080",
 		"start:db": "echo 'IMPORTANT NOTE: Please run redis-server before signing in.\n' && node dist/Glencoe.js --license config/glencoe.key --http 8080 --couch config/couchdb.debug.json --redis config/redis.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
