@@ -3,6 +3,7 @@
 ## TODO RELEASE 10
 * Added possibility to edit simple as well as advanced constraints
 * Added tutorial *Introduction to Feature Modeling with Glencoe*
+* Removed the *Excel* exporter due to a massive impact on startup time
 * Minor improvements and fixes
 
 ## 2019-02-28
