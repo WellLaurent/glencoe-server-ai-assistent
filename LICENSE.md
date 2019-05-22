@@ -39,6 +39,7 @@ The following third-party software products and media assets are redistributed a
 * MiniSat:
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
 	* Copyright © 2007-2010 Niklas Sorensson
+* nearley: Copyright © 2014-2017 Hardmath123
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
 * passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (http://jaredhanson.net)
@@ -58,6 +59,7 @@ The following third-party software products and media assets are redistributed a
 
 ### The 3-Clause BSD License
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
+* moo: Copyright © 2017 Tim Radvan (tjvr)
 * Redis: Copyright © 2006-2015 Salvatore Sanfilippo
 
 ### The Unlicense
