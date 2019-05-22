@@ -1,6 +1,6 @@
 # Version history
 
-## 2019-05-22
+## 2019-05-23
 * Added possibility to edit simple as well as advanced constraints
 * Added tutorial *Introduction to Feature Modeling with Glencoe*
 * Improved UI responsiveness on highlighting of features
