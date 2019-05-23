@@ -111,7 +111,7 @@ class Solver {
 		let features = new Set();
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				features.add(variables[i]);
+				features.add(variables[i + 1]);	// 1-based SPASS predicate index
 			}
 		}
 		return Array.from(features);

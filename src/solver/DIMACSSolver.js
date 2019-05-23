@@ -61,8 +61,8 @@ class DIMACSSolver extends Solver {
 		dimacs = dimacsLines.join("\n");
 
 		let writeFilePromises = [];
-		for (let i = 0; i < variables.length; i++) {
-			writeFilePromises.push(TempFile.write(`${dimacs}${conjecture.replace(VARIABLE, i + 1)} 0\n`));
+		for (let i = 1; i < variables.length; i++) {
+			writeFilePromises.push(TempFile.write(`${dimacs}${conjecture.replace(VARIABLE, i)} 0\n`));
 		}
 		return writeFilePromises;
 	}

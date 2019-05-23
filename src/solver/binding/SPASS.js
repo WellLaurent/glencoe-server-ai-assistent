@@ -78,8 +78,8 @@ class SPASS extends Solver {
 	writeFiles(variables, spass, conjecture) {
 		let insertPos = spass.indexOf("end_problem.");
 		let writeFilePromises = [];
-		for (let i = 0; i < variables.length; i++) {
-			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE, i + 1)}).\nend_of_list.\n`;
+		for (let i = 1; i < variables.length; i++) {
+			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE, i)}).\nend_of_list.\n`;
 			let extendedSpass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
 			writeFilePromises.push(TempFile.write(extendedSpass));
 		}
