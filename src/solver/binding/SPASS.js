@@ -10,7 +10,7 @@ const SAT_ARGS = [];
 const CNF_SAT_ARGS = ["-Flotter"];
 const CNF_SHARPSAT_ARGS = CNF_SAT_ARGS.concat(["-CNFRenaming=0"]);
 
-const VARIABLE = "{*VARIABLE*}";
+const VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
 
 class SPASS extends Solver {
 	constructor(timeout) {
@@ -19,6 +19,7 @@ class SPASS extends Solver {
 		this.timeout = (timeout / 1000) * 1.1;
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 	}
@@ -30,7 +31,7 @@ class SPASS extends Solver {
 				reject("No SPASS formula found.");
 			}
 
-			TempFile.write(spass).then(file => {
+			this.writeFile(spass).then(file => {
 				return this.execFile(file, SAT_ARGS);
 			}).then(result => {
 				resolve(result);
@@ -40,20 +41,56 @@ class SPASS extends Solver {
 		});
 	}
 
+	checkConjectures(formulae) {
+		return new Promise((resolve, reject) => {
+			let variables = formulae[FormulaField.VARIABLES];
+			if (!variables) {
+				reject("No variables found.");
+			}
+
+			let conjectures = formulae[FormulaField.CONJECTURES];
+			if (!conjectures) {
+				reject("No conjectures found.");
+			}
+
+			let spass = formulae[FormulaField.SPASS];
+			if (!spass) {
+				reject("No SPASS formula found.");
+			}
+
+			let writeFilePromises = this.writeFilesForAllConjectures(spass, conjectures);
+
+			return Promise.all(Array.from(writeFilePromises.values())).then(files => {
+				return Promise.all(this.execFiles(files, SAT_ARGS));
+			}).then(result => {
+				resolve(this.getConfirmedConjectures(result, Array.from(writeFilePromises.keys())));
+			}).catch(reason => {
+				reject(reason);
+			});
+		});
+	}
+
+	writeFilesForAllConjectures(spass, conjectures) {
+		let writeFilePromises = new Map();
+		for (let id in conjectures) {
+			writeFilePromises.set(id, this.writeFile(spass, conjectures[id]));
+		}
+		return writeFilePromises;
+	}
+
 	checkCommonFeatures(formulae) {
-		// VARIABLE is common iff and(cnf,not(implies(cnf,VARIABLE))) -> UNSAT, or simplified:
 		// VARIABLE is common iff and(cnf,not(VARIABLE)) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE is false
-		return this.checkConjectureForAllVariables(formulae, `${VARIABLE}`);
+		return this.checkConjectureForAllVariables(formulae, VARIABLE_PLACEHOLDER);
 	}
 
 	checkDeadFeatures(formulae) {
-		// VARIABLE is dead iff and(cnf,not(not(VARIABLE))) -> UNSAT,
+		// VARIABLE is dead iff and(cnf,VARIABLE) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE is true
-		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE})`);
+		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE_PLACEHOLDER})`);
 	}
 
-	checkConjectureForAllVariables(formulae, conjecture) {
+	checkConjectureForAllVariables(formulae, conjectureTemplate) {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
@@ -65,25 +102,36 @@ class SPASS extends Solver {
 				reject("No SPASS formula found.");
 			}
 
-			return Promise.all(this.writeFiles(variables, spass, conjecture)).then(files => {
+			return Promise.all(this.writeFilesForAllVariables(spass, variables, conjectureTemplate)).then(files => {
 				return Promise.all(this.execFiles(files, SAT_ARGS));
 			}).then(result => {
-				resolve(this.getVariablesWithRejectedConjecture(result, variables));
+				resolve(this.getVariablesWithConfirmedConjecture(result, variables));
 			}).catch(reason => {
 				reject(reason);
 			});
 		});
 	}
 
-	writeFiles(variables, spass, conjecture) {
-		let insertPos = spass.indexOf("end_problem.");
+	writeFilesForAllVariables(spass, variables, conjectureTemplate) {
 		let writeFilePromises = [];
 		for (let i = 1; i < variables.length; i++) {
-			let conjectures = `list_of_formulae(conjectures).\nformula(${conjecture.replace(VARIABLE, i)}).\nend_of_list.\n`;
-			let extendedSpass = spass.substring(0, insertPos) + conjectures + spass.substring(insertPos);
-			writeFilePromises.push(TempFile.write(extendedSpass));
+			writeFilePromises.push(this.writeFile(spass, conjectureTemplate.replace(VARIABLE_PLACEHOLDER, i)));
 		}
 		return writeFilePromises;
+	}
+
+	writeFile(spass, conjecture = null) {
+		let fileContent;
+
+		if (conjecture) {
+			let insertPos = spass.indexOf("end_problem.");
+			fileContent = spass.substring(0, insertPos) + `list_of_formulae(conjectures).\nformula(${conjecture}).\nend_of_list.\n` + spass.substring(insertPos);
+		}
+		else {
+			fileContent = spass;
+		}
+
+		return TempFile.write(fileContent);
 	}
 
 	parseSAT(output) {
