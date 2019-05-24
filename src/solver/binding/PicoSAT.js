@@ -2,17 +2,18 @@ const bigInt = require("big-integer");
 
 const Check = require("glencoe-lib").Check;
 
-const DIMACSSolver = require("../DIMACSSolver");
+const SATSolver = require("../SATSolver");
 
 const CMD = "picosat";
 const SAT_ARGS = [];
 const SHARPSAT_ARGS = ["--all", "-n"];
 
-class PicoSAT extends DIMACSSolver {
+class PicoSAT extends SATSolver {
 	constructor() {
 		super("PicoSAT", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
@@ -20,6 +21,10 @@ class PicoSAT extends DIMACSSolver {
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SAT_ARGS);
+	}
+
+	checkConjectures(formulae) {
+		return super.checkConjectures(formulae, SAT_ARGS);
 	}
 
 	checkCommonFeatures(formulae) {

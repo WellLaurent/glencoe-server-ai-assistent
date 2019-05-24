@@ -1,6 +1,6 @@
-const DIMACSSolver = require("./DIMACSSolver");
+const SATSolver = require("./SATSolver");
 
-class SharpSATSolver extends DIMACSSolver {
+class SharpSATSolver extends SATSolver {
 	parseSAT(output) {
 		try {
 			return this.parseSHARPSAT(output) > 0;

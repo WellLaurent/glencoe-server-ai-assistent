@@ -10,8 +10,6 @@ const SAT_ARGS = [];
 const CNF_SAT_ARGS = ["-Flotter"];
 const CNF_SHARPSAT_ARGS = CNF_SAT_ARGS.concat(["-CNFRenaming=0"]);
 
-const VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
-
 class SPASS extends Solver {
 	constructor(timeout) {
 		super("SPASS", CMD);
@@ -70,24 +68,12 @@ class SPASS extends Solver {
 		});
 	}
 
-	writeFilesForAllConjectures(spass, conjectures) {
-		let writeFilePromises = new Map();
-		for (let id in conjectures) {
-			writeFilePromises.set(id, this.writeFile(spass, conjectures[id]));
-		}
-		return writeFilePromises;
-	}
-
 	checkCommonFeatures(formulae) {
-		// VARIABLE is common iff and(cnf,not(VARIABLE)) -> UNSAT,
-		// i.e. there is no satisfying assignment in which VARIABLE is false
-		return this.checkConjectureForAllVariables(formulae, VARIABLE_PLACEHOLDER);
+		return this.checkConjectureForAllVariables(formulae, Solver.VARIABLE_PLACEHOLDER);
 	}
 
 	checkDeadFeatures(formulae) {
-		// VARIABLE is dead iff and(cnf,VARIABLE) -> UNSAT,
-		// i.e. there is no satisfying assignment in which VARIABLE is true
-		return this.checkConjectureForAllVariables(formulae, `not(${VARIABLE_PLACEHOLDER})`);
+		return this.checkConjectureForAllVariables(formulae, `not(${Solver.VARIABLE_PLACEHOLDER})`);
 	}
 
 	checkConjectureForAllVariables(formulae, conjectureTemplate) {
@@ -110,14 +96,6 @@ class SPASS extends Solver {
 				reject(reason);
 			});
 		});
-	}
-
-	writeFilesForAllVariables(spass, variables, conjectureTemplate) {
-		let writeFilePromises = [];
-		for (let i = 1; i < variables.length; i++) {
-			writeFilePromises.push(this.writeFile(spass, conjectureTemplate.replace(VARIABLE_PLACEHOLDER, i)));
-		}
-		return writeFilePromises;
 	}
 
 	writeFile(spass, conjecture = null) {

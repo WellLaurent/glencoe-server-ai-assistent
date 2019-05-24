@@ -107,6 +107,22 @@ class Solver {
 		});
 	}
 
+	writeFilesForAllConjectures(fileContent, conjectures) {
+		let writeFilePromises = new Map();
+		for (let id in conjectures) {
+			writeFilePromises.set(id, this.writeFile(fileContent, conjectures[id]));
+		}
+		return writeFilePromises;
+	}
+
+	writeFilesForAllVariables(fileContent, variables, conjectureTemplate) {
+		let writeFilePromises = [];
+		for (let i = 1; i < variables.length; i++) {
+			writeFilePromises.push(this.writeFile(fileContent, conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
+		}
+		return writeFilePromises;
+	}
+
 	getConfirmedConjectures(results, conjectureIds) {
 		let confirmedConjectureIds = [];
 		for (let i = 0; i < results.length; i++) {
@@ -135,5 +151,7 @@ class Solver {
 		throw new Error("Unable to determine the number of satisfying assignments.");
 	}
 }
+
+Solver.VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
 
 module.exports = Solver;
