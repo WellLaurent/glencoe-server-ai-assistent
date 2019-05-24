@@ -12,7 +12,6 @@ class MiniC2D extends SharpSATSolver {
 		super("miniC2D", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
-		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
@@ -20,10 +19,6 @@ class MiniC2D extends SharpSATSolver {
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SHARPSAT_ARGS);
-	}
-
-	checkConjectures(formulae) {
-		return super.checkConjectures(formulae, SHARPSAT_ARGS);
 	}
 
 	checkCommonFeatures(formulae) {

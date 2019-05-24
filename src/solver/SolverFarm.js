@@ -3,14 +3,13 @@ const Check = glencoe.Check;
 const Common = glencoe.Common;
 const FormulaField = glencoe.FormulaField;
 
-const SharpSATSolver = require("./SharpSATSolver");
 const Clasp = require("./binding/Clasp");
+const License = require("../License");
 const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
+const SharpSATSolver = require("./SharpSATSolver");
 const SPASS = require("./binding/SPASS");
-
-const License = require("../License");
 
 const TIMEOUT = 20000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
@@ -24,9 +23,9 @@ const CHECK_INFO = new Set();
 
 const spass = new SPASS(TIMEOUT);
 
+addSolver(spass);
 addSolver(new PicoSAT());
 addSolver(new MiniSat());
-addSolver(spass);
 addSolver(new Clasp());
 addSolver(new MiniC2D());
 

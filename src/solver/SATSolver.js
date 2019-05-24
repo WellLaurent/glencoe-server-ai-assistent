@@ -21,35 +21,6 @@ class SATSolver extends Solver {
 		});
 	}
 
-	checkConjectures(formulae, args) {
-		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaField.VARIABLES];
-			if (!variables) {
-				reject("No variables found.");
-			}
-
-			let conjectures = formulae[FormulaField.CONJECTURES];	// TODO: convert to DIMACS!
-			if (!conjectures) {
-				reject("No conjectures found.");
-			}
-
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
-
-			let writeFilePromises = this.writeFilesForAllConjectures(dimacs, conjectures);
-
-			return Promise.all(Array.from(writeFilePromises.values())).then(files => {
-				return Promise.all(this.execFiles(files, args));
-			}).then(result => {
-				resolve(this.getConfirmedConjectures(result, Array.from(writeFilePromises.keys())));
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
-	}
-
 	checkCommonFeatures(formulae, args) {
 		// VARIABLE_PLACEHOLDER is common iff and(cnf,not(VARIABLE_PLACEHOLDER)) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE_PLACEHOLDER is false
@@ -116,8 +87,6 @@ class SATSolver extends Solver {
 		else {
 			fileContent = dimacs;
 		}
-
-		console.log(fileContent);
 
 		return TempFile.write(fileContent);
 	}
