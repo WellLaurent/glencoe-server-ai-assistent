@@ -1,5 +1,10 @@
 # Version history
 
+## 2019-05-27
+* Added list of conjectures and check *Conjectures*
+* Export conjectures to *GFM* and *SPASS* files, import conjectures from *GFM* files
+* Minor improvements and fixes
+
 ## 2019-05-23
 * Added possibility to edit simple as well as advanced constraints
 * Added tutorial *Introduction to Feature Modeling with Glencoe*
