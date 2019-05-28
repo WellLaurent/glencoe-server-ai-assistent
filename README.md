@@ -7,31 +7,31 @@ Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden She
 * [Git BASH](https://gitforwindows.org/)
 
 ## Repositories
-Die vier Git-Repositories *glencoe-lib*, *glencoe-webapp*, *glencoe-md* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
+Die vier Git-Repositories *glencoe-lib*, *glencoe-md*, *glencoe-webapp* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
 
 	mkdir ~/glencoe
 	cd ~/glencoe
 	git clone https://github.com/glnc/glencoe-lib.git
-	git clone https://github.com/glnc/glencoe-webapp.git
 	git clone https://github.com/glnc/glencoe-md.git
+	git clone https://github.com/glnc/glencoe-webapp.git
 	git clone https://github.com/glnc/glencoe-server.git
 
 Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe aber nicht benötigt werden:
 
+* https://github.com/glnc/glencoe-models.git: Eine Sammlung von Feature-Modellen
 * https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* vorausgesetzten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
 * https://github.com/glnc/glencoe-keygen.git: Ein Kommandozeilenwerkzeug zur Erstellung von Lizenzschlüsseldateien für *glencoe-server*
-* https://github.com/glnc/glencoe-models.git: Eine Sammlung von Feature-Modellen
 
 ### Studentische Projekte
 
-Studierende der Hochschule Trier arbeiten auf einem separaten Git-Server (https://fbicode.hochschule-trier.de). Die Pfade zu den Git-Repositories müssen beim initialen Klonen dementsprechend angepasst werden:
+Studierende der Hochschule Trier arbeiten auf einem separaten Git-Server (https://gitlab.rlp.net). Die Pfade zu den Git-Repositories müssen beim initialen Klonen dementsprechend angepasst werden:
 
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-lib.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-webapp.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-md.git
-	git clone https://fbicode.hochschule-trier.de/glencoe/glencoe-server.git
+	git clone https://gitlab.rlp.net/glencoe/glencoe-lib.git
+	git clone https://gitlab.rlp.net/glencoe/glencoe-md.git
+	git clone https://gitlab.rlp.net/glencoe/glencoe-webapp.git
+	git clone https://gitlab.rlp.net/glencoe/glencoe-server.git
 
-Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf FBICode synchronisiert. Neue Feature-Branches sollten daher stets vom master-Branch abzweigen.
+Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gitlab.rlp.net synchronisiert. Neue Feature-Branches sollten daher stets vom master-Branch abzweigen.
 
 ## Voraussetzungen
 ### Laufzeitumgebung
