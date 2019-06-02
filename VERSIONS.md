@@ -1,5 +1,8 @@
 # Version history
 
+## 2019-06-02
+* Fixed a bug that prevented to revert deletion of features when features within deleted subtree where part of a conjecture
+
 ## 2019-05-27
 * Added list of conjectures and check *Conjectures*
 * Export conjectures to *GFM* and *SPASS* files, import conjectures from *GFM* files
