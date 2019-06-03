@@ -93,7 +93,7 @@ Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichni
 ## Ausführung ohne Prozesskontrollsystem
 Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden:
 
-	node dist/Glencoe.js
+	sudo ./glencoe-server
 		--license config/glencoe.key
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
@@ -106,7 +106,7 @@ Die folgenden Abschnitte erläutern die dargestellten Kommandozeilenargumente.
 ### Lizenzdatei
 Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:
 
-	node dist/Glencoe.js --license config/glencoe.key [...]
+	sudo ./glencoe-server --license config/glencoe.key [...]
 
 ### HTTP
 Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
