@@ -22,7 +22,7 @@
 		"js-sha3": "^0.8.0",
 		"markdown": "^0.5.0",
 		"minimist": "^1.2.0",
-		"nano": "^6.4.4",
+		"nano": "^8.1.0",
 		"passport": "^0.4.0",
 		"passport-google-oauth20": "^2.0.0",
 		"tmp": "^0.1.0"
