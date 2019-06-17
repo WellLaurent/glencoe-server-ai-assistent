@@ -1,11 +1,28 @@
-const FeatureModel = require("./FeatureModel");
+const AuthenticationProvider = require("../AuthenticationProvider");
 const CouchDB = require("../CouchDB");
+const FeatureModel = require("./FeatureModel");
 
 class User {
-	constructor(id, name, email) {
-		this._id = id;
-		this.name = name;
+	constructor(authenticationProvider, id, email, options = null) {
+		if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
+			throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
+		}
+		this.authenticationProvider = authenticationProvider;
+
+		if (typeof id !== "string" || id.length === 0) {
+			throw new TypeError("Argument 'id' must be a non-empty string");
+		}
+		this._id = `${authenticationProvider}-${id}`;
+
+		if (typeof email !== "string" || email.length === 0) {
+			throw new TypeError("Argument 'email' must be a non-empty string");
+		}
 		this.email = email;
+
+		if (options) {
+			this[authenticationProvider] = options;
+		}
+
 		this.firstSignIn = null;
 		this.lastSignIn = null;
 		this.settings = null;
@@ -38,12 +55,12 @@ class User {
 									callback(new Error(`Unable to create database for user '${user._id}'.`), null);
 								}
 								else {
-									callback(null, null);
+									callback(null, user);
 								}
 							});
 						}
 						else {
-							callback(null, null);
+							callback(null, user);
 						}
 					});
 				}
@@ -64,7 +81,7 @@ class User {
 						callback(new Error(`Unable to insert user '${existingUser._id}'.`), null);
 					}
 					else {
-						callback(null, null);
+						callback(null, settings);
 					}
 				});
 			}
@@ -98,7 +115,7 @@ class User {
 								callback(new Error(`Unable to delete user '${user._id}'.`), null);
 							}
 							else {
-								callback(null, null);
+								callback(null, id);
 							}
 						});
 					}
@@ -108,7 +125,8 @@ class User {
 	}
 
 	static fromDocument(document) {
-		let user = new User(document._id, document.name, document.email);
+		let user = new User(document.authenticationProvider, "X", document.email, document[document.authenticationProvider]);
+		user._id = document._id;
 		user._rev = document._rev;
 		user.firstSignIn = document.firstSignIn;
 		user.lastSignIn = document.lastSignIn;
@@ -117,6 +135,6 @@ class User {
 	}
 }
 
-User.DB_NAME = "glencoe-users";
+User.DB_NAME = "users";
 
 module.exports = User;

@@ -1,21 +1,24 @@
 const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
-const Router = require("../Router");
+const AuthenticationProvider = require("../../../db/AuthenticationProvider");
 const HTTPServer = require("../../HTTPServer");
 const Logger = require("../../../Logger");
+const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
 class GoogleOAuth2Router extends Router {
 	static create(credentials) {
 		passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-			User.login(new User(profile.id, profile.displayName, profile.emails[0].value), error => {
+			User.login(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, {
+				displayName: profile.displayName
+			}), (error, user) => {
 				if (error) {
 					Logger.error(`Unable to store authenticated user: ${error.message}`);
 					return done(error, null);
 				}
 				else {
-					return done(null, profile.id);	// store profile.id in request.user
+					return done(null, user._id);	// store user id in request.user
 				}
 			}, true);
 		}));

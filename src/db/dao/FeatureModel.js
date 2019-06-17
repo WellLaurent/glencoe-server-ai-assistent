@@ -74,7 +74,7 @@ class FeatureModel {
 	}
 
 	static getDatabaseName(userId) {
-		return `glencoe-${userId}`;
+		return userId;
 	}
 }
 
