@@ -161,7 +161,7 @@ function timeout() {
 	});
 }
 
-function addDIMACS(formulae, preserveSharpSat) {
+function addDIMACS(formulae, preserveSharpSat = false) {
 	return new Promise((resolve, reject) => {
 		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
 			formulae[FormulaField.DIMACS] = dimacs;
@@ -177,7 +177,7 @@ exports.convertToDIMACS = function (modelId, formulae) {
 		modelId: modelId
 	};
 
-	return executePromiseWithTimeout(spassToDIMACS(formulae, false).then(result => {
+	return executePromiseWithTimeout(spassToDIMACS(formulae).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {
@@ -186,7 +186,7 @@ exports.convertToDIMACS = function (modelId, formulae) {
 	}));
 };
 
-function spassToDIMACS(formulae, preserveSharpSat) {
+function spassToDIMACS(formulae, disableRenaming = false) {
 	return new Promise((resolve, reject) => {
 		let spassFormulae = formulae[FormulaField.SPASS];
 		if (!spassFormulae) {
@@ -194,7 +194,7 @@ function spassToDIMACS(formulae, preserveSharpSat) {
 			return;
 		}
 
-		spass.toDIMACS(spassFormulae, preserveSharpSat).then(dimacs => {
+		spass.toDIMACS(spassFormulae, disableRenaming).then(dimacs => {
 			resolve(dimacs);
 		}).catch(reason => {
 			reject(reason);
