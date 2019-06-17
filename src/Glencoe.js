@@ -72,7 +72,7 @@ let args = null;
 })();
 
 function printUsage() {
-	Logger.log("Usage: node Glencoe.js --license PATH_TO_LICENSE [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
+	Logger.log("Usage: glencoe-server --license PATH_TO_LICENSE [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
 	Logger.log("   --help     Prints this usage information.", false);
 	Logger.log("", false);
 	Logger.log("   --license  Path to license file.", false);
