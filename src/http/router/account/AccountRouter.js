@@ -1,10 +1,11 @@
 const bodyParser = require("body-parser");
 
-const GoogleOAuth2Router = require("./GoogleOAuth2Router");
-const Router = require("../Router");
-const HTTPServer = require("../../HTTPServer");
-const Logger = require("../../../Logger");
 const FeatureModel = require("../../../db/dao/FeatureModel");
+const GoogleOAuth2Router = require("./GoogleOAuth2Router");
+const HTTPServer = require("../../HTTPServer");
+const LocalAuthRouter = require("./LocalAuthRouter");
+const Logger = require("../../../Logger");
+const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
 class AccountRouter extends Router {
@@ -12,6 +13,8 @@ class AccountRouter extends Router {
 		let router = super.create();
 
 		router.use(bodyParser.json({ limit: HTTPServer.PAYLOAD_MAX_BYTES }));
+
+		router.use("/local", LocalAuthRouter.create());
 
 		router.use("/google", GoogleOAuth2Router.create(oAuthConfiguration.google));
 
