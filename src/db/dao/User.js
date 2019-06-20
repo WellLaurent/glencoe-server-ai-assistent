@@ -125,7 +125,7 @@ class User {
 	}
 
 	static fromDocument(document) {
-		let user = new User(document.authenticationProvider, "X", document.email, document[document.authenticationProvider]);
+		let user = new User(document.authenticationProvider, "dummy", document.email, document[document.authenticationProvider]);
 		user._id = document._id;
 		user._rev = document._rev;
 		user.firstSignIn = document.firstSignIn;
