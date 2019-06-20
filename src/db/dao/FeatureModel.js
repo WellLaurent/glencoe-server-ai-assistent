@@ -19,7 +19,7 @@ class FeatureModel {
 				featureModel._rev = existingFeatureModel._rev;
 			}
 
-			CouchDB.getDatabase(FeatureModel.getDatabaseName(featureModel.userId)).insert(featureModel, error => {
+			CouchDB.getDatabase(featureModel.userId).insert(featureModel, error => {
 				if (error) {
 					callback(new Error(`Unable to insert feature model '${featureModel._id}'.`), null);
 				}
@@ -31,7 +31,7 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
-		CouchDB.getDatabase(FeatureModel.getDatabaseName(userId)).get(featureModelId, (error, existingFeatureModelDocument) => {
+		CouchDB.getDatabase(userId).get(featureModelId, (error, existingFeatureModelDocument) => {
 			if (error) {
 				callback(new Error(`Unable to get feature model '${featureModelId}'.`), null);
 			}
@@ -42,7 +42,7 @@ class FeatureModel {
 	}
 
 	static restoreAll(userId, callback) {
-		CouchDB.getAllDocuments(FeatureModel.getDatabaseName(userId), callback);
+		CouchDB.getAllDocuments(userId, callback);
 	}
 
 	static delete(userId, featureModelId, callback) {
@@ -51,7 +51,7 @@ class FeatureModel {
 				callback(new Error(`Feature model '${featureModelId}' does not exist.`), null);
 			}
 			else {
-				CouchDB.getDatabase(FeatureModel.getDatabaseName(userId)).destroy(featureModel._id, featureModel._rev, error => {
+				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {
 					if (error) {
 						callback(new Error(`Unable to delete feature model '${featureModel._id}'.`), null);
 					}
@@ -64,17 +64,13 @@ class FeatureModel {
 	}
 
 	static deleteAll(userId, callback) {
-		CouchDB.deleteDatabase(FeatureModel.getDatabaseName(userId), callback);
+		CouchDB.deleteDatabase(userId, callback);
 	}
 
 	static fromDocument(document) {
 		let featureModel = new FeatureModel(document.userId, document.gfm);
 		featureModel._rev = document._rev;
 		return featureModel;
-	}
-
-	static getDatabaseName(userId) {
-		return userId;
 	}
 }
 
