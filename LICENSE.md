@@ -59,6 +59,10 @@ The following third-party software products and media assets are redistributed a
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
 ### The 3-Clause BSD License
+* bcryptjs:
+	* Copyright © 2012 Nevins Bartolomeo (nevins.bartolomeo@gmail.com)
+	* Copyright © 2012 Shane Girish (shaneGirish@gmail.com)
+	* Copyright © 2014 Daniel Wirtz (dcode@dcode.io)
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
 * moo: Copyright © 2017 Tim Radvan (tjvr)
 * Redis: Copyright © 2006-2015 Salvatore Sanfilippo
