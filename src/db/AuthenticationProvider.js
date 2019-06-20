@@ -1,3 +1,4 @@
 module.exports = Object.freeze({
-	GOOGLE: "google"
+	GOOGLE: "google",
+	LOCAL: "local"
 });
