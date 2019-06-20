@@ -20,7 +20,7 @@ class GoogleOAuth2Router extends Router {
 				else {
 					return done(null, user._id);	// store user id in request.user
 				}
-			}, true);
+			});
 		}));
 
 		let router = super.create();
