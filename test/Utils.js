@@ -1,5 +1,5 @@
 const assert = require("assert");
-const bigInt = require("big-integer");
+const BigNumber = require("bignumber.js");
 const fs = require("fs");
 
 const glencoe = require("glencoe-lib");
@@ -83,7 +83,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 	if (!featureModel.containsGENORGroup()) {
 		test(`Request to ${solverId} should return correct number of possible configurations`, done => {
 			SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(bigInt(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
+				assert.strictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
 				done();
 			}).catch(data => {
 				done(exports.createExpectedResolvedError(data));

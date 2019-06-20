@@ -23,9 +23,9 @@ const CHECK_INFO = new Set();
 
 const spass = new SPASS(TIMEOUT);
 
-addSolver(spass);
-addSolver(new PicoSAT());
 addSolver(new MiniSat());
+addSolver(new PicoSAT());
+addSolver(spass);
 addSolver(new Clasp());
 addSolver(new MiniC2D());
 
