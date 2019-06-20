@@ -1,4 +1,5 @@
-const AuthenticationProvider = require("../AuthenticationProvider");
+const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
+
 const CouchDB = require("../CouchDB");
 const FeatureModel = require("./FeatureModel");
 
