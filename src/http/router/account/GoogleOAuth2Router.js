@@ -18,7 +18,7 @@ class GoogleOAuth2Router extends Router {
 					return done(error, null);
 				}
 				else {
-					return done(null, user._id);	// store user id in request.user
+					return done(null, user._id);	// store "google-<profile.id>" in request.user
 				}
 			});
 		}));
