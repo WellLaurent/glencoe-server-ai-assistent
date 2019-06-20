@@ -3,16 +3,16 @@ const CouchDB = require("../CouchDB");
 const FeatureModel = require("./FeatureModel");
 
 class User {
-	constructor(authenticationProvider, id, email, options = null) {
+	constructor(authenticationProvider, localId, email, options = null) {
 		if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
 			throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
 		}
 		this.authenticationProvider = authenticationProvider;
 
-		if (typeof id !== "string" || id.length === 0) {
-			throw new TypeError("Argument 'id' must be a non-empty string");
+		if (typeof localId !== "string" || localId.length === 0) {
+			throw new TypeError("Argument 'localId' must be a non-empty string");
 		}
-		this._id = `${authenticationProvider}-${id}`;
+		this._id = `${authenticationProvider}-${localId}`;
 
 		if (typeof email !== "string" || email.length === 0) {
 			throw new TypeError("Argument 'email' must be a non-empty string");
