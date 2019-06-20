@@ -47,10 +47,9 @@ class User {
 					callback(new Error(`Unable to insert user '${user._id}'.`), null);
 				}
 				else {
-					let userDatabaseName = FeatureModel.getDatabaseName(user._id);
-					CouchDB.testDatabase(userDatabaseName, error => {
+					CouchDB.testDatabase(user._id, error => {
 						if (error) {
-							CouchDB.createDatabase(userDatabaseName, error => {
+							CouchDB.createDatabase(user._id, error => {
 								if (error) {
 									callback(new Error(`Unable to create database for user '${user._id}'.`), null);
 								}
