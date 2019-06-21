@@ -1,4 +1,4 @@
-const HTTPResponseType = require("./HTTPResponseType");
+const HTTPResponseType = require("glencoe-lib").HTTPResponseType;
 
 class HTTPResponse {
 	constructor(type, data = null) {

@@ -1,7 +1,8 @@
 const bodyParser = require("body-parser");
 
+const HTTPResponseType = require("glencoe-lib").HTTPResponseType;
+
 const HTTPResponse = require("../HTTPResponse");
-const HTTPResponseType = require("../HTTPResponseType");
 const HTTPServer = require("../HTTPServer");
 const Logger = require("../../Logger");
 const Router = require("./Router");
