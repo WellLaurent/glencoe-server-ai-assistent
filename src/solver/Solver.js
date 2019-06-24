@@ -63,6 +63,10 @@ class Solver {
 			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
 				TempFile.delete(file);
 
+				if (error && error.code === "EAGAIN") {
+					reject("Exceeded the limit for system-wide resources (ulimit)");
+				}
+
 				try {
 					let result = parseOutput.call(this, stdout);
 					resolve(result);
