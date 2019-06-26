@@ -27,7 +27,7 @@ class LocalAuthRouter extends Router {
 					return done(error, null);
 				}
 				else {
-					return done(null, user._id);	// store user id in request.user
+					return done(null, user._id);	// store "local-<hashedmail>" in request.user
 				}
 			});
 		}));
@@ -168,14 +168,14 @@ class LocalAuthRouter extends Router {
 			});
 		});
 
-		/*router.post("/signin", passport.authenticate("local", { failWithError: true }), (request, response) => {	// TODO: failWithError?
+		router.post("/signin", passport.authenticate("local", { failWithError: true }), (request, response) => {	// TODO: failWithError?
 			if (request.user) {
 				console.dir(request.user);
 				//options: this.password = password;
 				//this.activated = activated;
 				//this.resetCode = resetCode;
 				//this.activationCode = activationCode;
-				User.login(new User(AuthenticationProvider.LOCAL, LocalAuthRouter.getIdByEmail(email), email, {
+				/*User.login(new User(AuthenticationProvider.LOCAL, LocalAuthRouter.getIdByEmail(email), email, {
 					//
 				}), error => {
 					if (error) {
@@ -185,39 +185,17 @@ class LocalAuthRouter extends Router {
 				});
 
 				Logger.success(`Signed in with local user: ${request.user}`);
-				response.json({ success: true });	// TODO: ?
-			}
-		}, (error, request, response, next) => {	// TODO: https://github.com/jaredhanson/passport/issues/458
-			response.json({ success: false });
-			return next;
-		});*/
-
-		/*User.findOne(request.body.email, (error, foundUser) => {
-			if (error) {
-				Logger.error(`Unable to get user: ${error.message}`);
-				sendError(response, error.message);
+				response.json({ success: true });	// TODO: ?*/
+				Router.sendSuccess(response);
 			}
 			else {
-				if (foundUser) {	// TODO: own route?
-					let generatedSecurityCode = crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
-					let timeStamp = new Date();
-					var resetCodeData = { securityCode: generatedSecurityCode, timeStamp: timeStamp };
 
-					let updatedData = { _id: request.body.email, resetCode: resetCodeData };
-
-					User.updateResetCode(updatedData, error => {
-						if (error) {
-							Logger.error(`Unable to update ResetCode: ${error.message}`);
-							sendError(response, error.message);
-						}
-						else {
-							sendSecurityCodeMail(request, generatedSecurityCode);
-							sendSuccess(response);
-						}
-					});
-				}
 			}
-		});*/
+		}, (error, request, response, next) => {	// TODO: https://github.com/jaredhanson/passport/issues/458
+			https://github.com/jaredhanson/passport/issues/458
+			response.json({ success: false });
+			//return next;
+		});
 
 		return router;
 	}
