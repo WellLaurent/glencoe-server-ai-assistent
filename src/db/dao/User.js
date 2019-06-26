@@ -68,6 +68,27 @@ class User {
 		});
 	}
 
+	static activate(id, callback) {
+		User.restore(id, (error, existingUser) => {
+			if (error) {
+				callback(new Error(`User '${id}' does not exist.`), null);
+			}
+			else {
+				existingUser[existingUser.authenticationProvider].activated = true;
+				existingUser[existingUser.authenticationProvider].activationCode = null;
+
+				CouchDB.getDatabase(User.DB_NAME).insert(existingUser, error => {
+					if (error) {
+						callback(new Error(`Unable to insert user '${existingUser._id}'.`), null);
+					}
+					else {
+						callback(null, existingUser);
+					}
+				});
+			}
+		});
+	}
+
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, existingUser) => {
 			if (error) {
@@ -84,17 +105,6 @@ class User {
 						callback(null, settings);
 					}
 				});
-			}
-		});
-	}
-
-	static restore(id, callback) {
-		CouchDB.getDatabase(User.DB_NAME).get(id, (error, existingUserDocument) => {
-			if (error) {
-				callback(new Error(`Unable to get user '${id}'.`), null);
-			}
-			else {
-				callback(null, User.fromDocument(existingUserDocument));
 			}
 		});
 	}
@@ -124,14 +134,15 @@ class User {
 		});
 	}
 
-	static fromDocument(document) {
-		let user = new User(document.authenticationProvider, "dummy", document.email, document[document.authenticationProvider]);
-		user._id = document._id;
-		user._rev = document._rev;
-		user.firstSignIn = document.firstSignIn;
-		user.lastSignIn = document.lastSignIn;
-		user.settings = document.settings;
-		return user;
+	static restore(id, callback) {
+		CouchDB.getDatabase(User.DB_NAME).get(id, (error, existingUserDocument) => {
+			if (error) {
+				callback(new Error(`Unable to get user '${id}'.`), null);
+			}
+			else {
+				callback(null, existingUserDocument);
+			}
+		});
 	}
 }
 

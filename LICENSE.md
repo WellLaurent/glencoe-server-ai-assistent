@@ -40,6 +40,7 @@ The following third-party software products and media assets are redistributed a
 * MiniSat:
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
 	* Copyright © 2007-2010 Niklas Sorensson
+* navigo: Copyright © 2015 Krasimir Tsonev
 * nearley: Copyright © 2014-2017 Hardmath123
 * nodemailer: Copyright © 2011-2019 Andris Reinman
 * normalize.css: Copyright © 2012 Nicolas Gallagher
