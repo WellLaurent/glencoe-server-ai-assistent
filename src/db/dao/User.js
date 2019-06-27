@@ -1,5 +1,3 @@
-const bcrypt = require("bcryptjs");
-
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const CouchDB = require("../CouchDB");
@@ -22,7 +20,7 @@ class User {
 		}
 		this.email = email;
 
-		this.password = password && bcrypt.hashSync(password);
+		this.password = password;
 
 		if (options) {
 			this[authenticationProvider] = options;
@@ -129,7 +127,7 @@ class User {
 			else {
 				user.lastResetRequest = null;
 				user.resetCode = null;
-				user.password = bcrypt.hashSync(password);
+				user.password = password;
 
 				User.insert(user, callback);
 			}

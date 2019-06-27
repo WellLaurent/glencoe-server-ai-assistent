@@ -68,7 +68,7 @@ class LocalAuthRouter extends Router {
 					Router.sendError(response, message, 409);
 				}
 				else {
-					User.signin(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, body.password), error => {
+					User.signin(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), error => {
 						if (error) {
 							Logger.error(`Unable to create account: ${error.message}`);
 							Router.sendError(response, error.message);
@@ -290,7 +290,7 @@ class LocalAuthRouter extends Router {
 							Router.sendError(response, message, 400);
 						}
 						else {
-							User.resetPassword(userId, body.password, error => {
+							User.resetPassword(userId, bcrypt.hashSync(body.password), error => {
 								if (error) {
 									Logger.error(`Unable reset password: ${error.message}`);
 									Router.sendError(response, error.message);
