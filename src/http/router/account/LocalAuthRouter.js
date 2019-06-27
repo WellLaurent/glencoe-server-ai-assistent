@@ -16,18 +16,28 @@ const User = require("../../../db/dao/User");
 class LocalAuthRouter extends Router {
 	static create() {
 		passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
-			User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {
+			User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 				if (error) {
-					Logger.error(`Unable to authenticate user: ${error.message}`);
 					return done(error, null);
+				}
+				else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+					return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider.`), null);
+				}
+				else if (!user[user.authenticationProvider].activated) {
+					return done(new Error(`Account with e-mail address '${user.email}' is not activated`), null);
 				}
 				else if (!bcrypt.compareSync(password, user[user.authenticationProvider].password)) {
-					let error = new Error("Unable to authenticate user: Password mismatch");
-					Logger.error(error.message);
-					return done(error, null);
+					return done(new Error("Password mismatch"), null);
 				}
 				else {
-					return done(null, user._id);	// store "local-<hashedmail>" in request.user
+					User.login(user, (error, user) => {
+						if (error) {
+							return done(error, null);
+						}
+						else {
+							return done(null, user._id);
+						}
+					});
 				}
 			});
 		}));
@@ -38,11 +48,11 @@ class LocalAuthRouter extends Router {
 			let body = request.body;
 
 			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.");
+				Router.sendError(response, "Property 'email' not found", 400);
 				return;
 			}
 			if (!body.password) {
-				Router.sendError(response, "Property 'password' not found.");
+				Router.sendError(response, "Property 'password' not found", 400);
 				return;
 			}
 
@@ -53,7 +63,7 @@ class LocalAuthRouter extends Router {
 				if (!error) {
 					let message = `Account with e-mail address '${body.email}' already exists`;
 					Logger.error(message);
-					Router.sendError(response, message);
+					Router.sendError(response, message, 409);
 				}
 				else {
 					let activationCode = crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
@@ -82,7 +92,7 @@ class LocalAuthRouter extends Router {
 			let body = request.body;
 
 			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.");
+				Router.sendError(response, "Property 'email' not found.", 400);
 				return;
 			}
 
@@ -99,12 +109,12 @@ class LocalAuthRouter extends Router {
 					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 						let message = `Account with e-mail address '${body.email}' is not authenticated by local provider.`;
 						Logger.error(message);
-						Router.sendError(response, message);
+						Router.sendError(response, message, 409);
 					}
 					else if (user[AuthenticationProvider.LOCAL].activated) {
 						let message = `Account with e-mail address '${body.email}' is already activated`;
 						Logger.error(message);
-						Router.sendError(response, message);
+						Router.sendError(response, message, 409);
 					}
 					else {
 						Email.sendConfirmationMail(request, body.email, user[AuthenticationProvider.LOCAL].activationCode);
@@ -118,11 +128,11 @@ class LocalAuthRouter extends Router {
 			let body = request.body;
 
 			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.");
+				Router.sendError(response, "Property 'email' not found.", 400);
 				return;
 			}
 			if (!body.activationCode) {
-				Router.sendError(response, "Property 'activationCode' not found.");
+				Router.sendError(response, "Property 'activationCode' not found.", 400);
 				return;
 			}
 
@@ -133,24 +143,24 @@ class LocalAuthRouter extends Router {
 				if (error) {
 					let message = `Account with e-mail address '${body.email}' does not exist`;
 					Logger.error(message);
-					Router.sendError(response, message);
+					Router.sendError(response, message, 404);
 				}
 				else {
 					if (user[AuthenticationProvider.LOCAL].activated) {
 						let message = `Account with e-mail address '${body.email}' is already activated`;
 						Logger.error(message);
-						Router.sendError(response, message);
+						Router.sendError(response, message, 409);
 					}
 					else {
 						if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 							let message = `Account with e-mail address '${body.email}' is not authenticated by local provider.`;
 							Logger.error(message);
-							Router.sendError(response, message);
+							Router.sendError(response, message, 409);
 						}
 						else if (request.body.activationCode !== user[AuthenticationProvider.LOCAL].activationCode) {
 							let message = "Incorrect activation code";
 							Logger.error(message);
-							Router.sendError(response, message);
+							Router.sendError(response, message, 400);
 						}
 						else {
 							User.activate(userId, error => {
@@ -168,33 +178,25 @@ class LocalAuthRouter extends Router {
 			});
 		});
 
-		router.post("/signin", passport.authenticate("local", { failWithError: true }), (request, response) => {	// TODO: failWithError?
-			if (request.user) {
-				console.dir(request.user);
-				//options: this.password = password;
-				//this.activated = activated;
-				//this.resetCode = resetCode;
-				//this.activationCode = activationCode;
-				/*User.login(new User(AuthenticationProvider.LOCAL, LocalAuthRouter.getIdByEmail(email), email, {
-					//
-				}), error => {
-					if (error) {
-						Logger.error(`Unable to store authenticated user: ${error.message}`);
-						response.json({ success: false });	// TODO: ?
-					}
-				});
-
-				Logger.success(`Signed in with local user: ${request.user}`);
-				response.json({ success: true });	// TODO: ?*/
-				Router.sendSuccess(response);
-			}
-			else {
-
-			}
-		}, (error, request, response, next) => {	// TODO: https://github.com/jaredhanson/passport/issues/458
-			https://github.com/jaredhanson/passport/issues/458
-			response.json({ success: false });
-			//return next;
+		router.post("/signin", (request, response) => {
+			passport.authenticate("local", (error, user) => {
+				if (error) {
+					Logger.error(`Unable to sign in local user: ${error.message}`);
+					Router.sendError(response, error.message, 401);
+				}
+				else {
+					request.logIn(user, error => {
+						if (error) {
+							Logger.error(`Unable to sign in local user: ${error.message}`);
+							Router.sendError(response, error.message);
+						}
+						else {
+							Logger.success(`Signed in with local user: ${user}`);
+							Router.sendSuccess(response);
+						}
+					});
+				}
+			})(request, response);
 		});
 
 		return router;
