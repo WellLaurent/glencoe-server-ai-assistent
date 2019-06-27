@@ -1,10 +1,12 @@
+const bcrypt = require("bcryptjs");
+
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const CouchDB = require("../CouchDB");
 const FeatureModel = require("./FeatureModel");
 
 class User {
-	constructor(authenticationProvider, id, email, options = null) {
+	constructor(authenticationProvider, id, email, password = null, options = null) {
 		if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
 			throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
 		}
@@ -20,16 +22,26 @@ class User {
 		}
 		this.email = email;
 
+		this.password = password && bcrypt.hashSync(password);
+
 		if (options) {
 			this[authenticationProvider] = options;
 		}
 
+		this.password = null;
+		this.lastResetRequest = null;
+		this.resetCode = null;
+
+		this.activated = false;
+		this.activationCode = null;
+
 		this.firstSignIn = null;
 		this.lastSignIn = null;
+
 		this.settings = null;
 	}
 
-	static login(user, callback) {
+	static signin(user, callback) {
 		User.restore(user._id, (error, existingUser) => {
 			let now = new Date().toUTCString();
 			user.lastSignIn = now;
@@ -69,42 +81,57 @@ class User {
 	}
 
 	static activate(id, callback) {
-		User.restore(id, (error, existingUser) => {
+		User.restore(id, (error, user) => {
 			if (error) {
 				callback(new Error(`User '${id}' does not exist.`), null);
 			}
 			else {
-				existingUser[existingUser.authenticationProvider].activated = true;
-				existingUser[existingUser.authenticationProvider].activationCode = null;
+				user.activated = true;
+				user.activationCode = null;
 
-				CouchDB.getDatabase(User.DB_NAME).insert(existingUser, error => {
-					if (error) {
-						callback(new Error(`Unable to insert user '${existingUser._id}'.`), null);
-					}
-					else {
-						callback(null, existingUser);
-					}
-				});
+				User.insert(user, callback);
 			}
 		});
 	}
 
 	static storeSettings(id, settings, callback) {
-		User.restore(id, (error, existingUser) => {
+		User.restore(id, (error, user) => {
 			if (error) {
 				callback(new Error(`User '${id}' does not exist.`), null);
 			}
 			else {
-				existingUser.settings = settings;
+				user.settings = settings;
 
-				CouchDB.getDatabase(User.DB_NAME).insert(existingUser, error => {
-					if (error) {
-						callback(new Error(`Unable to insert user '${existingUser._id}'.`), null);
-					}
-					else {
-						callback(null, settings);
-					}
-				});
+				User.insert(user, callback);
+			}
+		});
+	}
+
+	static requestResetPassword(id, resetCode, callback) {
+		User.restore(id, (error, user) => {
+			if (error) {
+				callback(new Error(`User '${id}' does not exist.`), null);
+			}
+			else {
+				user.lastResetRequest = Date.now();
+				user.resetCode = resetCode;
+
+				User.insert(user, callback);
+			}
+		});
+	}
+
+	static resetPassword(id, password, callback) {
+		User.restore(id, (error, user) => {
+			if (error) {
+				callback(new Error(`User '${id}' does not exist.`), null);
+			}
+			else {
+				user.lastResetRequest = null;
+				user.resetCode = null;
+				user.password = bcrypt.hashSync(password);
+
+				User.insert(user, callback);
 			}
 		});
 	}
@@ -141,6 +168,17 @@ class User {
 			}
 			else {
 				callback(null, existingUserDocument);
+			}
+		});
+	}
+
+	static insert(user, callback) {
+		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
+			if (error) {
+				callback(new Error(`Unable to insert user '${user._id}'.`), null);
+			}
+			else {
+				callback(null, user);
 			}
 		});
 	}

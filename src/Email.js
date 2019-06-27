@@ -2,9 +2,7 @@ const nodemailer = require("nodemailer");
 
 const Logger = require("./Logger");
 
-const SENDER_ADDRESS = "no-reply@glencoe.hochschule-trier.de";
-
-const smtp = nodemailer.createTransport({	// TODO: config file
+const smtp = nodemailer.createTransport({	// TODO: import from config file
 	host: "smtp.mailtrap.io",
 	port: 2525,
 	auth: {
@@ -13,15 +11,27 @@ const smtp = nodemailer.createTransport({	// TODO: config file
 	}
 });
 
-exports.sendConfirmationMail = function (request, to, activationCode) {
+exports.sendActivateAccountLink = function (request, to, activationCode) {
+	send(request, to, "Activate your account", `Welcome to Glencoe!\n\nFollow this link to confirm your e-mail address and activate your account:\n${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}`);
+};
+
+exports.sendResetPasswordLink = function (request, to, securityCode) {
+	send(request, to, "Reset your password", `You have requested to reset your password.\n\nFollow this link to reset your password:\n${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}`);
+};
+
+function send(request, to, subject, text) {
 	smtp.sendMail({
-		from: SENDER_ADDRESS,
+		from: "no-reply@glencoe.hochschule-trier.de",
 		to,
-		subject: "Glencoe: Activate your account",
-		text: `Welcome to Glencoe!\n\nFollow this link to confirm your e-mail address and activate your account:\n${request.headers.origin}/webapp/#!activate/${encodeURI(to)}/${activationCode}\n\nLegal information and privacy policy:\n${request.headers.origin}/webapp/md/LEGAL`,
+		subject: `Glencoe: ${subject}`,
+		text: `${text}${buildSignature(request)}`
 	}, error => {
 		if (error) {
-			Logger.error(`Unable to send confirmation mail: ${error.message}`);
+			Logger.error(`Unable to send mail: ${error.message}`);
 		}
 	});
-};
+}
+
+function buildSignature(request) {
+	return `\n\n-----\nGlencoe\n\nTrier University of Applied Sciences\nDepartment of Computer Science\nSchneidershof · 54293 Trier · Germany\n\nLegal information and privacy policy:\n${request.headers.origin}/webapp/md/LEGAL`;
+}
