@@ -283,7 +283,7 @@ class LocalAuthRouter extends Router {
 					}
 					else {
 						let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);
-						console.log(age);	// TODO
+						console.log(age);	// TODO: remove
 						if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
 							let message = `Request to reset password must not be older than ${MAXIMUM_RESET_PASSWORD_REQUEST_AGE} hours`;
 							Logger.error(`Unable to reset password: ${message}`);
