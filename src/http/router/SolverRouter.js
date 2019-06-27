@@ -15,7 +15,7 @@ class SolverRouter extends Router {
 		router.use(bodyParser.json({ limit: HTTPServer.PAYLOAD_MAX_BYTES }));
 
 		router.get("/list", (request, response) => {
-			response.json(new HTTPResponse(HTTPResponseType.LIST, SolverFarm.getList()));
+			response.json(new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
 		});
 
 		router.post("/check", (request, response) => {
@@ -46,7 +46,7 @@ class SolverRouter extends Router {
 
 			SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae).then(data => {
 				Logger.success(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
-				response.json(new HTTPResponse(HTTPResponseType.RESULT, data));
+				response.json(new HTTPResponse(HTTPResponseType.OK, data));
 			}).catch(data => {
 				Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
 				response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
@@ -71,7 +71,7 @@ class SolverRouter extends Router {
 
 			SolverFarm.convertToDIMACS(body.modelId, body.formulae).then(data => {
 				Logger.success(`DIMACS success:\t${data.modelId}: ${data.result.substring(0, data.result.indexOf("\n"))}…`);
-				response.json(new HTTPResponse(HTTPResponseType.RESULT, data));
+				response.json(new HTTPResponse(HTTPResponseType.OK, data));
 			}).catch(data => {
 				Logger.error(`DIMACS fail:   \t${data.modelId}: ${data.message}`);
 				response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
