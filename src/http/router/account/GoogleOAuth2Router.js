@@ -11,15 +11,22 @@ const User = require("../../../db/dao/User");
 class GoogleOAuth2Router extends Router {
 	static create(credentials) {
 		passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-			User.signin(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, null, {
-				displayName: profile.displayName
-			}), (error, user) => {
+			User.restore(GoogleOAuth2Router.getIdByProfile(profile), (error, user) => {	// eslint-disable-line consistent-return
 				if (error) {
-					Logger.error(`Unable to sign in user authenticated by Google: ${error.message}`);
-					return done(error, null);
+					User.create(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, null, {
+						displayName: profile.displayName
+					}), (error, user) => {
+						if (error) {
+							Logger.error(`Unable to create account: ${error.message}`);
+							return done(error, null);
+						}
+						else {
+							return GoogleOAuth2Router.signin(user._id, done);
+						}
+					});
 				}
 				else {
-					return done(null, user._id);
+					return GoogleOAuth2Router.signin(user._id, done);
 				}
 			});
 		}));
@@ -36,6 +43,22 @@ class GoogleOAuth2Router extends Router {
 		});
 
 		return router;
+	}
+
+	static getIdByProfile(profile) {
+		return `${AuthenticationProvider.GOOGLE}-${profile.id}`;
+	}
+
+	static signin(id, done) {
+		User.signin(id, (error, user) => {
+			if (error) {
+				Logger.error(`Unable to sign in user authenticated by Google: ${error.message}`);
+				return done(error, null);
+			}
+			else {
+				return done(null, user._id);
+			}
+		});
 	}
 }
 

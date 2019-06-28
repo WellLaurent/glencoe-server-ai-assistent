@@ -13,35 +13,35 @@ const User = require("../../../db/dao/User");
 
 const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;
 
-class LocalAuthRouter extends Router {
-	static create() {
-		passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
-			User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
+passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
+	User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
+		if (error) {
+			return done(error, null);
+		}
+		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+			return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider`), null);
+		}
+		else if (!user.activated) {
+			return done(new Error(`Account with e-mail address '${user.email}' is not activated`), null);
+		}
+		else if (!bcrypt.compareSync(password, user.password)) {
+			return done(new Error("Password mismatch"), null);
+		}
+		else {
+			User.signin(user._id, (error, user) => {
 				if (error) {
 					return done(error, null);
 				}
-				else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-					return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider`), null);
-				}
-				else if (!user.activated) {
-					return done(new Error(`Account with e-mail address '${user.email}' is not activated`), null);
-				}
-				else if (!bcrypt.compareSync(password, user.password)) {
-					return done(new Error("Password mismatch"), null);
-				}
 				else {
-					User.signin(user, (error, user) => {
-						if (error) {
-							return done(error, null);
-						}
-						else {
-							return done(null, user._id);
-						}
-					});
+					return done(null, user._id);
 				}
 			});
-		}));
+		}
+	});
+}));
 
+class LocalAuthRouter extends Router {
+	static create() {
 		let router = super.create();
 
 		router.post("/create", (request, response) => {
@@ -59,24 +59,15 @@ class LocalAuthRouter extends Router {
 			let providerSpecificUserId = LocalAuthRouter.getProviderSpecificUserId(body.email);
 			let userId = LocalAuthRouter.getIdByEmail(body.email, providerSpecificUserId);
 
-			User.restore(userId, error => {
-				if (!error) {
-					let message = `Account with e-mail address '${body.email}' already exists`;
-					Logger.error(`Unable to create account: ${message}`);
-					Router.sendError(response, message, 409);
+			User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
+				if (error) {
+					Logger.error(`Unable to create account: ${error.message}`);
+					Router.sendError(response, error.message);
 				}
 				else {
-					User.signin(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
-						if (error) {
-							Logger.error(`Unable to create account: ${error.message}`);
-							Router.sendError(response, error.message);
-						}
-						else {
-							Email.sendActivateAccountLink(request, body.email, user.activationCode);
-							Logger.success(`Created new account: ${userId}`);
-							Router.sendSuccess(response);
-						}
-					});
+					Email.sendActivateAccountLink(request, body.email, user.activationCode);
+					Logger.success(`Created new account: ${userId}`);
+					Router.sendSuccess(response);
 				}
 			});
 		});

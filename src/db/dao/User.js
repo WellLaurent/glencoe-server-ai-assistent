@@ -40,42 +40,48 @@ class User {
 		this.settings = null;
 	}
 
-	static signin(user, callback) {
-		User.restore(user._id, (error, existingUser) => {
-			let now = new Date().toUTCString();
-			user.lastSignIn = now;
-
-			if (existingUser) {
-				user._rev = existingUser._rev;
-				user.firstSignIn = existingUser.firstSignIn;
-				user.settings = existingUser.settings;
+	static create(user, callback) {
+		User.restore(user._id, (error, user) => {
+			if (!error) {
+				callback(new Error(`User '${user._id}' already exists`), null);
 			}
 			else {
-				user.firstSignIn = now;
+				CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
+					if (error) {
+						callback(new Error(`Unable to insert user '${user._id}'`), null);
+					}
+					else {
+						CouchDB.testDatabase(user._id, error => {
+							if (error) {
+								CouchDB.createDatabase(user._id, error => {
+									if (error) {
+										callback(new Error(`Unable to create database for user '${user._id}'`), null);
+									}
+									else {
+										callback(null, user);
+									}
+								});
+							}
+							else {
+								callback(null, user);
+							}
+						});
+					}
+				});
 			}
+		});
+	}
 
-			CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
-				if (error) {
-					callback(new Error(`Unable to insert user '${user._id}'`), null);
-				}
-				else {
-					CouchDB.testDatabase(user._id, error => {
-						if (error) {
-							CouchDB.createDatabase(user._id, error => {
-								if (error) {
-									callback(new Error(`Unable to create database for user '${user._id}'`), null);
-								}
-								else {
-									callback(null, user);
-								}
-							});
-						}
-						else {
-							callback(null, user);
-						}
-					});
-				}
-			});
+	static signin(id, callback) {
+		User.restore(id, (error, user) => {
+			if (error) {
+				callback(new Error(`User '${id._id}' does not exist`), null);
+			}
+			else {
+				user.lastSignIn = new Date().toUTCString();
+
+				User.store(user, callback);
+			}
 		});
 	}
 
@@ -88,7 +94,7 @@ class User {
 				user.activated = true;
 				user.activationCode = null;
 
-				User.insert(user, callback);
+				User.store(user, callback);
 			}
 		});
 	}
@@ -101,7 +107,7 @@ class User {
 			else {
 				user.settings = settings;
 
-				User.insert(user, callback);
+				User.store(user, callback);
 			}
 		});
 	}
@@ -115,7 +121,7 @@ class User {
 				user.lastResetRequest = Date.now();
 				user.resetCode = User.generateCode();
 
-				User.insert(user, callback);
+				User.store(user, callback);
 			}
 		});
 	}
@@ -130,7 +136,7 @@ class User {
 				user.lastResetRequest = null;
 				user.resetCode = null;
 
-				User.insert(user, callback);
+				User.store(user, callback);
 			}
 		});
 	}
@@ -160,21 +166,21 @@ class User {
 		});
 	}
 
-	static restore(id, callback) {
-		CouchDB.getDatabase(User.DB_NAME).get(id, (error, existingUserDocument) => {
+	static store(user, callback) {
+		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 			if (error) {
-				callback(new Error(`Unable to get user '${id}'`), null);
+				callback(new Error(`Unable to insert user '${user._id}'`), null);
 			}
 			else {
-				callback(null, existingUserDocument);
+				callback(null, user);
 			}
 		});
 	}
 
-	static insert(user, callback) {
-		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
+	static restore(id, callback) {
+		CouchDB.getDatabase(User.DB_NAME).get(id, (error, user) => {
 			if (error) {
-				callback(new Error(`Unable to insert user '${user._id}'`), null);
+				callback(new Error(`Unable to get user '${id}'`), null);
 			}
 			else {
 				callback(null, user);
