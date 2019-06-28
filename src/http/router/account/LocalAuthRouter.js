@@ -21,7 +21,7 @@ class LocalAuthRouter extends Router {
 					return done(error, null);
 				}
 				else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-					return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider.`), null);
+					return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider`), null);
 				}
 				else if (!user.activated) {
 					return done(new Error(`Account with e-mail address '${user.email}' is not activated`), null);
@@ -108,7 +108,7 @@ class LocalAuthRouter extends Router {
 					}
 					else {
 						Email.sendActivateAccountLink(request, body.email, user.activationCode);
-						Logger.log(`Sent activation link to '${body.email}'.`);
+						Logger.log(`Sent activation link to '${body.email}'`);
 						Router.sendSuccess(response);
 					}
 				}
@@ -223,7 +223,7 @@ class LocalAuthRouter extends Router {
 							}
 							else {
 								Email.sendResetPasswordLink(request, body.email, user.resetCode);
-								Logger.log(`Sent reset link to '${body.email}'.`);
+								Logger.log(`Sent reset link to '${body.email}'`);
 								Router.sendSuccess(response);
 							}
 						});
@@ -292,7 +292,7 @@ class LocalAuthRouter extends Router {
 									Router.sendError(response, error.message);
 								}
 								else {
-									Logger.success(`Resetted password for account '${body.email}'.`);
+									Logger.success(`Resetted password for account '${body.email}'`);
 									Router.sendSuccess(response);
 								}
 							});

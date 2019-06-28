@@ -27,10 +27,10 @@ exports.WEBAPP_ROUTE = "/webapp";
 
 exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
-		throw new TypeError("Argument 'httpPort' must be an integer.");
+		throw new TypeError("Argument 'httpPort' must be an integer");
 	}
 	if (httpsConfiguration && !(httpsConfiguration instanceof HTTPSServerConfiguration)) {
-		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
+		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'");
 	}
 
 	let httpMode = !httpsConfiguration;
@@ -42,7 +42,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 	}
 
 	if (cluster.isMaster && !httpMode) {
-		Logger.success("Master process is running.");
+		Logger.success("Master process is running");
 
 		let numberOfCPUCores = Math.max(os.cpus().length, MINIMAL_NUMBER_OF_WORKERS);
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
@@ -63,7 +63,7 @@ function forkWorkers(count) {
 }
 
 function onWorkerExit(worker, code) {
-	let message = `Worker process ${worker.process.pid} exited with code ${code}.`;
+	let message = `Worker process ${worker.process.pid} exited with code ${code}`;
 
 	Logger.error(message);
 
@@ -128,7 +128,7 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 
 	let httpServer = http.createServer(redirectToHTTPS ? redirectionToHTTPS : app);
 	httpServer.listen(httpPort, () => {
-		Logger.success(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`);
+		Logger.success(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}`);
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTP server on port ${httpPort}: ${error.message}`, false);
 	});
@@ -144,7 +144,7 @@ function startHTTPSServer(app, configuration) {
 
 	let httpsServer = https.createServer(serverOptions, app);
 	httpsServer.listen(httpsPort, () => {
-		Logger.success(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}.`);
+		Logger.success(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}`);
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});

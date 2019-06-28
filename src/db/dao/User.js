@@ -56,14 +56,14 @@ class User {
 
 			CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 				if (error) {
-					callback(new Error(`Unable to insert user '${user._id}'.`), null);
+					callback(new Error(`Unable to insert user '${user._id}'`), null);
 				}
 				else {
 					CouchDB.testDatabase(user._id, error => {
 						if (error) {
 							CouchDB.createDatabase(user._id, error => {
 								if (error) {
-									callback(new Error(`Unable to create database for user '${user._id}'.`), null);
+									callback(new Error(`Unable to create database for user '${user._id}'`), null);
 								}
 								else {
 									callback(null, user);
@@ -82,7 +82,7 @@ class User {
 	static activate(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist.`), null);
+				callback(new Error(`User '${id}' does not exist`), null);
 			}
 			else {
 				user.activated = true;
@@ -96,7 +96,7 @@ class User {
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist.`), null);
+				callback(new Error(`User '${id}' does not exist`), null);
 			}
 			else {
 				user.settings = settings;
@@ -109,7 +109,7 @@ class User {
 	static requestResetPassword(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist.`), null);
+				callback(new Error(`User '${id}' does not exist`), null);
 			}
 			else {
 				user.lastResetRequest = Date.now();
@@ -123,7 +123,7 @@ class User {
 	static resetPassword(id, password, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist.`), null);
+				callback(new Error(`User '${id}' does not exist`), null);
 			}
 			else {
 				user.password = password;
@@ -138,17 +138,17 @@ class User {
 	static delete(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist.`), null);
+				callback(new Error(`User '${id}' does not exist`), null);
 			}
 			else {
 				FeatureModel.deleteAll(user._id, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature models of user '${user._id}'.`), null);
+						callback(new Error(`Unable to delete feature models of user '${user._id}'`), null);
 					}
 					else {
 						CouchDB.getDatabase(User.DB_NAME).destroy(user._id, user._rev, error => {
 							if (error) {
-								callback(new Error(`Unable to delete user '${user._id}'.`), null);
+								callback(new Error(`Unable to delete user '${user._id}'`), null);
 							}
 							else {
 								callback(null, id);
@@ -163,7 +163,7 @@ class User {
 	static restore(id, callback) {
 		CouchDB.getDatabase(User.DB_NAME).get(id, (error, existingUserDocument) => {
 			if (error) {
-				callback(new Error(`Unable to get user '${id}'.`), null);
+				callback(new Error(`Unable to get user '${id}'`), null);
 			}
 			else {
 				callback(null, existingUserDocument);
@@ -174,7 +174,7 @@ class User {
 	static insert(user, callback) {
 		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 			if (error) {
-				callback(new Error(`Unable to insert user '${user._id}'.`), null);
+				callback(new Error(`Unable to insert user '${user._id}'`), null);
 			}
 			else {
 				callback(null, user);

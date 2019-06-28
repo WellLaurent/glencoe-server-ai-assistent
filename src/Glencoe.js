@@ -150,10 +150,10 @@ function getFile(argument) {
 
 	let filePath = args[argument];
 	if (!filePath) {
-		throw new Error(`Argument --${argument} is mandatory.`);
+		throw new Error(`Argument --${argument} is mandatory`);
 	}
 	else if (!fs.existsSync(filePath)) {
-		throw new Error(`File '${filePath}' does not exist.`);
+		throw new Error(`File '${filePath}' does not exist`);
 	}
 	else {
 		file = fs.readFileSync(filePath).toString();
@@ -193,22 +193,22 @@ function getConfigurationFile(argument, mandatoryAttributes) {
 	try {
 		let filePath = args[argument];
 		if (!filePath) {
-			throw new Error(`Argument --${argument} is mandatory.`);
+			throw new Error(`Argument --${argument} is mandatory`);
 		}
 		else if (!fs.existsSync(filePath)) {
-			throw new Error(`File '${filePath}' does not exist.`);
+			throw new Error(`File '${filePath}' does not exist`);
 		}
 		else {
 			configurationFile = JSON.parse(fs.readFileSync(filePath).toString());
 
 			for (let attribute in mandatoryAttributes) {
 				if (!configurationFile[attribute]) {
-					throw new Error(`Attribute '${attribute}' is mandatory.`);
+					throw new Error(`Attribute '${attribute}' is mandatory`);
 				}
 
 				let expectedType = mandatoryAttributes[attribute];
 				if (typeof configurationFile[attribute] !== expectedType) {
-					throw new TypeError(`Attribute '${attribute}' must be of type '${expectedType}'.`);
+					throw new TypeError(`Attribute '${attribute}' must be of type '${expectedType}'`);
 				}
 			}
 		}

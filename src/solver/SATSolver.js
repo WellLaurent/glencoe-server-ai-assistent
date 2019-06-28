@@ -37,7 +37,7 @@ class SATSolver extends Solver {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
-				reject("No variables found.");
+				reject("No variables found");
 			}
 
 			let dimacs = formulae[FormulaField.DIMACS];

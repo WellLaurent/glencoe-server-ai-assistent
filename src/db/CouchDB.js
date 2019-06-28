@@ -68,7 +68,7 @@ exports.addDatabaseMember = function (databaseName, callback) {
 				body: securityObject
 			}, error => {
 				if (error) {
-					callback(new Error(`Unable to update security object for database '${databaseName}'.`), null);
+					callback(new Error(`Unable to update security object for database '${databaseName}'`), null);
 				}
 				else {
 					callback(null, null);
@@ -81,7 +81,7 @@ exports.addDatabaseMember = function (databaseName, callback) {
 exports.testDatabase = function (databaseName, callback) {
 	getSecurityObject(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to access database '${databaseName}'.`), null);
+			callback(new Error(`Unable to access database '${databaseName}'`), null);
 		}
 		else {
 			callback(null, exports.getDatabase(databaseName));
@@ -92,7 +92,7 @@ exports.testDatabase = function (databaseName, callback) {
 function getSecurityObject(databaseName, callback) {
 	exports.getDatabase(databaseName).get(SECURITY_OBJECT_DOC_NAME, (error, securityObject) => {
 		if (error) {
-			callback(new Error(`Unable to get security object for database '${databaseName}'.`), null);
+			callback(new Error(`Unable to get security object for database '${databaseName}'`), null);
 		}
 		else {
 			callback(null, securityObject);
@@ -107,12 +107,12 @@ exports.getDatabase = function (databaseName) {
 exports.createDatabase = function (databaseName, callback) {
 	client.db.create(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to create database '${databaseName}'.`), null);
+			callback(new Error(`Unable to create database '${databaseName}'`), null);
 		}
 		else {
 			exports.addDatabaseMember(databaseName, error => {
 				if (error) {
-					callback(new Error(`Unable to add member to database '${databaseName}'.`), null);
+					callback(new Error(`Unable to add member to database '${databaseName}'`), null);
 				}
 				else {
 					callback(null, exports.getDatabase(databaseName));
@@ -125,7 +125,7 @@ exports.createDatabase = function (databaseName, callback) {
 exports.deleteDatabase = function (databaseName, callback) {
 	client.db.destroy(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to delete database '${databaseName}'.`), null);
+			callback(new Error(`Unable to delete database '${databaseName}'`), null);
 		}
 		else {
 			callback(null, null);

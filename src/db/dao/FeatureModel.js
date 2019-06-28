@@ -21,7 +21,7 @@ class FeatureModel {
 
 			CouchDB.getDatabase(featureModel.userId).insert(featureModel, error => {
 				if (error) {
-					callback(new Error(`Unable to insert feature model '${featureModel._id}'.`), null);
+					callback(new Error(`Unable to insert feature model '${featureModel._id}'`), null);
 				}
 				else {
 					callback(null, null);
@@ -33,7 +33,7 @@ class FeatureModel {
 	static restore(userId, featureModelId, callback) {
 		CouchDB.getDatabase(userId).get(featureModelId, (error, existingFeatureModelDocument) => {
 			if (error) {
-				callback(new Error(`Unable to get feature model '${featureModelId}'.`), null);
+				callback(new Error(`Unable to get feature model '${featureModelId}'`), null);
 			}
 			else {
 				callback(null, FeatureModel.fromDocument(existingFeatureModelDocument));
@@ -48,12 +48,12 @@ class FeatureModel {
 	static delete(userId, featureModelId, callback) {
 		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
 			if (error) {
-				callback(new Error(`Feature model '${featureModelId}' does not exist.`), null);
+				callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
 			}
 			else {
 				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature model '${featureModel._id}'.`), null);
+						callback(new Error(`Unable to delete feature model '${featureModel._id}'`), null);
 					}
 					else {
 						callback(null, null);

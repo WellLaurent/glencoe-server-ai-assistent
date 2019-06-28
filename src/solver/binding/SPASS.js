@@ -26,7 +26,7 @@ class SPASS extends Solver {
 		return new Promise((resolve, reject) => {
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
-				reject("No SPASS formula found.");
+				reject("No SPASS formula found");
 			}
 
 			this.writeFile(spass).then(file => {
@@ -43,17 +43,17 @@ class SPASS extends Solver {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
-				reject("No variables found.");
+				reject("No variables found");
 			}
 
 			let conjectures = formulae[FormulaField.CONJECTURES];
 			if (!conjectures) {
-				reject("No conjectures found.");
+				reject("No conjectures found");
 			}
 
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
-				reject("No SPASS formula found.");
+				reject("No SPASS formula found");
 			}
 
 			let writeFilePromises = this.writeFilesForAllConjectures(spass, conjectures);
@@ -80,12 +80,12 @@ class SPASS extends Solver {
 		return new Promise((resolve, reject) => {
 			let variables = formulae[FormulaField.VARIABLES];
 			if (!variables) {
-				reject("No variables found.");
+				reject("No variables found");
 			}
 
 			let spass = formulae[FormulaField.SPASS];
 			if (!spass) {
-				reject("No SPASS formula found.");
+				reject("No SPASS formula found");
 			}
 
 			return Promise.all(this.writeFilesForAllVariables(spass, variables, conjectureTemplate)).then(files => {

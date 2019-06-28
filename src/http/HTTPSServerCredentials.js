@@ -1,10 +1,10 @@
 class HTTPSServerCredentials {
 	constructor(publicCertificate, privateKey) {
 		if (typeof publicCertificate !== "string") {
-			throw new TypeError("Argument 'publicCertificate' must be of type 'string'.");
+			throw new TypeError("Argument 'publicCertificate' must be of type 'string'");
 		}
 		if (typeof privateKey !== "string") {
-			throw new TypeError("Argument 'privateKey' must be of type 'string'.");
+			throw new TypeError("Argument 'privateKey' must be of type 'string'");
 		}
 
 		this._publicCertificate = publicCertificate;

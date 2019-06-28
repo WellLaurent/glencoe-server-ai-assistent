@@ -20,7 +20,7 @@ class Solver {
 
 	addCheck(checkId, checkFunction) {
 		if (this.checks.has(checkId)) {
-			throw new Error(`Check '${checkId}' already added to solver '${this.name}'.`);
+			throw new Error(`Check '${checkId}' already added to solver '${this.name}'`);
 		}
 		this.checks.set(checkId, checkFunction.bind(this));
 	}
@@ -35,7 +35,7 @@ class Solver {
 
 	executeCheck(checkId, formulae) {
 		if (!this.supportsCheck(checkId)) {
-			throw new Error(`Solver '${this.name}' does not support check '${checkId}'.`);
+			throw new Error(`Solver '${this.name}' does not support check '${checkId}'`);
 		}
 		return this.checks.get(checkId)(formulae);
 	}
@@ -68,7 +68,7 @@ class Solver {
 					resolve(result);
 				}
 				catch (error) {
-					reject(`Unable to execute '${this.cmd}'.`);
+					reject(`Unable to execute '${this.cmd}'`);
 				}
 			});
 		});
@@ -144,11 +144,11 @@ class Solver {
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to determine satisfiability.");
+		throw new Error("Unable to determine satisfiability");
 	}
 
 	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to determine the number of satisfying assignments.");
+		throw new Error("Unable to determine the number of satisfying assignments");
 	}
 }
 

@@ -33,7 +33,7 @@ function addSolver(solver) {
 	let solverId = solver.id;
 
 	if (SOLVERS.has(solverId)) {
-		throw new Error(`Solver '${solverId}' already added.`);
+		throw new Error(`Solver '${solverId}' already added`);
 	}
 
 	SOLVERS.set(solverId, solver);
@@ -83,18 +83,18 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 		}
 
 		if (!solverExists(solverId)) {
-			reject(`Solver '${solverId}' does not exist.`);
+			reject(`Solver '${solverId}' does not exist`);
 			return;
 		}
 
 		if (!checkExists(checkId)) {
-			reject(`Check '${checkId}' does not exist.`);
+			reject(`Check '${checkId}' does not exist`);
 			return;
 		}
 
 		solverId = data.solverId = selectSolver(solverId, checkId, formulae);
 		if (!solverId) {
-			reject("No supporting solver found.");
+			reject("No supporting solver found");
 			return;
 		}
 
@@ -156,7 +156,7 @@ function executePromiseWithTimeout(promise) {
 function timeout() {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
-			reject("Timeout exceeded.");
+			reject("Timeout exceeded");
 		}, TIMEOUT);
 	});
 }
@@ -190,7 +190,7 @@ function spassToDIMACS(formulae, disableRenaming = false) {
 	return new Promise((resolve, reject) => {
 		let spassFormulae = formulae[FormulaField.SPASS];
 		if (!spassFormulae) {
-			reject("No SPASS formula found.");
+			reject("No SPASS formula found");
 			return;
 		}
 
