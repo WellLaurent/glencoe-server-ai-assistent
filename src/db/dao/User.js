@@ -46,16 +46,16 @@ class User {
 				callback(new Error(`User '${user._id}' already exists`), null);
 			}
 			else {
-				CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
+				User.store(user, error => {
 					if (error) {
-						callback(new Error(`Unable to insert user '${user._id}'`), null);
+						callback(error, null);
 					}
 					else {
 						CouchDB.testDatabase(user._id, error => {
 							if (error) {
 								CouchDB.createDatabase(user._id, error => {
 									if (error) {
-										callback(new Error(`Unable to create database for user '${user._id}'`), null);
+										callback(new Error(`Unable to init feature models for user '${user._id}'`), null);
 									}
 									else {
 										callback(null, user);
@@ -75,7 +75,7 @@ class User {
 	static signin(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id._id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				user.lastSignIn = new Date().toUTCString();
@@ -88,7 +88,7 @@ class User {
 	static activate(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				user.activated = true;
@@ -102,7 +102,7 @@ class User {
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				user.settings = settings;
@@ -115,7 +115,7 @@ class User {
 	static requestResetPassword(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				user.lastResetRequest = Date.now();
@@ -129,7 +129,7 @@ class User {
 	static resetPassword(id, password, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				user.password = password;
@@ -144,7 +144,7 @@ class User {
 	static delete(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(new Error(`User '${id}' does not exist`), null);
+				callback(error, null);
 			}
 			else {
 				FeatureModel.deleteAll(user._id, error => {

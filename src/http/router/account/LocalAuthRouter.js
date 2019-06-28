@@ -16,7 +16,7 @@ const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;
 passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
 	User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {
-			return done(error, null);
+			return done(new Error(`Account with e-mail address '${email}' does not exist`), null);
 		}
 		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 			return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider`), null);
@@ -140,7 +140,7 @@ class LocalAuthRouter extends Router {
 					else if (body.activationCode !== user.activationCode) {
 						let message = "Incorrect activation code";
 						Logger.error(`Unable to activate account: ${message}`);
-						Router.sendError(response, message, 400);
+						Router.sendError(response, message, 401);
 					}
 					else {
 						User.activate(userId, error => {
@@ -266,7 +266,7 @@ class LocalAuthRouter extends Router {
 					else if (body.resetCode !== user.resetCode) {
 						let message = "Incorrect reset code";
 						Logger.error(`Unable to reset password: ${message}`);
-						Router.sendError(response, message, 400);
+						Router.sendError(response, message, 401);
 					}
 					else {
 						let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);

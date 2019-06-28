@@ -13,6 +13,32 @@ class FeatureModel {
 		this.gfm = gfm;
 	}
 
+	static restoreAll(userId, callback) {
+		CouchDB.getAllDocuments(userId, callback);
+	}
+
+	static deleteAll(userId, callback) {
+		CouchDB.deleteDatabase(userId, callback);
+	}
+
+	static delete(userId, featureModelId, callback) {
+		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
+			if (error) {
+				callback(error, null);
+			}
+			else {
+				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {
+					if (error) {
+						callback(new Error(`Unable to delete feature model '${featureModel._id}'`), null);
+					}
+					else {
+						callback(null, null);
+					}
+				});
+			}
+		});
+	}
+
 	static store(featureModel, callback) {
 		FeatureModel.restore(featureModel.userId, featureModel._id, (error, existingFeatureModel) => {
 			if (existingFeatureModel) {
@@ -31,46 +57,14 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
-		CouchDB.getDatabase(userId).get(featureModelId, (error, existingFeatureModelDocument) => {
+		CouchDB.getDatabase(userId).get(featureModelId, (error, featureModel) => {
 			if (error) {
 				callback(new Error(`Unable to get feature model '${featureModelId}'`), null);
 			}
 			else {
-				callback(null, FeatureModel.fromDocument(existingFeatureModelDocument));
+				callback(null, featureModel);
 			}
 		});
-	}
-
-	static restoreAll(userId, callback) {
-		CouchDB.getAllDocuments(userId, callback);
-	}
-
-	static delete(userId, featureModelId, callback) {
-		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
-			if (error) {
-				callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
-			}
-			else {
-				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {
-					if (error) {
-						callback(new Error(`Unable to delete feature model '${featureModel._id}'`), null);
-					}
-					else {
-						callback(null, null);
-					}
-				});
-			}
-		});
-	}
-
-	static deleteAll(userId, callback) {
-		CouchDB.deleteDatabase(userId, callback);
-	}
-
-	static fromDocument(document) {
-		let featureModel = new FeatureModel(document.userId, document.gfm);
-		featureModel._rev = document._rev;
-		return featureModel;
 	}
 }
 
