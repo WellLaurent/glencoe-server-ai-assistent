@@ -1,5 +1,3 @@
-const crypto = require("crypto");
-
 const bcrypt = require("bcryptjs");
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
@@ -68,13 +66,13 @@ class LocalAuthRouter extends Router {
 					Router.sendError(response, message, 409);
 				}
 				else {
-					User.signin(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), error => {
+					User.signin(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
 						if (error) {
 							Logger.error(`Unable to create account: ${error.message}`);
 							Router.sendError(response, error.message);
 						}
 						else {
-							Email.sendActivateAccountLink(request, body.email, LocalAuthRouter.generateCode());
+							Email.sendActivateAccountLink(request, body.email, user.activationCode);
 							Logger.success(`Created new account: ${userId}`);
 							Router.sendSuccess(response);
 						}
@@ -218,15 +216,13 @@ class LocalAuthRouter extends Router {
 						Router.sendError(response, message, 409);
 					}
 					else {
-						let resetCode = LocalAuthRouter.generateCode();
-
-						User.requestResetPassword(userId, resetCode, error => {
+						User.requestResetPassword(userId, (error, user) => {
 							if (error) {
 								Logger.error(`Unable to send reset link: ${error.message}`);
 								Router.sendError(response, error.message);
 							}
 							else {
-								Email.sendResetPasswordLink(request, body.email, resetCode);
+								Email.sendResetPasswordLink(request, body.email, user.resetCode);
 								Logger.log(`Sent reset link to '${body.email}'.`);
 								Router.sendSuccess(response);
 							}
@@ -315,10 +311,6 @@ class LocalAuthRouter extends Router {
 
 	static getProviderSpecificUserId(email) {
 		return Common.hash(email, true);	// use hashed email as provider-specific user id to get rid of chars that couchdb does not like
-	}
-
-	static generateCode() {
-		return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 	}
 }
 

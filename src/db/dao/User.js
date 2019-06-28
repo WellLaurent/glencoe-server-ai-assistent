@@ -1,3 +1,5 @@
+const crypto = require("crypto");
+
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const CouchDB = require("../CouchDB");
@@ -30,7 +32,7 @@ class User {
 		this.resetCode = null;
 
 		this.activated = false;
-		this.activationCode = null;
+		this.activationCode = User.generateCode();
 
 		this.firstSignIn = null;
 		this.lastSignIn = null;
@@ -104,14 +106,14 @@ class User {
 		});
 	}
 
-	static requestResetPassword(id, resetCode, callback) {
+	static requestResetPassword(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
 				callback(new Error(`User '${id}' does not exist.`), null);
 			}
 			else {
 				user.lastResetRequest = Date.now();
-				user.resetCode = resetCode;
+				user.resetCode = User.generateCode();
 
 				User.insert(user, callback);
 			}
@@ -124,9 +126,9 @@ class User {
 				callback(new Error(`User '${id}' does not exist.`), null);
 			}
 			else {
+				user.password = password;
 				user.lastResetRequest = null;
 				user.resetCode = null;
-				user.password = password;
 
 				User.insert(user, callback);
 			}
@@ -178,6 +180,10 @@ class User {
 				callback(null, user);
 			}
 		});
+	}
+
+	static generateCode() {
+		return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 	}
 }
 
