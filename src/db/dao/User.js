@@ -26,7 +26,6 @@ class User {
 			this[authenticationProvider] = options;
 		}
 
-		this.password = null;
 		this.lastResetRequest = null;
 		this.resetCode = null;
 
