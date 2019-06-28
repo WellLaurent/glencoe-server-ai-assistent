@@ -11,7 +11,7 @@ const Logger = require("../../../Logger");
 const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
-const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;
+const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;	// in hours
 
 passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
 	User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
@@ -39,7 +39,7 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 		}
 	});
 }));
-
+// TODO: logging email vs id
 class LocalAuthRouter extends Router {
 	static create() {
 		let router = super.create();
@@ -59,15 +59,24 @@ class LocalAuthRouter extends Router {
 			let providerSpecificUserId = LocalAuthRouter.getProviderSpecificUserId(body.email);
 			let userId = LocalAuthRouter.getIdByEmail(body.email, providerSpecificUserId);
 
-			User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
-				if (error) {
-					Logger.error(`Unable to create account: ${error.message}`);
-					Router.sendError(response, error.message);
+			User.restore(LocalAuthRouter.getIdByEmail(body.email), error => {
+				if (!error) {
+					let message = `Account with e-mail address '${body.email}' already exists`;
+					Logger.error(`Unable to create account: ${message}`);
+					Router.sendError(response, message);
 				}
 				else {
-					Email.sendActivateAccountLink(request, body.email, user.activationCode);
-					Logger.success(`Created new account: ${userId}`);
-					Router.sendSuccess(response);
+					User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
+						if (error) {
+							Logger.error(`Unable to create account: ${error.message}`);
+							Router.sendError(response, error.message);
+						}
+						else {
+							Email.sendActivateAccountLink(request, body.email, user.activationCode);
+							Logger.success(`Created new account: ${userId}`);
+							Router.sendSuccess(response);
+						}
+					});
 				}
 			});
 		});
@@ -270,7 +279,6 @@ class LocalAuthRouter extends Router {
 					}
 					else {
 						let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);
-						console.log(age);	// TODO: remove
 						if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
 							let message = `Request to reset password must not be older than ${MAXIMUM_RESET_PASSWORD_REQUEST_AGE} hours`;
 							Logger.error(`Unable to reset password: ${message}`);

@@ -41,9 +41,9 @@ class User {
 	}
 
 	static create(user, callback) {
-		User.restore(user._id, (error, user) => {
+		User.restore(user._id, (error, existingUser) => {
 			if (!error) {
-				callback(new Error(`User '${user._id}' already exists`), null);
+				callback(new Error(`User '${existingUser._id}' already exists`), null);
 			}
 			else {
 				User.store(user, error => {
@@ -78,7 +78,11 @@ class User {
 				callback(error, null);
 			}
 			else {
-				user.lastSignIn = new Date().toUTCString();
+				let now = new Date().toUTCString();
+				if (!user.firstSignIn) {
+					user.firstSignIn = now;
+				}
+				user.lastSignIn = now;
 
 				User.store(user, callback);
 			}
