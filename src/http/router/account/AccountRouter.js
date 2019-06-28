@@ -1,5 +1,7 @@
 const bodyParser = require("body-parser");
 
+const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
+
 const FeatureModel = require("../../../db/dao/FeatureModel");
 const GoogleOAuth2Router = require("./GoogleOAuth2Router");
 const HTTPServer = require("../../HTTPServer");
@@ -16,7 +18,16 @@ class AccountRouter extends Router {
 
 		router.use("/local", LocalAuthRouter.create());
 
-		router.use("/google", GoogleOAuth2Router.create(oAuthConfiguration.google));
+		let provider = [AuthenticationProvider.LOCAL];
+
+		if (oAuthConfiguration.google) {
+			router.use("/google", GoogleOAuth2Router.create(oAuthConfiguration.google));
+			provider.push(AuthenticationProvider.GOOGLE);
+		}
+
+		router.get("/providers", (request, response) => {
+			response.json(provider);
+		});
 
 		router.get("/user", checkAuthentication, (request, response) => {
 			User.restore(request.user, (error, user) => {
