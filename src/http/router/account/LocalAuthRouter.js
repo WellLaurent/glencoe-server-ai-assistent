@@ -19,10 +19,10 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 			return done(new Error(`Account with e-mail address '${email}' does not exist`), null);
 		}
 		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-			return done(new Error(`Account with e-mail address '${user.email}' is not authenticated by local provider`), null);
+			return done(new Error("Account is not authenticated by local provider"), null);
 		}
 		else if (!user.activated) {
-			return done(new Error(`Account with e-mail address '${user.email}' is not activated`), null);
+			return done(new Error("Account is not activated"), null);
 		}
 		else if (!bcrypt.compareSync(password, user.password)) {
 			return done(new Error("Password mismatch"), null);
@@ -39,7 +39,7 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 		}
 	});
 }));
-// TODO: logging email vs id
+
 class LocalAuthRouter extends Router {
 	static create() {
 		let router = super.create();
@@ -68,12 +68,12 @@ class LocalAuthRouter extends Router {
 				else {
 					User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
 						if (error) {
-							Logger.error(`Unable to create account: ${error.message}`);
+							Logger.error(`Unable to create local account: ${error.message}`);
 							Router.sendError(response, error.message);
 						}
 						else {
 							Email.sendActivateAccountLink(request, body.email, user.activationCode);
-							Logger.success(`Created new account: ${userId}`);
+							Logger.success(`Created local account: ${userId}`);
 							Router.sendSuccess(response);
 						}
 					});
@@ -97,12 +97,12 @@ class LocalAuthRouter extends Router {
 				}
 				else {
 					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = `Account ${user._id} is not authenticated by local provider.`;
+						let message = "Account is not authenticated by local provider.";
 						Logger.error(`Unable to send activation link: ${message}`);
 						Router.sendError(response, message, 409);
 					}
 					else if (user.activated) {
-						let message = `Account with e-mail address '${body.email}' is already activated`;
+						let message = "Account is already activated";
 						Logger.error(`Unable to send activation link: ${message}`);
 						Router.sendError(response, message, 409);
 					}
@@ -137,12 +137,12 @@ class LocalAuthRouter extends Router {
 				}
 				else {
 					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = `Account '${body.email}' is not authenticated by local provider.`;
+						let message = "Account is not authenticated by local provider.";
 						Logger.error(`Unable to activate account: ${message}`);
 						Router.sendError(response, message, 409);
 					}
 					else if (user.activated) {
-						let message = `Account with e-mail address '${body.email}' is already activated`;
+						let message = "Account is already activated";
 						Logger.error(`Unable to activate account: ${message}`);
 						Router.sendError(response, message, 409);
 					}
@@ -168,19 +168,19 @@ class LocalAuthRouter extends Router {
 		});
 
 		router.post("/signin", (request, response) => {
-			passport.authenticate("local", (error, user) => {
+			passport.authenticate("local", (error, userId) => {
 				if (error) {
-					Logger.error(`Unable to sign in local user: ${error.message}`);
+					Logger.error(`Unable to sign in with local account: ${error.message}`);
 					Router.sendError(response, error.message, 401);
 				}
 				else {
-					request.logIn(user, error => {
+					request.logIn(userId, error => {
 						if (error) {
-							Logger.error(`Unable to sign in local user: ${error.message}`);
+							Logger.error(`Unable to sign in with local account: ${error.message}`);
 							Router.sendError(response, error.message);
 						}
 						else {
-							Logger.success(`Signed in with local user: ${user}`);
+							Logger.success(`Signed in with local account: ${userId}`);
 							Router.sendSuccess(response);
 						}
 					});
@@ -206,12 +206,12 @@ class LocalAuthRouter extends Router {
 				}
 				else {
 					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = `Account with e-mail address '${body.email}' is not authenticated by local provider.`;
+						let message = "Account is not authenticated by local provider.";
 						Logger.error(`Unable to send reset link: ${message}`);
 						Router.sendError(response, message, 409);
 					}
 					else if (!user.activated) {
-						let message = `Account with e-mail address '${body.email}' is not activated`;
+						let message = "Account is not activated";
 						Logger.error(`Unable to send reset link: ${message}`);
 						Router.sendError(response, message, 409);
 					}
@@ -258,17 +258,17 @@ class LocalAuthRouter extends Router {
 				}
 				else {
 					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = `Account with e-mail address '${body.email}' is not authenticated by local provider.`;
+						let message = "Account is not authenticated by local provider.";
 						Logger.error(`Unable ro reset password: ${message}`);
 						Router.sendError(response, message, 409);
 					}
 					else if (!user.activated) {
-						let message = `Account with e-mail address '${body.email}' is not activated`;
+						let message = "Account is not activated";
 						Logger.error(`Unable ro reset password: ${message}`);
 						Router.sendError(response, message, 409);
 					}
 					else if (!user.resetCode) {
-						let message = `Account with e-mail address '${body.email}' has not requested to reset password`;
+						let message = "Account has not requested to reset password";
 						Logger.error(`Unable ro reset password: ${message}`);
 						Router.sendError(response, message, 409);
 					}
@@ -287,11 +287,11 @@ class LocalAuthRouter extends Router {
 						else {
 							User.resetPassword(userId, bcrypt.hashSync(body.password), error => {
 								if (error) {
-									Logger.error(`Unable reset password: ${error.message}`);
+									Logger.error(`Unable to reset password: ${error.message}`);
 									Router.sendError(response, error.message);
 								}
 								else {
-									Logger.success(`Resetted password for account '${body.email}'`);
+									Logger.success(`Resetted password for account '${user._id}'`);
 									Router.sendSuccess(response);
 								}
 							});

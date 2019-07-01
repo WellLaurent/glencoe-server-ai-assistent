@@ -13,14 +13,6 @@ class FeatureModel {
 		this.gfm = gfm;
 	}
 
-	static restoreAll(userId, callback) {
-		CouchDB.getAllDocuments(userId, callback);
-	}
-
-	static deleteAll(userId, callback) {
-		CouchDB.deleteDatabase(userId, callback);
-	}
-
 	static delete(userId, featureModelId, callback) {
 		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
 			if (error) {
@@ -39,6 +31,10 @@ class FeatureModel {
 		});
 	}
 
+	static deleteAll(userId, callback) {
+		CouchDB.deleteDatabase(userId, callback);
+	}
+
 	static store(featureModel, callback) {
 		FeatureModel.restore(featureModel.userId, featureModel._id, (error, existingFeatureModel) => {
 			if (existingFeatureModel) {
@@ -47,7 +43,7 @@ class FeatureModel {
 
 			CouchDB.getDatabase(featureModel.userId).insert(featureModel, error => {
 				if (error) {
-					callback(new Error(`Unable to insert feature model '${featureModel._id}'`), null);
+					callback(new Error(`Unable to store feature model '${featureModel._id}'`), null);
 				}
 				else {
 					callback(null, null);
@@ -59,12 +55,16 @@ class FeatureModel {
 	static restore(userId, featureModelId, callback) {
 		CouchDB.getDatabase(userId).get(featureModelId, (error, featureModel) => {
 			if (error) {
-				callback(new Error(`Unable to get feature model '${featureModelId}'`), null);
+				callback(new Error(`Unable to restore feature model '${featureModelId}'`), null);
 			}
 			else {
 				callback(null, featureModel);
 			}
 		});
+	}
+
+	static restoreAll(userId, callback) {
+		CouchDB.getAllDocuments(userId, callback);
 	}
 }
 

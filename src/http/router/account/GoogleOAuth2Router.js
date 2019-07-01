@@ -17,10 +17,11 @@ class GoogleOAuth2Router extends Router {
 						displayName: profile.displayName
 					}), (error, user) => {
 						if (error) {
-							Logger.error(`Unable to create account: ${error.message}`);
+							Logger.error(`Unable to create Google account: ${error.message}`);
 							return done(error, null);
 						}
 						else {
+							Logger.success(`Created Google account: ${user._id}`);
 							return GoogleOAuth2Router.signin(user._id, done);
 						}
 					});
@@ -36,9 +37,6 @@ class GoogleOAuth2Router extends Router {
 		router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
 
 		router.get("/callback", passport.authenticate("google"), (request, response) => {
-			if (request.user) {
-				Logger.success(`Signed in with Google: ${request.user}`);
-			}
 			response.redirect(HTTPServer.WEBAPP_ROUTE);
 		});
 
@@ -52,10 +50,11 @@ class GoogleOAuth2Router extends Router {
 	static signin(id, done) {
 		User.signin(id, (error, user) => {
 			if (error) {
-				Logger.error(`Unable to sign in user authenticated by Google: ${error.message}`);
+				Logger.error(`Unable to sign in with Google account: ${error.message}`);
 				return done(error, null);
 			}
 			else {
+				Logger.success(`Signed in with Google account: ${user._id}`);
 				return done(null, user._id);
 			}
 		});

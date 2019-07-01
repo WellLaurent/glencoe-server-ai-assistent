@@ -13,7 +13,7 @@ class User {
 		this.authenticationProvider = authenticationProvider;
 
 		if (typeof id !== "string" || id.length === 0) {
-			throw new TypeError("Argument 'localId' must be a non-empty string");
+			throw new TypeError("Argument 'id' must be a non-empty string");
 		}
 		this._id = `${authenticationProvider}-${id}`;
 
@@ -173,7 +173,7 @@ class User {
 	static store(user, callback) {
 		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
 			if (error) {
-				callback(new Error(`Unable to insert user '${user._id}'`), null);
+				callback(new Error(`Unable to store user '${user._id}'`), null);
 			}
 			else {
 				callback(null, user);
@@ -184,7 +184,7 @@ class User {
 	static restore(id, callback) {
 		CouchDB.getDatabase(User.DB_NAME).get(id, (error, user) => {
 			if (error) {
-				callback(new Error(`Unable to get user '${id}'`), null);
+				callback(new Error(`Unable to restore user '${id}'`), null);
 			}
 			else {
 				callback(null, user);
