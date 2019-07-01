@@ -41,13 +41,7 @@ class SPASS extends Solver {
 			return Promise.reject(Solver.CONJECTURES_NOT_FOUND);
 		}
 
-		let writeFilePromises = this.writeFileForEachConjecture(spass, conjectures);
-
-		return Promise.all(Array.from(writeFilePromises.values())).then(files => {
-			return Promise.all(this.execFiles(files, SAT_ARGS));
-		}).then(result => {
-			return Promise.resolve(this.getConfirmedConjectures(result, Array.from(writeFilePromises.keys())));
-		});
+		return super.checkConjectures(spass, conjectures, SAT_ARGS);
 	}
 
 	checkCommonFeatures(formulae) {
@@ -69,11 +63,7 @@ class SPASS extends Solver {
 			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
 		}
 
-		return Promise.all(this.writeFileForEachVariable(spass, variables, conjectureTemplate)).then(files => {
-			return Promise.all(this.execFiles(files, SAT_ARGS));
-		}).then(result => {
-			return Promise.resolve(this.getVariablesWithConfirmedConjecture(result, variables));
-		});
+		return super.checkConjectureForEachVariable(spass, conjectureTemplate, variables, SAT_ARGS);
 	}
 
 	writeFile(spass, conjecture = null) {

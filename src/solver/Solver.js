@@ -109,44 +109,8 @@ class Solver {
 		});
 	}
 
-	writeFileForEachConjecture(fileContent, conjectures) {
-		let promises = new Map();
-		for (let id in conjectures) {
-			promises.set(id, this.writeFile(fileContent, conjectures[id]));
-		}
-		return promises;
-	}
-
-	writeFileForEachVariable(fileContent, variables, conjectureTemplate = null) {
-		let promises = [];
-		for (let i = 1; i < variables.length; i++) {
-			promises.push(this.writeFile(fileContent, conjectureTemplate && conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
-		}
-		return promises;
-	}
-
 	writeFile(fileContent) {
 		return TempFile.write(fileContent);
-	}
-
-	getConfirmedConjectures(results, conjectureIds) {
-		let confirmedConjectureIds = [];
-		for (let i = 0; i < results.length; i++) {
-			if (results[i] === false) {
-				confirmedConjectureIds.push(conjectureIds[i]);
-			}
-		}
-		return confirmedConjectureIds;
-	}
-
-	getVariablesWithConfirmedConjecture(results, variables) {
-		let features = [];
-		for (let i = 0; i < results.length; i++) {
-			if (results[i] === false) {
-				features.push(variables[i + 1]);	// 1-based SPASS predicate index
-			}
-		}
-		return features;
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
@@ -155,6 +119,60 @@ class Solver {
 
 	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
 		throw new Error("Unable to determine the number of satisfying assignments.");
+	}
+
+	checkConjectures(formula, conjectures, args) {
+		let conjectureFiles = this.writeConjectures(formula, conjectures);
+
+		return Promise.all(Array.from(conjectureFiles.values())).then(files => {
+			return Promise.all(this.execFiles(files, args));
+		}).then(result => {
+			return Promise.resolve(this.getConfirmedConjectures(result, Array.from(conjectureFiles.keys())));
+		});
+	}
+
+	writeConjectures(formula, conjectures) {
+		let promises = new Map();
+		for (let id in conjectures) {
+			promises.set(id, this.writeFile(formula, conjectures[id]));
+		}
+		return promises;
+	}
+
+	getConfirmedConjectures(results, conjectureIds) {
+		let ids = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				ids.push(conjectureIds[i]);
+			}
+		}
+		return ids;
+	}
+
+	checkConjectureForEachVariable(formula, conjectureTemplate, variables, args) {
+		return Promise.all(this.writeConjectureForEachVariable(formula, conjectureTemplate, variables)).then(files => {
+			return Promise.all(this.execFiles(files, args));
+		}).then(results => {
+			return Promise.resolve(this.getVariablesWithConfirmedConjecture(results, variables));
+		});
+	}
+
+	writeConjectureForEachVariable(formula, conjectureTemplate, variables) {
+		let promises = [];
+		for (let i = 1; i < variables.length; i++) {
+			promises.push(this.writeFile(formula, conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
+		}
+		return promises;
+	}
+
+	getVariablesWithConfirmedConjecture(results, variables) {
+		let ids = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				ids.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
+			}
+		}
+		return ids;
 	}
 }
 

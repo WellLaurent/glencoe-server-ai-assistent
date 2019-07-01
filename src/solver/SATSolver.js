@@ -35,11 +35,7 @@ class SATSolver extends Solver {
 			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
 		}
 
-		return Promise.all(this.writeFileForEachVariable(dimacs, variables, conjectureTemplate)).then(files => {
-			return Promise.all(this.execFiles(files, args));
-		}).then(result => {
-			return Promise.resolve(this.getVariablesWithConfirmedConjecture(result, variables));
-		});
+		return super.checkConjectureForEachVariable(dimacs, conjectureTemplate, variables, args);
 	}
 
 	checkPossibleConfigurations(formulae, args) {
