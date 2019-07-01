@@ -211,17 +211,7 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 	}
 
 #### STMP-Konfigurationsdatei
-Die mit dem Argument *--smtp* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/smtp.debug.json*:
-
-	{
-		"from": "no-reply@glencoe.hochschule-trier.de",
-		"host": "smtp.mailtrap.io",
-		"port": 2525,
-		"username": "a615ec167baa48",
-		"password": "25001944dd6568"
-	}
-
-Eine Anpassung ist nur dann notwendig, falls das Versenden von E-Mails im Rahmen der Benutzerverwaltung verändert oder ergänzt werden soll. Dann empfiehlt es sich, einen eigenen Account unter https://mailtrap.io einzurichten und die dazugehörigen Verbindungseigenschaften in die Datei einzutragen.
+Die mit dem Argument *--smtp* referenzierte Konfigurationsdatei für den STMP-Server findet sich unter *glencoe-server/config/smtp.debug.json*. Eine Anpassung ist nicht nötig.
 
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
