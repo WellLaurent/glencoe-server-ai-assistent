@@ -10,20 +10,17 @@ const path = require("path");
 const session = require("express-session");
 const RedisStore = require("connect-redis")(session);
 
-const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const MarkdownRouter = require("./router/MarkdownRouter");
-const SolverRouter = require("./router/SolverRouter");
 const AccountRouter = require("./router/account/AccountRouter");
+const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const Logger = require("../Logger");
+const MarkdownRouter = require("./router/MarkdownRouter");
+const Router = require("./router/Router");
+const SolverRouter = require("./router/SolverRouter");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
-
-exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
-
-exports.WEBAPP_ROUTE = "/webapp";
 
 exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
@@ -88,12 +85,12 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
-		app.use("/account", AccountRouter.create(oAuthConfiguration));
+		app.use("/account", AccountRouter.setup(oAuthConfiguration));
 	}
 
-	app.use("/solver", SolverRouter.create());
-	app.use(`${exports.WEBAPP_ROUTE}/md`, MarkdownRouter.create());
-	app.use(exports.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
+	app.use("/solver", SolverRouter);
+	app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
+	app.use(Router.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;

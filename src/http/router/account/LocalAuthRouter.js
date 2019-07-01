@@ -13,8 +13,269 @@ const User = require("../../../db/dao/User");
 
 const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;	// in hours
 
+let router = Router.create();
+
+router.post("/create", (request, response) => {
+	let body = request.body;
+
+	if (!body.email) {
+		Router.sendError(response, "Property 'email' not found", 400);
+		return;
+	}
+	if (!body.password) {
+		Router.sendError(response, "Property 'password' not found", 400);
+		return;
+	}
+
+	let providerSpecificUserId = getProviderSpecificUserId(body.email);
+	let userId = getIdByEmail(body.email, providerSpecificUserId);
+
+	User.restore(getIdByEmail(body.email), error => {
+		if (!error) {
+			let message = `Account with e-mail address '${body.email}' already exists`;
+			Logger.error(`Unable to create account: ${message}`);
+			Router.sendError(response, message);
+		}
+		else {
+			User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
+				if (error) {
+					Logger.error(`Unable to create local account: ${error.message}`);
+					Router.sendError(response, error.message);
+				}
+				else {
+					Email.sendActivateAccountLink(request, body.email, user.activationCode);
+					Logger.success(`Created local account: ${userId}`);
+					Router.sendSuccess(response);
+				}
+			});
+		}
+	});
+});
+
+router.post("/requestActivation", (request, response) => {
+	let body = request.body;
+
+	if (!body.email) {
+		Router.sendError(response, "Property 'email' not found.", 400);
+		return;
+	}
+
+	User.restore(getIdByEmail(body.email), (error, user) => {
+		if (error) {
+			let message = `Account with e-mail address '${body.email}' does not exist`;
+			Logger.error(`Unable to send activation link: ${message}`);
+			Router.sendError(response, message);
+		}
+		else {
+			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				let message = "Account is not authenticated by local provider.";
+				Logger.error(`Unable to send activation link: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (user.activated) {
+				let message = "Account is already activated";
+				Logger.error(`Unable to send activation link: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else {
+				Email.sendActivateAccountLink(request, body.email, user.activationCode);
+				Logger.log(`Sent activation link to '${body.email}'`);
+				Router.sendSuccess(response);
+			}
+		}
+	});
+});
+
+router.post("/activate", (request, response) => {
+	let body = request.body;
+
+	if (!body.email) {
+		Router.sendError(response, "Property 'email' not found.", 400);
+		return;
+	}
+	if (!body.activationCode) {
+		Router.sendError(response, "Property 'activationCode' not found.", 400);
+		return;
+	}
+
+	let userId = getIdByEmail(body.email);
+
+	User.restore(userId, (error, user) => {
+		if (error) {
+			let message = `Account with e-mail address '${body.email}' does not exist`;
+			Logger.error(`Unable to activate account: ${message}`);
+			Router.sendError(response, message, 404);
+		}
+		else {
+			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				let message = "Account is not authenticated by local provider.";
+				Logger.error(`Unable to activate account: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (user.activated) {
+				let message = "Account is already activated";
+				Logger.error(`Unable to activate account: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (body.activationCode !== user.activationCode) {
+				let message = "Incorrect activation code";
+				Logger.error(`Unable to activate account: ${message}`);
+				Router.sendError(response, message, 401);
+			}
+			else {
+				User.activate(userId, error => {
+					if (error) {
+						Logger.error(`Unable to activate account: ${error.message}`);
+						Router.sendError(response, error.message);
+					}
+					else {
+						Logger.success(`Activated account: ${userId}`);
+						Router.sendSuccess(response);
+					}
+				});
+			}
+		}
+	});
+});
+
+router.post("/signin", (request, response) => {
+	passport.authenticate("local", (error, userId) => {
+		if (error) {
+			Logger.error(`Unable to sign in with local account: ${error.message}`);
+			Router.sendError(response, error.message, 401);
+		}
+		else {
+			request.logIn(userId, error => {
+				if (error) {
+					Logger.error(`Unable to sign in with local account: ${error.message}`);
+					Router.sendError(response, error.message);
+				}
+				else {
+					Logger.success(`Signed in with local account: ${userId}`);
+					Router.sendSuccess(response);
+				}
+			});
+		}
+	})(request, response);
+});
+
+router.post("/requestResetPassword", (request, response) => {
+	let body = request.body;
+
+	if (!body.email) {
+		Router.sendError(response, "Property 'email' not found.", 400);
+		return;
+	}
+
+	let userId = getIdByEmail(body.email);
+
+	User.restore(userId, (error, user) => {
+		if (error) {
+			let message = `Account with e-mail address '${body.email}' does not exist`;
+			Logger.error(`Unable to send reset link: ${message}`);
+			Router.sendError(response, message, 404);
+		}
+		else {
+			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				let message = "Account is not authenticated by local provider.";
+				Logger.error(`Unable to send reset link: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (!user.activated) {
+				let message = "Account is not activated";
+				Logger.error(`Unable to send reset link: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else {
+				User.requestResetPassword(userId, (error, user) => {
+					if (error) {
+						Logger.error(`Unable to send reset link: ${error.message}`);
+						Router.sendError(response, error.message);
+					}
+					else {
+						Email.sendResetPasswordLink(request, body.email, user.resetCode);
+						Logger.log(`Sent reset link to '${body.email}'`);
+						Router.sendSuccess(response);
+					}
+				});
+			}
+		}
+	});
+});
+
+router.post("/resetPassword", (request, response) => {
+	let body = request.body;
+
+	if (!body.email) {
+		Router.sendError(response, "Property 'email' not found", 400);
+		return;
+	}
+	if (!body.password) {
+		Router.sendError(response, "Property 'password' not found", 400);
+		return;
+	}
+	if (!body.resetCode) {
+		Router.sendError(response, "Property 'resetCode' not found", 400);
+		return;
+	}
+
+	let userId = getIdByEmail(body.email);
+
+	User.restore(userId, (error, user) => {
+		if (error) {
+			let message = `Account with e-mail address '${body.email}' does not exist`;
+			Logger.error(`Unable ro reset password: ${message}`);
+			Router.sendError(response, message, 404);
+		}
+		else {
+			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				let message = "Account is not authenticated by local provider.";
+				Logger.error(`Unable ro reset password: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (!user.activated) {
+				let message = "Account is not activated";
+				Logger.error(`Unable ro reset password: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (!user.resetCode) {
+				let message = "Account has not requested to reset password";
+				Logger.error(`Unable ro reset password: ${message}`);
+				Router.sendError(response, message, 409);
+			}
+			else if (body.resetCode !== user.resetCode) {
+				let message = "Incorrect reset code";
+				Logger.error(`Unable to reset password: ${message}`);
+				Router.sendError(response, message, 401);
+			}
+			else {
+				let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);
+				if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
+					let message = `Request to reset password must not be older than ${MAXIMUM_RESET_PASSWORD_REQUEST_AGE} hours`;
+					Logger.error(`Unable to reset password: ${message}`);
+					Router.sendError(response, message, 400);
+				}
+				else {
+					User.resetPassword(userId, bcrypt.hashSync(body.password), error => {
+						if (error) {
+							Logger.error(`Unable to reset password: ${error.message}`);
+							Router.sendError(response, error.message);
+						}
+						else {
+							Logger.success(`Resetted password for account '${user._id}'`);
+							Router.sendSuccess(response);
+						}
+					});
+				}
+			}
+		}
+	});
+});
+
+module.exports = router;
+
 passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
-	User.restore(LocalAuthRouter.getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
+	User.restore(getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {
 			return done(new Error(`Account with e-mail address '${email}' does not exist`), null);
 		}
@@ -40,277 +301,10 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 	});
 }));
 
-class LocalAuthRouter extends Router {
-	static create() {
-		let router = super.create();
-
-		router.post("/create", (request, response) => {
-			let body = request.body;
-
-			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found", 400);
-				return;
-			}
-			if (!body.password) {
-				Router.sendError(response, "Property 'password' not found", 400);
-				return;
-			}
-
-			let providerSpecificUserId = LocalAuthRouter.getProviderSpecificUserId(body.email);
-			let userId = LocalAuthRouter.getIdByEmail(body.email, providerSpecificUserId);
-
-			User.restore(LocalAuthRouter.getIdByEmail(body.email), error => {
-				if (!error) {
-					let message = `Account with e-mail address '${body.email}' already exists`;
-					Logger.error(`Unable to create account: ${message}`);
-					Router.sendError(response, message);
-				}
-				else {
-					User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
-						if (error) {
-							Logger.error(`Unable to create local account: ${error.message}`);
-							Router.sendError(response, error.message);
-						}
-						else {
-							Email.sendActivateAccountLink(request, body.email, user.activationCode);
-							Logger.success(`Created local account: ${userId}`);
-							Router.sendSuccess(response);
-						}
-					});
-				}
-			});
-		});
-
-		router.post("/requestActivation", (request, response) => {
-			let body = request.body;
-
-			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.", 400);
-				return;
-			}
-
-			User.restore(LocalAuthRouter.getIdByEmail(body.email), (error, user) => {
-				if (error) {
-					let message = `Account with e-mail address '${body.email}' does not exist`;
-					Logger.error(`Unable to send activation link: ${message}`);
-					Router.sendError(response, message);
-				}
-				else {
-					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = "Account is not authenticated by local provider.";
-						Logger.error(`Unable to send activation link: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (user.activated) {
-						let message = "Account is already activated";
-						Logger.error(`Unable to send activation link: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else {
-						Email.sendActivateAccountLink(request, body.email, user.activationCode);
-						Logger.log(`Sent activation link to '${body.email}'`);
-						Router.sendSuccess(response);
-					}
-				}
-			});
-		});
-
-		router.post("/activate", (request, response) => {
-			let body = request.body;
-
-			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.", 400);
-				return;
-			}
-			if (!body.activationCode) {
-				Router.sendError(response, "Property 'activationCode' not found.", 400);
-				return;
-			}
-
-			let userId = LocalAuthRouter.getIdByEmail(body.email);
-
-			User.restore(userId, (error, user) => {
-				if (error) {
-					let message = `Account with e-mail address '${body.email}' does not exist`;
-					Logger.error(`Unable to activate account: ${message}`);
-					Router.sendError(response, message, 404);
-				}
-				else {
-					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = "Account is not authenticated by local provider.";
-						Logger.error(`Unable to activate account: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (user.activated) {
-						let message = "Account is already activated";
-						Logger.error(`Unable to activate account: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (body.activationCode !== user.activationCode) {
-						let message = "Incorrect activation code";
-						Logger.error(`Unable to activate account: ${message}`);
-						Router.sendError(response, message, 401);
-					}
-					else {
-						User.activate(userId, error => {
-							if (error) {
-								Logger.error(`Unable to activate account: ${error.message}`);
-								Router.sendError(response, error.message);
-							}
-							else {
-								Logger.success(`Activated account: ${userId}`);
-								Router.sendSuccess(response);
-							}
-						});
-					}
-				}
-			});
-		});
-
-		router.post("/signin", (request, response) => {
-			passport.authenticate("local", (error, userId) => {
-				if (error) {
-					Logger.error(`Unable to sign in with local account: ${error.message}`);
-					Router.sendError(response, error.message, 401);
-				}
-				else {
-					request.logIn(userId, error => {
-						if (error) {
-							Logger.error(`Unable to sign in with local account: ${error.message}`);
-							Router.sendError(response, error.message);
-						}
-						else {
-							Logger.success(`Signed in with local account: ${userId}`);
-							Router.sendSuccess(response);
-						}
-					});
-				}
-			})(request, response);
-		});
-
-		router.post("/requestResetPassword", (request, response) => {
-			let body = request.body;
-
-			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found.", 400);
-				return;
-			}
-
-			let userId = LocalAuthRouter.getIdByEmail(body.email);
-
-			User.restore(userId, (error, user) => {
-				if (error) {
-					let message = `Account with e-mail address '${body.email}' does not exist`;
-					Logger.error(`Unable to send reset link: ${message}`);
-					Router.sendError(response, message, 404);
-				}
-				else {
-					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = "Account is not authenticated by local provider.";
-						Logger.error(`Unable to send reset link: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (!user.activated) {
-						let message = "Account is not activated";
-						Logger.error(`Unable to send reset link: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else {
-						User.requestResetPassword(userId, (error, user) => {
-							if (error) {
-								Logger.error(`Unable to send reset link: ${error.message}`);
-								Router.sendError(response, error.message);
-							}
-							else {
-								Email.sendResetPasswordLink(request, body.email, user.resetCode);
-								Logger.log(`Sent reset link to '${body.email}'`);
-								Router.sendSuccess(response);
-							}
-						});
-					}
-				}
-			});
-		});
-
-		router.post("/resetPassword", (request, response) => {
-			let body = request.body;
-
-			if (!body.email) {
-				Router.sendError(response, "Property 'email' not found", 400);
-				return;
-			}
-			if (!body.password) {
-				Router.sendError(response, "Property 'password' not found", 400);
-				return;
-			}
-			if (!body.resetCode) {
-				Router.sendError(response, "Property 'resetCode' not found", 400);
-				return;
-			}
-
-			let userId = LocalAuthRouter.getIdByEmail(body.email);
-
-			User.restore(userId, (error, user) => {
-				if (error) {
-					let message = `Account with e-mail address '${body.email}' does not exist`;
-					Logger.error(`Unable ro reset password: ${message}`);
-					Router.sendError(response, message, 404);
-				}
-				else {
-					if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-						let message = "Account is not authenticated by local provider.";
-						Logger.error(`Unable ro reset password: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (!user.activated) {
-						let message = "Account is not activated";
-						Logger.error(`Unable ro reset password: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (!user.resetCode) {
-						let message = "Account has not requested to reset password";
-						Logger.error(`Unable ro reset password: ${message}`);
-						Router.sendError(response, message, 409);
-					}
-					else if (body.resetCode !== user.resetCode) {
-						let message = "Incorrect reset code";
-						Logger.error(`Unable to reset password: ${message}`);
-						Router.sendError(response, message, 401);
-					}
-					else {
-						let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);
-						if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
-							let message = `Request to reset password must not be older than ${MAXIMUM_RESET_PASSWORD_REQUEST_AGE} hours`;
-							Logger.error(`Unable to reset password: ${message}`);
-							Router.sendError(response, message, 400);
-						}
-						else {
-							User.resetPassword(userId, bcrypt.hashSync(body.password), error => {
-								if (error) {
-									Logger.error(`Unable to reset password: ${error.message}`);
-									Router.sendError(response, error.message);
-								}
-								else {
-									Logger.success(`Resetted password for account '${user._id}'`);
-									Router.sendSuccess(response);
-								}
-							});
-						}
-					}
-				}
-			});
-		});
-
-		return router;
-	}
-
-	static getIdByEmail(email, providerSpecificUserId = LocalAuthRouter.getProviderSpecificUserId(email)) {
-		return `${AuthenticationProvider.LOCAL}-${providerSpecificUserId}`;
-	}
-
-	static getProviderSpecificUserId(email) {
-		return Common.hash(email, true);	// use hashed email as provider-specific user id to get rid of chars that couchdb does not like
-	}
+function getIdByEmail(email, providerSpecificUserId = getProviderSpecificUserId(email)) {
+	return `${AuthenticationProvider.LOCAL}-${providerSpecificUserId}`;
 }
 
-module.exports = LocalAuthRouter;
+function getProviderSpecificUserId(email) {
+	return Common.hash(email, true);	// use hashed email as provider-specific user id to get rid of chars that couchdb does not like
+}

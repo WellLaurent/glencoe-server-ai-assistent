@@ -1,20 +1,28 @@
 const express = require("express");
 
-class Router {
-	static create() {
-		return express.Router();	// eslint-disable-line new-cap
-	}
+exports.WEBAPP_ROUTE = "/webapp";
+exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
-	static sendError(response, message, statusCode = 500) {
-		response.status(statusCode).json({
-			error: true,
-			message
-		});
-	}
+exports.create = function () {
+	return express.Router();	// eslint-disable-line new-cap
+};
 
-	static sendSuccess(response) {
-		response.status(200).json({ error: false });
+exports.checkAuthentication = function (request, response, next) {
+	if (request.isAuthenticated()) {
+		next();
 	}
-}
+	else {
+		response.sendStatus(401);
+	}
+};
 
-module.exports = Router;
+exports.sendError = function (response, message, statusCode = 500) {
+	response.status(statusCode).json({
+		error: true,
+		message
+	});
+};
+
+exports.sendSuccess = function (response) {
+	response.status(200).json({ error: false });
+};
