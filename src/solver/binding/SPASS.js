@@ -66,18 +66,9 @@ class SPASS extends Solver {
 		return super.checkConjectureForEachVariable(spass, conjectureTemplate, variables, SAT_ARGS);
 	}
 
-	writeFile(spass, conjecture = null) {
-		let fileContent;
-
-		if (conjecture) {
-			let insertPos = spass.indexOf("end_problem.");
-			fileContent = spass.substring(0, insertPos) + `list_of_formulae(conjectures).\nformula(${conjecture}).\nend_of_list.\n` + spass.substring(insertPos);
-		}
-		else {
-			fileContent = spass;
-		}
-
-		return super.writeFile(fileContent);
+	getConjectureFileContent(spass, conjecture) {
+		let insertPos = spass.indexOf("end_problem.");
+		return spass.substring(0, insertPos) + `list_of_formulae(conjectures).\nformula(${conjecture}).\nend_of_list.\n` + spass.substring(insertPos);
 	}
 
 	parseSAT(output) {

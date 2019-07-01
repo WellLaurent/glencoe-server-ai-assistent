@@ -47,23 +47,13 @@ class SATSolver extends Solver {
 		return this.exec(dimacs, args, this.parseSHARPSAT);
 	}
 
-	writeFile(dimacs, conjecture = null) {
-		let fileContent;
-
-		if (conjecture) {
-			let dimacsLines = dimacs.split("\n");
-			let problemLineSegments = dimacsLines[0].split(" ");
-			problemLineSegments[3]++;	// increment number of clauses
-			dimacsLines[0] = problemLineSegments.join(" ");
-			dimacs = dimacsLines.join("\n");
-
-			fileContent = `${dimacs}${conjecture} 0\n`;
-		}
-		else {
-			fileContent = dimacs;
-		}
-
-		return super.writeFile(fileContent);
+	getConjectureFileContent(dimacs, conjecture) {
+		let dimacsLines = dimacs.split("\n");
+		let problemLineSegments = dimacsLines[0].split(" ");
+		problemLineSegments[3]++;	// increment number of clauses
+		dimacsLines[0] = problemLineSegments.join(" ");
+		dimacs = dimacsLines.join("\n");
+		return `${dimacs}${conjecture} 0\n`;
 	}
 
 	parseSAT(output) {

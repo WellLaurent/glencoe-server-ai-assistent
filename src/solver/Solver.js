@@ -1,6 +1,10 @@
 const proc = require("child_process");
 
+const Common = require("glencoe-lib").Common;
+
 const TempFile = require("./TempFile");
+
+const CHUNK_SIZE = 50;
 
 class Solver {
 	constructor(name, cmd) {
@@ -40,14 +44,20 @@ class Solver {
 		return this.checks.get(checkId)(formulae);
 	}
 
-	exec(fileContent, args, parseOutput = this.parseSAT) {
-		return this.writeFile(fileContent).then(file => {
-			return this.execFile(file, args, parseOutput);
-		});
+	execMultiple(fileContents, args, parseOutput = this.parseSAT) {
+		return Common.createChunkedArray(fileContents, CHUNK_SIZE).reduce((previousChunkPromise, currentChunk) => {
+			return previousChunkPromise.then(results => {
+				return Promise.all(currentChunk.map(fileContent => {
+					return this.exec(fileContent, args, parseOutput);
+				})).then(chunkResults => {
+					return results.concat(chunkResults);
+				});
+			});
+		}, Promise.resolve([]));
 	}
 
-	execFiles(files, args, parseOutput = this.parseSAT) {
-		return files.map(file => {
+	exec(fileContent, args, parseOutput = this.parseSAT) {
+		return this.writeFile(fileContent).then(file => {
 			return this.execFile(file, args, parseOutput);
 		});
 	}
@@ -122,21 +132,17 @@ class Solver {
 	}
 
 	checkConjectures(formula, conjectures, args) {
-		let conjectureFiles = this.writeConjectures(formula, conjectures);
+		let fileContents = [];
+		let conjectureIds = [];
 
-		return Promise.all(Array.from(conjectureFiles.values())).then(files => {
-			return Promise.all(this.execFiles(files, args));
-		}).then(result => {
-			return Promise.resolve(this.getConfirmedConjectures(result, Array.from(conjectureFiles.keys())));
-		});
-	}
-
-	writeConjectures(formula, conjectures) {
-		let promises = new Map();
 		for (let id in conjectures) {
-			promises.set(id, this.writeFile(formula, conjectures[id]));
+			conjectureIds.push(id);
+			fileContents.push(this.getConjectureFileContent(formula, conjectures[id]));
 		}
-		return promises;
+
+		return this.execMultiple(fileContents, args).then(results => {
+			return Promise.resolve(this.getConfirmedConjectures(results, conjectureIds));
+		});
 	}
 
 	getConfirmedConjectures(results, conjectureIds) {
@@ -150,29 +156,28 @@ class Solver {
 	}
 
 	checkConjectureForEachVariable(formula, conjectureTemplate, variables, args) {
-		return Promise.all(this.writeConjectureForEachVariable(formula, conjectureTemplate, variables)).then(files => {
-			return Promise.all(this.execFiles(files, args));
-		}).then(results => {
+		let fileContents = [];
+		for (let i = 1; i < variables.length; i++) {
+			fileContents.push(this.getConjectureFileContent(formula, conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
+		}
+
+		return this.execMultiple(fileContents, args).then(results => {
 			return Promise.resolve(this.getVariablesWithConfirmedConjecture(results, variables));
 		});
 	}
 
-	writeConjectureForEachVariable(formula, conjectureTemplate, variables) {
-		let promises = [];
-		for (let i = 1; i < variables.length; i++) {
-			promises.push(this.writeFile(formula, conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
-		}
-		return promises;
-	}
-
 	getVariablesWithConfirmedConjecture(results, variables) {
-		let ids = [];
+		let result = [];
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				ids.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
+				result.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
 			}
 		}
-		return ids;
+		return result;
+	}
+
+	getConjectureFileContent(fileContent, conjecture) {	// eslint-disable-line no-unused-vars
+		throw new Error("Unable to create file content.");
 	}
 }
 
