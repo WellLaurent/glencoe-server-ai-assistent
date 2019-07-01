@@ -3,7 +3,6 @@ const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
 
 const SATSolver = require("../SATSolver");
-const TempFile = require("../TempFile");
 
 const CMD = "clasp";
 const SAT_ARGS = ["--verbose=0"];
@@ -32,20 +31,12 @@ class Clasp extends SATSolver {
 	}
 
 	checkPossibleConfigurations(formulae) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
+		let dimacs = formulae[FormulaField.DIMACS];
+		if (!dimacs) {
+			return Promise.reject(SATSolver.DIMACS_NOT_FOUND);
+		}
 
-			TempFile.write(dimacs).then(file => {
-				return this.spawnFile(file, SHARPSAT_ARGS, this.parseSHARPSAT);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		return this.spawn(dimacs, SHARPSAT_ARGS, this.parseSHARPSAT);
 	}
 
 	parseSHARPSAT(output) {

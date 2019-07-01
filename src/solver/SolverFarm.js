@@ -71,9 +71,9 @@ exports.getTimeout = () => TIMEOUT;
 
 exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
-		solverId: solverId,
-		checkId: checkId,
-		modelId: modelId
+		solverId,
+		checkId,
+		modelId
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -162,19 +162,15 @@ function timeout() {
 }
 
 function addDIMACS(formulae, preserveSharpSat = false) {
-	return new Promise((resolve, reject) => {
-		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
-			formulae[FormulaField.DIMACS] = dimacs;
-			resolve(formulae);
-		}).catch(reason => {
-			reject(reason);
-		});
+	return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
+		formulae[FormulaField.DIMACS] = dimacs;
+		return Promise.resolve(formulae);
 	});
 }
 
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
-		modelId: modelId
+		modelId
 	};
 
 	return executePromiseWithTimeout(spassToDIMACS(formulae).then(result => {
@@ -187,17 +183,5 @@ exports.convertToDIMACS = function (modelId, formulae) {
 };
 
 function spassToDIMACS(formulae, disableRenaming = false) {
-	return new Promise((resolve, reject) => {
-		let spassFormulae = formulae[FormulaField.SPASS];
-		if (!spassFormulae) {
-			reject("No SPASS formula found.");
-			return;
-		}
-
-		spass.toDIMACS(spassFormulae, disableRenaming).then(dimacs => {
-			resolve(dimacs);
-		}).catch(reason => {
-			reject(reason);
-		});
-	});
+	return spass.toDIMACS(formulae, disableRenaming);
 }

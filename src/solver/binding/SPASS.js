@@ -3,7 +3,6 @@ const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
 
 const Solver = require("../Solver");
-const TempFile = require("../TempFile");
 
 const CMD = "SPASS";
 const SAT_ARGS = [];
@@ -23,78 +22,57 @@ class SPASS extends Solver {
 	}
 
 	checkConsistency(formulae) {
-		return new Promise((resolve, reject) => {
-			let spass = formulae[FormulaField.SPASS];
-			if (!spass) {
-				reject("No SPASS formula found.");
-			}
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
 
-			this.writeFile(spass).then(file => {
-				return this.execFile(file, SAT_ARGS);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		return this.exec(spass, SAT_ARGS);
 	}
 
 	checkConjectures(formulae) {
-		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaField.VARIABLES];
-			if (!variables) {
-				reject("No variables found.");
-			}
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
 
-			let conjectures = formulae[FormulaField.CONJECTURES];
-			if (!conjectures) {
-				reject("No conjectures found.");
-			}
+		let conjectures = formulae[FormulaField.CONJECTURES];
+		if (!conjectures) {
+			return Promise.reject(Solver.CONJECTURES_NOT_FOUND);
+		}
 
-			let spass = formulae[FormulaField.SPASS];
-			if (!spass) {
-				reject("No SPASS formula found.");
-			}
+		let writeFilePromises = this.writeFileForEachConjecture(spass, conjectures);
 
-			let writeFilePromises = this.writeFilesForAllConjectures(spass, conjectures);
-
-			return Promise.all(Array.from(writeFilePromises.values())).then(files => {
-				return Promise.all(this.execFiles(files, SAT_ARGS));
-			}).then(result => {
-				resolve(this.getConfirmedConjectures(result, Array.from(writeFilePromises.keys())));
-			}).catch(reason => {
-				reject(reason);
-			});
+		return Promise.all(Array.from(writeFilePromises.values())).then(files => {
+			return Promise.all(this.execFiles(files, SAT_ARGS));
+		}).then(result => {
+			return Promise.resolve(this.getConfirmedConjectures(result, Array.from(writeFilePromises.keys())));
 		});
 	}
 
 	checkCommonFeatures(formulae) {
-		return this.checkConjectureForAllVariables(formulae, Solver.VARIABLE_PLACEHOLDER);
+		return this.checkConjectureForEachVariable(formulae, Solver.VARIABLE_PLACEHOLDER);
 	}
 
 	checkDeadFeatures(formulae) {
-		return this.checkConjectureForAllVariables(formulae, `not(${Solver.VARIABLE_PLACEHOLDER})`);
+		return this.checkConjectureForEachVariable(formulae, `not(${Solver.VARIABLE_PLACEHOLDER})`);
 	}
 
-	checkConjectureForAllVariables(formulae, conjectureTemplate) {
-		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaField.VARIABLES];
-			if (!variables) {
-				reject("No variables found.");
-			}
+	checkConjectureForEachVariable(formulae, conjectureTemplate) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
 
-			let spass = formulae[FormulaField.SPASS];
-			if (!spass) {
-				reject("No SPASS formula found.");
-			}
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
+		}
 
-			return Promise.all(this.writeFilesForAllVariables(spass, variables, conjectureTemplate)).then(files => {
-				return Promise.all(this.execFiles(files, SAT_ARGS));
-			}).then(result => {
-				resolve(this.getVariablesWithConfirmedConjecture(result, variables));
-			}).catch(reason => {
-				reject(reason);
-			});
+		return Promise.all(this.writeFileForEachVariable(spass, variables, conjectureTemplate)).then(files => {
+			return Promise.all(this.execFiles(files, SAT_ARGS));
+		}).then(result => {
+			return Promise.resolve(this.getVariablesWithConfirmedConjecture(result, variables));
 		});
 	}
 
@@ -109,7 +87,7 @@ class SPASS extends Solver {
 			fileContent = spass;
 		}
 
-		return TempFile.write(fileContent);
+		return super.writeFile(fileContent);
 	}
 
 	parseSAT(output) {
@@ -127,7 +105,12 @@ class SPASS extends Solver {
 		}
 	}
 
-	toDIMACS(spass, disableRenaming = false) {
+	toDIMACS(formulae, disableRenaming = false) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
+
 		return this.exec(spass, (disableRenaming ? CNF_NO_RENAMING_ARGS : CNF_ARGS).concat([`-TimeLimit=${this.timeout}`]), this.parseCNF);
 	}
 

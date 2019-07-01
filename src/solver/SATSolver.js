@@ -1,75 +1,54 @@
 const FormulaField = require("glencoe-lib").FormulaField;
 
 const Solver = require("./Solver");
-const TempFile = require("./TempFile");
 
 class SATSolver extends Solver {
 	checkConsistency(formulae, args) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
+		let dimacs = formulae[FormulaField.DIMACS];
+		if (!dimacs) {
+			return Promise.reject(Solver.DIMACS_NOT_FOUND);
+		}
 
-			this.writeFile(dimacs).then(file => {
-				return this.execFile(file, args);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		return this.exec(dimacs, args);
 	}
 
 	checkCommonFeatures(formulae, args) {
 		// VARIABLE_PLACEHOLDER is common iff and(cnf,not(VARIABLE_PLACEHOLDER)) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE_PLACEHOLDER is false
-		return this.checkConjectureForAllVariables(formulae, `-${Solver.VARIABLE_PLACEHOLDER}`, args);
+		return this.checkConjectureForEachVariable(formulae, `-${Solver.VARIABLE_PLACEHOLDER}`, args);
 	}
 
 	checkDeadFeatures(formulae, args) {
 		// VARIABLE_PLACEHOLDER is dead iff and(cnf,VARIABLE_PLACEHOLDER) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE_PLACEHOLDER is true
-		return this.checkConjectureForAllVariables(formulae, `${Solver.VARIABLE_PLACEHOLDER}`, args);
+		return this.checkConjectureForEachVariable(formulae, `${Solver.VARIABLE_PLACEHOLDER}`, args);
 	}
 
-	checkConjectureForAllVariables(formulae, conjectureTemplate, args) {
-		return new Promise((resolve, reject) => {
-			let variables = formulae[FormulaField.VARIABLES];
-			if (!variables) {
-				reject("No variables found.");
-			}
+	checkConjectureForEachVariable(formulae, conjectureTemplate, args) {
+		let dimacs = formulae[FormulaField.DIMACS];
+		if (!dimacs) {
+			return Promise.reject(Solver.DIMACS_NOT_FOUND);
+		}
 
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
+		}
 
-			return Promise.all(this.writeFilesForAllVariables(dimacs, variables, conjectureTemplate)).then(files => {
-				return Promise.all(this.execFiles(files, args));
-			}).then(result => {
-				resolve(this.getVariablesWithConfirmedConjecture(result, variables));
-			}).catch(reason => {
-				reject(reason);
-			});
+		return Promise.all(this.writeFileForEachVariable(dimacs, variables, conjectureTemplate)).then(files => {
+			return Promise.all(this.execFiles(files, args));
+		}).then(result => {
+			return Promise.resolve(this.getVariablesWithConfirmedConjecture(result, variables));
 		});
 	}
 
 	checkPossibleConfigurations(formulae, args) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
+		let dimacs = formulae[FormulaField.DIMACS];
+		if (!dimacs) {
+			return Promise.reject(Solver.DIMACS_NOT_FOUND);
+		}
 
-			this.writeFile(dimacs).then(file => {
-				return this.execFile(file, args, this.parseSHARPSAT);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
-		});
+		return this.exec(dimacs, args, this.parseSHARPSAT);
 	}
 
 	writeFile(dimacs, conjecture = null) {
@@ -88,7 +67,7 @@ class SATSolver extends Solver {
 			fileContent = dimacs;
 		}
 
-		return TempFile.write(fileContent);
+		return super.writeFile(fileContent);
 	}
 
 	parseSAT(output) {
@@ -106,7 +85,5 @@ class SATSolver extends Solver {
 		}
 	}
 }
-
-SATSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
 
 module.exports = SATSolver;

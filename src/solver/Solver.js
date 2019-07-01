@@ -41,14 +41,8 @@ class Solver {
 	}
 
 	exec(fileContent, args, parseOutput = this.parseSAT) {
-		return new Promise((resolve, reject) => {
-			TempFile.write(fileContent).then(file => {
-				return this.execFile(file, args, parseOutput);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
+		return this.writeFile(fileContent).then(file => {
+			return this.execFile(file, args, parseOutput);
 		});
 	}
 
@@ -75,6 +69,12 @@ class Solver {
 					reject(error.message);
 				}
 			});
+		});
+	}
+
+	spawn(fileContent, args, parseOutput = this.parseSAT) {
+		return this.writeFile(fileContent).then(file => {
+			return this.spawnFile(file, args, parseOutput);
 		});
 	}
 
@@ -109,20 +109,24 @@ class Solver {
 		});
 	}
 
-	writeFilesForAllConjectures(fileContent, conjectures) {
-		let writeFilePromises = new Map();
+	writeFileForEachConjecture(fileContent, conjectures) {
+		let promises = new Map();
 		for (let id in conjectures) {
-			writeFilePromises.set(id, this.writeFile(fileContent, conjectures[id]));
+			promises.set(id, this.writeFile(fileContent, conjectures[id]));
 		}
-		return writeFilePromises;
+		return promises;
 	}
 
-	writeFilesForAllVariables(fileContent, variables, conjectureTemplate) {
-		let writeFilePromises = [];
+	writeFileForEachVariable(fileContent, variables, conjectureTemplate = null) {
+		let promises = [];
 		for (let i = 1; i < variables.length; i++) {
-			writeFilePromises.push(this.writeFile(fileContent, conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
+			promises.push(this.writeFile(fileContent, conjectureTemplate && conjectureTemplate.replace(Solver.VARIABLE_PLACEHOLDER, i)));
 		}
-		return writeFilePromises;
+		return promises;
+	}
+
+	writeFile(fileContent) {
+		return TempFile.write(fileContent);
 	}
 
 	getConfirmedConjectures(results, conjectureIds) {
@@ -155,5 +159,10 @@ class Solver {
 }
 
 Solver.VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
+
+Solver.VARIABLES_NOT_FOUND = "No variables found.";
+Solver.SPASS_NOT_FOUND = "No SPASS formula found.";
+Solver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
+Solver.CONJECTURES_NOT_FOUND = "No conjectures found.";
 
 module.exports = Solver;
