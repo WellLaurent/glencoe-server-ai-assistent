@@ -33,7 +33,7 @@ router.post("/create", (request, response) => {
 	User.restore(getIdByEmail(body.email), error => {
 		if (!error) {
 			let message = `Account with e-mail address '${body.email}' already exists`;
-			Logger.error(`Unable to create account: ${message}`);
+			Logger.error(`Unable to create local account: ${message}`);
 			Router.sendError(response, message);
 		}
 		else {
@@ -103,33 +103,33 @@ router.post("/activate", (request, response) => {
 	User.restore(userId, (error, user) => {
 		if (error) {
 			let message = `Account with e-mail address '${body.email}' does not exist`;
-			Logger.error(`Unable to activate account: ${message}`);
+			Logger.error(`Unable to activate local account: ${message}`);
 			Router.sendError(response, message, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 				let message = "Account is not authenticated by local provider.";
-				Logger.error(`Unable to activate account: ${message}`);
+				Logger.error(`Unable to activate local account: ${message}`);
 				Router.sendError(response, message, 409);
 			}
 			else if (user.activated) {
 				let message = "Account is already activated";
-				Logger.error(`Unable to activate account: ${message}`);
+				Logger.error(`Unable to activate local account: ${message}`);
 				Router.sendError(response, message, 409);
 			}
 			else if (body.activationCode !== user.activationCode) {
 				let message = "Incorrect activation code";
-				Logger.error(`Unable to activate account: ${message}`);
+				Logger.error(`Unable to activate local account: ${message}`);
 				Router.sendError(response, message, 401);
 			}
 			else {
 				User.activate(userId, error => {
 					if (error) {
-						Logger.error(`Unable to activate account: ${error.message}`);
+						Logger.error(`Unable to activate local account: ${error.message}`);
 						Router.sendError(response, error.message);
 					}
 					else {
-						Logger.success(`Activated account: ${userId}`);
+						Logger.success(`Activated local account: ${userId}`);
 						Router.sendSuccess(response);
 					}
 				});
