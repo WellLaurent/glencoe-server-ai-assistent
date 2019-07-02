@@ -42,7 +42,7 @@ router.delete("/user", Router.checkAuthentication, (request, response) => {
 			onError(response, error);
 		}
 		else {
-			Logger.success(`Deleted user: ${request.user}`);
+			Logger.success(`Deleted account: ${request.user}`);
 			request.logout();
 
 			onSuccess(response);
