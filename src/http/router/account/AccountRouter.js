@@ -43,8 +43,7 @@ router.delete("/user", Router.checkAuthentication, (request, response) => {
 		}
 		else {
 			Logger.success(`Deleted account: ${request.user}`);
-			request.logout();
-
+			Router.signOff(request);
 			onSuccess(response);
 		}
 	});
@@ -69,8 +68,7 @@ router.delete("/featuremodel/:id", Router.checkAuthentication, (request, respons
 });
 
 router.get("/signoff", (request, response) => {
-	request.logout();
-	request.session.destroy();
+	Router.signOff(request);
 	response.redirect(Router.WEBAPP_ROUTE);
 });
 

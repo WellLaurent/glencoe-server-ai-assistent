@@ -45,3 +45,8 @@ exports.checkAuthentication = function (request, response, next) {
 		response.sendStatus(401);
 	}
 };
+
+exports.signOff = function (request) {
+	request.logout();
+	request.session.destroy();
+};
