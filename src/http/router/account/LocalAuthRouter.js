@@ -35,7 +35,7 @@ router.post("/create", (request, response) => {
 		if (!error) {
 			let message = `Account with e-mail address '${body.email}' already exists`;
 			Logger.error(`Unable to create local account: ${message}`);
-			Router.sendError(response, message);
+			Router.sendError(response, message, 409);
 		}
 		else {
 			bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {
@@ -52,7 +52,7 @@ router.post("/create", (request, response) => {
 						else {
 							Email.sendActivateAccountLink(request, body.email, user.activationCode);
 							Logger.success(`Created local account: ${userId}`);
-							Router.sendSuccess(response);
+							Router.sendSuccess(response, 201);
 						}
 					});
 				}
@@ -73,7 +73,7 @@ router.post("/requestActivation", (request, response) => {
 		if (error) {
 			let message = `Account with e-mail address '${body.email}' does not exist`;
 			Logger.error(`Unable to send activation link: ${message}`);
-			Router.sendError(response, message);
+			Router.sendError(response, message, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
@@ -89,7 +89,7 @@ router.post("/requestActivation", (request, response) => {
 			else {
 				Email.sendActivateAccountLink(request, body.email, user.activationCode);
 				Logger.log(`Sent activation link to '${body.email}'`);
-				Router.sendSuccess(response);
+				Router.sendSuccess(response, 202);
 			}
 		}
 	});
@@ -204,7 +204,7 @@ router.post("/requestResetPassword", (request, response) => {
 					else {
 						Email.sendResetPasswordLink(request, body.email, user.resetCode);
 						Logger.log(`Sent reset link to '${body.email}'`);
-						Router.sendSuccess(response);
+						Router.sendSuccess(response, 202);
 					}
 				});
 			}
@@ -262,7 +262,7 @@ router.post("/resetPassword", (request, response) => {
 				if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
 					let message = `Request to reset password must not be older than ${MAXIMUM_RESET_PASSWORD_REQUEST_AGE} hours`;
 					Logger.error(`Unable to reset password: ${message}`);
-					Router.sendError(response, message, 400);
+					Router.sendError(response, message, 401);
 				}
 				else {
 					bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {

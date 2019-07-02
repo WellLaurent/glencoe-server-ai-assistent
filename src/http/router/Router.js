@@ -33,8 +33,8 @@ exports.sendError = function (response, message, statusCode = 500) {
 	});
 };
 
-exports.sendSuccess = function (response) {
-	response.status(200).json({ error: false });
+exports.sendSuccess = function (response, statusCode = 200) {
+	response.status(statusCode).json({ error: false });
 };
 
 exports.checkAuthentication = function (request, response, next) {
