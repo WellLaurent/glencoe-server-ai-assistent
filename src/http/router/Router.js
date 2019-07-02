@@ -1,19 +1,29 @@
+const bodyParser = require("body-parser");
 const express = require("express");
 
+const Logger = require("../../Logger");
+
 exports.WEBAPP_ROUTE = "/webapp";
-exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
 
-exports.create = function () {
-	return express.Router();	// eslint-disable-line new-cap
-};
+exports.create = function (useJSONParser = true) {
+	let router = express.Router();	// eslint-disable-line new-cap
 
-exports.checkAuthentication = function (request, response, next) {
-	if (request.isAuthenticated()) {
-		next();
+	if (useJSONParser) {
+		router.use(bodyParser.json({ limit: 1024 * 1024 }));
+
+		router.use((error, request, response, next) => {
+			if (response.headersSent) {
+				next(error);
+			}
+			else {
+				let message = `Unable to parse request: ${error.message}`;
+				Logger.error(message);
+				exports.sendError(response, message, 400);
+			}
+		});
 	}
-	else {
-		response.sendStatus(401);
-	}
+
+	return router;
 };
 
 exports.sendError = function (response, message, statusCode = 500) {
@@ -25,4 +35,13 @@ exports.sendError = function (response, message, statusCode = 500) {
 
 exports.sendSuccess = function (response) {
 	response.status(200).json({ error: false });
+};
+
+exports.checkAuthentication = function (request, response, next) {
+	if (request.isAuthenticated()) {
+		next();
+	}
+	else {
+		response.sendStatus(401);
+	}
 };

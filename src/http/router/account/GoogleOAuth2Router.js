@@ -7,7 +7,7 @@ const Logger = require("../../../Logger");
 const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
-let router = Router.create();
+let router = Router.create(false);
 
 router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
 

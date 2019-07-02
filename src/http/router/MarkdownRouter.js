@@ -14,7 +14,7 @@ for (let mdFilename of mdFilenames) {
 	mdFiles.set(path.basename(mdFilename, MARKDOWN_EXTENSION), fs.readFileSync(path.join(mdDirectory, mdFilename), "utf8"));
 }
 
-let router = Router.create();
+let router = Router.create(false);
 
 router.get("/", (request, response) => {
 	response.status(400).type("text").send("Missing parameter");

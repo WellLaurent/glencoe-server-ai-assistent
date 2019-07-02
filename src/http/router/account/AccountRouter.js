@@ -1,5 +1,3 @@
-const bodyParser = require("body-parser");
-
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const FeatureModel = require("../../../db/dao/FeatureModel");
@@ -10,8 +8,6 @@ const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
 let router = Router.create();
-
-router.use(bodyParser.json({ limit: Router.PAYLOAD_MAX_BYTES }));
 
 let providers = [AuthenticationProvider.LOCAL];
 

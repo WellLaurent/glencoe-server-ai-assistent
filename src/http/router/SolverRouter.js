@@ -1,5 +1,3 @@
-const bodyParser = require("body-parser");
-
 const HTTPResponseType = require("glencoe-lib").HTTPResponseType;
 
 const HTTPResponse = require("../HTTPResponse");
@@ -8,8 +6,6 @@ const Router = require("./Router");
 const SolverFarm = require("../../solver/SolverFarm");
 
 let router = Router.create();
-
-router.use(bodyParser.json({ limit: Router.PAYLOAD_MAX_BYTES }));
 
 router.get("/list", (request, response) => {
 	response.json(new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
