@@ -4,7 +4,7 @@ const Common = require("glencoe-lib").Common;
 
 const TempFile = require("./TempFile");
 
-const CHUNK_SIZE = 50;
+const CHUNK_SIZE = 100;
 
 class Solver {
 	constructor(name, cmd) {
