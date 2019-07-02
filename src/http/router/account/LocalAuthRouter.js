@@ -12,6 +12,7 @@ const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
 const MAXIMUM_RESET_PASSWORD_REQUEST_AGE = 3;	// in hours
+const PASSWORD_HASH_SALT_LENGTH = 10;
 
 let router = Router.create();
 
@@ -37,15 +38,23 @@ router.post("/create", (request, response) => {
 			Router.sendError(response, message);
 		}
 		else {
-			User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, bcrypt.hashSync(body.password)), (error, user) => {
+			bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {
 				if (error) {
 					Logger.error(`Unable to create local account: ${error.message}`);
 					Router.sendError(response, error.message);
 				}
 				else {
-					Email.sendActivateAccountLink(request, body.email, user.activationCode);
-					Logger.success(`Created local account: ${userId}`);
-					Router.sendSuccess(response);
+					User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, hash), (error, user) => {
+						if (error) {
+							Logger.error(`Unable to create local account: ${error.message}`);
+							Router.sendError(response, error.message);
+						}
+						else {
+							Email.sendActivateAccountLink(request, body.email, user.activationCode);
+							Logger.success(`Created local account: ${userId}`);
+							Router.sendSuccess(response);
+						}
+					});
 				}
 			});
 		}
@@ -256,14 +265,22 @@ router.post("/resetPassword", (request, response) => {
 					Router.sendError(response, message, 400);
 				}
 				else {
-					User.resetPassword(userId, bcrypt.hashSync(body.password), error => {
+					bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {
 						if (error) {
 							Logger.error(`Unable to reset password: ${error.message}`);
 							Router.sendError(response, error.message);
 						}
 						else {
-							Logger.success(`Resetted password for account '${user._id}'`);
-							Router.sendSuccess(response);
+							User.resetPassword(userId, hash, error => {
+								if (error) {
+									Logger.error(`Unable to reset password: ${error.message}`);
+									Router.sendError(response, error.message);
+								}
+								else {
+									Logger.success(`Resetted password for account '${user._id}'`);
+									Router.sendSuccess(response);
+								}
+							});
 						}
 					});
 				}
@@ -285,16 +302,23 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 		else if (!user.activated) {
 			return done(new Error("Account is not activated"), null);
 		}
-		else if (!bcrypt.compareSync(password, user.password)) {
-			return done(new Error("Password mismatch"), null);
-		}
 		else {
-			User.signin(user._id, (error, user) => {
+			bcrypt.compare(password, user.password, (error, result) => {	// eslint-disable-line consistent-return
 				if (error) {
 					return done(error, null);
 				}
+				else if (!result) {
+					return done(new Error("Password mismatch"), null);
+				}
 				else {
-					return done(null, user._id);
+					User.signin(user._id, (error, user) => {
+						if (error) {
+							return done(error, null);
+						}
+						else {
+							return done(null, user._id);
+						}
+					});
 				}
 			});
 		}
