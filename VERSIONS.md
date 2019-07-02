@@ -1,11 +1,19 @@
 # Version history
 
+## 2019-07-03
+* Added authentication of users by e-mail address and password
+* Updated privacy policy (https://glencoe.hochschule-trier.de/webapp/md/LEGAL)
+* Massively reduced delay time when opening feature models with large number of constraints
+* Execute analyses in chunks of at most 100 parallel processes to prevent overstress of system-wide resources
+* Changed default solver from *PicoSAT* to *MiniSat*
+* Minor improvements and fixes
+
 ## 2019-06-02
 * Fixed a bug that prevented to revert deletion of features when features within deleted subtree where part of a conjecture
 
 ## 2019-05-27
 * Added list of conjectures and check *Conjectures*
-* Export conjectures to *GFM* and *SPASS* files, import conjectures from *GFM* files
+* Export conjectures to GFM and SPASS files, import conjectures from GFM files
 * Minor improvements and fixes
 
 ## 2019-05-23
@@ -49,7 +57,7 @@
 * Added *Run all checks*
 * Added metrics *Maximal constraints per feature* and *Average constraints per feature*
 * Highlight selected features in feature lists
-* Merged lists of *Common features* and *False optional features*
+* Merged lists of common features and false optional features
 * Minor improvements and fixes
 
 ## 2018-08-14
@@ -59,7 +67,7 @@
 * Minor improvements and fixes
 
 ## 2018-07-20
-* Added visual indication, list and metric for *False optional features*
+* Added visual indication, list and metric for false optional features
 * Added metric *Optional features*
 * Renamed *Common constraints* to *Simple constraints*
 * Improved CNF generation using *SPASS*/*Flotter*.
@@ -75,7 +83,7 @@
 
 ## 2018-06-25
 * Added lists of common and dead features to right sidebar
-* Added *SVG* export
+* Added SVG export
 * Added *Z3* solver to solver farm
-* Fixed bug that prevented importing v.control files containing constraints with nested n-ary terms
+* Fixed a bug that prevented importing v.control files containing constraints with nested n-ary terms
 * Minor improvements and fixes
