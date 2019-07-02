@@ -75,7 +75,7 @@ class Solver {
 	}
 
 	spawnFile(file, args, parseOutput = this.parseSAT) {
-		const ERROR_MESSAGE = `Unable to execute '${this.cmd}'.`;
+		const ERROR_MESSAGE = `Unable to execute '${this.cmd}'`;
 
 		return new Promise((resolve, reject) => {
 			let stdout = "";

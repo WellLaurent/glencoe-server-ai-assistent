@@ -65,7 +65,7 @@ router.post("/requestActivation", (request, response) => {
 	let body = request.body;
 
 	if (!body.email) {
-		Router.sendError(response, "Property 'email' not found.", 400);
+		Router.sendError(response, "Property 'email' not found", 400);
 		return;
 	}
 
@@ -77,7 +77,7 @@ router.post("/requestActivation", (request, response) => {
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-				let message = "Account is not authenticated by local provider.";
+				let message = "Account is not authenticated by local provider";
 				Logger.error(`Unable to send activation link: ${message}`);
 				Router.sendError(response, message, 409);
 			}
@@ -99,11 +99,11 @@ router.post("/activate", (request, response) => {
 	let body = request.body;
 
 	if (!body.email) {
-		Router.sendError(response, "Property 'email' not found.", 400);
+		Router.sendError(response, "Property 'email' not found", 400);
 		return;
 	}
 	if (!body.activationCode) {
-		Router.sendError(response, "Property 'activationCode' not found.", 400);
+		Router.sendError(response, "Property 'activationCode' not found", 400);
 		return;
 	}
 
@@ -117,7 +117,7 @@ router.post("/activate", (request, response) => {
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-				let message = "Account is not authenticated by local provider.";
+				let message = "Account is not authenticated by local provider";
 				Logger.error(`Unable to activate local account: ${message}`);
 				Router.sendError(response, message, 409);
 			}
@@ -172,7 +172,7 @@ router.post("/requestResetPassword", (request, response) => {
 	let body = request.body;
 
 	if (!body.email) {
-		Router.sendError(response, "Property 'email' not found.", 400);
+		Router.sendError(response, "Property 'email' not found", 400);
 		return;
 	}
 
@@ -186,7 +186,7 @@ router.post("/requestResetPassword", (request, response) => {
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-				let message = "Account is not authenticated by local provider.";
+				let message = "Account is not authenticated by local provider";
 				Logger.error(`Unable to send reset link: ${message}`);
 				Router.sendError(response, message, 409);
 			}
@@ -238,7 +238,7 @@ router.post("/resetPassword", (request, response) => {
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-				let message = "Account is not authenticated by local provider.";
+				let message = "Account is not authenticated by local provider";
 				Logger.error(`Unable ro reset password: ${message}`);
 				Router.sendError(response, message, 409);
 			}

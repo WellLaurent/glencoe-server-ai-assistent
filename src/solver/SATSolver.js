@@ -107,6 +107,6 @@ class SATSolver extends Solver {
 	}
 }
 
-SATSolver.DIMACS_NOT_FOUND = "No DIMACS formula found.";
+SATSolver.DIMACS_NOT_FOUND = "No DIMACS formula found";
 
 module.exports = SATSolver;

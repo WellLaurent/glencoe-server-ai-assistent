@@ -15,22 +15,22 @@ router.post("/check", (request, response) => {
 	let body = request.body;
 
 	if (!body.solverId) {
-		body.message = "Property 'solverId' not found.";
+		body.message = "Property 'solverId' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.checkId) {
-		body.message = "Property 'checkId' not found.";
+		body.message = "Property 'checkId' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.modelId) {
-		body.message = "Property 'modelId' not found.";
+		body.message = "Property 'modelId' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.formulae) {
-		body.message = "Property 'formulae' not found.";
+		body.message = "Property 'formulae' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
@@ -50,12 +50,12 @@ router.post("/dimacs", (request, response) => {
 	let body = request.body;
 
 	if (!body.modelId) {
-		body.message = "Property 'modelId' not found.";
+		body.message = "Property 'modelId' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.formulae) {
-		body.message = "Property 'formulae' not found.";
+		body.message = "Property 'formulae' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
