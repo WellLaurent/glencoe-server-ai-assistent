@@ -20,14 +20,12 @@ router.use("/local", LocalAuthRouter);
 router.get("/user", Router.checkAuthentication, (request, response) => {
 	User.restore(request.user, (error, user) => {
 		if (error) {
-			Logger.error(`Unable to get user: ${error.message}`);
-			Router.sendError(response, error.message);
+			onError(response, error);
 		}
 		else {
 			FeatureModel.restoreAll(request.user, (error, featureModels) => {
 				if (error) {
-					Logger.error(`Unable to get user: ${error.message}`);
-					Router.sendError(response, error.message);
+					onError(response, error);
 				}
 				else {
 					user.featureModels = featureModels;
@@ -41,56 +39,33 @@ router.get("/user", Router.checkAuthentication, (request, response) => {
 router.delete("/user", Router.checkAuthentication, (request, response) => {
 	User.delete(request.user, error => {
 		if (error) {
-			Logger.error(`Unable to delete user: ${error.message}`);
-			Router.sendError(response, error.message);
+			onError(response, error);
 		}
 		else {
 			Logger.success(`Deleted user: ${request.user}`);
 			request.logout();
-			Router.sendSuccess(response);
+
+			onSuccess(response);
 		}
 	});
 });
 
 router.post("/settings", Router.checkAuthentication, (request, response) => {
 	User.storeSettings(request.user, request.body, error => {
-		if (error) {
-			Logger.error(`Unable to post settings: ${error.message}`);
-			Router.sendError(response, error.message);
-		}
-		else {
-			Router.sendSuccess(response);
-		}
+		onResult(response, error);
 	});
 });
 
 router.post("/featuremodel", Router.checkAuthentication, (request, response) => {
 	FeatureModel.store(new FeatureModel(request.user, request.body), error => {
-		if (error) {
-			Logger.error(`Unable to post feature model: ${error.message}`);
-			Router.sendError(response, error.message);
-		}
-		else {
-			Router.sendSuccess(response);
-		}
+		onResult(response, error);
 	});
 });
 
 router.delete("/featuremodel/:id", Router.checkAuthentication, (request, response) => {
-	if (request.params.id) {
-		FeatureModel.delete(request.user, request.params.id, error => {
-			if (error) {
-				Logger.error(`Unable to delete feature model: ${error.message}`);
-				Router.sendError(response, error.message);
-			}
-			else {
-				Router.sendSuccess(response);
-			}
-		});
-	}
-	else {
-		Router.sendError(response, "Unable to delete feature model: Missing parameter 'id'.", 400);
-	}
+	FeatureModel.delete(request.user, request.params.id, error => {
+		onResult(response, error);
+	});
 });
 
 router.get("/signoff", (request, response) => {
@@ -98,6 +73,24 @@ router.get("/signoff", (request, response) => {
 	request.session.destroy();
 	response.redirect(Router.WEBAPP_ROUTE);
 });
+
+function onResult(response, error) {
+	if (error) {
+		onError(response, error);
+	}
+	else {
+		onSuccess(response);
+	}
+}
+
+function onError(response, error) {
+	Logger.error(error.message);
+	Router.sendError(response, error.message);
+}
+
+function onSuccess(response) {
+	Router.sendSuccess(response);
+}
 
 exports.setup = function (oAuthConfiguration) {
 	if (oAuthConfiguration.google) {
