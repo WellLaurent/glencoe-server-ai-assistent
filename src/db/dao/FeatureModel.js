@@ -16,7 +16,7 @@ class FeatureModel {
 	static delete(userId, featureModelId, callback) {
 		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to delete feature model '${featureModel._id}': ${error.message}`), null);
 			}
 			else {
 				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {

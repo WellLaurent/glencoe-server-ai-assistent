@@ -125,7 +125,7 @@ exports.createDatabase = function (databaseName, callback) {
 exports.deleteDatabase = function (databaseName, callback) {
 	client.db.destroy(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to delete database '${databaseName}'`), null);
+			callback(new Error(`Unable to delete database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			callback(null, null);

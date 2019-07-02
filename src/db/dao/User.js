@@ -106,7 +106,7 @@ class User {
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to store settings: ${error.message}`), null);
 			}
 			else {
 				user.settings = settings;
@@ -148,7 +148,7 @@ class User {
 	static delete(id, callback) {
 		User.restore(id, (error, user) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to delete user '${user._id}': ${error.message}`), null);
 			}
 			else {
 				FeatureModel.deleteAll(user._id, error => {
