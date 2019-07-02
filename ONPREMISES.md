@@ -9,8 +9,6 @@ Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einri
 
 Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 
-Zur Durchführung einiger Analysen kann es nötig sein, mithilfe des Unix-Kommandos *ulimit* die maximale Anzahl von gleichzeitig geöffneten Dateien (*ulimit -n)* sowie von Prozessen (*ulimit -u*) zu erhöhen. Als Richtwert für beide Größen kann die maximale Anzahl von Features in einem Feature-Modell gewählt werden.
-
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
 
