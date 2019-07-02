@@ -173,7 +173,7 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 Die mit dem Argument *--smtp* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
 
 	{
-		"from": "glencoe-no-reply@<YOUR_GLENCOE_HOST>",
+		"from": "no-reply@<YOUR_GLENCOE_HOST>",
 		"host": "<YOUR_SMTP_SERVER_HOST>",
 		"port": 25,
 		"username": "<YOUR_SMTP_ACCOUNT_NAME>",

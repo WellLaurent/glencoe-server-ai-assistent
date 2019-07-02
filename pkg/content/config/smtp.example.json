@@ -1,5 +1,5 @@
 {
-	"from": "glencoe-no-reply@<YOUR_GLENCOE_HOST>",
+	"from": "no-reply@<YOUR_GLENCOE_HOST>",
 	"host": "<YOUR_SMTP_SERVER_HOST>",
 	"port": 25,
 	"username": "<YOUR_SMTP_ACCOUNT_NAME>",
