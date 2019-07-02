@@ -40,10 +40,14 @@ The following third-party software products and media assets are redistributed a
 * MiniSat:
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
 	* Copyright © 2007-2010 Niklas Sorensson
+* navigo: Copyright © 2015 Krasimir Tsonev
 * nearley: Copyright © 2014-2017 Hardmath123
+* nodemailer: Copyright © 2011-2019 Andris Reinman
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
 * passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (http://jaredhanson.net)
+* passport-local: Copyright © 2011-2014 Jared Hanson (http://jaredhanson.net)
+* password-validator: Copyright © 2016 Tarun Batra
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
@@ -59,6 +63,10 @@ The following third-party software products and media assets are redistributed a
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
 ### The 3-Clause BSD License
+* bcryptjs:
+	* Copyright © 2012 Nevins Bartolomeo (nevins.bartolomeo@gmail.com)
+	* Copyright © 2012 Shane Girish (shaneGirish@gmail.com)
+	* Copyright © 2014 Daniel Wirtz (dcode@dcode.io)
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
 * moo: Copyright © 2017 Tim Radvan (tjvr)
 * Redis: Copyright © 2006-2015 Salvatore Sanfilippo

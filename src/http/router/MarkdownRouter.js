@@ -14,22 +14,21 @@ for (let mdFilename of mdFilenames) {
 	mdFiles.set(path.basename(mdFilename, MARKDOWN_EXTENSION), fs.readFileSync(path.join(mdDirectory, mdFilename), "utf8"));
 }
 
-class MarkdownRouter extends Router {
-	static create() {
-		let router = super.create();
+let router = Router.create(false);
 
-		router.get("/:id", (request, response) => {
-			let id = request.params.id;
-			if (mdFiles.has(id)) {
-				response.send(md2html(mdFiles.get(id), { title: id }));
-			}
-			else {
-				response.sendStatus(404);
-			}
-		});
+router.get("/", (request, response) => {
+	response.status(400).type("text").send("Missing parameter");
+});
 
-		return router;
+router.get("/:id", (request, response) => {
+	let id = request.params.id;
+
+	if (!mdFiles.has(id)) {
+		response.status(404).type("text").send(`Invalid parameter value '${id}'`);
 	}
-}
+	else {
+		response.send(md2html(mdFiles.get(id), { title: id }));
+	}
+});
 
-module.exports = MarkdownRouter;
+module.exports = router;

@@ -44,7 +44,9 @@ Der automatisch mitinstallierte Paketmanager npm sollte anschließend auf die ne
 	npm update -g npm
 
 ### Datenbankanbindung
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Die Authentifizierung von Nutzern erfolgt entweder über eine lokale Nutzerverwaltung mit E-Mail und Password oder über die Google OAuth 2.0-API.
+
+Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
 
 #### CouchDB
 Zunächst muss die dokumentenorientierte Datenbank CouchDB 2.x installiert werden:
@@ -167,11 +169,12 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node build/Glencoe.js [...]
 		--couch config/couchdb.debug.json
 		--redis config/redis.debug.json
+		--smtp config/smtp.debug.json
 		--google config/google-oauth2.debug.json
 
 Alternativ kann auch das Build-Skript *start:db* verwendet werden. Es startet Glencoe mit Datenbankanbindung im HTTP-Modus an Port 8080:
@@ -206,6 +209,9 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 		"port": 6379,
 		"pass": "<YOUR_REDIS_PASSWORD>"
 	}
+
+#### STMP-Konfigurationsdatei
+Die mit dem Argument *--smtp* referenzierte Konfigurationsdatei für den STMP-Server findet sich unter *glencoe-server/config/smtp.debug.json*. Eine Anpassung ist nicht nötig.
 
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
