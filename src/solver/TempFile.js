@@ -6,19 +6,21 @@ const Logger = require("../Logger");
 
 tmp.setGracefulCleanup();
 
-exports.create = function () {
-	return tmp.tmpNameSync();
-};
-
 exports.write = function (content) {
 	return new Promise((resolve, reject) => {
-		let file = tmp.tmpNameSync();
-		fs.writeFile(file, content, error => {
+		tmp.tmpName((error, path) => {
 			if (error) {
 				reject(error.message);
 			}
 			else {
-				resolve(file);
+				fs.writeFile(path, content, error => {
+					if (error) {
+						reject(error.message);
+					}
+					else {
+						resolve(path);
+					}
+				});
 			}
 		});
 	});

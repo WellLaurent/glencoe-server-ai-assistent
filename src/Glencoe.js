@@ -1,12 +1,13 @@
 const fs = require("fs");
 const parseArguments = require("minimist");
 
-const License = require("./License");
-const Logger = require("./Logger");
 const CouchDB = require("./db/CouchDB");
+const Email = require("./Email");
 const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
 const HTTPSServerCredentials = require("./http/HTTPSServerCredentials");
+const License = require("./License");
+const Logger = require("./Logger");
 
 const CHECK_LICENSE_INTERVAL = 3 * 60 * 60 * 1000;
 
@@ -40,7 +41,7 @@ let args = null;
 		process.exit(1);
 	}
 
-	if (args.couch || args.redis || args.google) {
+	if (args.couch || args.google) {
 		let couchDBConnectionFile = getCouchDBConnectionFile();
 		if (!couchDBConnectionFile) {
 			process.exit(1);
@@ -51,10 +52,20 @@ let args = null;
 			process.exit(1);
 		}
 
-		let googleOAuthClientIDFile = getGoogleOAuthClientIDFile();
-		if (!googleOAuthClientIDFile) {
+		let smtpConnectionFile = getSMTPConnectionFile();
+		if (!smtpConnectionFile) {
 			process.exit(1);
 		}
+
+		let googleOAuthClientIDFile = null;
+		if (args.google) {
+			googleOAuthClientIDFile = getGoogleOAuthClientIDFile();
+			if (!googleOAuthClientIDFile) {
+				process.exit(1);
+			}
+		}
+
+		Email.setup(smtpConnectionFile);
 
 		CouchDB.init(couchDBConnectionFile, [], error => {
 			if (error) {
@@ -72,18 +83,20 @@ let args = null;
 })();
 
 function printUsage() {
-	Logger.log("Usage: node Glencoe.js --license PATH_TO_LICENSE [--http [PORT_NO]] [--cert PATH_TO_CERT --key PATH_TO_KEY] [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --google PATH_TO_GOOGLE_OAUTH2_JSON]\n", false);
-	Logger.log("   --help     Prints this usage information.", false);
+	Logger.log("Usage: glencoe-server --license PATH_TO_LICENSE ([--http [PORT_NO]] | [--cert PATH_TO_CERT --key PATH_TO_KEY]) [--couch PATH_TO_COUCHDB_JSON --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n", false);
+	Logger.log("   --help      Prints this usage information.", false);
 	Logger.log("", false);
-	Logger.log("   --license  Path to license file.", false);
-	Logger.log(`   --http     Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
-	Logger.log(`              Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
-	Logger.log("   --cert     Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --http is not set.", false);
-	Logger.log("   --key      Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
+	Logger.log("   --license   Path to license file.", false);
 	Logger.log("", false);
-	Logger.log("   --couch    Path to CouchDB connection file in JSON format. Mandatory attributes: protocol, host, port, username, password.", false);
-	Logger.log("   --redis    Path to Redis connection file in JSON format. Mandatory attributes: host, port.", false);
-	Logger.log("   --google   Path to Google OAuth 2.0 client ID file in JSON format. Mandatory attributes: clientID, clientSecret, callbackURL.", false);
+	Logger.log(`   --http      Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
+	Logger.log(`               Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
+	Logger.log("   --cert      Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --http is not set.", false);
+	Logger.log("   --key       Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
+	Logger.log("", false);
+	Logger.log("   --couch     Path to CouchDB connection file in JSON format. Mandatory if --google is set. Mandatory JSON properties: protocol, host, port, username, password.", false);
+	Logger.log("   --redis     Path to Redis connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: host, port. Optional JSON properties: pass.", false);
+	Logger.log("   --smtp      Path to SMTP connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.", false);
+	Logger.log("   --google    Path to Google OAuth 2.0 client ID file in JSON format. Mandatory JSON properties: clientID, clientSecret, callbackURL.", false);
 }
 
 function checkLicense() {
@@ -150,10 +163,10 @@ function getFile(argument) {
 
 	let filePath = args[argument];
 	if (!filePath) {
-		throw new Error(`Argument --${argument} is mandatory.`);
+		throw new Error(`Argument --${argument} is mandatory`);
 	}
 	else if (!fs.existsSync(filePath)) {
-		throw new Error(`File '${filePath}' does not exist.`);
+		throw new Error(`File '${filePath}' does not exist`);
 	}
 	else {
 		file = fs.readFileSync(filePath).toString();
@@ -179,6 +192,14 @@ function getRedisConnectionFile() {
 	});
 }
 
+function getSMTPConnectionFile() {
+	return getConfigurationFile("smtp", {
+		from: "string",
+		host: "string",
+		port: "number"
+	});
+}
+
 function getGoogleOAuthClientIDFile() {
 	return getConfigurationFile("google", {
 		clientID: "string",
@@ -187,28 +208,28 @@ function getGoogleOAuthClientIDFile() {
 	});
 }
 
-function getConfigurationFile(argument, mandatoryAttributes) {
+function getConfigurationFile(argument, mandatoryProperties) {
 	let configurationFile = null;
 
 	try {
 		let filePath = args[argument];
 		if (!filePath) {
-			throw new Error(`Argument --${argument} is mandatory.`);
+			throw new Error(`Argument --${argument} is mandatory`);
 		}
 		else if (!fs.existsSync(filePath)) {
-			throw new Error(`File '${filePath}' does not exist.`);
+			throw new Error(`File '${filePath}' does not exist`);
 		}
 		else {
 			configurationFile = JSON.parse(fs.readFileSync(filePath).toString());
 
-			for (let attribute in mandatoryAttributes) {
-				if (!configurationFile[attribute]) {
-					throw new Error(`Attribute '${attribute}' is mandatory.`);
+			for (let property in mandatoryProperties) {
+				if (!configurationFile[property]) {
+					throw new Error(`Property '${property}' is mandatory`);
 				}
 
-				let expectedType = mandatoryAttributes[attribute];
-				if (typeof configurationFile[attribute] !== expectedType) {
-					throw new TypeError(`Attribute '${attribute}' must be of type '${expectedType}'.`);
+				let expectedType = mandatoryProperties[property];
+				if (typeof configurationFile[property] !== expectedType) {
+					throw new TypeError(`Property '${property}' must be of type '${expectedType}'`);
 				}
 			}
 		}

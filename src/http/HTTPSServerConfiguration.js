@@ -3,10 +3,10 @@ const HTTPSServerCredentials = require("./HTTPSServerCredentials");
 class HTTPSServerConfiguration {
 	constructor(port, credentials) {
 		if (!Number.isInteger(port)) {
-			throw new TypeError("Argument 'port' must be an integer.");
+			throw new TypeError("Argument 'port' must be an integer");
 		}
 		if (!(credentials instanceof HTTPSServerCredentials)) {
-			throw new TypeError("Argument 'credentials' must be of type 'HTTPSServerCredentials'.");
+			throw new TypeError("Argument 'credentials' must be of type 'HTTPSServerCredentials'");
 		}
 
 		this._port = port;

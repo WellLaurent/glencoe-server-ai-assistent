@@ -84,6 +84,7 @@
 		"semi-spacing": "error",
 		"semi": "error",
 		"sonarjs/cognitive-complexity": "off",
+		"sonarjs/no-collapsible-if": "off",
 		"sonarjs/no-duplicate-string": "off",
 		"space-before-blocks": "error",
 		"space-before-function-paren": ["error", { "anonymous": "always", "named": "never" }],

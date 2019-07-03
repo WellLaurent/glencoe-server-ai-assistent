@@ -10,7 +10,9 @@ Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einri
 Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 
 ### Datenbankanbindung
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Die Authentifizierung von Nutzern erfolgt entweder über eine lokale Nutzerverwaltung mit E-Mail und Password oder über die Google OAuth 2.0-API.
+
+Soll die Datenbankanbindung eingesetzt werden, müssen die folgenden Komponenten installiert und konfiguriert werden:
 
 #### CouchDB
 Zunächst muss die dokumentenorientierte Datenbank CouchDB 2.x installiert werden:
@@ -26,8 +28,11 @@ Zur Speicherung von Sessions kommt der Key-Value-Store Redis 4.x zum Einsatz. Di
 
 Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
+#### STMP-Server
+Zum Versenden von E-Mails an Nutzer im Rahmen der lokalen Nutzerverwaltung wird ein SMTP-Server benötigt, z.B. [Postfix](http://www.postfix.org/). Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *STMP-Konfigurationsdatei* erläutert.
+
 #### Google OAuth 2.0 API
-Glencoe setzt zur Authentifizierung von Nutzern die Google OAuth 2.0 API ein. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
+Glencoe kann optional und zusätzlich zur lokalen Nutzerverwaltung mit E-Mail und Passwort auch die Google OAuth 2.0-API zur Authentifizierung von Nutzern einsetzen. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
 
 ### Prozesskontrollsystem
 Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
@@ -41,11 +46,11 @@ Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist,
 ### Solver
 Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden als kompilierte Anwendungen für 64 Bit-Linux-Betriebssysteme mitausgeliefert:
 
-* [PicoSAT](http://fmv.jku.at/picosat/)
-* [MiniSat](http://minisat.se/)
-* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 * [clasp](https://potassco.org/clasp/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
+* [MiniSat](http://minisat.se/)
+* [PicoSAT](http://fmv.jku.at/picosat/)
+* [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 
 Glencoe wird als Archivdatei ausgeliefert. Das Archiv muss zunächst entpackt werden:
 
@@ -71,6 +76,7 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Datenbank-Konf
 	sudo mkdir -p /etc/glencoe
 	sudo cp config/couchdb.example.json /etc/glencoe/couchdb.json
 	sudo cp config/redis.example.json /etc/glencoe/redis.json
+	sudo cp config/smtp.example.json /etc/glencoe/smtp.json
 	sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
 
 Wird das Prozesskontrollsystem eingesetzt, muss dessen Konfigurationsdateivorlage in das Verzeichnis */etc/supervisor/conf.d* kopiert werden:
@@ -93,12 +99,13 @@ Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichni
 ## Ausführung ohne Prozesskontrollsystem
 Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozesskontrollsystem) gestartet werden:
 
-	node dist/Glencoe.js
+	sudo ./glencoe-server
 		--license config/glencoe.key
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 		--couch /etc/glencoe/couchdb.json
 		--redis /etc/glencoe/redis.json
+		--smtp /etc/glencoe/smtp.json
 		--google /etc/glencoe/google-oauth2.json
 
 Die folgenden Abschnitte erläutern die dargestellten Kommandozeilenargumente.
@@ -106,7 +113,7 @@ Die folgenden Abschnitte erläutern die dargestellten Kommandozeilenargumente.
 ### Lizenzdatei
 Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:
 
-	node dist/Glencoe.js --license config/glencoe.key [...]
+	sudo ./glencoe-server --license config/glencoe.key [...]
 
 ### HTTP
 Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
@@ -130,11 +137,12 @@ In diesem Modus können die Ports nicht gewählt werden und es werden so viele P
 		--key /etc/ssl/private.pem	
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--couch*, *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	sudo ./glencoe-server [...]
 		--couch /etc/glencoe/couchdb.json
 		--redis /etc/glencoe/redis.json
+		--smtp /etc/glencoe/smtp.json
 		--google /etc/glencoe/google-oauth2.json
 
 #### CouchDB-Konfigurationsdatei
@@ -161,6 +169,19 @@ Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den 
 
 Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *pass* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.
 
+#### STMP-Konfigurationsdatei
+Die mit dem Argument *--smtp* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
+
+	{
+		"from": "no-reply@<YOUR_GLENCOE_HOST>",
+		"host": "<YOUR_SMTP_SERVER_HOST>",
+		"port": 25,
+		"username": "<YOUR_SMTP_ACCOUNT_NAME>",
+		"password": "<YOUR_SMTP_ACCOUNT_PASSWORD>"
+	}
+
+Die Werte der Eigenschaften müssen an den eigenen STMP-Server angepasst werden. Falls der STMP-Server eine Authentifizierung voraussetzt, müssen die Authentifizierungsdaten als Werte der Eigenschaften *username* und *password* eingetragen werden. Anderenfalls müssen die beiden Zeilen aus der Datei gelöscht werden.
+
 #### Google OAuth 2.0-Konfigurationsdatei
 Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein:
 
@@ -186,7 +207,7 @@ Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g
 ## Ausführung mit Prozesskontrollsystem
 Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations-, Lizenz- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
 
-Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die Argumente *--couch*, *--redis* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
+Soll Glencoe ohne Datenbankanbindung gestartet werden, müssen die Argumente *--couch*, *--redis*, *--smtp* und *--google* (inklusive der jeweils folgenden Dateipfade) in der Zeile beginnend mit *command* in der Supervisor-Konfigurationsdatei entfernt werden.
 
 Anschließend kann Glencoe auch mithilfe des Prozesskontrolsystems gestartet werden:
 

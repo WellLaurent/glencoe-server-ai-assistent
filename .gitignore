@@ -1,5 +1,5 @@
-dist/
 node_modules/
+build/
 pkg/content/glencoe-server
 pkg/content/*.pdf
 pkg/glencoe.tgz

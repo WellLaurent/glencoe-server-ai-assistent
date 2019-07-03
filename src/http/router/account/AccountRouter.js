@@ -1,124 +1,100 @@
-const bodyParser = require("body-parser");
+const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
-const GoogleOAuth2Router = require("./GoogleOAuth2Router");
-const Router = require("../Router");
-const HTTPServer = require("../../HTTPServer");
-const Logger = require("../../../Logger");
 const FeatureModel = require("../../../db/dao/FeatureModel");
+const GoogleOAuth2Router = require("./GoogleOAuth2Router");
+const LocalAuthRouter = require("./LocalAuthRouter");
+const Logger = require("../../../Logger");
+const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
-class AccountRouter extends Router {
-	static create(oAuthConfiguration) {
-		let router = super.create();
+let router = Router.create();
 
-		router.use(bodyParser.json({ limit: HTTPServer.PAYLOAD_MAX_BYTES }));
+let providers = [AuthenticationProvider.LOCAL];
 
-		router.use("/google", GoogleOAuth2Router.create(oAuthConfiguration.google));
+router.get("/providers", (request, response) => {
+	response.json(providers);
+});
 
-		router.get("/user", checkAuthentication, (request, response) => {
-			User.restore(request.user, (error, user) => {
+router.use("/local", LocalAuthRouter);
+
+router.get("/user", Router.checkAuthentication, (request, response) => {
+	User.restore(request.user, (error, user) => {
+		if (error) {
+			onError(response, error);
+		}
+		else {
+			FeatureModel.restoreAll(request.user, (error, featureModels) => {
 				if (error) {
-					Logger.error(`Unable to get user: ${error.message}`);
-					sendError(response, error.message);
+					onError(response, error);
 				}
 				else {
-					FeatureModel.restoreAll(request.user, (error, featureModels) => {
-						if (error) {
-							Logger.error(`Unable to get user: ${error.message}`);
-							sendError(response, error.message);
-						}
-						else {
-							user.featureModels = featureModels;
-							response.json(user);
-						}
-					});
+					user.featureModels = featureModels;
+					response.json(user);
 				}
 			});
-		});
+		}
+	});
+});
 
-		router.delete("/user", checkAuthentication, (request, response) => {
-			User.delete(request.user, error => {
-				if (error) {
-					Logger.error(`Unable to delete user: ${error.message}`);
-					sendError(response, error.message);
-				}
-				else {
-					Logger.success(`Deleted user: ${request.user}`);
-					request.logout();
-					sendSuccess(response);
-				}
-			});
-		});
+router.delete("/user", Router.checkAuthentication, (request, response) => {
+	User.delete(request.user, error => {
+		if (error) {
+			onError(response, error);
+		}
+		else {
+			Logger.success(`Deleted account: ${request.user}`);
+			Router.signOff(request);
+			onSuccess(response);
+		}
+	});
+});
 
-		router.post("/settings", checkAuthentication, (request, response) => {
-			User.storeSettings(request.user, request.body, error => {
-				if (error) {
-					Logger.error(`Unable to store settings: ${error.message}`);
-					sendError(response, error.message);
-				}
-				else {
-					sendSuccess(response);
-				}
-			});
-		});
+router.post("/settings", Router.checkAuthentication, (request, response) => {
+	User.storeSettings(request.user, request.body, error => {
+		onResult(response, error);
+	});
+});
 
-		router.post("/featuremodel", checkAuthentication, (request, response) => {
-			FeatureModel.store(new FeatureModel(request.user, request.body), error => {
-				if (error) {
-					Logger.error(`Unable to post feature model: ${error.message}`);
-					sendError(response, error.message);
-				}
-				else {
-					sendSuccess(response);
-				}
-			});
-		});
+router.post("/featuremodel", Router.checkAuthentication, (request, response) => {
+	FeatureModel.store(new FeatureModel(request.user, request.body), error => {
+		onResult(response, error);
+	});
+});
 
-		router.delete("/featuremodel/:id", checkAuthentication, (request, response) => {
-			if (request.params.id) {
-				FeatureModel.delete(request.user, request.params.id, error => {
-					if (error) {
-						Logger.error(`Unable to delete feature model: ${error.message}`);
-						sendError(response, error.message);
-					}
-					else {
-						sendSuccess(response);
-					}
-				});
-			}
-			else {
-				sendError(response, "Unable to delete feature model: Missing parameter 'id'.", 400);
-			}
-		});
+router.delete("/featuremodel/:id", Router.checkAuthentication, (request, response) => {
+	FeatureModel.delete(request.user, request.params.id, error => {
+		onResult(response, error);
+	});
+});
 
-		router.get("/signoff", (request, response) => {
-			request.logout();
-			request.session.destroy();
-			response.redirect(HTTPServer.WEBAPP_ROUTE);
-		});
+router.get("/signoff", (request, response) => {
+	Router.signOff(request);
+	response.redirect(Router.WEBAPP_ROUTE);
+});
 
-		return router;
-	}
-}
-
-function checkAuthentication(request, response, next) {
-	if (request.isAuthenticated()) {
-		next();
+function onResult(response, error) {
+	if (error) {
+		onError(response, error);
 	}
 	else {
-		response.sendStatus(401);
+		onSuccess(response);
 	}
 }
 
-function sendError(response, message, statusCode = 500) {
-	response.status(statusCode).json({
-		error: true,
-		message: message
-	});
+function onError(response, error) {
+	Logger.error(error.message);
+	Router.sendError(response, error.message);
 }
 
-function sendSuccess(response) {
-	response.status(200).json({ error: false });
+function onSuccess(response) {
+	Router.sendSuccess(response);
 }
 
-module.exports = AccountRouter;
+exports.setup = function (oAuthConfiguration) {
+	if (oAuthConfiguration.google) {
+		providers.push(AuthenticationProvider.GOOGLE);
+		router.use("/google", GoogleOAuth2Router.setup(oAuthConfiguration.google));
+	}
+
+	return router;
+};

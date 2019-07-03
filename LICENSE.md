@@ -8,68 +8,76 @@ On-premises operation and use is subject to individual licensing agreements. For
 ## Third-party software
 The following third-party software products and media assets are redistributed and/or used in accordance to their respective license (see below):
 
-#### The MIT License
+### The MIT License
+* bignumber.js: © 2019 Michael Mclaughlin
 * body-parser:
-	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
-	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
+	* Copyright © 2014 Jonathan Ong (me@jongleberry.com)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
 * bowser: Copyright © 2015 Dustin Diaz
 * buffer: Copyright © 2012 Feross Aboukhadijeh, and other contributors. Originally forked from an MIT-licensed module by Romain Beauxis.
-* chalk: Copyright © 2013 Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+* chalk: Copyright © 2013 Sindre Sorhus sindresorhus@gmail.com (sindresorhus.com)
 * clasp: Copyright © 2015-2017 Benjamin Kaufmann
 * compression:
-	* Copyright © 2014 Jonathan Ong (<me@jongleberry.com>)
-	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
-* connect-redis: Copyright © 2010 TJ Holowaychuk (<tj@vision-media.ca>)
+	* Copyright © 2014 Jonathan Ong (me@jongleberry.com)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
+* connect-redis: Copyright © 2010 TJ Holowaychuk (tj@vision-media.ca)
 * cuid: Copyright © 2012 Eric Elliott
 * exorcist: Copyright © 2014 Thorsten Lorenz
 * express
-	* Copyright © 2009-2014 TJ Holowaychuk (<tj@vision-media.ca>)
-	* Copyright © 2013-2014 Roman Shtylman (<shtylman+expressjs@gmail.com>)
-	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
+	* Copyright © 2009-2014 TJ Holowaychuk (tj@vision-media.ca)
+	* Copyright © 2013-2014 Roman Shtylman (shtylman+expressjs@gmail.com)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
 * express-session:
 	* Copyright © 2010 Sencha Inc.
-	* Copyright © 2011 TJ Holowaychuk (<tj@vision-media.ca>)
-	* Copyright © 2014-2015 Douglas Christopher Wilson (<doug@somethingdoug.com>)
-* file-saver: Copyright © 2016 Eli Grey (<http://eligrey.com>)
+	* Copyright © 2011 TJ Holowaychuk (tj@vision-media.ca)
+	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
+* file-saver: Copyright © 2016 Eli Grey (http://eligrey.com)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
-* html-pdf: Copyright © 2016 Contributors (<https://github.com/marcbachmann/node-html-pdf/graphs/contributors>)
+* html-pdf: Copyright © 2016 Contributors (https://github.com/marcbachmann/node-html-pdf/graphs/contributors)
 * js-sha3: Copyright © 2015-2018 Chen, Yi-Cyuan
-* markdown: Copyright © 2009 by Dominic Baggott (<dominic.baggott@gmail.com>) and Ash Berlin (<ash_markdownjs@firemirror.com>)
+* markdown: Copyright © 2009 by Dominic Baggott (dominic.baggott@gmail.com) and Ash Berlin (ash_markdownjs@firemirror.com)
 * minimist: Copyright © 2014 James Halliday
 * MiniSat:
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
 	* Copyright © 2007-2010 Niklas Sorensson
+* navigo: Copyright © 2015 Krasimir Tsonev
+* nearley: Copyright © 2014-2017 Hardmath123
+* nodemailer: Copyright © 2011-2019 Andris Reinman
 * normalize.css: Copyright © 2012 Nicolas Gallagher
-* passport: Copyright © 2011-2015 Jared Hanson (<http://jaredhanson.net>)
-* passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (<http://jaredhanson.net>)
+* passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
+* passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (http://jaredhanson.net)
+* passport-local: Copyright © 2011-2014 Jared Hanson (http://jaredhanson.net)
+* password-validator: Copyright © 2016 Tarun Batra
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * pkg: Copyright © 2016 Zeit, Inc.
-* pretty-data: Copyright © 2012 Vadim Kiryukhin (<vkiryukhin@gmail.com>)
+* pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
 * tmp: Copyright © 2014 Karaszi István
-* xmldom: Copyright © 2012 jindw (<jindw@xidea.org>)
+* xmldom: Copyright © 2012 jindw (jindw@xidea.org)
 * xxhashjs: Copyright © 2013 Pierre Curto
 
-#### ISC License
+### ISC License
 * sanitize-filename: Copyright © 2013 Parsha Pourkhomami
 
-#### The 2-Clause BSD License
+### The 2-Clause BSD License
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
-#### The 3-Clause BSD License
+### The 3-Clause BSD License
+* bcryptjs:
+	* Copyright © 2012 Nevins Bartolomeo (nevins.bartolomeo@gmail.com)
+	* Copyright © 2012 Shane Girish (shaneGirish@gmail.com)
+	* Copyright © 2014 Daniel Wirtz (dcode@dcode.io)
 * miniC2D: Copyright © 2015-2016 Regents of the University of California
+* moo: Copyright © 2017 Tim Radvan (tjvr)
 * Redis: Copyright © 2006-2015 Salvatore Sanfilippo
 
-#### The Unlicense
-* big-integer: Peter Olson (https://github.com/peterolson)
-
-#### Apache License, Version 2.0
+### Apache License, Version 2.0
 * Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
-* nano: Copyright © 2014 nuno job (<http://nunojob.com>)
+* nano: Copyright © 2014 nuno job (http://nunojob.com)
 
-#### SIL Open Font License, Version 1.1
+### SIL Open Font License, Version 1.1
 * Fira Sans font: Copyright © 2012-2015 The Mozilla Foundation and Telefonica S.A.
 
 ## The MIT License
@@ -101,36 +109,10 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## The Unlicense
-This is free and unencumbered software released into the public domain.
-
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
-
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-For more information, please refer to <http://unlicense.org/>
-
 ## Apache License, Version 2.0
 Apache License
 Version 2.0, January 2004
-<http://www.apache.org/licenses/>
+http://www.apache.org/licenses/
 
 TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
@@ -322,7 +304,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-<http://www.apache.org/licenses/LICENSE-2.0>
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,

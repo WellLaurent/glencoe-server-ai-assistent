@@ -10,27 +10,24 @@ const path = require("path");
 const session = require("express-session");
 const RedisStore = require("connect-redis")(session);
 
-const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
-const MarkdownRouter = require("./router/MarkdownRouter");
-const SolverRouter = require("./router/SolverRouter");
 const AccountRouter = require("./router/account/AccountRouter");
+const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const Logger = require("../Logger");
+const MarkdownRouter = require("./router/MarkdownRouter");
+const Router = require("./router/Router");
+const SolverRouter = require("./router/SolverRouter");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
-exports.PAYLOAD_MAX_BYTES = 1024 * 1024;
-
-exports.WEBAPP_ROUTE = "/webapp";
-
 exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	if (!Number.isInteger(httpPort)) {
-		throw new TypeError("Argument 'httpPort' must be an integer.");
+		throw new TypeError("Argument 'httpPort' must be an integer");
 	}
 	if (httpsConfiguration && !(httpsConfiguration instanceof HTTPSServerConfiguration)) {
-		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'.");
+		throw new TypeError("Argument 'httpsConfiguration' must be of type 'HTTPSServerConfiguration'");
 	}
 
 	let httpMode = !httpsConfiguration;
@@ -42,7 +39,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 	}
 
 	if (cluster.isMaster && !httpMode) {
-		Logger.success("Master process is running.");
+		Logger.success("Master process is running");
 
 		let numberOfCPUCores = Math.max(os.cpus().length, MINIMAL_NUMBER_OF_WORKERS);
 		Logger.log(`Number of CPU cores: ${numberOfCPUCores}`);
@@ -63,7 +60,7 @@ function forkWorkers(count) {
 }
 
 function onWorkerExit(worker, code) {
-	let message = `Worker process ${worker.process.pid} exited with code ${code}.`;
+	let message = `Worker process ${worker.process.pid} exited with code ${code}`;
 
 	Logger.error(message);
 
@@ -88,12 +85,12 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
-		app.use("/account", AccountRouter.create(oAuthConfiguration));
+		app.use("/account", AccountRouter.setup(oAuthConfiguration));
 	}
 
-	app.use("/solver", SolverRouter.create());
-	app.use(`${exports.WEBAPP_ROUTE}/md`, MarkdownRouter.create());
-	app.use(exports.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
+	app.use("/solver", SolverRouter);
+	app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
+	app.use(Router.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;
@@ -128,7 +125,7 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 
 	let httpServer = http.createServer(redirectToHTTPS ? redirectionToHTTPS : app);
 	httpServer.listen(httpPort, () => {
-		Logger.success(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}.`);
+		Logger.success(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}`);
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTP server on port ${httpPort}: ${error.message}`, false);
 	});
@@ -144,7 +141,7 @@ function startHTTPSServer(app, configuration) {
 
 	let httpsServer = https.createServer(serverOptions, app);
 	httpsServer.listen(httpsPort, () => {
-		Logger.success(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}.`);
+		Logger.success(`${getProcessType()} process is listening for HTTPS requests on port ${httpsPort}`);
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});

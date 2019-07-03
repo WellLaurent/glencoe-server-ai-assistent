@@ -5,6 +5,7 @@ const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
 const SharpSATSolver = require("./SharpSATSolver");
+
 const Clasp = require("./binding/Clasp");
 const Microsat = require("./binding/Microsat");
 const MiniC2D = require("./binding/MiniC2D");
@@ -27,8 +28,8 @@ const CHECK_INFO = new Set();
 const microsat = new Microsat();
 const spass = new SPASS(TIMEOUT);
 
-addSolver(new PicoSAT());
 addSolver(new MiniSat());
+addSolver(new PicoSAT());
 addSolver(microsat);
 addSolver(spass);
 addSolver(new Clasp());
@@ -38,7 +39,7 @@ function addSolver(solver) {
 	let solverId = solver.id;
 
 	if (SOLVERS.has(solverId)) {
-		throw new Error(`Solver '${solverId}' already added.`);
+		throw new Error(`Solver '${solverId}' already added`);
 	}
 
 	SOLVERS.set(solverId, solver);
@@ -74,9 +75,9 @@ exports.getList = function () {
 
 exports.executeCheck = function (modelId, formulae, solverId, checkId) {
 	let data = {
-		modelId: modelId,
-		solverId: solverId,
-		checkId: checkId
+		solverId,
+		checkId,
+		modelId
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -86,18 +87,18 @@ exports.executeCheck = function (modelId, formulae, solverId, checkId) {
 		}
 
 		if (!solverExists(solverId)) {
-			reject(`Solver '${solverId}' does not exist.`);
+			reject(`Solver '${solverId}' does not exist`);
 			return;
 		}
 
 		if (!checkExists(checkId)) {
-			reject(`Check '${checkId}' does not exist.`);
+			reject(`Check '${checkId}' does not exist`);
 			return;
 		}
 
 		solverId = data.solverId = selectSolver(solverId, checkId, formulae);
 		if (!solverId) {
-			reject("No supporting solver found.");
+			reject("No supporting solver found");
 			return;
 		}
 
@@ -156,22 +157,18 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
-function addDIMACS(formulae, preserveSharpSat) {
-	return new Promise((resolve, reject) => {
-		return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
-			formulae[FormulaField.DIMACS] = dimacs;
-			resolve(formulae);
-		}).catch(reason => {
-			reject(reason);
-		});
+function addDIMACS(formulae, preserveSharpSat = false) {
+	return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
+		formulae[FormulaField.DIMACS] = dimacs;
+		return Promise.resolve(formulae);
 	});
 }
 
 exports.executeConfiguration = function (modelId, configurationId, formulae, mode) {
 	let data = {
-		modelId: modelId,
-		configurationId: configurationId,
-		mode: mode
+		modelId,
+		configurationId,
+		mode
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -203,10 +200,10 @@ exports.executeConfiguration = function (modelId, configurationId, formulae, mod
 
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
-		modelId: modelId
+		modelId
 	};
 
-	return executePromiseWithTimeout(spassToDIMACS(formulae, false).then(result => {
+	return executePromiseWithTimeout(spassToDIMACS(formulae).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {
@@ -215,20 +212,8 @@ exports.convertToDIMACS = function (modelId, formulae) {
 	}));
 };
 
-function spassToDIMACS(formulae, preserveSharpSat) {
-	return new Promise((resolve, reject) => {
-		let spassFormulae = formulae[FormulaField.SPASS];
-		if (!spassFormulae) {
-			reject("No SPASS formula found.");
-			return;
-		}
-
-		spass.toDIMACS(spassFormulae, preserveSharpSat).then(dimacs => {
-			resolve(dimacs);
-		}).catch(reason => {
-			reject(reason);
-		});
-	});
+function spassToDIMACS(formulae, disableRenaming = false) {
+	return spass.toDIMACS(formulae, disableRenaming);
 }
 
 exports.getTimeout = () => TIMEOUT;
