@@ -41,20 +41,20 @@ class Microsat extends SATSolver {
 		if (!selectedVariables) {
 			return Promise.reject("No selected variable found");
 		}
+
 		let deselectedVariables = formulae[FormulaField.DESELECTED_VARIABLES];
 		if (!deselectedVariables) {
 			return Promise.reject("No deselected variable found");
 		}
+
 		let deadVariables = formulae[FormulaField.DEAD_VARIABLES];
 		if (!deadVariables) {
 			return Promise.reject("No dead variables found");
 		}
 
-		return new Promise((resolve, reject) => {
-			dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
+		dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
 
-			return this.exec(dimacs, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : EDIT_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
-		});
+		return this.exec(dimacs, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : EDIT_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
 	}
 
 	createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables) {
