@@ -74,7 +74,7 @@ router.post("/config", (request, response) => {
 
 	SolverFarm.executeConfiguration(body.mode, body.modelId, body.configurationId, body.formulae).then(data => {
 		Logger.log(`Config success:\t${data.modelId} / ${body.configurationId} / ${data.mode}: ${data.result.status}`);
-		response.json(new HTTPResponse(HTTPResponseType.RESULT, data));
+		response.json(new HTTPResponse(HTTPResponseType.OK, data));
 	}).catch(data => {
 		Logger.error(`Config fail:   \t${data.modelId} / ${body.configurationId} / ${data.mode}: ${data.message}`);
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
