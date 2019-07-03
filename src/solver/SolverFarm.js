@@ -224,7 +224,7 @@ function executePromiseWithTimeout(promise) {
 function timeout() {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
-			reject("Timeout exceeded.");
+			reject("Timeout exceeded");
 		}, TIMEOUT);
 	});
 }
