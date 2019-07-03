@@ -4,12 +4,11 @@ const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
 const SATSolver = require("../SATSolver");
-const TempFile = require("../TempFile");
 
 const CMD = "microsat";
 const SAT_ARGS = [];
 const CHECK_CONFIG_ARGS = ["--status"];
-const UPDATE_CONFIG_ARGS = ["--propagate"];
+const EDIT_CONFIG_ARGS = ["--propagate"];
 
 class Microsat extends SATSolver {
 	constructor() {
@@ -33,33 +32,28 @@ class Microsat extends SATSolver {
 	}
 
 	configure(mode, formulae) {
-		return new Promise((resolve, reject) => {
-			let dimacs = formulae[FormulaField.DIMACS];
-			if (!dimacs) {
-				reject(SATSolver.DIMACS_NOT_FOUND);
-			}
+		let dimacs = formulae[FormulaField.DIMACS];
+		if (!dimacs) {
+			return Promise.reject(SATSolver.DIMACS_NOT_FOUND);
+		}
 
-			let selectedVariables = formulae[FormulaField.SELECTED_VARIABLES];
-			if (!selectedVariables) {
-				reject("Missing selected variables.");
-			}
-			let deselectedVariables = formulae[FormulaField.DESELECTED_VARIABLES];
-			if (!deselectedVariables) {
-				reject("Missing deselected variables.");
-			}
-			let deadVariables = formulae[FormulaField.DEAD_VARIABLES];
-			if (!deadVariables) {
-				reject("Missing dead variables.");
-			}
+		let selectedVariables = formulae[FormulaField.SELECTED_VARIABLES];
+		if (!selectedVariables) {
+			return Promise.reject("No selected variable found");
+		}
+		let deselectedVariables = formulae[FormulaField.DESELECTED_VARIABLES];
+		if (!deselectedVariables) {
+			return Promise.reject("No deselected variable found");
+		}
+		let deadVariables = formulae[FormulaField.DEAD_VARIABLES];
+		if (!deadVariables) {
+			return Promise.reject("No dead variables found");
+		}
+
+		return new Promise((resolve, reject) => {
 			dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
 
-			TempFile.write(dimacs).then(file => {
-				return this.execFile(file, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : UPDATE_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
-			}).then(result => {
-				resolve(result);
-			}).catch(reason => {
-				reject(reason);
-			});
+			return this.exec(dimacs, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : EDIT_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
 		});
 	}
 
@@ -96,7 +90,7 @@ class Microsat extends SATSolver {
 	parseConfigurationStatus(output) {
 		let status = output.match(/^s ([A-Z]+)$/m);
 		if (!status || status.length !== 2) {
-			throw new Error("Unable to determine configuration status.");
+			throw new Error("Unable to determine configuration status");
 		}
 		return {
 			status: status[1]
@@ -108,7 +102,7 @@ class Microsat extends SATSolver {
 
 		let decisions = output.match(/^v (.*)$/m);
 		if (!decisions || decisions.length !== 2) {
-			throw new Error("Unable to determine configuration decisions.");
+			throw new Error("Unable to determine configuration decisions");
 		}
 
 		decisions = decisions[1].split(SEPARATOR).map(variableIndex => parseInt(variableIndex));
