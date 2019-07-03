@@ -49,6 +49,11 @@ router.post("/check", (request, response) => {
 router.post("/config", (request, response) => {
 	let body = request.body;
 
+	if (!body.mode) {
+		body.message = "Property 'mode' not found";
+		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		return;
+	}
 	if (!body.modelId) {
 		body.message = "Property 'modelId' not found";
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
@@ -64,15 +69,10 @@ router.post("/config", (request, response) => {
 		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
-	if (!body.mode) {
-		body.message = "Property 'mode' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
-		return;
-	}
 
 	Logger.log(`Config request:\t${body.modelId} / ${body.configurationId} / ${body.mode}`);
 
-	SolverFarm.executeConfiguration(body.modelId, body.configurationId, body.formulae, body.mode).then(data => {
+	SolverFarm.executeConfiguration(body.mode, body.modelId, body.configurationId, body.formulae).then(data => {
 		Logger.log(`Config success:\t${data.modelId} / ${body.configurationId} / ${data.mode}: ${data.result.status}`);
 		response.json(new HTTPResponse(HTTPResponseType.RESULT, data));
 	}).catch(data => {

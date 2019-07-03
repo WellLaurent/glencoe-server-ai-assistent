@@ -72,7 +72,7 @@ exports.getList = function () {
 	};
 };
 
-exports.executeCheck = function (modelId, formulae, solverId, checkId) {
+exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
 		solverId,
 		checkId,
@@ -163,11 +163,11 @@ function addDIMACS(formulae, preserveSharpSat = false) {
 	});
 }
 
-exports.executeConfiguration = function (modelId, configurationId, formulae, mode) {
+exports.executeConfiguration = function (mode, modelId, configurationId, formulae) {
 	let data = {
+		mode,
 		modelId,
-		configurationId,
-		mode
+		configurationId
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
@@ -177,11 +177,11 @@ exports.executeConfiguration = function (modelId, configurationId, formulae, mod
 		}
 
 		if (!modeExists(mode)) {
-			reject(`Configuration mode '${mode}' does not exist.`);
+			reject(`Configuration mode '${mode}' does not exist`);
 			return;
 		}
 
-		addDIMACS(formulae, true).then(formulae => {	// TODO: GENOR? preservesharpsat=false?
+		addDIMACS(formulae, true).then(formulae => {	// TODO: GENOR? preservesharpsat=false?	// TODO: return instead of then/catch?
 			return microsat.configure(mode, formulae);
 		}).then(result => {
 			resolve(result);
