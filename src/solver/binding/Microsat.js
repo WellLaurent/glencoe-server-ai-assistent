@@ -7,8 +7,8 @@ const SATSolver = require("../SATSolver");
 
 const CMD = "microsat";
 const SAT_ARGS = [];
-const CHECK_CONFIG_ARGS = ["--status"];
 const EDIT_CONFIG_ARGS = ["--propagate"];
+const CHECK_CONFIG_ARGS = ["--status"];
 
 class Microsat extends SATSolver {
 	constructor() {
@@ -39,30 +39,28 @@ class Microsat extends SATSolver {
 
 		let selectedVariables = formulae[FormulaField.SELECTED_VARIABLES];
 		if (!selectedVariables) {
-			return Promise.reject("No selected variable found");
+			return Promise.reject(SATSolver.SELECTED_VARIABLES_NOT_FOUND);
 		}
 
 		let deselectedVariables = formulae[FormulaField.DESELECTED_VARIABLES];
 		if (!deselectedVariables) {
-			return Promise.reject("No deselected variable found");
+			return Promise.reject(SATSolver.DESELECTED_VARIABLES_NOT_FOUND);
 		}
 
 		let deadVariables = formulae[FormulaField.DEAD_VARIABLES];
 		if (!deadVariables) {
-			return Promise.reject("No dead variables found");
+			return Promise.reject(SATSolver.DEAD_VARIABLES_NOT_FOUND);
 		}
 
 		dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
 
-		return this.exec(dimacs, mode === ConfigurationMode.MANUAL ? CHECK_CONFIG_ARGS : EDIT_CONFIG_ARGS, mode === ConfigurationMode.MANUAL ? this.parseConfigurationStatus : this.parseConfiguration);
+		return this.exec(dimacs, mode === ConfigurationMode.AUTOMATIC ? EDIT_CONFIG_ARGS : CHECK_CONFIG_ARGS, mode === ConfigurationMode.AUTOMATIC ? this.parseConfiguration : this.parseConfigurationStatus);
 	}
 
 	createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables) {
 		let commentLines = "";
 
-		let numberOfDecisions = selectedVariables.length + deselectedVariables.length;
-		commentLines += `c v${numberOfDecisions}`;
-
+		commentLines += `c v${selectedVariables.length + deselectedVariables.length}`;
 		for (let selectedVariable of selectedVariables) {
 			commentLines += ` ${selectedVariable}`;
 		}
@@ -72,7 +70,6 @@ class Microsat extends SATSolver {
 		commentLines += "\n";
 
 		commentLines += `c d${deadVariables.length}`;
-
 		for (let deadVariable of deadVariables) {
 			commentLines += ` ${deadVariable}`;
 		}
