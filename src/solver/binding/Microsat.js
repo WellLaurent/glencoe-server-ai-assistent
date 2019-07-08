@@ -37,12 +37,12 @@ class Microsat extends SATSolver {
 			return Promise.reject(SATSolver.DIMACS_NOT_FOUND);
 		}
 
-		let selectedVariables = formulae[FormulaField.SELECTED_VARIABLES];
+		let selectedVariables = formulae[FormulaField.USER_SELECTED_VARIABLES];
 		if (!selectedVariables) {
 			return Promise.reject(SATSolver.SELECTED_VARIABLES_NOT_FOUND);
 		}
 
-		let deselectedVariables = formulae[FormulaField.DESELECTED_VARIABLES];
+		let deselectedVariables = formulae[FormulaField.USER_DESELECTED_VARIABLES];
 		if (!deselectedVariables) {
 			return Promise.reject(SATSolver.DESELECTED_VARIABLES_NOT_FOUND);
 		}
