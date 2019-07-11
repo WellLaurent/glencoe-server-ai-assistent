@@ -36,6 +36,10 @@ The following third-party software products and media assets are redistributed a
 * html-pdf: Copyright © 2016 Contributors (https://github.com/marcbachmann/node-html-pdf/graphs/contributors)
 * js-sha3: Copyright © 2015-2018 Chen, Yi-Cyuan
 * markdown: Copyright © 2009 by Dominic Baggott (dominic.baggott@gmail.com) and Ash Berlin (ash_markdownjs@firemirror.com)
+* microsat:
+	* Copyright © 2014-2018 Marijn Heule
+	* Copyright © 2018 Armin Biere
+	* Copyright © 2018 Christian Bettinger and Anna Schmitt
 * minimist: Copyright © 2014 James Halliday
 * MiniSat:
 	* Copyright © 2003-2006 Niklas Een, Niklas Sorensson
