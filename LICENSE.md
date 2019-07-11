@@ -42,6 +42,7 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2007-2010 Niklas Sorensson
 * navigo: Copyright © 2015 Krasimir Tsonev
 * nearley: Copyright © 2014-2017 Hardmath123
+* Node.js: Copyright © 2009 Node.js contributors
 * nodemailer: Copyright © 2011-2019 Andris Reinman
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
