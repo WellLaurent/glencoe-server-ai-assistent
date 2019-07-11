@@ -181,7 +181,7 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 			return;
 		}
 
-		addDIMACS(formulae, true).then(formulae => {	// TODO: Test with GENOR -> preserveSharpSat = false?
+		addDIMACS(formulae, true).then(formulae => {
 			return microsat.configure(mode, formulae);
 		}).then(result => {
 			resolve(result);
