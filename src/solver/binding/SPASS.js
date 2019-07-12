@@ -86,13 +86,13 @@ class SPASS extends Solver {
 		}
 	}
 
-	toDIMACS(formulae, disableRenaming = false) {
+	toDIMACS(formulae, allowRenaming = true) {
 		let spass = formulae[FormulaField.SPASS];
 		if (!spass) {
 			return Promise.reject(Solver.SPASS_NOT_FOUND);
 		}
 
-		return this.exec(spass, (disableRenaming ? CNF_NO_RENAMING_ARGS : CNF_ARGS).concat([`-TimeLimit=${this.timeout}`]), this.parseCNF);
+		return this.exec(spass, (allowRenaming ? CNF_ARGS : CNF_NO_RENAMING_ARGS).concat([`-TimeLimit=${this.timeout}`]), this.parseCNF);
 	}
 
 	parseCNF(output) {

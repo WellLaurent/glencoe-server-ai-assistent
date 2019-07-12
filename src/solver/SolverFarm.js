@@ -156,8 +156,8 @@ function getSolverSupportingCheck(checkId) {
 	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
-function addDIMACS(formulae, preserveSharpSat = false) {
-	return spassToDIMACS(formulae, preserveSharpSat).then(dimacs => {
+function addDIMACS(formulae, preserveEquivalence = false) {
+	return spass.toDIMACS(formulae, preserveEquivalence).then(dimacs => {
 		formulae[FormulaField.DIMACS] = dimacs;
 		return Promise.resolve(formulae);
 	});
@@ -202,7 +202,7 @@ exports.convertToDIMACS = function (modelId, formulae) {
 		modelId
 	};
 
-	return executePromiseWithTimeout(spassToDIMACS(formulae).then(result => {
+	return executePromiseWithTimeout(spass.toDIMACS(formulae).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {
@@ -210,10 +210,6 @@ exports.convertToDIMACS = function (modelId, formulae) {
 		return Promise.reject(data);
 	}));
 };
-
-function spassToDIMACS(formulae, disableRenaming = false) {
-	return spass.toDIMACS(formulae, disableRenaming);
-}
 
 exports.getTimeout = () => TIMEOUT;
 
