@@ -1,5 +1,14 @@
 # Version history
 
+## 2019-08-07
+* Added interactive product configurator
+* Added metric *Configurations*
+* Added solver *microsat* to solver farm
+* Added highlighting of dead and common features within feature list
+* Allowed to delete features from within feature list
+* Allowed to create constraints from within constraint list
+* Minor improvements and fixes
+
 ## 2019-07-03
 * Added authentication of users by e-mail address and password
 * Updated privacy policy (https://glencoe.hochschule-trier.de/webapp/md/LEGAL)
