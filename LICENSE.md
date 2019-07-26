@@ -22,6 +22,9 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
 * connect-redis: Copyright © 2010 TJ Holowaychuk (tj@vision-media.ca)
 * cuid: Copyright © 2012 Eric Elliott
+* dom-to-image:
+	* Copyright © 2012 Paul Bakaus (http://paulbakaus.com)
+	* Copyright © 2015 Anatolii Saienko (https://github.com/tsayen)
 * exorcist: Copyright © 2014 Thorsten Lorenz
 * express
 	* Copyright © 2009-2014 TJ Holowaychuk (tj@vision-media.ca)
