@@ -47,6 +47,7 @@ Um sicherzustellen, dass der Dienst erfolgreich installiert wurde und aktiv ist,
 Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modellen benötigt und werden als kompilierte Anwendungen für 64 Bit-Linux-Betriebssysteme mitausgeliefert:
 
 * [clasp](https://potassco.org/clasp/)
+* [microsat](https://github.com/glnc/microsat/)
 * [miniC2D](http://reasoning.cs.ucla.edu/minic2d/)
 * [MiniSat](http://minisat.se/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
