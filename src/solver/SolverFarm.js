@@ -27,12 +27,12 @@ const CHECK_INFO = new Set();
 const microsat = new Microsat();
 const spass = new SPASS(TIMEOUT);
 
+addSolver(new MiniC2D());
 addSolver(new MiniSat());
 addSolver(new PicoSAT());
 addSolver(microsat);
 addSolver(spass);
 addSolver(new Clasp());
-addSolver(new MiniC2D());
 
 function addSolver(solver) {
 	let solverId = solver.id;
@@ -101,7 +101,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS).then(formulae => {
+		addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES).then(formulae => {
 			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
@@ -130,7 +130,7 @@ function modeExists(mode) {
 }
 
 function selectSolver(solverId, checkId, formulae) {
-	if (checkId === Check.POSSIBLECONFIGURATIONS && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
+	if ((checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES) && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
 		if (!(solver && SHARPSAT_SOLVERS.has(solver))) {
 			solverId = SHARPSAT_SOLVERS.values().next().value.id;

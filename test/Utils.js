@@ -26,29 +26,29 @@ exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootF
 	return new FeatureModel(generateUniqueID(), generateUniqueID(), rootFeature);
 };
 
-exports.importAndTestModel = function (featureModelFile, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.importAndTestModel = function (featureModelFile, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	let importer = new glencoe.GFMImporter();
 
 	importer.on(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
 
-		exports.testModel(featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations);
+		exports.testModel(featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	});
 
 	importer.import(fs.readFileSync(featureModelFile));
 };
 
-exports.testModel = function (featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-	exports.assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations);
+exports.testModel = function (featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+	exports.assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 };
 
-exports.assertCheckResultsOfAllSolvers = function (featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.assertCheckResultsOfAllSolvers = function (featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS"]) {
-		exports.assertCheckResults(solverId, featureModel, consistency, commonFeatures, deadFeatures, possibleConfigurations);
+		exports.assertCheckResults(solverId, featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
 
-exports.assertCheckResults = function (solverId, featureModel, consistency, commonFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.assertCheckResults = function (solverId, featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	test(`Request to ${solverId} should return correct consistency`, done => {
 		SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
 			assert.strictEqual(data.result, consistency);
@@ -81,6 +81,17 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 	}
 
 	if (!featureModel.containsGENORGroup()) {
+		if (consistency) {
+			test(`Request to ${solverId} should return correct unique feature set`, done => {
+				SolverFarm.executeCheck(solverId, Check.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+					assert.deepStrictEqual(new Set(data.result), new Set(uniqueFeatures.map(id => id.toString())));
+					done();
+				}).catch(data => {
+					done(exports.createExpectedResolvedError(data));
+				});
+			});
+		}
+
 		test(`Request to ${solverId} should return correct number of possible configurations`, done => {
 			SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.strictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");

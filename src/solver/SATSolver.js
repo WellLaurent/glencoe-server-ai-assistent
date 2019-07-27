@@ -21,7 +21,7 @@ class SATSolver extends Solver {
 	checkDeadFeatures(formulae, args) {
 		// VARIABLE_PLACEHOLDER is dead iff and(cnf,VARIABLE_PLACEHOLDER) -> UNSAT,
 		// i.e. there is no satisfying assignment in which VARIABLE_PLACEHOLDER is true
-		return this.checkConjectureForEachVariable(formulae, `${Solver.VARIABLE_PLACEHOLDER}`, args);
+		return this.checkConjectureForEachVariable(formulae, Solver.VARIABLE_PLACEHOLDER, args);
 	}
 
 	checkConjectureForEachVariable(formulae, conjectureTemplate, args) {

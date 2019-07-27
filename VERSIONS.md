@@ -2,11 +2,12 @@
 
 ## 2019-08-07
 * Added interactive product configurator
-* Added metrics *Configurations*, *Variant Features* and *Partial Variability*
+* Added analysis *Unique features*
+* Added metrics *Configurations*, *Unique features*, *Variant Features* and *Partial Variability*
 * Added solver *microsat* to solver farm
 * Added PNG exporter
 * Added issue detector for simple constraints that link features on the same path
-* Added highlighting of dead and common features within feature list
+* Added highlighting of common, unique and dead features within feature list
 * Allowed to delete features from within feature list
 * Allowed to create constraints from within constraint list
 * Minor improvements and fixes
