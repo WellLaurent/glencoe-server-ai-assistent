@@ -2,7 +2,7 @@
 
 ## 2019-08-07
 * Added interactive product configurator
-* Added metric *Configurations*
+* Added metrics *Configurations* and *Variant Features*
 * Added solver *microsat* to solver farm
 * Added PNG exporter
 * Added issue detector for simple constraints that link features on the same path
