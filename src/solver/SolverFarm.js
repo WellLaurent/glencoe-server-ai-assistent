@@ -157,7 +157,7 @@ function getSolverSupportingCheck(checkId) {
 }
 
 function addDIMACS(formulae, preserveEquivalence = false) {
-	return spass.toDIMACS(formulae, preserveEquivalence).then(dimacs => {
+	return spass.toDIMACS(formulae, !preserveEquivalence).then(dimacs => {
 		formulae[FormulaField.DIMACS] = dimacs;
 		return Promise.resolve(formulae);
 	});
