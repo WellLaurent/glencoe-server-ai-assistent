@@ -10,6 +10,7 @@
 * Added highlighting of common, unique and dead features within feature list
 * Allowed to delete features from within feature list
 * Allowed to create constraints from within constraint list
+* Fixed a bug that did not allow to create advanced constraints containing features with non-unique names
 * Minor improvements and fixes
 
 ## 2019-07-03
