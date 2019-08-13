@@ -1,6 +1,6 @@
 # Version history
 
-## 2019-08-07
+## 2019-08-13
 * Added interactive product configurator
 * Added analysis *Unique features*
 * Added metrics *Configurations*, *Unique features*, *Variant Features* and *Partial Variability*
