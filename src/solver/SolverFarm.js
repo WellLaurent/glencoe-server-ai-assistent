@@ -22,7 +22,6 @@ const SHARPSAT_SOLVERS = new Set();
 const SOLVERS_SUPPORTING_CHECK = new Map();
 
 const SOLVER_INFO = new Map();
-const CHECK_INFO = new Set();
 
 const microsat = new Microsat();
 const spass = new SPASS(TIMEOUT);
@@ -57,8 +56,6 @@ function addSolver(solver) {
 }
 
 function addCheck(solverId, checkId) {
-	CHECK_INFO.add(checkId);
-
 	if (!SOLVERS_SUPPORTING_CHECK.has(checkId)) {
 		SOLVERS_SUPPORTING_CHECK.set(checkId, new Set());
 	}
@@ -68,7 +65,7 @@ function addCheck(solverId, checkId) {
 exports.getList = function () {
 	return {
 		solvers: Common.mapToObject(SOLVER_INFO),
-		checks: Array.from(CHECK_INFO)
+		checks: [Check.CONSISTENCY, Check.CONJECTURES, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.POSSIBLECONFIGURATIONS]
 	};
 };
 
