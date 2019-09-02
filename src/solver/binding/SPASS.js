@@ -67,8 +67,10 @@ class SPASS extends Solver {
 	}
 
 	getConjectureFileContent(spass, conjecture) {
-		let insertPos = spass.indexOf("end_problem.");
-		return spass.substring(0, insertPos) + `list_of_formulae(conjectures).\nformula(${conjecture}).\nend_of_list.\n` + spass.substring(insertPos);
+		const FORMULA_PREFIX = "formula(and(";
+
+		let insertPos = spass.indexOf(FORMULA_PREFIX);
+		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
 	}
 
 	parseSAT(output) {
