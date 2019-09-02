@@ -13,6 +13,7 @@ class Clasp extends SATSolver {
 		super("clasp", CMD);
 
 		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
+		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
@@ -20,6 +21,10 @@ class Clasp extends SATSolver {
 
 	checkConsistency(formulae) {
 		return super.checkConsistency(formulae, SAT_ARGS);
+	}
+
+	checkConjectures(formulae) {
+		return super.checkConjectures(formulae, SAT_ARGS);
 	}
 
 	checkCommonFeatures(formulae) {

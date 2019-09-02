@@ -94,7 +94,15 @@ class SPASS extends Solver {
 			return Promise.reject(Solver.SPASS_NOT_FOUND);
 		}
 
-		return this.exec(spass, (allowRenaming ? CNF_ARGS : CNF_NO_RENAMING_ARGS).concat([`-TimeLimit=${this.timeout}`]), this.parseCNF);
+		return this.exec(spass, this.getCNFArgs(allowRenaming), this.parseCNF);
+	}
+
+	toDIMACSMultiple(fileContents, allowRenaming = true) {
+		return this.execMultiple(fileContents, this.getCNFArgs(allowRenaming), this.parseCNF);
+	}
+
+	getCNFArgs(allowRenaming) {
+		return (allowRenaming ? CNF_ARGS : CNF_NO_RENAMING_ARGS).concat([`-TimeLimit=${this.timeout}`]);
 	}
 
 	parseCNF(output) {

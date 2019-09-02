@@ -1,6 +1,9 @@
 const FormulaField = require("glencoe-lib").FormulaField;
 
 const Solver = require("./Solver");
+const SPASS = require("./binding/SPASS");
+
+const spassSolver = new SPASS();
 
 class SATSolver extends Solver {
 	checkConsistency(formulae, args) {
@@ -10,6 +13,32 @@ class SATSolver extends Solver {
 		}
 
 		return this.exec(dimacs, args);
+	}
+
+	checkConjectures(formulae, args) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
+
+		let conjectures = formulae[FormulaField.CONJECTURES];
+		if (!conjectures) {
+			return Promise.reject(Solver.CONJECTURES_NOT_FOUND);
+		}
+
+		let fileContents = [];
+		let conjectureIds = [];
+
+		for (let id in conjectures) {
+			fileContents.push(spassSolver.getConjectureFileContent(spass, conjectures[id]));
+			conjectureIds.push(id);
+		}
+
+		return spassSolver.toDIMACSMultiple(fileContents).then(dimacsFileContents => {
+			return this.execMultiple(dimacsFileContents, args).then(results => {
+				return Promise.resolve(this.getConfirmedConjectures(results, conjectureIds));
+			});
+		});
 	}
 
 	checkCommonFeatures(formulae, args) {
