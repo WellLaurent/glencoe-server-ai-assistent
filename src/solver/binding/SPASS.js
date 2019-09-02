@@ -10,7 +10,7 @@ const CNF_ARGS = ["-Flotter"];
 const CNF_NO_RENAMING_ARGS = CNF_ARGS.concat(["-CNFRenaming=0"]);
 
 class SPASS extends Solver {
-	constructor(timeout) {
+	constructor(timeout = 20000) {
 		super("SPASS", CMD);
 
 		this.timeout = (timeout / 1000) * 1.1;
