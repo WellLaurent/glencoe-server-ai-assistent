@@ -27,12 +27,12 @@ const CHECK_INFO = new Set();
 const microsat = new Microsat();
 const spass = new SPASS(TIMEOUT);
 
-addSolver(new MiniC2D());
 addSolver(new MiniSat());
 addSolver(new PicoSAT());
 addSolver(microsat);
 addSolver(spass);
 addSolver(new Clasp());
+addSolver(new MiniC2D());
 
 function addSolver(solver) {
 	let solverId = solver.id;
