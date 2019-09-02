@@ -136,8 +136,8 @@ class Solver {
 		let conjectureIds = [];
 
 		for (let id in conjectures) {
-			conjectureIds.push(id);
 			fileContents.push(this.getConjectureFileContent(formula, conjectures[id]));
+			conjectureIds.push(id);
 		}
 
 		return this.execMultiple(fileContents, args).then(results => {
