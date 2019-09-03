@@ -1,7 +1,7 @@
 {
   "id": "03382a39-bf2e-4fa0-81e3-872aa9a83b5c",
   "name": "Bachelor thesis by Anna Schmitt (4 configurations)",
-  "timestamp": "2018-07-14T19:10:52.304Z",
+  "timestamp": "2019-09-03T08:11:17.468Z",
   "features": {
     "A": {
       "name": "A",
@@ -101,5 +101,196 @@
         }
       ]
     }
-  }
+  },
+  "conjectures": {
+    "ck03jtnw900003h5jtffgz2hg": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B2"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C2"
+          ]
+        }
+      ]
+    },
+    "ck03ju55900013h5jtnmpx2h6": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "ck03jufgd00023h5jdw944yg1": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B1"
+          ]
+        }
+      ]
+    },
+    "ck03juk4900033h5jp412znoz": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B2"
+          ]
+        }
+      ]
+    },
+    "ck03juyix00043h5jhczrj2m5": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C2"
+          ]
+        }
+      ]
+    },
+    "ck03jvgt600053h5jmgbf78v4": {
+      "type": "FeatureTerm",
+      "operands": [
+        "B"
+      ]
+    },
+    "ck03jvv7n00063h5jfal3126a": {
+      "type": "NotTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "ck03jw7xa00073h5j5z1i4w84": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C2"
+          ]
+        }
+      ]
+    },
+    "ck03jy7ce00083h5j7it9jfw0": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C2"
+          ]
+        }
+      ]
+    },
+    "ck03jznqt00093h5j0yc1gza9": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "XorTerm",
+          "operands": [
+            {
+              "type": "FeatureTerm",
+              "operands": [
+                "C2"
+              ]
+            },
+            {
+              "type": "NotTerm",
+              "operands": [
+                {
+                  "type": "FeatureTerm",
+                  "operands": [
+                    "C"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": null,
+    "CONJECTURES": {
+      "ck03jtnw900003h5jtffgz2hg": null,
+      "ck03ju55900013h5jtnmpx2h6": null,
+      "ck03jufgd00023h5jdw944yg1": null,
+      "ck03juk4900033h5jp412znoz": null,
+      "ck03juyix00043h5jhczrj2m5": null,
+      "ck03jvgt600053h5jmgbf78v4": null,
+      "ck03jvv7n00063h5jfal3126a": null,
+      "ck03jw7xa00073h5j5z1i4w84": null,
+      "ck03jy7ce00083h5j7it9jfw0": null,
+      "ck03jznqt00093h5j0yc1gza9": null
+    },
+    "COMMONFEATURES": null,
+    "UNIQUEFEATURES": null,
+    "DEADFEATURES": null,
+    "POSSIBLECONFIGURATIONS": null
+  },
+  "configurations": {}
 }
