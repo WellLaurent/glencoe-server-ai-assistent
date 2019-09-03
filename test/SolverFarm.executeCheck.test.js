@@ -36,19 +36,19 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("Simple root feature with no optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 0, FeatureType.FEATURE), true, [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
+		Utils.testModel(Utils.buildModel(3, 0, FeatureType.FEATURE), true, [], [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
 	});
 
 	suite("Simple root feature with 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.FEATURE), true, [0, 2, 3], [1], [], 2);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.FEATURE), true, [], [0, 2, 3], [1], [], 2);
 	});
 
 	suite("Simple root feature with 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.FEATURE), true, [0, 3], [], [], 4);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.FEATURE), true, [], [0, 3], [], [], 4);
 	});
 
 	suite("Simple root feature with 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.FEATURE), true, [0], [], [], 8);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.FEATURE), true, [], [0], [], [], 8);
 	});
 
 	suite("XOR root feature with no optional child", () => {
@@ -60,75 +60,75 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("XOR root feature with 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.XOR), true, [0, 3], [0, 3], [1, 2], 1);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.XOR), true, [], [0, 3], [0, 3], [1, 2], 1);
 	});
 
 	suite("XOR root feature with 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.XOR), true, [0], [1, 2, 3], [], 3);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.XOR), true, [], [0], [1, 2, 3], [], 3);
 	});
 
 	suite("OR root feature with no optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 0, FeatureType.OR), true, [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
+		Utils.testModel(Utils.buildModel(3, 0, FeatureType.OR), true, [], [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
 	});
 
 	suite("OR root feature with 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.OR), true, [0, 2, 3], [1], [], 2);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.OR), true, [], [0, 2, 3], [1], [], 2);
 	});
 
 	suite("OR root feature with 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.OR), true, [0, 3], [], [], 4);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.OR), true, [], [0, 3], [], [], 4);
 	});
 
 	suite("OR root feature with 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.OR), true, [0], [], [], 7);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.OR), true, [], [0], [], [], 7);
 	});
 
 	suite("GENOR root feature with cardinalities 1-1 and 3 optional children", () => {	// = XOR
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 1), true, [0], [1, 2, 3], [], 3);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 1), true, [], [0], [1, 2, 3], [], 3);
 	});
 
 	suite("GENOR root feature with cardinalities 2-2 and 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 2, 2), true, [0], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 2, 2), true, [], [0], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 3-3 and 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 3, 3), true, [], [0, 1, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-2 and 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 2), true, [0], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 2), true, [], [0], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 2-3 and 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 2, 3), true, [0], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 2, 3), true, [], [0], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-3 and 3 optional children", () => {	// = OR
-		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 3), true, [0], [], [], 7);
+		Utils.testModel(Utils.buildModel(3, 3, FeatureType.GENOR, 1, 3), true, [], [0], [], [], 7);
 	});
 
 	suite("GENOR root feature with cardinalities 1-1 and 2 optional children", () => {	// = XOR
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 1), true, [0, 3], [0, 3], [1, 2], 1);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 1), true, [], [0, 3], [0, 3], [1, 2], 1);
 	});
 
 	suite("GENOR root feature with cardinalities 2-2 and 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 2, 2), true, [0, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 2, 2), true, [], [0, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 3-3 and 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 3, 3), true, [], [0, 1, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-2 and 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 2), true, [0, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 2), true, [], [0, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 2-3 and 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 2, 3), true, [0, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 2, 3), true, [], [0, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-3 and 2 optional children", () => {	// = OR
-		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 3), true, [0, 3], [], [], 4);
+		Utils.testModel(Utils.buildModel(3, 2, FeatureType.GENOR, 1, 3), true, [], [0, 3], [], [], 4);
 	});
 
 	suite("GENOR root feature with cardinalities 1-1 and 1 optional child", () => {	// = XOR
@@ -136,23 +136,23 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("GENOR root feature with cardinalities 2-2 and 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 2, 2), true, [0, 2, 3], null, [1], null);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 2, 2), true, [], [0, 2, 3], null, [1], null);
 	});
 
 	suite("GENOR root feature with cardinalities 3-3 and 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 3, 3), true, [], [0, 1, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-2 and 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 1, 2), true, [0, 2, 3], null, [1], null);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 1, 2), true, [], [0, 2, 3], null, [1], null);
 	});
 
 	suite("GENOR root feature with cardinalities 2-3 and 1 optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 2, 3), true, [0, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 2, 3), true, [], [0, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-3 and 1 optional child", () => {	// = OR
-		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 1, 3), true, [0, 2, 3], [1], [], 2);
+		Utils.testModel(Utils.buildModel(3, 1, FeatureType.GENOR, 1, 3), true, [], [0, 2, 3], [1], [], 2);
 	});
 
 	suite("GENOR root feature with cardinalities 1-1 and no optional child", () => {	// = XOR
@@ -164,7 +164,7 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("GENOR root feature with cardinalities 3-3 and no optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 3, 3), true, [0, 1, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 3, 3), true, [], [0, 1, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-2 and no optional child", () => {
@@ -172,23 +172,23 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("GENOR root feature with cardinalities 2-3 and no optional child", () => {
-		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 2, 3), true, [0, 1, 2, 3], null, [], null);
+		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 2, 3), true, [], [0, 1, 2, 3], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-3 and no optional child", () => {	// = OR
-		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 1, 3), true, [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
+		Utils.testModel(Utils.buildModel(3, 0, FeatureType.GENOR, 1, 3), true, [], [0, 1, 2, 3], [0, 1, 2, 3], [], 1);
 	});
 
 	suite("GENOR root feature with cardinalities 2-4 and 4 optional children", () => {
-		Utils.testModel(Utils.buildModel(5, 4, FeatureType.GENOR, 2, 4), true, [0, 5], null, [], null);
+		Utils.testModel(Utils.buildModel(5, 4, FeatureType.GENOR, 2, 4), true, [], [0, 5], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 2-4 and 3 optional children", () => {
-		Utils.testModel(Utils.buildModel(5, 3, FeatureType.GENOR, 2, 4), true, [0, 4, 5], null, [], null);
+		Utils.testModel(Utils.buildModel(5, 3, FeatureType.GENOR, 2, 4), true, [], [0, 4, 5], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 2-4 and 2 optional children", () => {
-		Utils.testModel(Utils.buildModel(5, 2, FeatureType.GENOR, 2, 4), true, [0, 3, 4, 5], null, [], null);
+		Utils.testModel(Utils.buildModel(5, 2, FeatureType.GENOR, 2, 4), true, [], [0, 3, 4, 5], null, [], null);
 	});
 
 	suite("GENOR root feature with cardinalities 1-3 and 1 optional children", () => {
@@ -196,11 +196,36 @@ suite("SolverFarm.executeCheck()", function () {
 	});
 
 	suite("Feature model from Bachelor thesis by Anna Schmitt", () => {
-		Utils.importAndTestModel("./test/models/BachelorThesisAnnaSchmitt.gfm.json", true, ["A", "B"], [], ["C1"], 4);
+		Utils.importAndTestModel("./test/models/BachelorThesisAnnaSchmitt.gfm.json", true, [
+			"ck03jtnw900003h5jtffgz2hg",
+			"ck03ju55900013h5jtnmpx2h6",
+			"ck03jufgd00023h5jdw944yg1",
+			"ck03juk4900033h5jp412znoz",
+			"ck03juyix00043h5jhczrj2m5",
+			"ck03jvgt600053h5jmgbf78v4",
+			"ck03jvv7n00063h5jfal3126a",
+			"ck03jw7xa00073h5j5z1i4w84",
+			"ck03jznqt00093h5j0yc1gza9"
+		], ["A", "B"], [], ["C1"], 4);
 	});
 
 	suite("Demo feature model 'Truck'", () => {
-		Utils.importAndTestModel("./test/models/Truck.gfm.json", true, ["a3833ade-712e-4c95-9c5f-0df95e246d88", "53576684-1ede-475a-9619-30793c28c92d", "2a05f21d-98bc-47e8-815b-355c112acf03", "ff16afd2-8a27-4ba8-9af4-4ba99f57a8c8", "efd0a5b8-49dc-4257-96b3-c5a7799b0ea0", "f4fe95da-139d-4858-a373-e755102dfe3a", "c89b064d-74a1-43d7-aa99-b9937b7b2572", "d722464b-95c7-4fa4-9948-3353a0060b96"], [], ["2beds"], 360);
+		Utils.importAndTestModel("./test/models/Truck.gfm.json", true, [
+			"cjw2d0sif00023b5jywwuua58",
+			"cjw2d3o2r00053b5j7g18cnsf",
+			"cjw2dm5yv000c3b5js5g1p5av",
+			"cjw2dvzc9000e3b5jyygaed64",
+			"cjw2dy1eg000f3b5j8ry7xlon"
+		], [
+			"truck",
+			"weight",
+			"type",
+			"engine",
+			"cabin",
+			"axles",
+			"count",
+			"drivetrain"
+		], [], ["2beds"], 360);
 	});
 
 	suite("Complex GENOR root feature", () => {

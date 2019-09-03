@@ -4,8 +4,10 @@ const fs = require("fs");
 
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
+const Conjecture = glencoe.Conjecture;
 const Feature = glencoe.Feature;
 const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
 const FeatureType = glencoe.FeatureType;
 const generateUniqueID = glencoe.Common.generateUniqueID;
 
@@ -26,25 +28,37 @@ exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootF
 	return new FeatureModel(generateUniqueID(), generateUniqueID(), rootFeature);
 };
 
-exports.importAndTestModel = function (featureModelFile, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.importAndTestModel = function (gfmFile, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	let importer = new glencoe.GFMImporter();
 
 	importer.on(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
 
-		exports.testModel(featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
+		exports.testModel(featureModel, consistency, confirmedConjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	});
 
-	importer.import(fs.readFileSync(featureModelFile));
+	importer.import(fs.readFileSync(gfmFile));
 };
 
-exports.testModel = function (featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.testModel = function (featureModel, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+	// add always-confirmed conjecture
+	let conjectures = null;
+	if (confirmedConjectures) {
+		conjectures = [...confirmedConjectures];
+	}
+
+	if (consistency) {
+		let conjectureId = generateUniqueID();
+		featureModel.addConjecture(new Conjecture(conjectureId, new FeatureTerm(featureModel.getRoot())));
+		(conjectures || []).push(conjectureId);
+	}
+
 	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS"]) {
-		exports.assertCheckResults(solverId, featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
+		exports.assertCheckResults(solverId, featureModel, consistency, conjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
 
-exports.assertCheckResults = function (solverId, featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
+exports.assertCheckResults = function (solverId, featureModel, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	test(`Request to ${solverId} should return correct consistency`, done => {
 		SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
 			assert.strictEqual(data.result, consistency);
@@ -54,7 +68,18 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 		});
 	});
 
-	if (consistency) {
+	if (consistency && confirmedConjectures) {
+		test(`Request to ${solverId} should return correct confirmed conjecture set`, done => {
+			SolverFarm.executeCheck(solverId, Check.CONJECTURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.deepStrictEqual(new Set(data.result), new Set(confirmedConjectures));
+				done();
+			}).catch(data => {
+				done(exports.createExpectedResolvedError(data));
+			});
+		});
+	}
+
+	if (consistency && commonFeatures) {
 		test(`Request to ${solverId} should return correct common feature set`, done => {
 			SolverFarm.executeCheck(solverId, Check.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
@@ -65,7 +90,18 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 		});
 	}
 
-	if (consistency) {
+	if (!featureModel.containsGENORGroup() && consistency && uniqueFeatures) {
+		test(`Request to ${solverId} should return correct unique feature set`, done => {
+			SolverFarm.executeCheck(solverId, Check.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.deepStrictEqual(new Set(data.result), new Set(uniqueFeatures.map(id => id.toString())));
+				done();
+			}).catch(data => {
+				done(exports.createExpectedResolvedError(data));
+			});
+		});
+	}
+
+	if (consistency && deadFeatures) {
 		test(`Request to ${solverId} should return correct dead feature set`, done => {
 			SolverFarm.executeCheck(solverId, Check.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
@@ -76,18 +112,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, comm
 		});
 	}
 
-	if (!featureModel.containsGENORGroup()) {
-		if (consistency) {
-			test(`Request to ${solverId} should return correct unique feature set`, done => {
-				SolverFarm.executeCheck(solverId, Check.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
-					assert.deepStrictEqual(new Set(data.result), new Set(uniqueFeatures.map(id => id.toString())));
-					done();
-				}).catch(data => {
-					done(exports.createExpectedResolvedError(data));
-				});
-			});
-		}
-
+	if (!featureModel.containsGENORGroup() && possibleConfigurations) {
 		test(`Request to ${solverId} should return correct number of possible configurations`, done => {
 			SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				assert.strictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
