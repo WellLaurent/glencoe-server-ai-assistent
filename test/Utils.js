@@ -39,10 +39,6 @@ exports.importAndTestModel = function (featureModelFile, consistency, commonFeat
 };
 
 exports.testModel = function (featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-	exports.assertCheckResultsOfAllSolvers(featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
-};
-
-exports.assertCheckResultsOfAllSolvers = function (featureModel, consistency, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS"]) {
 		exports.assertCheckResults(solverId, featureModel, consistency, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
