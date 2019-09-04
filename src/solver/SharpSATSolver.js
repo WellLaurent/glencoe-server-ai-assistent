@@ -4,9 +4,48 @@ const SATSolver = require("./SATSolver");
 
 class SharpSATSolver extends SATSolver {
 	checkUniqueFeatures(formulae, args) {
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(SATSolver.VARIABLES_NOT_FOUND);
+		}
+
 		// VARIABLE_PLACEHOLDER is unique iff and(cnf,VARIABLE_PLACEHOLDER) -> #SAT === 1,
 		// i.e. there is one single satisfying assignment in which VARIABLE_PLACEHOLDER is true
-		return this.checkPossibleConfigurationsForEachVariable(formulae, SATSolver.VARIABLE_PLACEHOLDER, args);
+		return this.checkPossibleConfigurationsForEachVariable(formulae, SATSolver.VARIABLE_PLACEHOLDER, args).then(results => {
+			return Promise.resolve(this.getVariablesWithSingleConfiguration(results, variables));
+		});
+	}
+
+	getVariablesWithSingleConfiguration(results, variables) {
+		let result = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i].isEqualTo(1)) {
+				result.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
+			}
+		}
+		return result;
+	}
+
+	checkCommonalities(formulae, args) {
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(SATSolver.VARIABLES_NOT_FOUND);
+		}
+
+		return this.checkPossibleConfigurations(formulae, args).then(possibleConfigurations => {
+			return this.checkPossibleConfigurationsForEachVariable(formulae, SATSolver.VARIABLE_PLACEHOLDER, args).then(possibleConfigurationsForEachVariable => {
+				return Promise.resolve(this.getCommonalities(possibleConfigurations, possibleConfigurationsForEachVariable, variables));
+			});
+		});
+	}
+
+	getCommonalities(possibleConfigurations, possibleConfigurationsForEachVariable, variables) {
+		let result = {};
+		for (let i = 0; i < possibleConfigurationsForEachVariable.length; i++) {
+			let possibleConfigurationsForCurrentVariable = possibleConfigurationsForEachVariable[i];
+			result[variables[i + 1]] = possibleConfigurationsForCurrentVariable === 0 ? 0 : (possibleConfigurationsForEachVariable[i] / possibleConfigurations);
+		}
+		return result;
 	}
 
 	checkPossibleConfigurationsForEachVariable(formulae, conjectureTemplate, args) {
@@ -25,19 +64,7 @@ class SharpSATSolver extends SATSolver {
 			fileContents.push(this.getConjectureFileContent(dimacs, conjectureTemplate.replace(SATSolver.VARIABLE_PLACEHOLDER, i)));
 		}
 
-		return this.execMultiple(fileContents, args, this.parseSHARPSAT).then(results => {
-			return Promise.resolve(this.getVariablesWithSingleConfiguration(results, variables));
-		});
-	}
-
-	getVariablesWithSingleConfiguration(results, variables) {
-		let result = [];
-		for (let i = 0; i < results.length; i++) {
-			if (results[i].isEqualTo(1)) {
-				result.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
-			}
-		}
-		return result;
+		return this.execMultiple(fileContents, args, this.parseSHARPSAT);
 	}
 
 	parseSAT(output) {

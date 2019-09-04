@@ -65,7 +65,7 @@ function addCheck(solverId, checkId) {
 exports.getList = function () {
 	return {
 		solvers: Common.mapToObject(SOLVER_INFO),
-		checks: [Check.CONSISTENCY, Check.CONJECTURES, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.POSSIBLECONFIGURATIONS]
+		checks: [Check.CONSISTENCY, Check.CONJECTURES, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.POSSIBLECONFIGURATIONS, Check.COMMONALITIES]
 	};
 };
 
@@ -98,7 +98,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		addDIMACS(formulae, checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES).then(formulae => {
+		addDIMACS(formulae, checkId === Check.COMMONALITIES || checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES).then(formulae => {
 			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
@@ -127,7 +127,7 @@ function modeExists(mode) {
 }
 
 function selectSolver(solverId, checkId, formulae) {
-	if ((checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES) && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
+	if ((checkId === Check.COMMONALITIES || checkId === Check.POSSIBLECONFIGURATIONS || checkId === Check.UNIQUEFEATURES) && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
 		if (!(solver && SHARPSAT_SOLVERS.has(solver))) {
 			solverId = SHARPSAT_SOLVERS.values().next().value.id;
