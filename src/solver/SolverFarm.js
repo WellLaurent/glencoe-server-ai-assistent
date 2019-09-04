@@ -65,7 +65,7 @@ function addCheck(solverId, checkId) {
 exports.getList = function () {
 	return {
 		solvers: Common.mapToObject(SOLVER_INFO),
-		checks: [Check.CONSISTENCY, Check.CONJECTURES, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.POSSIBLECONFIGURATIONS, Check.COMMONALITIES]
+		checks: [Check.CONSISTENCY, Check.CONJECTURES, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.ATOMICSETS, Check.POSSIBLECONFIGURATIONS, Check.COMMONALITIES]
 	};
 };
 

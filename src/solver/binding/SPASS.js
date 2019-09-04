@@ -19,6 +19,7 @@ class SPASS extends Solver {
 		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+		this.addCheck(Check.ATOMICSETS, this.checkAtomicSets);
 	}
 
 	checkConsistency(formulae) {
@@ -66,11 +67,72 @@ class SPASS extends Solver {
 		return super.checkConjectureForEachVariable(spass, conjectureTemplate, variables, SAT_ARGS);
 	}
 
+	checkAtomicSets(formulae) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
+
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
+		}
+
+		let fileContents = [];
+		let variablePairs = [];
+
+		for (let i = 1, n = variables.length - 1; i < n; i++) {	// 1-based SPASS predicate index -> variables[0] === null
+			for (let j = i + 1; j <= n; j++) {
+				fileContents.push(this.getConjectureFileContent(spass, `equiv(${i},${j})`));
+				variablePairs.push([i, j]);
+			}
+		}
+
+		return this.execMultiple(fileContents, SAT_ARGS).then(results => {
+			return Promise.resolve(this.getAtomicSets(results, variablePairs, variables));
+		});
+	}
+
 	getConjectureFileContent(spass, conjecture) {
 		const FORMULA_PREFIX = "formula(and(";
 
 		let insertPos = spass.indexOf(FORMULA_PREFIX);
 		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
+	}
+
+	getAtomicSets(results, variablePairs, variables) {
+		let equivalentPairs = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				equivalentPairs.push(variablePairs[i].map(index => variables[index]));
+			}
+		}
+
+		let sets = equivalentPairs.reduce((sets, equivalentPair) => {
+			if (!sets[equivalentPair[0]]) {
+				sets[equivalentPair[0]] = [equivalentPair[0]];
+			}
+			sets[equivalentPair[0]].push(equivalentPair[1]);
+			return sets;
+		}, {});
+
+		for (let variable1 in sets) {
+			for (let variable2 in sets) {
+				if (variable1 !== variable2) {
+					if (sets[variable2].includes(variable1)) {
+						sets[variable1].push(...sets[variable2]);
+						delete sets[variable2];
+					}
+				}
+			}
+		}
+
+		let atomicSets = [];
+		for (let variable in sets) {
+			atomicSets.push(Array.from(new Set(sets[variable])));
+		}
+
+		return Promise.resolve(atomicSets);
 	}
 
 	parseSAT(output) {
