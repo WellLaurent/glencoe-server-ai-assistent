@@ -101,38 +101,43 @@ class SPASS extends Solver {
 	}
 
 	getAtomicSets(results, variablePairs, variables) {
+		let indices = [];
+
+		// filter pairs of equivalent features
 		let equivalentPairs = [];
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				equivalentPairs.push(variablePairs[i].map(index => variables[index]));
+				let equivalentPair = variablePairs[i];
+				equivalentPairs.push(equivalentPair);
+				indices.push(equivalentPair[0], equivalentPair[1]);
 			}
 		}
 
-		let sets = equivalentPairs.reduce((sets, equivalentPair) => {
-			if (!sets[equivalentPair[0]]) {
-				sets[equivalentPair[0]] = [equivalentPair[0]];
-			}
-			sets[equivalentPair[0]].push(equivalentPair[1]);
-			return sets;
-		}, {});
+		// set of features that are part of some atomic set
+		indices = Array.from(new Set(indices));
 
-		for (let variable1 in sets) {
-			for (let variable2 in sets) {
-				if (variable1 !== variable2) {
-					if (sets[variable2].includes(variable1)) {
-						sets[variable1].push(...sets[variable2]);
-						delete sets[variable2];
+		// collect equivalent features
+		let atomicSets = {};
+
+		while (indices.length > 0) {
+			let index = indices.shift();
+
+			for (let equivalentPair of equivalentPairs) {
+				if (equivalentPair[0] === index) {
+					if (!atomicSets[index]) {
+						atomicSets[index] = [index];
+					}
+					atomicSets[index].push(equivalentPair[1]);
+
+					let rightIndex = indices.indexOf(equivalentPair[1]);
+					if (rightIndex > -1) {
+						indices.splice(rightIndex, 1);
 					}
 				}
 			}
 		}
 
-		let atomicSets = [];
-		for (let variable in sets) {
-			atomicSets.push(Array.from(new Set(sets[variable])));
-		}
-
-		return Promise.resolve(atomicSets);
+		return Promise.resolve(Object.values(atomicSets).map(set => set.map(index => variables[index])));
 	}
 
 	parseSAT(output) {
