@@ -88,6 +88,17 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, conf
 				done(exports.createExpectedResolvedError(data));
 			});
 		});
+
+		test(`Request to ${solverId} should return an atomic set containing the common features`, done => {
+			SolverFarm.executeCheck(solverId, Check.ATOMICSETS, featureModel.getId(), featureModel.getFormulae()).then(data => {
+				assert.ok(commonFeatures.length < 2 || data.result.some(atomicSet => {
+					return setsAreEqual(new Set(atomicSet), new Set(commonFeatures.map(id => id.toString())));
+				}));
+				done();
+			}).catch(data => {
+				done(exports.createExpectedResolvedError(data));
+			});
+		});
 	}
 
 	if (!featureModel.containsGENORGroup() && consistency && uniqueFeatures) {
@@ -123,6 +134,28 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, conf
 		});
 	}
 };
+
+function setsAreEqual(set1, set2) {
+	if (set1 !== set2) {
+		if (!set1 || !set2) {
+			return false;
+		}
+
+		for (let element of set1) {
+			if (!set2.has(element)) {
+				return false;
+			}
+		}
+
+		for (let element of set2) {
+			if (!set1.has(element)) {
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
 
 exports.createExpectedResolvedError = function (data) {
 	return new Error(`Expected resolved promise, but promise rejected: ${data.message}`);
