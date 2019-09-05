@@ -53,6 +53,8 @@ class SATSolver extends Solver {
 		return this.checkConjectureForEachVariable(formulae, Solver.VARIABLE_PLACEHOLDER, args);
 	}
 
+	// TODO: checkAtomicSets
+
 	checkConjectureForEachVariable(formulae, conjectureTemplate, args) {
 		let dimacs = formulae[FormulaField.DIMACS];
 		if (!dimacs) {
