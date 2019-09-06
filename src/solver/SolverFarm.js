@@ -98,7 +98,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {	// TODO
 			return;
 		}
 
-		addDIMACS(formulae, Check.requiresEquivalencePreservation(checkId)).then(formulae => {	// TODO: not with SPASS
+		(solverId !== spass.id ? addDIMACS(formulae, Check.requiresEquivalencePreservation(checkId)) : Promise.resolve(formulae)).then(formulae => {
 			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
