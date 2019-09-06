@@ -16,6 +16,7 @@ class MiniC2D extends SharpSATSolver {
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.UNIQUEFEATURES, this.checkUniqueFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+		this.addCheck(Check.ATOMICSETS, this.checkAtomicSets);
 		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
 		this.addCheck(Check.COMMONALITIES, this.checkCommonalities);
 	}
@@ -40,12 +41,12 @@ class MiniC2D extends SharpSATSolver {
 		return super.checkDeadFeatures(formulae, SHARPSAT_ARGS);
 	}
 
-	checkPossibleConfigurations(formulae) {
-		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
+	checkAtomicSets(formulae) {
+		return super.checkAtomicSets(formulae, SHARPSAT_ARGS);
 	}
 
-	checkCommonalities(formulae) {
-		return super.checkCommonalities(formulae, SHARPSAT_ARGS);
+	checkPossibleConfigurations(formulae) {
+		return super.checkPossibleConfigurations(formulae, SHARPSAT_ARGS);
 	}
 
 	parseSHARPSAT(output) {
@@ -58,6 +59,10 @@ class MiniC2D extends SharpSATSolver {
 		else {
 			return super.parseSHARPSAT(output);
 		}
+	}
+
+	checkCommonalities(formulae) {
+		return super.checkCommonalities(formulae, SHARPSAT_ARGS);
 	}
 }
 

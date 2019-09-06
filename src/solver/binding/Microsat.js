@@ -18,6 +18,7 @@ class Microsat extends SATSolver {
 		this.addCheck(Check.CONJECTURES, this.checkConjectures);
 		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
 		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
+		this.addCheck(Check.ATOMICSETS, this.checkAtomicSets);
 	}
 
 	checkConsistency(formulae) {
@@ -34,6 +35,10 @@ class Microsat extends SATSolver {
 
 	checkDeadFeatures(formulae) {
 		return super.checkDeadFeatures(formulae, SAT_ARGS);
+	}
+
+	checkAtomicSets(formulae) {
+		return super.checkAtomicSets(formulae, SAT_ARGS);
 	}
 
 	configure(mode, formulae) {
