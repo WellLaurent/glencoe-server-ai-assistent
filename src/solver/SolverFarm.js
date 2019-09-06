@@ -14,7 +14,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-const TIMEOUT = 20000;
+const TIMEOUT = 90000;	// TODO: find good value
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
@@ -69,7 +69,7 @@ exports.getList = function () {
 	};
 };
 
-exports.executeCheck = function (solverId, checkId, modelId, formulae) {
+exports.executeCheck = function (solverId, checkId, modelId, formulae) {	// TODO: invalidate vis after each check
 	let data = {
 		solverId,
 		checkId,
@@ -98,7 +98,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		addDIMACS(formulae, Check.requiresEquivalencePreservation(checkId)).then(formulae => {
+		addDIMACS(formulae, Check.requiresEquivalencePreservation(checkId)).then(formulae => {	// TODO: not with SPASS
 			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
