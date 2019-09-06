@@ -31,6 +31,21 @@ class SPASS extends Solver {
 		return this.exec(spass, SAT_ARGS);
 	}
 
+	parseSAT(output) {
+		const SAT = "SPASS beiseite: Completion found.";
+		const UNSAT = "SPASS beiseite: Proof found.";
+
+		if (output.includes(SAT)) {
+			return true;
+		}
+		else if (output.includes(UNSAT)) {
+			return false;
+		}
+		else {
+			return super.parseSAT(output);
+		}
+	}
+
 	checkConjectures(formulae) {
 		let spass = formulae[FormulaField.SPASS];
 		if (!spass) {
@@ -42,7 +57,16 @@ class SPASS extends Solver {
 			return Promise.reject(Solver.CONJECTURES_NOT_FOUND);
 		}
 
-		return super.checkConjectures(spass, conjectures, SAT_ARGS);
+		let fileContents = this.getConjectureFileContents(spass, conjectures);
+
+		return super.checkConjectures(Array.from(fileContents.values()), Array.from(fileContents.keys()), SAT_ARGS);
+	}
+
+	getConjectureFileContent(spass, conjecture) {
+		const FORMULA_PREFIX = "formula(and(";
+
+		let insertPos = spass.indexOf(FORMULA_PREFIX);
+		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
 	}
 
 	checkCommonFeatures(formulae) {
@@ -78,81 +102,23 @@ class SPASS extends Solver {
 			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
 		}
 
-		let fileContents = [];
-		let variablePairs = [];
+		let fileContents = this.getEquivalentVariablesConjectureFileContents(spass, variables);
 
+		return super.checkAtomicSets(Array.from(fileContents.values()), Array.from(fileContents.keys()), variables, SAT_ARGS);
+	}
+
+	getEquivalentVariablesConjectureFileContents(formula, variables) {
+		let result = new Map();
 		for (let i = 1, n = variables.length - 1; i < n; i++) {	// 1-based SPASS predicate index -> variables[0] === null
 			for (let j = i + 1; j <= n; j++) {
-				fileContents.push(this.getConjectureFileContent(spass, `equiv(${i},${j})`));
-				variablePairs.push([i, j]);
+				result.set([i, j], this.getConjectureFileContent(formula, `equiv(${i},${j})`));
 			}
 		}
-
-		return this.execMultiple(fileContents, SAT_ARGS).then(results => {
-			return Promise.resolve(this.getAtomicSets(results, variablePairs, variables));
-		});
+		return result;
 	}
 
-	getConjectureFileContent(spass, conjecture) {
-		const FORMULA_PREFIX = "formula(and(";
-
-		let insertPos = spass.indexOf(FORMULA_PREFIX);
-		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
-	}
-
-	getAtomicSets(results, variablePairs, variables) {
-		let indices = [];
-
-		// filter pairs of equivalent features
-		let equivalentPairs = [];
-		for (let i = 0; i < results.length; i++) {
-			if (results[i] === false) {
-				let equivalentPair = variablePairs[i];
-				equivalentPairs.push(equivalentPair);
-				indices.push(equivalentPair[0], equivalentPair[1]);
-			}
-		}
-
-		// set of features that are part of some atomic set
-		indices = Array.from(new Set(indices));
-
-		// collect equivalent features
-		let atomicSets = {};
-
-		while (indices.length > 0) {
-			let index = indices.shift();
-
-			for (let equivalentPair of equivalentPairs) {
-				if (equivalentPair[0] === index) {
-					if (!atomicSets[index]) {
-						atomicSets[index] = [index];
-					}
-					atomicSets[index].push(equivalentPair[1]);
-
-					let rightIndex = indices.indexOf(equivalentPair[1]);
-					if (rightIndex > -1) {
-						indices.splice(rightIndex, 1);
-					}
-				}
-			}
-		}
-
-		return Promise.resolve(Object.values(atomicSets).map(set => set.map(index => variables[index])));
-	}
-
-	parseSAT(output) {
-		const SAT = "SPASS beiseite: Completion found.";
-		const UNSAT = "SPASS beiseite: Proof found.";
-
-		if (output.includes(SAT)) {
-			return true;
-		}
-		else if (output.includes(UNSAT)) {
-			return false;
-		}
-		else {
-			return super.parseSAT(output);
-		}
+	toDIMACSMultiple(fileContents, allowRenaming = true) {
+		return this.execMultiple(fileContents, this.getCNFArgs(allowRenaming), this.parseCNF);
 	}
 
 	toDIMACS(formulae, allowRenaming = true) {
@@ -162,10 +128,6 @@ class SPASS extends Solver {
 		}
 
 		return this.exec(spass, this.getCNFArgs(allowRenaming), this.parseCNF);
-	}
-
-	toDIMACSMultiple(fileContents, allowRenaming = true) {
-		return this.execMultiple(fileContents, this.getCNFArgs(allowRenaming), this.parseCNF);
 	}
 
 	getCNFArgs(allowRenaming) {

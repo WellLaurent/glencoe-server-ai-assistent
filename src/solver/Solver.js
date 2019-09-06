@@ -131,28 +131,32 @@ class Solver {
 		throw new Error("Unable to determine the number of satisfying assignments");
 	}
 
-	checkConjectures(formula, conjectures, args) {
-		let fileContents = [];
-		let conjectureIds = [];
-
-		for (let id in conjectures) {
-			fileContents.push(this.getConjectureFileContent(formula, conjectures[id]));
-			conjectureIds.push(id);
-		}
-
-		return this.execMultiple(fileContents, args).then(results => {
-			return Promise.resolve(this.getConfirmedConjectures(results, conjectureIds));
+	checkConjectures(conjectureFileContents, conjectureIds, args) {
+		return this.execMultiple(conjectureFileContents, args).then(results => {
+			return Promise.resolve(this.parseConfirmedConjectures(results, conjectureIds));
 		});
 	}
 
-	getConfirmedConjectures(results, conjectureIds) {
-		let ids = [];
+	getConjectureFileContents(formula, conjectures) {
+		let result = new Map();
+		for (let id in conjectures) {
+			result.set(id, this.getConjectureFileContent(formula, conjectures[id]));
+		}
+		return result;
+	}
+
+	getConjectureFileContent(formula, conjecture) {	// eslint-disable-line no-unused-vars
+		throw new Error("Unable to create file content");
+	}
+
+	parseConfirmedConjectures(results, conjectureIds) {
+		let confirmedConjectureIds = [];
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				ids.push(conjectureIds[i]);
+				confirmedConjectureIds.push(conjectureIds[i]);
 			}
 		}
-		return ids;
+		return confirmedConjectureIds;
 	}
 
 	checkConjectureForEachVariable(formula, conjectureTemplate, variables, args) {
@@ -162,22 +166,64 @@ class Solver {
 		}
 
 		return this.execMultiple(fileContents, args).then(results => {
-			return Promise.resolve(this.getVariablesWithConfirmedConjecture(results, variables));
+			return Promise.resolve(this.parseVariablesWithConfirmedConjecture(results, variables));
 		});
 	}
 
-	getVariablesWithConfirmedConjecture(results, variables) {
-		let result = [];
+	parseVariablesWithConfirmedConjecture(results, variables) {
+		let confirmedVariables = [];
 		for (let i = 0; i < results.length; i++) {
 			if (results[i] === false) {
-				result.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
+				confirmedVariables.push(variables[i + 1]);	// 1-based SPASS predicate index -> variables[0] === null
 			}
 		}
-		return result;
+		return confirmedVariables;
 	}
 
-	getConjectureFileContent(fileContent, conjecture) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to create file content");
+	checkAtomicSets(conjectureFileContents, variablePairs, variables, args) {
+		return this.execMultiple(conjectureFileContents, args).then(results => {
+			return Promise.resolve(this.parseAtomicSets(results, variablePairs, variables));
+		});
+	}
+
+	parseAtomicSets(results, variablePairs, variables) {
+		let indices = [];
+
+		// filter pairs of equivalent features
+		let equivalentPairs = [];
+		for (let i = 0; i < results.length; i++) {
+			if (results[i] === false) {
+				let equivalentPair = variablePairs[i];
+				equivalentPairs.push(equivalentPair);
+				indices.push(equivalentPair[0], equivalentPair[1]);
+			}
+		}
+
+		// set of features that are part of some atomic set
+		indices = Array.from(new Set(indices));
+
+		// collect sets of equivalent features
+		let atomicSets = {};
+
+		while (indices.length > 0) {
+			let index = indices.shift();
+
+			for (let equivalentPair of equivalentPairs) {
+				if (equivalentPair[0] === index) {
+					if (!atomicSets[index]) {
+						atomicSets[index] = [index];
+					}
+					atomicSets[index].push(equivalentPair[1]);
+
+					let rightIndex = indices.indexOf(equivalentPair[1]);
+					if (rightIndex > -1) {
+						indices.splice(rightIndex, 1);
+					}
+				}
+			}
+		}
+
+		return Promise.resolve(Object.values(atomicSets).map(set => set.map(index => variables[index])));
 	}
 }
 

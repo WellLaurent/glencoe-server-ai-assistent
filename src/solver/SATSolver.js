@@ -15,6 +15,21 @@ class SATSolver extends Solver {
 		return this.exec(dimacs, args);
 	}
 
+	parseSAT(output) {
+		const SAT = /\bSATISFIABLE\b/;
+		const UNSAT = /\bUNSATISFIABLE\b/;
+
+		if (output.search(SAT) > -1) {
+			return true;
+		}
+		else if (output.search(UNSAT) > -1) {
+			return false;
+		}
+		else {
+			return super.parseSAT(output);
+		}
+	}
+
 	checkConjectures(formulae, args) {
 		let spass = formulae[FormulaField.SPASS];
 		if (!spass) {
@@ -26,19 +41,20 @@ class SATSolver extends Solver {
 			return Promise.reject(Solver.CONJECTURES_NOT_FOUND);
 		}
 
-		let fileContents = [];
-		let conjectureIds = [];
+		let spassFileContents = spassSolver.getConjectureFileContents(spass, conjectures);
 
-		for (let id in conjectures) {
-			fileContents.push(spassSolver.getConjectureFileContent(spass, conjectures[id]));
-			conjectureIds.push(id);
-		}
-
-		return spassSolver.toDIMACSMultiple(fileContents).then(dimacsFileContents => {
-			return this.execMultiple(dimacsFileContents, args).then(results => {
-				return Promise.resolve(this.getConfirmedConjectures(results, conjectureIds));
-			});
+		return spassSolver.toDIMACSMultiple(Array.from(spassFileContents.values())).then(dimacsFileContents => {
+			return super.checkConjectures(dimacsFileContents, Array.from(spassFileContents.keys()), args);
 		});
+	}
+
+	getConjectureFileContent(dimacs, conjecture) {
+		let dimacsLines = dimacs.split("\n");
+		let problemLineSegments = dimacsLines[0].split(" ");
+		problemLineSegments[3]++;	// increment number of clauses
+		dimacsLines[0] = problemLineSegments.join(" ");
+		dimacs = dimacsLines.join("\n");
+		return `${dimacs}${conjecture} 0\n`;
 	}
 
 	checkCommonFeatures(formulae, args) {
@@ -52,8 +68,6 @@ class SATSolver extends Solver {
 		// i.e. there is no satisfying assignment in which VARIABLE_PLACEHOLDER is true
 		return this.checkConjectureForEachVariable(formulae, Solver.VARIABLE_PLACEHOLDER, args);
 	}
-
-	// TODO: checkAtomicSets
 
 	checkConjectureForEachVariable(formulae, conjectureTemplate, args) {
 		let dimacs = formulae[FormulaField.DIMACS];
@@ -69,6 +83,24 @@ class SATSolver extends Solver {
 		return super.checkConjectureForEachVariable(dimacs, conjectureTemplate, variables, args);
 	}
 
+	checkAtomicSets(formulae, args) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
+
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
+		}
+
+		let spassFileContents = spassSolver.getEquivalentVariablesConjectureFileContents(spass, variables);
+
+		return spassSolver.toDIMACSMultiple(Array.from(spassFileContents.values())).then(dimacsFileContents => {
+			return super.checkAtomicSets(dimacsFileContents, Array.from(spassFileContents.keys()), variables, args);
+		});
+	}
+
 	checkPossibleConfigurations(formulae, args) {
 		let dimacs = formulae[FormulaField.DIMACS];
 		if (!dimacs) {
@@ -76,30 +108,6 @@ class SATSolver extends Solver {
 		}
 
 		return this.exec(dimacs, args, this.parseSHARPSAT);
-	}
-
-	getConjectureFileContent(dimacs, conjecture) {
-		let dimacsLines = dimacs.split("\n");
-		let problemLineSegments = dimacsLines[0].split(" ");
-		problemLineSegments[3]++;	// increment number of clauses
-		dimacsLines[0] = problemLineSegments.join(" ");
-		dimacs = dimacsLines.join("\n");
-		return `${dimacs}${conjecture} 0\n`;
-	}
-
-	parseSAT(output) {
-		const SAT = /\bSATISFIABLE\b/;
-		const UNSAT = /\bUNSATISFIABLE\b/;
-
-		if (output.search(SAT) > -1) {
-			return true;
-		}
-		else if (output.search(UNSAT) > -1) {
-			return false;
-		}
-		else {
-			return super.parseSAT(output);
-		}
 	}
 }
 
