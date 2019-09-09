@@ -1,5 +1,11 @@
 # Version history
 
+## 2019-09-09
+* Added analyses *Atomic Sets* and *Commonalities*
+* Added metrics *Commonality*, *Homogeneity* and *Atomic Sets*
+* Added issue detector for common features that are mutually exclusive
+* Minor improvements and fixes
+
 ## 2019-08-13
 * Added interactive product configurator
 * Added analysis *Unique features*
