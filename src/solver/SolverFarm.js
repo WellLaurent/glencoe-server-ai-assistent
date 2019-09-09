@@ -69,7 +69,7 @@ exports.getList = function () {
 	};
 };
 
-exports.executeCheck = function (solverId, checkId, modelId, formulae) {	// TODO: invalidate vis after each check
+exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
 		solverId,
 		checkId,
