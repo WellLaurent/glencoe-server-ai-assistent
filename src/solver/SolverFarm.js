@@ -14,7 +14,7 @@ const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 
-const TIMEOUT = 40000;	// TODO
+const TIMEOUT = 30000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
