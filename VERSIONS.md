@@ -1,5 +1,10 @@
 # Version history
 
+## NEXT
+* Show icons instead of text labels on sidebar tabs
+* Sort list of features while creating new advanced constraints or conjectures 
+* Minor improvements and fixes
+
 ## 2019-09-09
 * Added analyses *Atomic Sets* and *Commonalities*
 * Added metrics *Commonality*, *Homogeneity* and *Atomic Sets*
