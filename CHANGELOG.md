@@ -1,4 +1,4 @@
-# Version history
+# Changelog
 
 ## NEXT
 * Show icons instead of text labels on sidebar tabs
