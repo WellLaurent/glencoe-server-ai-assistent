@@ -2,7 +2,8 @@
 
 ## NEXT
 * Show icons instead of text labels on sidebar tabs
-* Sort list of features while creating new advanced constraints or conjectures 
+* Sort list of features while creating new advanced constraints or conjectures
+* Improved coloring of features while configuring
 * Minor improvements and fixes
 
 ## 2019-09-09
