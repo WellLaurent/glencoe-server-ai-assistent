@@ -1,10 +1,7 @@
 # Einrichtung eines Entwicklungssystems
 In den folgenden Abschnitten wird die Einrichtung eines Entwicklungssystems für Glencoe erläutert.
 
-Die vorliegende Beschreibung und der Build-Prozess gehen von einer unixoiden Shell aus. Für die Entwicklung unter Microsoft Windows können dazu die folgenden Anwendungen eingesetzt werden:
-* [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
-* [Cygwin](https://www.cygwin.com/)
-* [Git BASH](https://gitforwindows.org/)
+Glencoe setzt ein unixoides System (z.B. macOS, Linux oder FreeBSD) mit einer entsprechenden Shell voraus. Für die Entwicklung unter Microsoft Windows wird die Verwendung des [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) empfohlen.
 
 ## Repositories
 Die vier Git-Repositories *glencoe-lib*, *glencoe-md*, *glencoe-webapp* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese vier Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
@@ -66,8 +63,6 @@ Zur Speicherung von Sessions kommt der Key-Value-Store Redis 4.x zum Einsatz. Di
 
 Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
-**Wichtiger Hinweis**: Redis ist lediglich auf unixoiden Betriebssystemen verfügbar. Soll die Datenbankanbindung eingesetzt werden, ist die Entwicklung auf Microsoft Windows ausgeschlossen.
-
 ### Solver
 Die Installation der folgenden Solver ist nur dann erforderlich, wenn während der Entwicklung die serverseitigen Analysemöglichkeiten zur Verfügung stehen sollen:
 
@@ -78,7 +73,7 @@ Die Installation der folgenden Solver ist nur dann erforderlich, wenn während d
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
 
-Die Solver stehen teilweise nur für unixoide Betriebsyssteme zur Verfügung. Je nach Betriebssystem bzw. Distribution können sie als Binärpakete über ein Paketverwaltungsysteme (z.B. APT, Homebrew, MacPorts) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
+Je nach Betriebssystem bzw. Distribution können die Solver als Binärpakete über ein Paketverwaltungsysteme (z.B. apt, Homebrew, MacPorts, pkg) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
 Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die Solver aus den Quellen kompilieren, im Verzeichnis */usr/local/bin* installieren und die Installation testen:
 
@@ -88,12 +83,14 @@ Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die 
 	sh test.sh
 	cd ..
 
-Der Kompilieren ist nur unter Ubuntu 16.04 LTS (*xenial*) möglich. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
+Der Kompilieren wurde nur unter Ubuntu 16.04 LTS (*xenial*) getestet. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
 
 ## Build-Prozess
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um sie ausführen zu können, muss zunächst in das Verzeichnis gewechselt werden:
 
 	cd glencoe-server
+
+**Wichtiger Hinweis:** Die folgenden Build-Skripte sollen *ohne sudo-Rechte* ausgeführt werden. Sollte es bei der Ausführung zu `EACCES`-Fehlern kommen, muss zunächst die Anleitung [Resolving EACCES permissions errors when installing packages globally](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally#manually-change-npms-default-directory) angewendet werden.
 
 ### Bereinigung des Projektverzeichnis
 	npm run clean
