@@ -1,8 +1,9 @@
 # Changelog
 
 ## NEXT
+* Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
 * Show icons instead of text labels on sidebar tabs
-* Sort list of features while creating new advanced constraints or conjectures
+* Sort list of features in dialogs to create or edit advanced constraints or conjectures
 * Improved coloring of features while configuring
 * Minor improvements and fixes
 
