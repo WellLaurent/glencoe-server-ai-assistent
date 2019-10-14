@@ -12,6 +12,7 @@ const RedisStore = require("connect-redis")(session);
 
 const AccountRouter = require("./router/account/AccountRouter");
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
+const License = require("../License");
 const Logger = require("../Logger");
 const MarkdownRouter = require("./router/MarkdownRouter");
 const Router = require("./router/Router");
@@ -35,6 +36,8 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 	if (cluster.isMaster) {
 		Logger.log("STARTING GLENCOE...");
 		Logger.log(`Node.js version: ${process.version}`);
+		Logger.log(`Expiration date: ${License.getExpirationDate().toString()}`);
+		Logger.log(`Maximal concurrent users: ${License.maximalConcurentUsers()}`);
 		Logger.log(`Mode: ${httpMode ? "Single process HTTP" : "Multiple process HTTPS"}`);
 	}
 

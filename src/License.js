@@ -1,9 +1,14 @@
-const hash = require("js-sha3").sha3_512;
+const crypto = require("crypto");
+
+const iv = Buffer.from([0x41, 0xb6, 0xf4, 0x32, 0xa5, 0x3e, 0x66, 0x26, 0x31, 0xb2, 0xf7, 0xb0, 0xdb, 0x14, 0xec, 0xdc]);
+const decipher = crypto.createDecipheriv("aes-192-cbc", crypto.scryptSync("Math.max.apply(n,m)", iv, 24), iv);
 
 let disabled = false;
-let lastCheckSucceeded = null;
+let isValid = null;
+let expirationDate = null;
+let maximalConcurentUsers = null;
 
-exports.ERROR_MESSAGE = "\u0049\u006e\u0076\u0061\u006c\u0069\u0064 \u006c\u0069\u0063\u0065\u006e\u0073\u0065\u002e \u0050\u006c\u0065\u0061\u0073\u0065 \u0063\u006f\u006e\u0074\u0061\u0063\u0074 \u0074\u0068\u0065 \u0070\u0075\u0062\u006c\u0069\u0073\u0068\u0065\u0072\u002e";
+exports.ERROR_MESSAGE = "Invalid license. Please contact the publisher.";
 
 exports.disable = function () {
 	disabled = true;
@@ -14,39 +19,49 @@ exports.isValid = function (license = null) {
 		return true;
 	}
 
-	if (!license) {
-		return lastCheckSucceeded;
+	if (license) {
+		isValid = exports.check(license);
 	}
 
-	return exports.check(license);
+	return isValid;
+};
+
+exports.getExpirationDate = function () {
+	if (disabled) {
+		return null;
+	}
+
+	return expirationDate;
+};
+
+exports.maximalConcurentUsers = function () {
+	if (disabled) {
+		return null;
+	}
+
+	return maximalConcurentUsers;
 };
 
 exports.check = function (license) {
-	let now = new Date();
-	let currentYear = now.getFullYear().toString();
+	try {
+		let decrypted = decipher.update(license, "hex", "utf8");
+		decrypted += decipher.final("utf8");
 
-	let success = false;
+		let [yyyy, mm, dd, n] = decrypted.split("#");
+		expirationDate = new Date(Date.parse(`${yyyy}-${mm}-${dd}`));
+		maximalConcurentUsers = parseInt(n);
 
-	if (compareHashes(currentYear, license)) {
-		success = true;
+		isValid = Date.now() <= expirationDate.getTime();
 	}
-	else {
-		let isFirstQuarter = now.getMonth() < 3;
-		let lastYear = (now.getFullYear() - 1).toString();
-		if (isFirstQuarter && compareHashes(lastYear, license)) {
-			success = true;
-		}
+	catch (error) {
+		isValid = false;
 	}
 
-	lastCheckSucceeded = success;
-
-	return success;
+	return isValid;
 };
-
-function compareHashes(year, license) {
-	return hash(`return Math.max.apply(null,${[...`${year.substring(year.length - 2)}${year.substring(0, year.length - 2)}`]});`) === license;
-}
 
 exports.invalidate = function () {
-	lastCheckSucceeded = false;
+	isValid = false;
 };
+
+// TODO: add license info to startup log
