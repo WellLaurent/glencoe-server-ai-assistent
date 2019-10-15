@@ -34,7 +34,7 @@ exports.getExpirationDate = function () {
 	return expirationDate;
 };
 
-exports.maximalConcurentUsers = function () {
+exports.getMaximalConcurentUsers = function () {
 	if (disabled) {
 		return null;
 	}
@@ -63,5 +63,3 @@ exports.check = function (license) {
 exports.invalidate = function () {
 	isValid = false;
 };
-
-// TODO: add license info to startup log
