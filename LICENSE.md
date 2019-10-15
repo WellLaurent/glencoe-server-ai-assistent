@@ -37,7 +37,6 @@ The following third-party software products and media assets are redistributed a
 * file-saver: Copyright © 2016 Eli Grey (http://eligrey.com)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
 * html-pdf: Copyright © 2016 Contributors (https://github.com/marcbachmann/node-html-pdf/graphs/contributors)
-* js-sha3: Copyright © 2015-2018 Chen, Yi-Cyuan
 * markdown: Copyright © 2009 by Dominic Baggott (dominic.baggott@gmail.com) and Ash Berlin (ash_markdownjs@firemirror.com)
 * microsat:
 	* Copyright © 2014-2018 Marijn Heule
@@ -84,6 +83,7 @@ The following third-party software products and media assets are redistributed a
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
 * nano: Copyright © 2014 nuno job (http://nunojob.com)
+* websocket: Copyright © 2011 Brian McKelvey
 
 ### SIL Open Font License, Version 1.1
 * Fira Sans font: Copyright © 2012-2015 The Mozilla Foundation and Telefonica S.A.
