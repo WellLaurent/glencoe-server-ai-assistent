@@ -75,11 +75,13 @@ function onWorkerExit(worker, code) {
 function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	let app = setupExpressApp(redisConfiguration, oAuthConfiguration);
 
-	startHTTPServer(app, httpPort, httpsConfiguration);
+	let server = startHTTPServer(app, httpPort, httpsConfiguration);
 
 	if (httpsConfiguration) {
-		startHTTPSServer(app, httpsConfiguration);
+		server = startHTTPSServer(app, httpsConfiguration);
 	}
+
+	startWebSocketServer(server);
 }
 
 function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
@@ -134,9 +136,7 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 		Logger.error(`Unable to start HTTP server on port ${httpPort}: ${error.message}`, false);
 	});
 
-	if (!redirectToHTTPS) {
-		WebSocketConnection.start(httpServer);
-	}
+	return httpServer;
 }
 
 function startHTTPSServer(app, configuration) {
@@ -154,7 +154,11 @@ function startHTTPSServer(app, configuration) {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});
 
-	WebSocketConnection.start(httpsServer);
+	return httpsServer;
+}
+
+function startWebSocketServer(server) {
+	WebSocketConnection.start(server);
 }
 
 function getProcessType() {
