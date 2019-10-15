@@ -38,7 +38,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 		Logger.log("STARTING GLENCOE...");
 		Logger.log(`Node.js version: ${process.version}`);
 		Logger.log(`Expiration date: ${License.getExpirationDate().toString()}`);
-		Logger.log(`Maximal concurrent users: ${License.maximalConcurentUsers()}`);
+		Logger.log(`Maximal concurrent users: ${License.getMaximalConcurentUsers()}`);
 		Logger.log(`Mode: ${httpMode ? "Single process HTTP" : "Multiple process HTTPS"}`);
 	}
 
