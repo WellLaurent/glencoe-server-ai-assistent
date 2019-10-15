@@ -17,6 +17,7 @@ const Logger = require("../Logger");
 const MarkdownRouter = require("./router/MarkdownRouter");
 const Router = require("./router/Router");
 const SolverRouter = require("./router/SolverRouter");
+const WebSocketConnection = require("./WebSocketConnection");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
@@ -132,6 +133,10 @@ function startHTTPServer(app, httpPort, redirectToHTTPS) {
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTP server on port ${httpPort}: ${error.message}`, false);
 	});
+
+	if (!redirectToHTTPS) {
+		WebSocketConnection.start(httpServer);
+	}
 }
 
 function startHTTPSServer(app, configuration) {
@@ -148,6 +153,8 @@ function startHTTPSServer(app, configuration) {
 	}).on("error", error => {
 		Logger.error(`Unable to start HTTPS server on port ${httpsPort}: ${error.message}`, false);
 	});
+
+	WebSocketConnection.start(httpsServer);
 }
 
 function getProcessType() {
