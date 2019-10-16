@@ -77,7 +77,7 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
-		if (!License.isValid()) {
+		if (!License.isExpired()) {
 			reject(License.ERROR_MESSAGE);
 			return;
 		}
@@ -168,7 +168,7 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 	};
 
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
-		if (!License.isValid()) {
+		if (!License.isExpired()) {
 			reject(License.ERROR_MESSAGE);
 			return;
 		}

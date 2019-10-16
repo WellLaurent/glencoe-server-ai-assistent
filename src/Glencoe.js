@@ -21,12 +21,12 @@ let args = null;
 		process.exit();
 	}
 
-	let license = getLicense();
-	if (!license) {
+	let licenseKey = getLicenseKey();
+	if (!licenseKey) {
 		process.exit(1);
 	}
 
-	if (!License.isValid(license)) {
+	if (!License.isExpired(licenseKey)) {
 		Logger.error(License.ERROR_MESSAGE, false);
 		process.exit(1);
 	}
@@ -136,18 +136,18 @@ function getHTTPSPort() {
 	return HTTPServer.DEFAULT_HTTPS_PORT;
 }
 
-function getLicense() {
-	let license = null;
+function getLicenseKey() {
+	let licenseKey = null;
 
 	try {
-		license = getFile("license");
+		licenseKey = getFile("license");
 	}
 	catch (error) {
 		Logger.error(`Unable to read license file: ${error.message}`, false);
-		license = null;
+		licenseKey = null;
 	}
 
-	return license;
+	return licenseKey;
 }
 
 function getSSLPublicCertificate() {

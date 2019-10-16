@@ -8,19 +8,19 @@ let isValid = null;
 let expirationDate = null;
 let maximalConcurentUsers = null;
 
-exports.ERROR_MESSAGE = "Invalid license. Please contact the publisher.";
+exports.ERROR_MESSAGE = "Invalid or expired license. Please contact the publisher.";
 
 exports.disable = function () {
 	disabled = true;
 };
 
-exports.isValid = function (license = null) {
+exports.isExpired = function (key = null) {
 	if (disabled) {
 		return true;
 	}
 
-	if (license) {
-		isValid = exports.check(license);
+	if (key) {
+		isValid = exports.check(key);
 	}
 
 	return isValid;
@@ -42,9 +42,9 @@ exports.getMaximalConcurentUsers = function () {
 	return maximalConcurentUsers;
 };
 
-exports.check = function (license) {
+exports.check = function (key) {
 	try {
-		let decrypted = decipher.update(license, "hex", "utf8");
+		let decrypted = decipher.update(key, "hex", "utf8");
 		decrypted += decipher.final("utf8");
 
 		let [yyyy, mm, dd, n] = decrypted.split("#");
