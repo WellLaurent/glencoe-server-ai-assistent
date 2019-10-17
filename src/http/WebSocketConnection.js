@@ -17,7 +17,7 @@ exports.start = function (server) {
 		}
 		else {
 			request.reject();
-			Logger.error(`Maximal number of concurrent users (${exports.getConcurrentUsers()}) reached`);
+			Logger.error("Maximal number of concurrent users reached");
 		}
 	});
 };
