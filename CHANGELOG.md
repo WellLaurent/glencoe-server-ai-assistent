@@ -5,6 +5,7 @@
 * Show icons instead of text labels on sidebar tabs
 * Sort list of features in dialogs to create or edit advanced constraints or conjectures
 * Improved coloring of features while configuring
+* Display message if license is expired or maximal number of concurrent users is reached
 * Minor improvements and fixes
 
 ## 2019-09-09
