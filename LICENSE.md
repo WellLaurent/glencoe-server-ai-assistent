@@ -83,7 +83,6 @@ The following third-party software products and media assets are redistributed a
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
 * nano: Copyright © 2014 nuno job (http://nunojob.com)
-* websocket: Copyright © 2011 Brian McKelvey
 
 ### SIL Open Font License, Version 1.1
 * Fira Sans font: Copyright © 2012-2015 The Mozilla Foundation and Telefonica S.A.

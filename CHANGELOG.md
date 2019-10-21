@@ -6,7 +6,6 @@
 * Sort list of features in dialogs to create or edit advanced constraints or conjectures
 * Added button to check formula syntax in dialogs to create or edit advanced constraints or conjectures
 * Improved coloring of features while configuring
-* Display message if license is expired or maximal number of concurrent users is reached
 * Allow multiple processes in HTTP mode
 * Minor improvements and fixes
 

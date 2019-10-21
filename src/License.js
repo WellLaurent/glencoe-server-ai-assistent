@@ -6,7 +6,6 @@ const decipher = crypto.createDecipheriv("aes-192-cbc", crypto.scryptSync("Math.
 let disabled = false;
 let isValid = null;
 let expirationDate = null;
-let maximalConcurentUsers = null;
 
 exports.ERROR_MESSAGE = "Invalid or expired license. Please contact the publisher.";
 
@@ -34,22 +33,13 @@ exports.getExpirationDate = function () {
 	return expirationDate;
 };
 
-exports.getMaximalConcurentUsers = function () {
-	if (disabled) {
-		return null;
-	}
-
-	return maximalConcurentUsers;
-};
-
 exports.check = function (key) {
 	try {
 		let decrypted = decipher.update(key, "hex", "utf8");
 		decrypted += decipher.final("utf8");
 
-		let [yyyy, mm, dd, n] = decrypted.split("#");
+		let [yyyy, mm, dd] = decrypted.split("#");
 		expirationDate = new Date(Date.parse(`${yyyy}-${mm}-${dd}`));
-		maximalConcurentUsers = parseInt(n);
 
 		isValid = Date.now() <= expirationDate.getTime();
 	}

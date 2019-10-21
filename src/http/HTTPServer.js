@@ -17,7 +17,6 @@ const Logger = require("../Logger");
 const MarkdownRouter = require("./router/MarkdownRouter");
 const Router = require("./router/Router");
 const SolverRouter = require("./router/SolverRouter");
-const WebSocketConnection = require("./WebSocketConnection");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
@@ -38,7 +37,6 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 		Logger.log("STARTING GLENCOE...");
 		Logger.log(`Node.js version: ${process.version}`);
 		Logger.log(`Expiration date: ${License.getExpirationDate().toString()}`);
-		Logger.log(`Maximal concurrent users: ${License.getMaximalConcurentUsers()}`);
 		Logger.log(`Mode: ${httpMode ? `HTTP on port ${httpPort}` : "HTTPS"}`);
 	}
 
@@ -75,13 +73,11 @@ function onWorkerExit(worker, code) {
 function setupWorker(httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
 	let app = setupExpressApp(redisConfiguration, oAuthConfiguration);
 
-	let server = startHTTPServer(app, httpPort, httpsConfiguration);
+	startHTTPServer(app, httpPort, httpsConfiguration);
 
 	if (httpsConfiguration) {
-		server = startHTTPSServer(app, httpsConfiguration);
+		startHTTPSServer(app, httpsConfiguration);
 	}
-
-	startWebSocketServer(server);
 }
 
 function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
@@ -155,10 +151,6 @@ function startHTTPSServer(app, configuration) {
 	});
 
 	return httpsServer;
-}
-
-function startWebSocketServer(server) {
-	WebSocketConnection.start(server);
 }
 
 function getProcessType() {
