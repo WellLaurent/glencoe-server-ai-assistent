@@ -5,6 +5,7 @@
 * Show icons instead of text labels on sidebar tabs
 * Sort list of features in dialogs to create or edit advanced constraints or conjectures
 * Added button to check formula syntax in dialogs to create or edit advanced constraints or conjectures
+* Improved formatting of syntax error messages in dialogs to create or edit advanced constraints or conjectures
 * Improved coloring of features while configuring
 * Allow multiple processes in HTTP mode
 * Minor improvements and fixes
