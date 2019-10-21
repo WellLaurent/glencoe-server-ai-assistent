@@ -39,10 +39,10 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 		Logger.log(`Node.js version: ${process.version}`);
 		Logger.log(`Expiration date: ${License.getExpirationDate().toString()}`);
 		Logger.log(`Maximal concurrent users: ${License.getMaximalConcurentUsers()}`);
-		Logger.log(`Mode: ${httpMode ? "Single process HTTP" : "Multiple process HTTPS"}`);
+		Logger.log(`Mode: ${httpMode ? `HTTP on port ${httpPort}` : "HTTPS"}`);
 	}
 
-	if (cluster.isMaster && !httpMode) {
+	if (cluster.isMaster) {
 		Logger.success("Master process is running");
 
 		let numberOfCPUCores = Math.max(os.cpus().length, MINIMAL_NUMBER_OF_WORKERS);

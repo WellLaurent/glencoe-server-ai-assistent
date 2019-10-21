@@ -117,7 +117,7 @@ Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben we
 	sudo ./glencoe-server --license config/glencoe.key [...]
 
 ### HTTP
-Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden. In diesem Modus wird nur ein Prozess gestartet:
+Falls kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
 
 	cd /opt/glencoe
 	sudo ./glencoe-server [...] --http
@@ -129,9 +129,7 @@ Optional kann eine abweichende Portnummer angegeben werden:
 ### HTTPS
 Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüsselte Übertragung zwischen der Web-Anwendung und dem Server empfohlen. Dazu verfügt Glencoe über einen Modus, in dem sowohl ein HTTPS-Server am Port 443 als auch ein HTTP-Server am Port 80 gestartet wird. Der HTTP-Server dient lediglich dazu, eine explizite Anfrage an Port 80 mithilfe des HTTP-Statuscodes 301 an den HTTPS-Server umzuleiten.
 
-Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.).
-
-In diesem Modus können die Ports nicht gewählt werden und es werden so viele Prozesse gestartet, wie CPU-Kerne vorhanden sind:
+Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.). In diesem Modus können die Ports nicht gewählt werden.
 
 	sudo ./glencoe-server [...]
 		--cert /etc/ssl/public.pem
