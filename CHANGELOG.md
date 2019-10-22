@@ -8,6 +8,7 @@
 * Improved formatting of syntax error messages in dialogs to create or edit advanced constraints or conjectures
 * Improved coloring of features while configuring
 * Allow multiple processes in HTTP mode
+* Fixed a bug that caused erroneous SPASS exports if nesting xor() and excludes() in advanced constraints
 * Minor improvements and fixes
 
 ## 2019-09-09
