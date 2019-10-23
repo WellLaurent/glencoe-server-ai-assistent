@@ -3,9 +3,12 @@
 ## NEXT
 * Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
 * Show icons instead of text labels on sidebar tabs
-* Sort list of features in dialogs to create or edit advanced constraints or conjectures
-* Added button to check formula syntax in dialogs to create or edit advanced constraints or conjectures
-* Improved formatting of syntax error messages in dialogs to create or edit advanced constraints or conjectures
+* Improved dialog to create or edit advanced constraints or conjectures
+	* Auto-format formula on opening the dialog
+	* Allowed to insert whitespace characters for spacing/indenting/line breaks
+	* Sort list of features
+	* Added button to check formula syntax
+	* Improved formatting of syntax error messages
 * Improved coloring of features while configuring
 * Allow multiple processes in HTTP mode
 * Fixed a bug that caused erroneous SPASS exports if nesting xor() and excludes() in advanced constraints
