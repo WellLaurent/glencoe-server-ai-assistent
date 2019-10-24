@@ -10,6 +10,8 @@
 	* Added button to check formula syntax
 	* Improved formatting of syntax error messages
 * Improved coloring of features while configuring
+* Enabled loading feature models from files in every browser on iOS devices
+* Made metrics table scrollable
 * Allow multiple processes in HTTP mode
 * Fixed a bug that caused erroneous SPASS exports if nesting xor() and excludes() in advanced constraints
 * Minor improvements and fixes
