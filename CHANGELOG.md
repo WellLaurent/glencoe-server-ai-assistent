@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT
+## 2019-10-31
 * Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
 * Show icons instead of text labels on sidebar tabs
 * Improved dialog to create or edit advanced constraints or conjectures
