@@ -36,7 +36,11 @@ Die Laufzeitumgebung Node.js in der Version 10.15.x LTS muss zunächst manuell i
 
 [Node.js](https://nodejs.org/)
 
-Der automatisch mitinstallierte Paketmanager npm sollte anschließend auf die neueste Version aktualisiert werden:
+Unter Linux und Windows Subsytem for Linux (aber nicht unter macOS) muss der Installationsordner für globale npm-Pakete angepasst werden:
+
+[Manually change npm’s default directory](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally#manually-change-npms-default-directory)
+
+Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neueste Version aktualisiert werden:
 
 	npm update -g npm
 
