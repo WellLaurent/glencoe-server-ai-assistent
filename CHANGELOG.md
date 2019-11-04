@@ -12,6 +12,7 @@
 * Improved coloring of features while configuring
 * Enabled loading feature models from files in every browser on iOS/iPadOS devices
 * Made metrics table scrollable
+* Added issue detector for inconsistent feature models
 * Allow multiple processes in HTTP mode
 * Fixed a bug that caused some touch gestures not to be detected if using Safari on iPadOS
 * Fixed a bug that caused erroneous SPASS exports if nesting xor() and excludes() in advanced constraints
