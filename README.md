@@ -32,7 +32,7 @@ Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gi
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 10.15.x LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 12.2.0 LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
