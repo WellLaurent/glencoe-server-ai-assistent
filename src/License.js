@@ -13,7 +13,7 @@ exports.disable = function () {
 	disabled = true;
 };
 
-exports.isExpired = function (key = null) {
+exports.isValid = function (key = null) {
 	if (disabled) {
 		return true;
 	}

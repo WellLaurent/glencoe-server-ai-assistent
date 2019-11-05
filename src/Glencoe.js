@@ -26,7 +26,7 @@ let args = null;
 		process.exit(1);
 	}
 
-	if (!License.isExpired(licenseKey)) {
+	if (!License.isValid(licenseKey)) {
 		Logger.error(License.ERROR_MESSAGE, false);
 		process.exit(1);
 	}
