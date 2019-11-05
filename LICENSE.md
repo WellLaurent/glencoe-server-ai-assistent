@@ -86,7 +86,7 @@ The following third-party software products and media assets are redistributed a
 * Roboto font: Copyright © 2011 Google/Christian Robertson
 
 ### SIL Open Font License, Version 1.1
-* Red Hat Text font: Copyright © 2019 Red Hat, Inc.
+* Fira Sans font: Copyright © 2012-2015 The Mozilla Foundation and Telefonica S.A.
 
 ## The MIT License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
