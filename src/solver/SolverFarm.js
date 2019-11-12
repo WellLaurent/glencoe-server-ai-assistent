@@ -30,8 +30,8 @@ const spass = new SPASS(TIMEOUT);
 addSolver(new MiniSat());
 addSolver(new PicoSAT());
 addSolver(microsat);
-addSolver(new MiniC2D());
 addSolver(new SPUR());
+addSolver(new MiniC2D());
 addSolver(spass);
 addSolver(new Clasp());
 
