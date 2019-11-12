@@ -13,6 +13,7 @@ const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
+const SPUR = require("./binding/SPUR");
 
 const TIMEOUT = 30000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
@@ -30,6 +31,7 @@ addSolver(new MiniSat());
 addSolver(new PicoSAT());
 addSolver(microsat);
 addSolver(new MiniC2D());
+addSolver(new SPUR());
 addSolver(spass);
 addSolver(new Clasp());
 
