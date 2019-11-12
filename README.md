@@ -76,6 +76,7 @@ Die Installation der folgenden Solver ist nur dann erforderlich, wenn während d
 * [MiniSat](http://minisat.se/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [SPUR](https://github.com/ZaydH/spur)
 
 Je nach Betriebssystem bzw. Distribution können die Solver als Binärpakete über ein Paketverwaltungsysteme (z.B. apt, Homebrew, MacPorts, pkg) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 

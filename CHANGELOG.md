@@ -1,5 +1,9 @@
 # Changelog
 
+## NEXT
+* Added solver *SPUR* to solver farm
+* Minor improvements and fixes
+
 ## 2019-11-04
 * Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
 * Show icons instead of text labels on sidebar tabs

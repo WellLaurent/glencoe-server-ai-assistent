@@ -52,6 +52,7 @@ Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modell
 * [MiniSat](http://minisat.se/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [SPUR](https://github.com/ZaydH/spur)
 
 Glencoe wird als Archivdatei ausgeliefert. Das Archiv muss zunächst entpackt werden:
 

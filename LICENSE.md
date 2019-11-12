@@ -59,6 +59,7 @@ The following third-party software products and media assets are redistributed a
 * pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
+* SPUR: Copyright © 2018 Zayd Hammoudeh & Dimitris Achlioptas
 * tmp: Copyright © 2014 Karaszi István
 * xmldom: Copyright © 2012 jindw (jindw@xidea.org)
 * xxhashjs: Copyright © 2013 Pierre Curto
