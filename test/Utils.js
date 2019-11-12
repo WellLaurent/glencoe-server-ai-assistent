@@ -53,7 +53,7 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 		(conjectures || []).push(conjectureId);
 	}
 
-	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS"]) {
+	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"]) {
 		exports.assertCheckResults(solverId, featureModel, consistency, conjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
