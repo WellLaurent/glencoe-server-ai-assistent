@@ -1,7 +1,6 @@
 const fs = require("fs");
 const parseArguments = require("minimist");
-
-const CouchDB = require("./db/CouchDB");
+const Database = require("./db/Database");
 const Email = require("./Email");
 const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
@@ -42,7 +41,7 @@ let args = null;
 	}
 
 	if (args.couch || args.google) {
-		let couchDBConnectionFile = getCouchDBConnectionFile();
+		let couchDBConnectionFile = getDBConnectionFile("couch");
 		if (!couchDBConnectionFile) {
 			process.exit(1);
 		}
@@ -67,13 +66,30 @@ let args = null;
 
 		Email.setup(smtpConnectionFile);
 
-		CouchDB.init(couchDBConnectionFile, [], error => {
+		Database.initCouchDB(couchDBConnectionFile, [], error => {
 			if (error) {
 				Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
 				process.exit(1);
 			}
 			else {
 				HTTPServer.start(httpPort, httpsConfiguration, redisConnectionFile, { google: googleOAuthClientIDFile });
+			}
+		});
+	}
+	else if (args.postgresql) {
+		let prostgresqlConnectionFile = getDBConnectionFile("postgresql");
+
+		if (!prostgresqlConnectionFile) {
+			process.exit(1);
+		}
+
+		Database.initPostgresSQL(prostgresqlConnectionFile, error => {
+			if (error) {
+				Logger.error(`Unable to initialize Postgresql connection: ${error.message}`, false);
+				process.exit(1);
+			}
+			else {
+				HTTPServer.start(httpPort, httpsConfiguration);
 			}
 		});
 	}
@@ -97,6 +113,7 @@ function printUsage() {
 	Logger.log("   --redis     Path to Redis connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: host, port. Optional JSON properties: pass.", false);
 	Logger.log("   --smtp      Path to SMTP connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.", false);
 	Logger.log("   --google    Path to Google OAuth 2.0 client ID file in JSON format. Mandatory JSON properties: clientID, clientSecret, callbackURL.", false);
+	Logger.log("   --postgresql Path to Postgresql connection file in JSON format. Mandatory JSON properties: protocol, host, port, username, password.", false);
 }
 
 function checkLicense() {
@@ -175,8 +192,8 @@ function getFile(argument) {
 	return file;
 }
 
-function getCouchDBConnectionFile() {
-	return getConfigurationFile("couch", {
+function getDBConnectionFile(db) {
+	return getConfigurationFile(db, {
 		protocol: "string",
 		host: "string",
 		port: "number",
