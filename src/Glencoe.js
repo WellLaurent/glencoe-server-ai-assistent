@@ -13,6 +13,7 @@ const CHECK_LICENSE_INTERVAL = 3 * 60 * 60 * 1000;
 let args = null;
 
 (function main() {
+	console.log("Init Glencoe");
 	args = parseArguments(process.argv.slice(2));
 
 	if (args.help) {
@@ -40,9 +41,21 @@ let args = null;
 		process.exit(1);
 	}
 
-	if (args.couch || args.google) {
-		let couchDBConnectionFile = getDBConnectionFile("couch");
-		if (!couchDBConnectionFile) {
+	if ((args.couch && !args.postgresql) || (!args.couch && args.postgresql) || args.google) {
+		let connectionString = "";
+		let requiredDatabasesOrTables = new Set();
+		let isCouchDB = true;
+
+		if (args.couch) {
+			connectionString = getDBConnectionFile("couch");
+		}
+		else {
+			connectionString = getDBConnectionFile("postgresql");
+			requiredDatabasesOrTables = new Set([Database.getRequiredUserTable(), Database.getRequiredFeatureModelTable()]);
+			isCouchDB = false;
+		}
+
+		if (connectionString === "") {
 			process.exit(1);
 		}
 
@@ -66,30 +79,13 @@ let args = null;
 
 		Email.setup(smtpConnectionFile);
 
-		Database.initCouchDB(couchDBConnectionFile, [], error => {
+		Database.initDatabase(connectionString, requiredDatabasesOrTables, isCouchDB, error => {
 			if (error) {
-				Logger.error(`Unable to initialize CouchDB connection: ${error.message}`, false);
+				Logger.error(`Unable to initialize Database connection: ${error.message}`, false);
 				process.exit(1);
 			}
 			else {
 				HTTPServer.start(httpPort, httpsConfiguration, redisConnectionFile, { google: googleOAuthClientIDFile });
-			}
-		});
-	}
-	else if (args.postgresql) {
-		let prostgresqlConnectionFile = getDBConnectionFile("postgresql");
-
-		if (!prostgresqlConnectionFile) {
-			process.exit(1);
-		}
-
-		Database.initPostgresSQL(prostgresqlConnectionFile, error => {
-			if (error) {
-				Logger.error(`Unable to initialize Postgresql connection: ${error.message}`, false);
-				process.exit(1);
-			}
-			else {
-				HTTPServer.start(httpPort, httpsConfiguration);
 			}
 		});
 	}
@@ -110,10 +106,10 @@ function printUsage() {
 	Logger.log("   --key       Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
 	Logger.log("", false);
 	Logger.log("   --couch     Path to CouchDB connection file in JSON format. Mandatory if --google is set. Mandatory JSON properties: protocol, host, port, username, password.", false);
-	Logger.log("   --redis     Path to Redis connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: host, port. Optional JSON properties: pass.", false);
-	Logger.log("   --smtp      Path to SMTP connection file in JSON format. Mandatory if --couch is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.", false);
+	Logger.log("   --redis     Path to Redis connection file in JSON format. Mandatory if --couch or --postgresql is set. Mandatory JSON properties: host, port. Optional JSON properties: pass.", false);
+	Logger.log("   --smtp      Path to SMTP connection file in JSON format. Mandatory if --couch or --postgresql is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.", false);
 	Logger.log("   --google    Path to Google OAuth 2.0 client ID file in JSON format. Mandatory JSON properties: clientID, clientSecret, callbackURL.", false);
-	Logger.log("   --postgresql Path to Postgresql connection file in JSON format. Mandatory JSON properties: protocol, host, port, username, password.", false);
+	Logger.log("   --postgresql Path to Postgresql connection file in JSON format. Mandatory if --google is set. Mandatory JSON properties: protocol, host, port, username, password.", false);
 }
 
 function checkLicense() {

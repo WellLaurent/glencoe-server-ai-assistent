@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="14.3.0">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>30</y>
+      <w>210</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Glencoe
+--
+ - Database : Database.js
+--
+ + main()</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>490</x>
+      <y>150</y>
+      <w>390</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>Database.js
+--
+- CouchDB: CouchDB.js
+- Postgresql: Postgresql.js
+- Table: Table
+- Column: Column
+--
++ initDatabase(connection: string, requiredDatabase: set[]
+  , couchDB: boolean, callback: void): void
++ getRequiredUserTable(): string
++ getRequiredFeatureModelTable(): string </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>150</y>
+      <w>380</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>Table
+--
+ - tableName: string
+ - columns: set&lt;Column&gt;
+ - tableSQL: string
+--
+ + Table(tableName: string, columns: set&lt;Column&gt;): Table
+ + getTableName(): string
+ + getTableSQL(): string
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>10</x>
+      <y>370</y>
+      <w>400</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>Column
+--
+- columnName: string
+- type: string
+- PK: string
+- FK: string
+- condition: string
+- columnSQL: string
+--
++ Column(columnName: string, type: string
+  , PK: string = "", FK: string = "", condition: string = ""): Column
++ getColumnSQL(): string</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>930</x>
+      <y>210</y>
+      <w>470</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>Postgresql.js
+--
+ - postgresql: pg
+ - connectionString: string
+ - databaseName: string
+ - testDatabaseClient: pg.Client
+ - initClient: pg.Client
+--
+ + init(conncetion: string, requiredTables: set&lt;Table&gt;, callback: void): void
+ - testDatabase(client: pg.Client, callback: void): void
+ - connectToDatabase(connection: string, callback: void): void
+ - createTables(requiredTables: set&lt;Table&gt;, callback: void): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>930</x>
+      <y>90</y>
+      <w>340</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>CouchDB.js
+--
+ ...
+--
+ + init(connection: string
+   , requiredDatabaseNames: set, callback: void): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>170</x>
+      <y>280</y>
+      <w>50</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1..*
+</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>660</x>
+      <y>90</y>
+      <w>30</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>400</x>
+      <y>220</y>
+      <w>110</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>870</x>
+      <y>120</y>
+      <w>80</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;80.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>870</x>
+      <y>280</y>
+      <w>80</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
+  </element>
+</diagram>

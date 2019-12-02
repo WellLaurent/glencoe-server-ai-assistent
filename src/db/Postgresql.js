@@ -5,9 +5,8 @@ let databaseName = "glencoe";
 let testDatabaseClient = null;
 let initClient = null;
 
-exports.init = function (connection, callback) {
+exports.init = function (connection, requiredTables, callback) {
 	connectionString = (`postgresql://${connection.username}:${connection.password}@${connection.host}:${connection.port}/postgres`);
-	console.log(connectionString);
 	testDatabaseClient = new postgresql.Client(connectionString);
 	testDatabaseClient.connect();
 	testDatabase(testDatabaseClient, error => {
@@ -22,12 +21,13 @@ exports.init = function (connection, callback) {
 					callback(error, null);
 				}
 				else {
-					createTables(error => {
+					createTables(requiredTables, error => {
 						if (error) {
 							callback(error, null);
 						}
 						else {
-							callback(null, null);
+							console.log("Callback Init Postgresql");
+							callback(null);
 						}
 					});
 				}
@@ -38,8 +38,6 @@ exports.init = function (connection, callback) {
 
 function testDatabase(client, callback) {
 	client.query("SELECT datname FROM pg_catalog.pg_database WHERE lower(datname) = lower('" + databaseName + "')", (error, result) => {
-		console.log(result);
-
 		if (error) {
 			callback(error, null);
 		}
@@ -72,52 +70,16 @@ function connectToDatabase(connection, callback) {
 	});
 }
 
-function createTables(callback) {
-	createTableUsers(error => {
-		if (error) {
-			callback(error, null);
+async function createTables(requiredTables, callback) {
+	for (let table of requiredTables) {
+		try {
+			await initClient.query(table.tableSQL);
 		}
-		else {
-			createTableModels(error => {
-				if (error) {
-					callback(error, null);
-				}
-				else {
-					callback(null);
-				}
-			});
+		catch (err) {
+			callback(new Error("Unable to create Tabel " + table.getTableName + " " + err.stack), null);
 		}
-	});
-}
+	}
 
-function createTableUsers(callback) {
-	initClient.query("CREATE TABLE IF NOT EXISTS Users ("
-		+ " ID SERIAL PRIMARY KEY,"
-		+ " Email varchar(255) NOT NULL,"
-		+ " Password varchar(255) NOT NULL,"
-		+ " FirstSignIn timestamp DEFAULT NOW(),"
-		+ " LastSignIn timestamp,"
-		+ " Activated BOOLEAN DEFAULT TRUE NOT NULL,"
-		+ " ActivationCode varchar(255) Not NULL)", error => {
-		if (error) {
-			callback(new Error("Unable to create Table Users " + error.message), null);
-		}
-		else {
-			callback(null);
-		}
-	});
-}
-
-function createTableModels(callback) {
-	initClient.query("CREATE TABLE IF NOT EXISTS Models ("
-		+ " ID SERIAL PRIMARY KEY,"
-		+ " UserID integer REFERENCES Users(ID),"
-		+ " Model JSON NOT NULL)", error => {
-		if (error) {
-			callback(new Error("Unable to create Table Models "), null);
-		}
-		else {
-			callback(null);
-		}
-	});
+	console.log("Callback Create Tabels");
+	callback(null);
 }
