@@ -1,3 +1,5 @@
+const BigNumber = require("bignumber.js");
+
 const glencoe = require("glencoe-lib");
 const Check = glencoe.Check;
 const FormulaField = glencoe.FormulaField;
@@ -53,7 +55,7 @@ class Clasp extends SATSolver {
 		const SAT = "SATISFIABLE";
 
 		if (output.includes(SAT)) {
-			return (output.match(/0$/gm) || []).length;
+			return new BigNumber((output.match(/0$/gm) || []).length);
 		}
 		else {
 			return super.parseSHARPSAT(output);
