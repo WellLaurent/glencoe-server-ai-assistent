@@ -33,9 +33,8 @@ exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootF
 exports.importAndTestModel = function (gfmFile, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	let importer = new glencoe.GFMImporter();
 
-	importer.on(glencoe.Importer.COMPLETE, () => {
+	importer.once(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
-
 		exports.testModel(featureModel, consistency, confirmedConjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	});
 
