@@ -1,0 +1,42 @@
+{
+  "id": "cju8p8yd1000c3a5jjlf68g3w",
+  "name": "FM-4",
+  "timestamp": "2019-04-25T09:33:15.715Z",
+  "features": {
+    "cju8p8yd1000b3a5jnne4zzqz": {
+      "name": "A",
+      "optional": false,
+      "type": "XOR"
+    },
+    "cju8p9mgk000d3a5j6m7hk5fo": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cju8p9tcv000e3a5jozg3f86e": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cju8p8yd1000b3a5jnne4zzqz",
+    "children": [
+      {
+        "id": "cju8p9mgk000d3a5j6m7hk5fo"
+      },
+      {
+        "id": "cju8p9tcv000e3a5jozg3f86e"
+      }
+    ]
+  },
+  "constraints": {},
+  "checks": {
+    "CONSISTENCY": true,
+    "COMMONFEATURES": [
+      "cju8p8yd1000b3a5jnne4zzqz"
+    ],
+    "DEADFEATURES": [],
+    "POSSIBLECONFIGURATIONS": "2"
+  }
+}

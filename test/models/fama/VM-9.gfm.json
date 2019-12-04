@@ -1,0 +1,92 @@
+{
+  "id": "cju8pwrgc00153a5jeavvy23s",
+  "name": "FM-9",
+  "timestamp": "2019-06-13T11:59:24.025Z",
+  "features": {
+    "cju8pwrgc00143a5jnqkaifw3": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuwfx10o000i3b5jhgkauq6d": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "cjuwfxohh000j3b5j0rlscue3": {
+      "name": "A1",
+      "optional": false,
+      "type": "XOR"
+    },
+    "cjwum19xt00023a5j9g3zr5al": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjwum1czx00033a5j4stwasj3": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwfz0ty000n3b5jjb9gg60l": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwfz52c000o3b5jioewnb5b": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwfzamp000p3b5jr8surljb": {
+      "name": "G",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cju8pwrgc00143a5jnqkaifw3",
+    "children": [
+      {
+        "id": "cjuwfx10o000i3b5jhgkauq6d",
+        "children": [
+          {
+            "id": "cjwum19xt00023a5j9g3zr5al"
+          },
+          {
+            "id": "cjwum1czx00033a5j4stwasj3"
+          }
+        ]
+      },
+      {
+        "id": "cjuwfxohh000j3b5j0rlscue3",
+        "children": [
+          {
+            "id": "cjuwfz0ty000n3b5jjb9gg60l",
+            "children": [
+              {
+                "id": "cjuwfzamp000p3b5jr8surljb"
+              }
+            ]
+          },
+          {
+            "id": "cjuwfz52c000o3b5jioewnb5b"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {},
+  "conjectures": {},
+  "checks": {
+    "CONSISTENCY": true,
+    "CONJECTURES": {},
+    "COMMONFEATURES": [
+      "cju8pwrgc00143a5jnqkaifw3",
+      "cjuwfx10o000i3b5jhgkauq6d",
+      "cjuwfxohh000j3b5j0rlscue3"
+    ],
+    "DEADFEATURES": [],
+    "POSSIBLECONFIGURATIONS": "4"
+  }
+}

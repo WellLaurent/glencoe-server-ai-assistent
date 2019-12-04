@@ -1,0 +1,135 @@
+{
+  "id": "cju8pcwgb000w3a5jjvu8paf0",
+  "name": "FM-8",
+  "timestamp": "2019-06-13T11:58:35.749Z",
+  "features": {
+    "cju8pcwgb000v3a5jg6mminel": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuwg2eje000q3b5jq52ugxys": {
+      "name": "B",
+      "optional": false,
+      "type": "OR"
+    },
+    "cjuwg2nkw000r3b5j7d1g9dkz": {
+      "name": "A1",
+      "optional": false,
+      "type": "OR"
+    },
+    "cjwulzz5000003a5jqlntq4i2": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjwum02x200013a5j2yilu2b5": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwg48cq000v3b5j7z6vql26": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwg4bsi000w3b5jkrld07jo": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuwg4hrt000x3b5jthtghlo4": {
+      "name": "G",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cju8pcwgb000v3a5jg6mminel",
+    "children": [
+      {
+        "id": "cjuwg2eje000q3b5jq52ugxys",
+        "children": [
+          {
+            "id": "cjwulzz5000003a5jqlntq4i2"
+          },
+          {
+            "id": "cjwum02x200013a5j2yilu2b5"
+          }
+        ]
+      },
+      {
+        "id": "cjuwg2nkw000r3b5j7d1g9dkz",
+        "children": [
+          {
+            "id": "cjuwg48cq000v3b5j7z6vql26"
+          },
+          {
+            "id": "cjuwg4bsi000w3b5jkrld07jo",
+            "children": [
+              {
+                "id": "cjuwg4hrt000x3b5jthtghlo4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "cjwueo2zs00013b5jpttpg5lr": {
+      "type": "AndTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuwg2eje000q3b5jq52ugxys"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuwg2nkw000r3b5j7d1g9dkz"
+          ]
+        }
+      ]
+    }
+  },
+  "conjectures": {
+    "cjwueibyp00003b5jcjpebnpd": {
+      "type": "NotTerm",
+      "operands": [
+        {
+          "type": "AndTerm",
+          "operands": [
+            {
+              "type": "FeatureTerm",
+              "operands": [
+                "cjuwg2eje000q3b5jq52ugxys"
+              ]
+            },
+            {
+              "type": "FeatureTerm",
+              "operands": [
+                "cjuwg2nkw000r3b5j7d1g9dkz"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": true,
+    "CONJECTURES": {
+      "cjwueibyp00003b5jcjpebnpd": false
+    },
+    "COMMONFEATURES": [
+      "cju8pcwgb000v3a5jg6mminel",
+      "cjuwg2eje000q3b5jq52ugxys",
+      "cjuwg2nkw000r3b5j7d1g9dkz"
+    ],
+    "DEADFEATURES": [],
+    "POSSIBLECONFIGURATIONS": "9"
+  }
+}

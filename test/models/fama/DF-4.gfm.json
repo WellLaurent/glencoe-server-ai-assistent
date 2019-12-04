@@ -1,0 +1,63 @@
+{
+  "id": "cjv5l2t5t000n3b5jrmq3opz9",
+  "name": "DF-4",
+  "timestamp": "2019-05-01T18:58:54.145Z",
+  "features": {
+    "cjv5l2t5t000m3b5jzbc6ytiv": {
+      "name": "DF-4",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjv5l3046000o3b5jw5qlgkm4": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjv5l37qc000p3b5j6467kcbp": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cjv5l2t5t000m3b5jzbc6ytiv",
+    "children": [
+      {
+        "id": "cjv5l3046000o3b5jw5qlgkm4"
+      },
+      {
+        "id": "cjv5l37qc000p3b5j6467kcbp"
+      }
+    ]
+  },
+  "constraints": {
+    "cjv5l3cbv000q3b5jprekkrvi": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjv5l3046000o3b5jw5qlgkm4"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjv5l37qc000p3b5j6467kcbp"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": true,
+    "COMMONFEATURES": [
+      "cjv5l2t5t000m3b5jzbc6ytiv",
+      "cjv5l3046000o3b5jw5qlgkm4"
+    ],
+    "DEADFEATURES": [
+      "cjv5l37qc000p3b5j6467kcbp"
+    ],
+    "POSSIBLECONFIGURATIONS": "1"
+  }
+}

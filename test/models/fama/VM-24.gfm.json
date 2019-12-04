@@ -1,0 +1,114 @@
+{
+  "id": "cjuy46yat00263b5jvjdt6fhf",
+  "name": "FM-24",
+  "timestamp": "2019-04-26T13:32:52.279Z",
+  "features": {
+    "cjuy46yat00253b5jkzkw5fn2": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuy478so00273b5j1rurdih3": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "cjuy47h3y00283b5jptqqabzy": {
+      "name": "H",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuy47ogc00293b5jfioxnfro": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy47uq6002a3b5j2jlvmpbn": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy482kr002b3b5j4qdfuv6r": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy48bbe002c3b5j3ee2we4o": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy48fwz002d3b5j4mhui244": {
+      "name": "G",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cjuy46yat00253b5jkzkw5fn2",
+    "children": [
+      {
+        "id": "cjuy478so00273b5j1rurdih3",
+        "children": [
+          {
+            "id": "cjuy47ogc00293b5jfioxnfro"
+          },
+          {
+            "id": "cjuy47uq6002a3b5j2jlvmpbn"
+          },
+          {
+            "id": "cjuy482kr002b3b5j4qdfuv6r"
+          },
+          {
+            "id": "cjuy48bbe002c3b5j3ee2we4o"
+          },
+          {
+            "id": "cjuy48fwz002d3b5j4mhui244"
+          }
+        ]
+      },
+      {
+        "id": "cjuy47h3y00283b5jptqqabzy"
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy48mqm002e3b5j1rtwibzg": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy47h3y00283b5jptqqabzy"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy48fwz002d3b5j4mhui244"
+          ]
+        }
+      ]
+    },
+    "cjuy48rvj002f3b5j4b67r66e": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy47h3y00283b5jptqqabzy"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy482kr002b3b5j4qdfuv6r"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": false
+  }
+}

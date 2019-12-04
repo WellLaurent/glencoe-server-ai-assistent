@@ -1,0 +1,74 @@
+{
+  "id": "cjv5l3kjv000s3b5jlaq6b5gi",
+  "name": "DF-5",
+  "timestamp": "2019-05-01T19:00:11.689Z",
+  "features": {
+    "cjv5l3kju000r3b5jj2ijy2c1": {
+      "name": "DF-5",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjv5l4ltw000w3b5j7rp5s9cy": {
+      "name": "A",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjv5l4rmp000x3b5j2awtn7uc": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjv5l4whw000y3b5jlqo2g5hr": {
+      "name": "C",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cjv5l3kju000r3b5jj2ijy2c1",
+    "children": [
+      {
+        "id": "cjv5l4ltw000w3b5j7rp5s9cy",
+        "children": [
+          {
+            "id": "cjv5l4rmp000x3b5j2awtn7uc"
+          },
+          {
+            "id": "cjv5l4whw000y3b5jlqo2g5hr"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "cjv5l50gi000z3b5jerhw7ccx": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjv5l4rmp000x3b5j2awtn7uc"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjv5l4whw000y3b5jlqo2g5hr"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": true,
+    "COMMONFEATURES": [
+      "cjv5l3kju000r3b5jj2ijy2c1"
+    ],
+    "DEADFEATURES": [
+      "cjv5l4ltw000w3b5j7rp5s9cy",
+      "cjv5l4rmp000x3b5j2awtn7uc",
+      "cjv5l4whw000y3b5jlqo2g5hr"
+    ],
+    "POSSIBLECONFIGURATIONS": "1"
+  }
+}

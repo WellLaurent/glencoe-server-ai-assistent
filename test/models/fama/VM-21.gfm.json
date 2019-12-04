@@ -1,0 +1,90 @@
+{
+  "id": "cjuy3bnz0001b3b5j4ijwzto7",
+  "name": "FM-21",
+  "timestamp": "2019-04-26T13:08:14.977Z",
+  "features": {
+    "cjuy3bnz0001a3b5jrvne9ubr": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuy3bvjk001c3b5jzknbjzw1": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "cjuy3c1so001d3b5ja763lchi": {
+      "name": "E",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cjuy3cc3d001e3b5j09ag80u1": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy3cgcx001f3b5jm5twnw2y": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cjuy3bnz0001a3b5jrvne9ubr",
+    "children": [
+      {
+        "id": "cjuy3bvjk001c3b5jzknbjzw1",
+        "children": [
+          {
+            "id": "cjuy3cc3d001e3b5j09ag80u1"
+          },
+          {
+            "id": "cjuy3cgcx001f3b5jm5twnw2y"
+          }
+        ]
+      },
+      {
+        "id": "cjuy3c1so001d3b5ja763lchi"
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy3ctpn001g3b5j17q4bgfn": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy3c1so001d3b5ja763lchi"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy3cgcx001f3b5jm5twnw2y"
+          ]
+        }
+      ]
+    },
+    "cjuy3cz61001h3b5j2zemx7y3": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy3c1so001d3b5ja763lchi"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy3cc3d001e3b5j09ag80u1"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": false
+  }
+}

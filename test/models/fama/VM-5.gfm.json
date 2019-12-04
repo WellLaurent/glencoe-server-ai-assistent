@@ -1,0 +1,52 @@
+{
+  "id": "cju8pa4wg000g3a5jg5pk74ts",
+  "name": "FM-5",
+  "timestamp": "2019-04-08T19:11:03.241Z",
+  "features": {
+    "cju8pa4wg000f3a5jcy31byik": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "cju8pafw3000h3a5jocplj7i2": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cju8pajlt000i3a5j8qnnzwi9": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cju8pa4wg000f3a5jcy31byik",
+    "children": [
+      {
+        "id": "cju8pafw3000h3a5jocplj7i2"
+      },
+      {
+        "id": "cju8pajlt000i3a5j8qnnzwi9"
+      }
+    ]
+  },
+  "constraints": {
+    "cju8pb105000j3a5j9mkbh5o4": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cju8pafw3000h3a5jocplj7i2"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cju8pajlt000i3a5j8qnnzwi9"
+          ]
+        }
+      ]
+    }
+  }
+}

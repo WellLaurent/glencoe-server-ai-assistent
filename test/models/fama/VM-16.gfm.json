@@ -1,0 +1,60 @@
+{
+  "id": "cjuy2f9ux00063b5j0ld91n58",
+  "name": "FM-16",
+  "timestamp": "2019-04-26T12:42:39.340Z",
+  "features": {
+    "cjuy2f9ux00053b5jt1bqfzju": {
+      "name": "A",
+      "optional": false,
+      "type": "OR"
+    },
+    "cjuy2fp6p00073b5jmissgma4": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "cjuy2ftdt00083b5jhg57fuml": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "cjuy2f9ux00053b5jt1bqfzju",
+    "children": [
+      {
+        "id": "cjuy2fp6p00073b5jmissgma4"
+      },
+      {
+        "id": "cjuy2ftdt00083b5jhg57fuml"
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy2fz3w00093b5jy30g5f9m": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy2fp6p00073b5jmissgma4"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "cjuy2ftdt00083b5jhg57fuml"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "CONSISTENCY": true,
+    "COMMONFEATURES": [
+      "cjuy2f9ux00053b5jt1bqfzju"
+    ],
+    "DEADFEATURES": [],
+    "POSSIBLECONFIGURATIONS": "2"
+  }
+}

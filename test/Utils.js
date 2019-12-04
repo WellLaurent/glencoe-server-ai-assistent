@@ -15,6 +15,28 @@ const SolverFarm = require("../src/solver/SolverFarm");
 
 const solvers = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
 
+// TODO: rename or refactor
+exports.importAndTestModel2 = function (gfmFile, checkId, expected) {
+	let importer = new glencoe.GFMImporter();
+
+	importer.once(glencoe.Importer.COMPLETE, () => {
+		let featureModel = importer.getModels().values().next().value;
+
+		for (let solverId of solvers) {
+			test(`Request to ${solverId} should return expected result for check ${checkId}`, done => {
+				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
+					assert.deepStrictEqual(data.result, expected);
+					done();
+				}).catch(data => {
+					done(exports.createExpectedResolvedError(data));
+				});
+			});
+		}
+	});
+
+	importer.import(fs.readFileSync(gfmFile));
+};
+
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType);
 
