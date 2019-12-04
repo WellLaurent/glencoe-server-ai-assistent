@@ -9,12 +9,11 @@ const SolverFarm = require("../src/solver/SolverFarm");
 const License = require("../src/License");
 License.disable();
 
-suite("FaMa Test Suite v1.2", function () {
+suite("FaMa Test Suite v1.2", function () {	// TODO: fix feature names/IDs
 	this.timeout(SolverFarm.getTimeout() * 1.1);
-	// TODO: fix feature names/IDs
 
 	suite("Void Feature Model (Consistency)", () => {
-		suite("VM-1", () => {
+		/*suite("VM-1", () => {
 			Utils.importAndTestModel2("./test/models/fama/VM-1.gfm.json", Check.CONSISTENCY, true);
 		});
 
@@ -108,7 +107,7 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("VM-24", () => {
 			Utils.importAndTestModel2("./test/models/fama/VM-24.gfm.json", Check.CONSISTENCY, false);
-		});
+		});*/
 	});
 
 	suite("Valid Product", () => {
@@ -786,7 +785,7 @@ suite("FaMa Test Suite v1.2", function () {
 	});
 
 	suite("Number of Products (Possible Configurations)", () => {
-		suite("NP-1", () => {
+		/*suite("NP-1", () => {
 			Utils.importAndTestModel2("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
 		});
 
@@ -868,19 +867,21 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("NP-21", () => {
 			Utils.importAndTestModel2("./test/models/fama/VM-24.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(0));
-		});
+		});*/
 	});
 
 	suite("Variability", () => {
+		let variabilityMetric = new glencoe.Variability();
+
 		// TODO
-		/*suite("V-1", () => {
-			let featureModel = Utils.importAndTestModel2("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
-			let metric = new glencoe.Variability();
-			metric.setModel(featureModel);
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory/FM-1.gfm.json", 0.33);
+		suite("V-1", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.33
+			});
 		});
 
-		suite("V-2", () => {
+		/*suite("V-2", () => {
 			Utils.importAndTestModelVariability("./test/fama/relationships/optional/FM-2.gfm.json", 0.66);
 		});
 
@@ -966,7 +967,7 @@ suite("FaMa Test Suite v1.2", function () {
 	});
 
 	suite("Dead Features", () => {
-		suite("DF-1", () => {
+		/*suite("DF-1", () => {
 			Utils.importAndTestModel2("./test/models/fama/DF-1.gfm.json", Check.DEADFEATURES, ["cjv5ky7oz00043b5jb6zqh0nn"]);
 		});
 
@@ -1000,6 +1001,6 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("DF-9", () => {
 			Utils.importAndTestModel2("./test/models/fama/DF-9.gfm.json", Check.DEADFEATURES, ["cjv5l95mp001m3b5jccadnqvt"]);
-		});
+		});*/
 	});
 });

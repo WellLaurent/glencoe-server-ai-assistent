@@ -16,17 +16,31 @@ const SolverFarm = require("../src/solver/SolverFarm");
 const solvers = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
 
 // TODO: rename or refactor
-exports.importAndTestModel2 = function (gfmFile, checkId, expected) {
+exports.importAndTestModel2 = function (gfmFile, checkId, expected, metricConfig = null) {
 	let importer = new glencoe.GFMImporter();
 
 	importer.once(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
 
 		for (let solverId of solvers) {
-			test(`Request to ${solverId} should return expected result for check ${checkId}`, done => {
+			test(expected ? `Request to ${solverId} should return expected result for check ${checkId}` : `Metric ${metricConfig.metric.getName()} should return expected value`, done => {
 				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
-					assert.deepStrictEqual(data.result, expected);
-					done();
+					if (expected) {
+						assert.deepStrictEqual(data.result, expected);
+						done();
+					}
+					else if (metricConfig && metricConfig.metric && metricConfig.expected) {
+						metricConfig.metric.setModel(featureModel);
+						/*if (metricConfig.metric.feature) {
+							metricConfig.metric.setFeature(metricConfig.metric.feature);	// TODO: ref
+						}*/
+						console.log(metricConfig.metric.getValue(), metricConfig.expected);
+						assert.deepStrictEqual(metricConfig.metric.getValue(), metricConfig.expected);
+						done();
+					}
+					else {
+						throw new Error("Missing argument 'metricConfig'");
+					}
 				}).catch(data => {
 					done(exports.createExpectedResolvedError(data));
 				});
