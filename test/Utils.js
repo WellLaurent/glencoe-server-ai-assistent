@@ -62,7 +62,7 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 exports.assertCheckResults = function (solverId, featureModel, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
 	test(`Request to ${solverId} should return correct consistency`, done => {
 		SolverFarm.executeCheck(solverId, Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
-			assert.strictEqual(data.result, consistency);
+			assert.deepStrictEqual(data.result, consistency);
 			done();
 		}).catch(data => {
 			done(exports.createExpectedResolvedError(data));
@@ -127,7 +127,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, conf
 	if (!featureModel.containsGENORGroup() && possibleConfigurations) {
 		test(`Request to ${solverId} should return correct number of possible configurations`, done => {
 			SolverFarm.executeCheck(solverId, Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.strictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
+				assert.deepStrictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : "0");
 				done();
 			}).catch(data => {
 				done(exports.createExpectedResolvedError(data));
