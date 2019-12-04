@@ -13,6 +13,8 @@ const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
+const solvers = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
+
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType);
 
@@ -53,7 +55,7 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 		(conjectures || []).push(conjectureId);
 	}
 
-	for (let solverId of ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"]) {
+	for (let solverId of solvers) {
 		exports.assertCheckResults(solverId, featureModel, consistency, conjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
