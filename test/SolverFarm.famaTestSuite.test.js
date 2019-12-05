@@ -110,9 +110,264 @@ suite("FaMa Test Suite v1.2", function () {
 		});
 	});
 
-	// TODO: VP
+	suite("Valid Product", () => {
+		// TODO
+		/*suite("VP-1", () => {
+			Utils.runFamaTests("./test/models/fama/VM-1.gfm.json", ["A", "B"], true);
+		});
 
-	// TODO: AP
+		suite("VP-2", () => {
+			Utils.runFamaTests("./test/models/fama/VM-1.gfm.json", ["A"], false);
+		});
+
+		suite("VP-3", () => {
+			Utils.runFamaTests("./test/models/fama/VM-2.gfm.json", ["A"], true);
+		});
+
+		suite("VP-4", () => {
+			Utils.runFamaTests("./test/models/fama/VM-2.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-5", () => {
+			Utils.runFamaTests("./test/models/fama/VM-3.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-6", () => {
+			Utils.runFamaTests("./test/models/fama/VM-3.gfm.json", ["A", "B", "C"], true);
+		});
+
+		suite("VP-7", () => {
+			Utils.runFamaTests("./test/models/fama/VM-3.gfm.json", ["A"], false);
+		});
+
+		suite("VP-8", () => {
+			Utils.runFamaTests("./test/models/fama/VM-4.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-9", () => {
+			Utils.runFamaTests("./test/models/fama/VM-4.gfm.json", ["A"], false);
+		});
+
+		suite("VP-10", () => {
+			Utils.runFamaTests("./test/models/fama/VM-4.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-11", () => {
+			Utils.runFamaTests("./test/models/fama/VM-5.gfm.json", ["A"], true);
+		});
+
+		suite("VP-12", () => {
+			Utils.runFamaTests("./test/models/fama/VM-5.gfm.json", ["A", "B", "C"], true);
+		});
+
+		suite("VP-13", () => {
+			Utils.runFamaTests("./test/models/fama/VM-6.gfm.json", ["A"], true);
+		});
+
+		suite("VP-14", () => {
+			Utils.runFamaTests("./test/models/fama/VM-6.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-15", () => {
+			Utils.runFamaTests("./test/models/fama/VM-6.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-16", () => {
+			Utils.runFamaTests("./test/models/fama/VM-7.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-17", () => {
+			Utils.runFamaTests("./test/models/fama/VM-7.gfm.json", ["A", "B", "C", "D", "E"], true);
+		});
+
+		suite("VP-18", () => {
+			Utils.runFamaTests("./test/models/fama/VM-7.gfm.json", ["A"], false);
+		});
+
+		suite("VP-19", () => {
+			Utils.runFamaTests("./test/models/fama/VM-8.gfm.json", ["A", "B", "C", "F"], true);
+		});
+
+		suite("VP-20", () => {
+			Utils.runFamaTests("./test/models/fama/VM-8.gfm.json", ["A", "B", "C", "D", "E", "F", "G"], true);
+		});
+
+		suite("VP-21", () => {
+			Utils.runFamaTests("./test/models/fama/VM-8.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-22", () => {
+			Utils.runFamaTests("./test/models/fama/VM-9.gfm.json", ["A", "B", "D", "E"], true);
+		});
+
+		suite("VP-23", () => {
+			Utils.runFamaTests("./test/models/fama/VM-9.gfm.json", ["A", "B", "C", "E", "G"], true);
+		});
+
+		suite("VP-24", () => {
+			Utils.runFamaTests("./test/models/fama/VM-9.gfm.json", ["A", "B", "F"], false);
+		});
+
+		suite("VP-25", () => {
+			Utils.runFamaTests("./test/models/fama/VM-9.gfm.json", ["A", "B", "C", "D", "E", "G"], false);
+		});
+
+		suite("VP-26", () => {
+			Utils.runFamaTests("./test/models/fama/VM-10.gfm.json", ["A", "B", "C"], true);
+		});
+
+		suite("VP-27", () => {
+			Utils.runFamaTests("./test/models/fama/VM-10.gfm.json", ["A", "B"], false);
+		});
+
+		suite("VP-28", () => {
+			Utils.runFamaTests("./test/models/fama/VM-11.gfm.json", ["A"], false);
+		});
+
+		suite("VP-29", () => {
+			Utils.runFamaTests("./test/models/fama/VM-12.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-30", () => {
+			Utils.runFamaTests("./test/models/fama/VM-12.gfm.json", ["A", "B", "C", "D", "E", "F", "G"], true);
+		});
+
+		suite("VP-31", () => {
+			Utils.runFamaTests("./test/models/fama/VM-12.gfm.json", ["A"], false);
+		});
+
+		suite("VP-32", () => {
+			Utils.runFamaTests("./test/models/fama/VM-13.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-33", () => {
+			Utils.runFamaTests("./test/models/fama/VM-13.gfm.json", ["A", "B", "D", "F", "G"], true);
+		});
+
+		suite("VP-34", () => {
+			Utils.runFamaTests("./test/models/fama/VM-13.gfm.json", ["A"], false);
+		});
+
+		suite("VP-35", () => {
+			Utils.runFamaTests("./test/models/fama/VM-13.gfm.json", ["A", "B", "D", "F", "E", "G"], false);
+		});
+
+		suite("VP-36", () => {
+			Utils.runFamaTests("./test/models/fama/VM-14.gfm.json", ["A", "C", "D"], true);
+		});
+
+		suite("VP-37", () => {
+			Utils.runFamaTests("./test/models/fama/VM-14.gfm.json", ["A", "B", "D", "E", "F", "G", "H"], true);
+		});
+
+		suite("VP-38", () => {
+			Utils.runFamaTests("./test/models/fama/VM-14.gfm.json", ["A", "C"], false);
+		});
+
+		suite("VP-39", () => {
+			Utils.runFamaTests("./test/models/fama/VM-14.gfm.json", ["A", "B", "D", "E", "F", "G", "H", "I"], false);
+		});
+
+		suite("VP-40", () => {
+			Utils.runFamaTests("./test/models/fama/VM-15.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-41", () => {
+			Utils.runFamaTests("./test/models/fama/VM-15.gfm.json", ["A", "B", "C"], true);
+		});
+
+		suite("VP-42", () => {
+			Utils.runFamaTests("./test/models/fama/VM-15.gfm.json", ["A"], false);
+		});
+
+		suite("VP-43", () => {
+			Utils.runFamaTests("./test/models/fama/VM-16.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-44", () => {
+			Utils.runFamaTests("./test/models/fama/VM-16.gfm.json", ["A"], false);
+		});
+
+		suite("VP-45", () => {
+			Utils.runFamaTests("./test/models/fama/VM-16.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-46", () => {
+			Utils.runFamaTests("./test/models/fama/VM-17.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-47", () => {
+			Utils.runFamaTests("./test/models/fama/VM-17.gfm.json", ["A"], false);
+		});
+
+		suite("VP-48", () => {
+			Utils.runFamaTests("./test/models/fama/VM-17.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-49", () => {
+			Utils.runFamaTests("./test/models/fama/VM-18.gfm.json", ["A", "B"], true);
+		});
+
+		suite("VP-50", () => {
+			Utils.runFamaTests("./test/models/fama/VM-18.gfm.json", ["A"], false);
+		});
+
+		suite("VP-51", () => {
+			Utils.runFamaTests("./test/models/fama/VM-18.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-52", () => {
+			Utils.runFamaTests("./test/models/fama/VM-19.gfm.json", ["A"], true);
+		});
+
+		suite("VP-53", () => {
+			Utils.runFamaTests("./test/models/fama/VM-19.gfm.json", ["A", "C"], true);
+		});
+
+		suite("VP-54", () => {
+			Utils.runFamaTests("./test/models/fama/VM-19.gfm.json", ["A", "B", "C"], false);
+		});
+
+		suite("VP-55", () => {
+			Utils.runFamaTests("./test/models/fama/VM-20.gfm.json", ["A", "B", "D"], true);
+		});
+
+		suite("VP-56", () => {
+			Utils.runFamaTests("./test/models/fama/VM-20.gfm.json", ["A", "B", "C", "E", "F", "G"], true);
+		});
+
+		suite("VP-57", () => {
+			Utils.runFamaTests("./test/models/fama/VM-20.gfm.json", ["A", "B"], false);
+		});
+
+		suite("VP-58", () => {
+			Utils.runFamaTests("./test/models/fama/VM-20.gfm.json", ["A", "B", "C", "D", "E", "F", "G"], false);
+		});
+
+		suite("VP-59", () => {
+			Utils.runFamaTests("./test/models/fama/VM-2.gfm.json", ["B"], false);
+		});
+
+		suite("VP-60", () => {
+			Utils.runFamaTests("./test/models/fama/VM-2.gfm.json", ["A", "H"], false);
+		});
+
+		suite("VP-61", () => {
+			Utils.runFamaTests("./test/models/fama/VM-21.gfm.json", ["A", "D", "E"], false);
+		});
+
+		suite("VP-62", () => {
+			Utils.runFamaTests("./test/models/fama/VM-24.gfm.json", ["A", "B", "E", "G", "H"], false);
+		});
+
+		suite("VP-63", () => {
+			Utils.runFamaTests("./test/models/fama/VM-25.gfm.json", ["A", "C", "D"], false);
+		});*/
+	});
+
+	suite("All Products", () => {
+		// Glencoe does not support the enumeration of all products.
+	});
 
 	suite("Number of Products (Possible Configurations)", () => {
 		suite("NP-1", () => {
