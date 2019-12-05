@@ -211,7 +211,7 @@ exports.runFamaTests = function (gfmFile, checkId, expected, metricTest = null) 
 
 						if (metricTest.metric instanceof glencoe.Variability) {
 							let delta = metricTest.metric.getValue().minus(metricTest.expected).abs();
-							assert.ok(abs.isLessThanOrEqualTo(EPSILON), delta);
+							assert.ok(delta.isLessThanOrEqualTo(EPSILON), delta);
 							done();
 						}
 						else if (metricTest.metric instanceof glencoe.Commonality) {
