@@ -13,33 +13,64 @@ const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const solvers = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
+const solvers = ["CLASP"];//, "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];	// TODO
 
 // TODO: rename or refactor
-exports.importAndTestModel2 = function (gfmFile, checkId, expected, metricConfig = null) {
+exports.importAndTestModel2 = function (gfmFile, checkId, expectedCheckResult, metricTest = null) {
 	let importer = new glencoe.GFMImporter();
 
 	importer.once(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
 
 		for (let solverId of solvers) {
-			test(expected ? `Request to ${solverId} should return expected result for check ${checkId}` : `Metric ${metricConfig.metric.getName()} should return expected value`, done => {
+			test(metricTest && metricTest.metric ? `Metric ${metricTest.metric.getName()} should return expected value` : `Request to ${solverId} should return expected result for check ${checkId}`, done => {
 				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
-					if (expected) {
-						assert.deepStrictEqual(data.result, expected);
+					if (expectedCheckResult) {
+						assert.deepStrictEqual(data.result, expectedCheckResult);
 						done();
 					}
-					else if (metricConfig && metricConfig.metric && metricConfig.expected) {
-						metricConfig.metric.setModel(featureModel);
-						/*if (metricConfig.metric.feature) {
-							metricConfig.metric.setFeature(metricConfig.metric.feature);	// TODO: ref
-						}*/
-						console.log(metricConfig.metric.getValue(), metricConfig.expected);
-						assert.deepStrictEqual(metricConfig.metric.getValue(), metricConfig.expected);
-						done();
+					else if (metricTest && metricTest.metric && typeof metricTest.expected !== "undefined") {
+						metricTest.metric.setModel(featureModel);
+						if (metricTest.feature) {
+							metricTest.metric.setFeature(metricTest.feature);	// TODO: ref
+						}
+
+						switch (checkId) {
+							case Check.CONSISTENCY:
+								featureModel.setIsConsistent(data.result);
+								break;
+							case Check.COMMONFEATURES:
+								featureModel.setCommonFeatures(data.result);
+								break;
+							case Check.UNIQUEFEATURES:
+								featureModel.setUniqueFeatures(data.result);
+								break;
+							case Check.DEADFEATURES:
+								featureModel.setDeadFeatures(data.result);
+								break;
+							case Check.COMMONALITIES:
+								featureModel.setCommonalities(data.result);
+								break;
+							case Check.CONJECTURES:
+								featureModel.getConjectures().forEach(conjecture => {
+									conjecture.setStatus(data.result.includes(conjecture.getId()));
+								});
+								break;
+							case Check.POSSIBLECONFIGURATIONS:
+								featureModel.setPossibleConfigurations(new BigNumber(data.result));
+								break;
+							case Check.ATOMICSETS:
+								featureModel.setAtomicSets(data.result);
+								break;
+						}
+
+						if (metricTest.metric instanceof glencoe.Variability) {
+							assert.ok(metricTest.metric.getValue().minus(metricTest.expected).abs().isLessThanOrEqualTo(0.01), metricTest.metric.getValue().toFixed(2), metricTest.expected.toFixed(2), metricTest.metric.getValue().minus(metricTest.expected).abs().toFixed(3));
+							done();
+						}
 					}
 					else {
-						throw new Error("Missing argument 'metricConfig'");
+						throw new Error("Invalid argument 'metricTest'");
 					}
 				}).catch(data => {
 					done(exports.createExpectedResolvedError(data));

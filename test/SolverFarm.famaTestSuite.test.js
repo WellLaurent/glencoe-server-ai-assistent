@@ -873,92 +873,153 @@ suite("FaMa Test Suite v1.2", function () {	// TODO: fix feature names/IDs
 	suite("Variability", () => {
 		let variabilityMetric = new glencoe.Variability();
 
-		// TODO
-		suite("V-1", () => {
+		/*suite("V-1", () => {
 			Utils.importAndTestModel2("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
 				metric: variabilityMetric,
 				expected: 0.33
 			});
 		});
 
-		/*suite("V-2", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/optional/FM-2.gfm.json", 0.66);
+		suite("V-2", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-2.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.66
+			});
 		});
 
 		suite("V-3", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/or/FM-3.gfm.json", 0.42);
+			Utils.importAndTestModel2("./test/models/fama/VM-3.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.42
+			});
 		});
 
 		suite("V-4", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/alternative/FM-4.gfm.json", 0.28);
+			Utils.importAndTestModel2("./test/models/fama/VM-4.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.28
+			});
 		});
 
 		suite("V-5", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/requires/FM-5.gfm.json", 0.42);
+			Utils.importAndTestModel2("./test/models/fama/VM-5.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.42
+			});
 		});
 
 		suite("V-6", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/excludes/FM-6.gfm.json", 0.42);
+			Utils.importAndTestModel2("./test/models/fama/VM-6.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.42
+			});
 		});
 
 		suite("V-7", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory-optional/FM-7.gfm.json", 0.12);
-		});
+			Utils.importAndTestModel2("./test/models/fama/VM-7.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.12
+			});
+		});*/
 
-		suite("V-8", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory-or/FM-8.gfm.json", 0.07); //0.03
+		// V-8 and V-9 cannot pass because the number of features differs due to emulation of unsupported type-mixed feature children.
+		/*suite("V-8", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-8.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.07
+			});
 		});
 
 		suite("V-9", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory-alternative/FM-9.gfm.json", 0.03); //0.01
-		});
+			Utils.importAndTestModel2("./test/models/fama/VM-9.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.03
+			});
+		});*/
 
-		suite("V-10", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory-requires/FM-10.gfm.json", 0.14);
+		/*suite("V-10", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-10.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.14
+			});
 		});
 
 		suite("V-11", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/mandatory-excludes/FM-11.gfm.json", 0);
-		});
+			Utils.importAndTestModel2("./test/models/fama/VM-11.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0
+			});
+		});*/
 
-		suite("V-12", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/optional-or/FM-12.gfm.json", 0.15); //0.07
+		// V-12 - V14 cannot pass because the number of features differs due to emulation of unsupported type-mixed feature children.
+		/*suite("V-12", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-12.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.15
+			});
 		});
 
 		suite("V-13", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/optional-alternative/FM-13.gfm.json", 0.07); //0.03
+			Utils.importAndTestModel2("./test/models/fama/VM-13.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.07
+			});
 		});
 
 		suite("V-14", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/or-alternative/FM-14.gfm.json", 0.03); //0.001
-		});
+			Utils.importAndTestModel2("./test/models/fama/VM-14.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.03
+			});
+		});*/
 
-		suite("V-15", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/or-requires/FM-15.gfm.json", 0.28);
+		/*suite("V-15", () => {
+			Utils.importAndTestModel2("./test/models/fama/VM-15.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.28
+			});
 		});
 
 		suite("V-16", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/or-excludes/FM-16.gfm.json", 0.28);
+			Utils.importAndTestModel2("./test/models/fama/VM-16.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.28
+			});
 		});
 
 		suite("V-17", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/alternative-requires/FM-17.gfm.json", 0.14);
+			Utils.importAndTestModel2("./test/models/fama/VM-17.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.14
+			});
 		});
 
 		suite("V-18", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/alternative-excludes/FM-18.gfm.json", 0.28);
+			Utils.importAndTestModel2("./test/models/fama/VM-18.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.28
+			});
 		});
 
 		suite("V-19", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/requires-excludes/FM-19.gfm.json", 0.28);
+			Utils.importAndTestModel2("./test/models/fama/VM-19.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.28
+			});
 		});
 
 		suite("V-20", () => {
-			Utils.importAndTestModelVariability("./test/fama/relationships/allrelationships/FM-20.gfm.json", 0.03);
+			Utils.importAndTestModel2("./test/models/fama/VM-20.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0.03
+			});
 		});
 
 		suite("V-21", () => {
-			Utils.importAndTestModelVariability("./test/fama/refinement/alternative-oddChildren/FM-24.gfm.json", 0);
+			Utils.importAndTestModel2("./test/models/fama/VM-24.gfm.json", Check.POSSIBLECONFIGURATIONS, null, {
+				metric: variabilityMetric,
+				expected: 0
+			});
 		});*/
 	});
 
