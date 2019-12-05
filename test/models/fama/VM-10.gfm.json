@@ -1,32 +1,32 @@
 {
-  "id": "cjuvaztxp00013b5j1coes9ja",
-  "name": "FM-10",
+  "id": "VM-10",
+  "name": "VM-10",
   "timestamp": "2019-04-24T14:38:14.999Z",
   "features": {
-    "cjuvaztxp00003b5jlee2n1ri": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuvb07mc00023b5jtv67y75s": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuvb0dxw00033b5ju5hujjjs": {
+    "C": {
       "name": "C",
       "optional": false,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuvaztxp00003b5jlee2n1ri",
+    "id": "A",
     "children": [
       {
-        "id": "cjuvb07mc00023b5jtv67y75s"
+        "id": "B"
       },
       {
-        "id": "cjuvb0dxw00033b5ju5hujjjs"
+        "id": "C"
       }
     ]
   },
@@ -37,26 +37,16 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuvb07mc00023b5jtv67y75s"
+            "B"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuvb0dxw00033b5ju5hujjjs"
+            "C"
           ]
         }
       ]
     }
-  },
-  "checks": {
-    "CONSISTENCY": true,
-    "COMMONFEATURES": [
-      "cjuvaztxp00003b5jlee2n1ri",
-      "cjuvb07mc00023b5jtv67y75s",
-      "cjuvb0dxw00033b5ju5hujjjs"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "1"
   }
 }

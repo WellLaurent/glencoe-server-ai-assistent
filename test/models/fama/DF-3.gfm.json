@@ -1,48 +1,48 @@
 {
-  "id": "cjv5l1gy4000g3b5jx0dfsyfa",
+  "id": "DF-3",
   "name": "DF-3",
   "timestamp": "2019-05-01T18:58:17.527Z",
   "features": {
-    "cjv5l1gy4000f3b5jmnl8e49r": {
-      "name": "DF-3",
+    "A": {
+      "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjv5l1rzt000h3b5j9k6tj7be": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjv5l2034000i3b5jeudvahop": {
+    "C": {
       "name": "C",
       "optional": false,
       "type": "OR"
     },
-    "cjv5l23xq000j3b5j7e50n2k5": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjv5l2apn000k3b5jghjer9xm": {
+    "E": {
       "name": "E",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjv5l1gy4000f3b5jmnl8e49r",
+    "id": "A",
     "children": [
       {
-        "id": "cjv5l1rzt000h3b5j9k6tj7be"
+        "id": "B"
       },
       {
-        "id": "cjv5l2034000i3b5jeudvahop",
+        "id": "C",
         "children": [
           {
-            "id": "cjv5l23xq000j3b5j7e50n2k5"
+            "id": "D"
           },
           {
-            "id": "cjv5l2apn000k3b5jghjer9xm"
+            "id": "E"
           }
         ]
       }
@@ -55,29 +55,16 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjv5l1rzt000h3b5j9k6tj7be"
+            "B"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjv5l23xq000j3b5j7e50n2k5"
+            "D"
           ]
         }
       ]
     }
-  },
-  "checks": {
-    "CONSISTENCY": true,
-    "COMMONFEATURES": [
-      "cjv5l1gy4000f3b5jmnl8e49r",
-      "cjv5l1rzt000h3b5j9k6tj7be",
-      "cjv5l2034000i3b5jeudvahop",
-      "cjv5l2apn000k3b5jghjer9xm"
-    ],
-    "DEADFEATURES": [
-      "cjv5l23xq000j3b5j7e50n2k5"
-    ],
-    "POSSIBLECONFIGURATIONS": "1"
   }
 }

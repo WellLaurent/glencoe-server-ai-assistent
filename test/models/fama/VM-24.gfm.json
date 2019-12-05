@@ -1,74 +1,74 @@
 {
-  "id": "cjuy46yat00263b5jvjdt6fhf",
-  "name": "FM-24",
+  "id": "VM-24",
+  "name": "VM-24",
   "timestamp": "2019-04-26T13:32:52.279Z",
   "features": {
-    "cjuy46yat00253b5jkzkw5fn2": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuy478so00273b5j1rurdih3": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "XOR"
     },
-    "cjuy47h3y00283b5jptqqabzy": {
+    "H": {
       "name": "H",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuy47ogc00293b5jfioxnfro": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy47uq6002a3b5j2jlvmpbn": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy482kr002b3b5j4qdfuv6r": {
+    "E": {
       "name": "E",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy48bbe002c3b5j3ee2we4o": {
+    "F": {
       "name": "F",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy48fwz002d3b5j4mhui244": {
+    "G": {
       "name": "G",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuy46yat00253b5jkzkw5fn2",
+    "id": "A",
     "children": [
       {
-        "id": "cjuy478so00273b5j1rurdih3",
+        "id": "B",
         "children": [
           {
-            "id": "cjuy47ogc00293b5jfioxnfro"
+            "id": "C"
           },
           {
-            "id": "cjuy47uq6002a3b5j2jlvmpbn"
+            "id": "D"
           },
           {
-            "id": "cjuy482kr002b3b5j4qdfuv6r"
+            "id": "E"
           },
           {
-            "id": "cjuy48bbe002c3b5j3ee2we4o"
+            "id": "F"
           },
           {
-            "id": "cjuy48fwz002d3b5j4mhui244"
+            "id": "G"
           }
         ]
       },
       {
-        "id": "cjuy47h3y00283b5jptqqabzy"
+        "id": "H"
       }
     ]
   },
@@ -79,13 +79,13 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy47h3y00283b5jptqqabzy"
+            "H"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy48fwz002d3b5j4mhui244"
+            "G"
           ]
         }
       ]
@@ -96,19 +96,16 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy47h3y00283b5jptqqabzy"
+            "H"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy482kr002b3b5j4qdfuv6r"
+            "E"
           ]
         }
       ]
     }
-  },
-  "checks": {
-    "CONSISTENCY": false
   }
 }

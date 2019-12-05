@@ -1,50 +1,50 @@
 {
-  "id": "cjuy3v0eb001j3b5jk81zfyur",
-  "name": "FM-22",
+  "id": "VM-22",
+  "name": "VM-22",
   "timestamp": "2019-08-08T13:47:56.266Z",
   "features": {
-    "cjuy3v0ea001i3b5jbemasvcw": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjz2qiz1b00003b5jrv4fodau": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "OR"
     },
-    "cjz2qj37v00013b5j89mrsbig": {
+    "E": {
       "name": "E",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjz2qjhp600023b5j0702dtjj": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjz2qjl9k00033b5j3w84t5p5": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuy3v0ea001i3b5jbemasvcw",
+    "id": "A",
     "children": [
       {
-        "id": "cjz2qiz1b00003b5jrv4fodau",
+        "id": "B",
         "children": [
           {
-            "id": "cjz2qjhp600023b5j0702dtjj"
+            "id": "C"
           },
           {
-            "id": "cjz2qjl9k00033b5j3w84t5p5"
+            "id": "D"
           }
         ]
       },
       {
-        "id": "cjz2qj37v00013b5j89mrsbig"
+        "id": "E"
       }
     ]
   },
@@ -55,13 +55,13 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjz2qj37v00013b5j89mrsbig"
+            "E"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjz2qjhp600023b5j0702dtjj"
+            "C"
           ]
         }
       ]
@@ -72,30 +72,16 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjz2qj37v00013b5j89mrsbig"
+            "E"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjz2qjl9k00033b5j3w84t5p5"
+            "D"
           ]
         }
       ]
     }
-  },
-  "conjectures": {},
-  "checks": {
-    "CONSISTENCY": true,
-    "CONJECTURES": {},
-    "COMMONFEATURES": [
-      "cjuy3v0ea001i3b5jbemasvcw",
-      "cjz2qiz1b00003b5jrv4fodau",
-      "cjz2qj37v00013b5j89mrsbig",
-      "cjz2qjhp600023b5j0702dtjj",
-      "cjz2qjl9k00033b5j3w84t5p5"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "1"
   }
 }

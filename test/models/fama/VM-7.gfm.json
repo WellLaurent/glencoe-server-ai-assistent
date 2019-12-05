@@ -1,50 +1,50 @@
 {
-  "id": "cju8pbzt2000q3a5jn9qgwcuq",
-  "name": "FM-7",
+  "id": "VM-7",
+  "name": "VM-7",
   "timestamp": "2019-04-08T19:11:06.241Z",
   "features": {
-    "cju8pbzt2000p3a5j2zr3sodz": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cju8pcb3w000r3a5j30bvn281": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "FEATURE"
     },
-    "cju8pcg4b000s3a5juoep6icy": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     },
-    "cju8pckp1000t3a5jqjfejepj": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cju8pcs5o000u3a5j0jx1tife": {
+    "E": {
       "name": "E",
       "optional": false,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cju8pbzt2000p3a5j2zr3sodz",
+    "id": "A",
     "children": [
       {
-        "id": "cju8pcb3w000r3a5j30bvn281",
+        "id": "B",
         "children": [
           {
-            "id": "cju8pckp1000t3a5jqjfejepj"
+            "id": "D"
           }
         ]
       },
       {
-        "id": "cju8pcg4b000s3a5juoep6icy",
+        "id": "C",
         "children": [
           {
-            "id": "cju8pcs5o000u3a5j0jx1tife"
+            "id": "E"
           }
         ]
       }

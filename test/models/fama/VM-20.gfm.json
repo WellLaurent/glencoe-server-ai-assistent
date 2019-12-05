@@ -1,66 +1,66 @@
 {
-  "id": "cjuy3491h00113b5js4n89sze",
-  "name": "FM-20",
+  "id": "VM-20",
+  "name": "VM-20",
   "timestamp": "2019-04-26T13:02:28.408Z",
   "features": {
-    "cjuy3491h00103b5j5l7qv5pe": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuy34jto00123b5j7ys56tr5": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "XOR"
     },
-    "cjuy34pki00133b5jhimg96z5": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "OR"
     },
-    "cjuy34wwz00143b5j8089imb4": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy350cz00153b5jfht8sl7n": {
+    "E": {
       "name": "E",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy354ip00163b5jbviwu6to": {
+    "F": {
       "name": "F",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuy3587a00173b5jrrc68gu7": {
+    "G": {
       "name": "G",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuy3491h00103b5j5l7qv5pe",
+    "id": "A",
     "children": [
       {
-        "id": "cjuy34jto00123b5j7ys56tr5",
+        "id": "B",
         "children": [
           {
-            "id": "cjuy34wwz00143b5j8089imb4"
+            "id": "D"
           },
           {
-            "id": "cjuy350cz00153b5jfht8sl7n"
+            "id": "E"
           }
         ]
       },
       {
-        "id": "cjuy34pki00133b5jhimg96z5",
+        "id": "C",
         "children": [
           {
-            "id": "cjuy354ip00163b5jbviwu6to"
+            "id": "F"
           },
           {
-            "id": "cjuy3587a00173b5jrrc68gu7"
+            "id": "G"
           }
         ]
       }
@@ -73,13 +73,13 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy34wwz00143b5j8089imb4"
+            "D"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy3587a00173b5jrrc68gu7"
+            "G"
           ]
         }
       ]
@@ -90,25 +90,16 @@
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy350cz00153b5jfht8sl7n"
+            "E"
           ]
         },
         {
           "type": "FeatureTerm",
           "operands": [
-            "cjuy354ip00163b5jbviwu6to"
+            "F"
           ]
         }
       ]
     }
-  },
-  "checks": {
-    "CONSISTENCY": true,
-    "COMMONFEATURES": [
-      "cjuy3491h00103b5j5l7qv5pe",
-      "cjuy34jto00123b5j7ys56tr5"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "4"
   }
 }

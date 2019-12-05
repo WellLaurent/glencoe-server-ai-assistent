@@ -1,24 +1,24 @@
 {
-  "id": "cju8p65vg00013a5j07iciega",
-  "name": "FM-1",
+  "id": "VM-1",
+  "name": "VM-1",
   "timestamp": "2019-04-08T19:10:57.319Z",
   "features": {
-    "cju8p65vf00003a5j1pm1c6wy": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cju8p6s4l00033a5jmrcoxdcw": {
+    "B": {
       "name": "B",
       "optional": false,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cju8p65vf00003a5j1pm1c6wy",
+    "id": "A",
     "children": [
       {
-        "id": "cju8p6s4l00033a5jmrcoxdcw"
+        "id": "B"
       }
     ]
   },

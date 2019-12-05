@@ -1,100 +1,100 @@
 {
-  "id": "cjuvcp3qv000r3b5jvyhm90fi",
-  "name": "FM-14",
+  "id": "VM-14",
+  "name": "VM-14",
   "timestamp": "2019-06-13T12:04:01.353Z",
   "features": {
-    "cjuvcp3qv000q3b5jq4frnbe1": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuwf6r8b00003b5jfa6ez04y": {
+    "A1": {
       "name": "A1",
       "optional": false,
       "type": "XOR"
     },
-    "cjuwf6z5s00013b5jw1hbh5u7": {
+    "A2": {
       "name": "A2",
       "optional": false,
       "type": "OR"
     },
-    "cjuwf7gyy00023b5jjpfalfzh": {
+    "B": {
       "name": "B",
       "optional": true,
       "type": "OR"
     },
-    "cjuwf7num00033b5jqetjamz8": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwf7ulk00043b5jozxvp92d": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwf8eo300053b5jpvs6m0yj": {
+    "E": {
       "name": "E",
       "optional": true,
       "type": "XOR"
     },
-    "cjuwf8rrv00083b5j71k9pdmv": {
+    "F": {
       "name": "F",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwf8w6900093b5jh4tbzvtp": {
+    "G": {
       "name": "G",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwf8k3300063b5jabnz3cbi": {
+    "H": {
       "name": "H",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwf8ms700073b5juprlrzv4": {
+    "I": {
       "name": "I",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuvcp3qv000q3b5jq4frnbe1",
+    "id": "A",
     "children": [
       {
-        "id": "cjuwf6r8b00003b5jfa6ez04y",
+        "id": "A1",
         "children": [
           {
-            "id": "cjuwf7gyy00023b5jjpfalfzh",
+            "id": "B",
             "children": [
               {
-                "id": "cjuwf8rrv00083b5j71k9pdmv"
+                "id": "F"
               },
               {
-                "id": "cjuwf8w6900093b5jh4tbzvtp"
+                "id": "G"
               }
             ]
           },
           {
-            "id": "cjuwf7num00033b5jqetjamz8"
+            "id": "C"
           }
         ]
       },
       {
-        "id": "cjuwf6z5s00013b5jw1hbh5u7",
+        "id": "A2",
         "children": [
           {
-            "id": "cjuwf7ulk00043b5jozxvp92d"
+            "id": "D"
           },
           {
-            "id": "cjuwf8eo300053b5jpvs6m0yj",
+            "id": "E",
             "children": [
               {
-                "id": "cjuwf8k3300063b5jabnz3cbi"
+                "id": "H"
               },
               {
-                "id": "cjuwf8ms700073b5juprlrzv4"
+                "id": "I"
               }
             ]
           }
@@ -102,17 +102,5 @@
       }
     ]
   },
-  "constraints": {},
-  "conjectures": {},
-  "checks": {
-    "CONSISTENCY": true,
-    "CONJECTURES": {},
-    "COMMONFEATURES": [
-      "cjuvcp3qv000q3b5jq4frnbe1",
-      "cjuwf6r8b00003b5jfa6ez04y",
-      "cjuwf6z5s00013b5jw1hbh5u7"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "20"
-  }
+  "constraints": {}
 }

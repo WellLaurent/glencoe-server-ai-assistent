@@ -1,42 +1,34 @@
 {
-  "id": "cju8p8yd1000c3a5jjlf68g3w",
-  "name": "FM-4",
+  "id": "VM-4",
+  "name": "VM-4",
   "timestamp": "2019-04-25T09:33:15.715Z",
   "features": {
-    "cju8p8yd1000b3a5jnne4zzqz": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "XOR"
     },
-    "cju8p9mgk000d3a5j6m7hk5fo": {
+    "B": {
       "name": "B",
       "optional": true,
       "type": "FEATURE"
     },
-    "cju8p9tcv000e3a5jozg3f86e": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cju8p8yd1000b3a5jnne4zzqz",
+    "id": "A",
     "children": [
       {
-        "id": "cju8p9mgk000d3a5j6m7hk5fo"
+        "id": "B"
       },
       {
-        "id": "cju8p9tcv000e3a5jozg3f86e"
+        "id": "C"
       }
     ]
   },
-  "constraints": {},
-  "checks": {
-    "CONSISTENCY": true,
-    "COMMONFEATURES": [
-      "cju8p8yd1000b3a5jnne4zzqz"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "2"
-  }
+  "constraints": {}
 }

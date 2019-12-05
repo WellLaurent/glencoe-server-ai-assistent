@@ -1,91 +1,80 @@
 {
-  "id": "cjuvc5o16000b3b5jhtsik0k0",
-  "name": "FM-12",
+  "id": "VM-12",
+  "name": "VM-12",
   "timestamp": "2019-06-13T12:01:21.475Z",
   "features": {
-    "cjuvc5o16000a3b5jtn65xhjl": {
+    "A": {
       "name": "A",
       "optional": false,
       "type": "FEATURE"
     },
-    "cjuwfocau000a3b5jf2ym8vg2": {
+    "B": {
       "name": "B",
       "optional": true,
       "type": "OR"
     },
-    "cjuwforjt000b3b5j9y4x7yr7": {
+    "A1": {
       "name": "A1",
       "optional": false,
       "type": "OR"
     },
-    "cjwum35b100043a5jmm7izery": {
+    "E": {
       "name": "E",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjwum3age00053a5jsernjs5a": {
+    "F": {
       "name": "F",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwfsvb9000f3b5jev026xz4": {
+    "C": {
       "name": "C",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwft0p0000g3b5jpx2bdpng": {
+    "D": {
       "name": "D",
       "optional": true,
       "type": "FEATURE"
     },
-    "cjuwft99x000h3b5j42ophzhz": {
+    "G": {
       "name": "G",
       "optional": true,
       "type": "FEATURE"
     }
   },
   "tree": {
-    "id": "cjuvc5o16000a3b5jtn65xhjl",
+    "id": "A",
     "children": [
       {
-        "id": "cjuwfocau000a3b5jf2ym8vg2",
+        "id": "B",
         "children": [
           {
-            "id": "cjwum35b100043a5jmm7izery"
+            "id": "E"
           },
           {
-            "id": "cjwum3age00053a5jsernjs5a"
+            "id": "F"
           }
         ]
       },
       {
-        "id": "cjuwforjt000b3b5j9y4x7yr7",
+        "id": "A1",
         "children": [
           {
-            "id": "cjuwfsvb9000f3b5jev026xz4",
+            "id": "C",
             "children": [
               {
-                "id": "cjuwft99x000h3b5j42ophzhz"
+                "id": "G"
               }
             ]
           },
           {
-            "id": "cjuwft0p0000g3b5jpx2bdpng"
+            "id": "D"
           }
         ]
       }
     ]
   },
-  "constraints": {},
-  "conjectures": {},
-  "checks": {
-    "CONSISTENCY": true,
-    "CONJECTURES": {},
-    "COMMONFEATURES": [
-      "cjuvc5o16000a3b5jtn65xhjl",
-      "cjuwforjt000b3b5j9y4x7yr7"
-    ],
-    "DEADFEATURES": [],
-    "POSSIBLECONFIGURATIONS": "20"
-  }
+  "constraints": {}
 }
