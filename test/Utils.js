@@ -13,7 +13,7 @@ const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const solvers = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
+exports.SOLVERS = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
 
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType);
@@ -54,7 +54,7 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 		(conjectures || []).push(conjectureId);
 	}
 
-	for (let solverId of solvers) {
+	for (let solverId of exports.SOLVERS) {
 		exports.assertCheckResults(solverId, featureModel, consistency, conjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
@@ -157,83 +157,6 @@ function setsAreEqual(set1, set2) {
 
 	return true;
 }
-
-exports.runFamaTests = function (gfmFile, checkId, expected, metricTest = null) {
-	const EPSILON = 0.01;
-
-	let importer = new glencoe.GFMImporter();
-
-	importer.once(glencoe.Importer.COMPLETE, () => {
-		let featureModel = importer.getModels().values().next().value;
-
-		for (let solverId of solvers) {
-			test(metricTest && metricTest.metric ? `Metric ${metricTest.metric.getName()} should return expected value` : `Request to ${solverId} should return expected result for check ${checkId}`, done => {
-				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
-					if (expected !== null) {
-						assert.deepStrictEqual(data.result, expected);
-						done();
-					}
-					else if (metricTest && metricTest.metric && typeof metricTest.expected !== "undefined") {
-						metricTest.metric.setModel(featureModel);
-						if (metricTest.featureId) {
-							metricTest.metric.setFeature(featureModel.getFeature(metricTest.featureId));
-						}
-
-						switch (checkId) {
-							case Check.CONSISTENCY:
-								featureModel.setIsConsistent(data.result);
-								break;
-							case Check.COMMONFEATURES:
-								featureModel.setCommonFeatures(data.result);
-								break;
-							case Check.UNIQUEFEATURES:
-								featureModel.setUniqueFeatures(data.result);
-								break;
-							case Check.DEADFEATURES:
-								featureModel.setDeadFeatures(data.result);
-								break;
-							case Check.COMMONALITIES:
-								featureModel.setCommonalities(data.result);
-								break;
-							case Check.CONJECTURES:
-								featureModel.getConjectures().forEach(conjecture => {
-									conjecture.setStatus(data.result.includes(conjecture.getId()));
-								});
-								break;
-							case Check.POSSIBLECONFIGURATIONS:
-								featureModel.setPossibleConfigurations(new BigNumber(data.result));
-								break;
-							case Check.ATOMICSETS:
-								featureModel.setAtomicSets(data.result);
-								break;
-						}
-
-						if (metricTest.metric instanceof glencoe.Variability) {
-							let delta = metricTest.metric.getValue().minus(metricTest.expected).abs();
-							assert.ok(delta.isLessThanOrEqualTo(EPSILON), delta);
-							done();
-						}
-						else if (metricTest.metric instanceof glencoe.Commonality) {
-							let delta = Math.abs(metricTest.metric.getValue() - metricTest.expected);
-							assert.ok(delta <= EPSILON, delta);
-							done();
-						}
-						else {
-							throw new Error("Unsupported metric");
-						}
-					}
-					else {
-						throw new Error("Invalid argument 'metricTest'");
-					}
-				}).catch(data => {
-					done(exports.createExpectedResolvedError(data));
-				});
-			});
-		}
-	});
-
-	importer.import(fs.readFileSync(gfmFile));
-};
 
 exports.createExpectedResolvedError = function (data) {
 	return new Error(`Expected resolved promise, but promise rejected: ${data.message}`);
