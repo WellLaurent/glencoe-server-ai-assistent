@@ -92,7 +92,7 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, conf
 
 		test(`Request to ${solverId} should return an atomic set containing the common features`, done => {
 			SolverFarm.executeCheck(solverId, Check.ATOMICSETS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				assert.ok(commonFeatures.length < 2 || data.result.some(atomicSet => {
+				assert.ok(commonFeatures.length === 1 || data.result.some(atomicSet => {
 					return setsAreEqual(new Set(atomicSet), new Set(commonFeatures.map(id => id.toString())));
 				}));
 				done();
