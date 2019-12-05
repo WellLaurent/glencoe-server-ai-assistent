@@ -136,7 +136,6 @@ exports.assertCheckResults = function (solverId, featureModel, consistency, conf
 	}
 };
 
-// TODO: needed?
 function setsAreEqual(set1, set2) {
 	if (set1 !== set2) {
 		if (!set1 || !set2) {
