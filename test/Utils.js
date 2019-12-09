@@ -192,7 +192,7 @@ exports.fama.testProduct = function (gfmFile, selectedFeatures, expected) {
 		let featureIds = Array.from(featureModel.getFeatures().keys());
 		selectedFeatures.forEach(featureId => {
 			if (!featureIds.includes(featureId)) {
-				throw exports.createExpectedResolvedError(new Error("Unknown feature"));
+				throw new Error("Unknown feature");
 			}
 		});
 
@@ -225,10 +225,10 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 	const EPSILON = 0.01;
 
 	if (args.length === 0) {
-		throw exports.createExpectedResolvedError(new Error("Missing argument"));
+		throw new Error("Missing argument");
 	}
 	else if (args.length > 2) {
-		throw exports.createExpectedResolvedError(new Error("Too many arguments"));
+		throw new Error("Too many arguments");
 	}
 
 	let featureId = args.length === 2 ? args[0] : null;
@@ -242,7 +242,7 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 		checkId = Check.COMMONALITIES;
 	}
 	else {
-		throw exports.createExpectedResolvedError(new Error("Unsupported metric"));
+		throw new Error("Unsupported metric");
 	}
 
 	let importer = new glencoe.GFMImporter();
