@@ -3,10 +3,12 @@ const BigNumber = require("bignumber.js");
 const fs = require("fs");
 
 const glencoe = require("glencoe-lib");
+const Check = glencoe.Check;
 
-let Utils = require("./Utils");
+const SolverFarm = require("../src/solver/SolverFarm");
+const Utils = require("./Utils");
 
-exports.testCheckResult = function (gfmFile, checkId, expected) {
+exports.testCheck = function (gfmFile, checkId, expected) {
 	let importer = new glencoe.GFMImporter();
 
 	importer.once(glencoe.Importer.COMPLETE, () => {
@@ -27,8 +29,33 @@ exports.testCheckResult = function (gfmFile, checkId, expected) {
 	importer.import(fs.readFileSync(gfmFile));
 };
 
-exports.testMetricValue = function (gfmFile, checkId, metric, expected, featureId = null) {
+exports.testProduct = function (gfmFile, selectedFeatures, expected) {
+	// TODO
+};
+
+exports.testMetric = function (gfmFile, metric, ...args) {
 	const EPSILON = 0.01;
+
+	if (args.length === 0) {
+		done(Utils.createExpectedResolvedError(new Error("Missing argument")));
+	}
+	else if (args.length > 2) {
+		done(Utils.createExpectedResolvedError(new Error("Too many arguments")));
+	}
+
+	let featureId = args.length === 2 ? args[0] : null;
+	let expected = args[args.length - 1];
+
+	let checkId = null;
+	if (metric instanceof glencoe.Variability) {
+		checkId = Check.POSSIBLECONFIGURATIONS;
+	}
+	else if (metric instanceof glencoe.Commonality) {
+		checkId = Check.COMMONALITIES;
+	}
+	else {
+		done(Utils.createExpectedResolvedError(new Error("Unsupported metric")));
+	}
 
 	let importer = new glencoe.GFMImporter();
 
@@ -81,9 +108,6 @@ exports.testMetricValue = function (gfmFile, checkId, metric, expected, featureI
 						let delta = Math.abs(metric.getValue() - expected);
 						assert.ok(delta <= EPSILON, delta);
 						done();
-					}
-					else {
-						throw new Error("Unsupported metric");
 					}
 				}).catch(data => {
 					done(Utils.createExpectedResolvedError(data));
