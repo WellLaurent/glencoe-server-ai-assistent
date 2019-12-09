@@ -13,7 +13,7 @@ const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
-exports.SOLVERS = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
+const SOLVERS = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
 
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType);
@@ -54,7 +54,7 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 		(conjectures || []).push(conjectureId);
 	}
 
-	for (let solverId of exports.SOLVERS) {
+	for (let solverId of SOLVERS) {
 		exports.assertCheckResults(solverId, featureModel, consistency, conjectures, commonFeatures, uniqueFeatures, deadFeatures, possibleConfigurations);
 	}
 };
@@ -164,4 +164,117 @@ exports.createExpectedResolvedError = function (data) {
 
 exports.createExpectedRejectedError = function (data) {
 	return new Error(`Expected rejected promise, but promise solved: ${data.result}`);
+};
+
+exports.fama = {};
+
+exports.fama.testCheck = function (gfmFile, checkId, expected) {
+	let importer = new glencoe.GFMImporter();
+
+	importer.once(glencoe.Importer.COMPLETE, () => {
+		let featureModel = importer.getModels().values().next().value;
+
+		for (let solverId of SOLVERS) {
+			test(`Request to ${solverId} should return expected result for check ${checkId}`, done => {
+				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
+					assert.deepStrictEqual(data.result, expected);
+					done();
+				}).catch(data => {
+					done(Utils.createExpectedResolvedError(data));
+				});
+			});
+		}
+	});
+
+	importer.import(fs.readFileSync(gfmFile));
+};
+
+exports.fama.testProduct = function (gfmFile, selectedFeatures, expected) {
+	// TODO
+};
+
+exports.fama.testMetric = function (gfmFile, metric, ...args) {
+	const EPSILON = 0.01;
+
+	if (args.length === 0) {
+		done(Utils.createExpectedResolvedError(new Error("Missing argument")));
+	}
+	else if (args.length > 2) {
+		done(Utils.createExpectedResolvedError(new Error("Too many arguments")));
+	}
+
+	let featureId = args.length === 2 ? args[0] : null;
+	let expected = args[args.length - 1];
+
+	let checkId = null;
+	if (metric instanceof glencoe.Variability) {
+		checkId = Check.POSSIBLECONFIGURATIONS;
+	}
+	else if (metric instanceof glencoe.Commonality) {
+		checkId = Check.COMMONALITIES;
+	}
+	else {
+		done(Utils.createExpectedResolvedError(new Error("Unsupported metric")));
+	}
+
+	let importer = new glencoe.GFMImporter();
+
+	importer.once(glencoe.Importer.COMPLETE, () => {
+		let featureModel = importer.getModels().values().next().value;
+
+		for (let solverId of SOLVERS) {
+			test(`Metric ${metric.getName()} should return expected value`, done => {
+				SolverFarm.executeCheck(solverId, checkId, featureModel.getId(), featureModel.getFormulae()).then(data => {
+					metric.setModel(featureModel);
+					if (featureId) {
+						metric.setFeature(featureModel.getFeature(featureId));
+					}
+
+					switch (checkId) {
+						case Check.CONSISTENCY:
+							featureModel.setIsConsistent(data.result);
+							break;
+						case Check.COMMONFEATURES:
+							featureModel.setCommonFeatures(data.result);
+							break;
+						case Check.UNIQUEFEATURES:
+							featureModel.setUniqueFeatures(data.result);
+							break;
+						case Check.DEADFEATURES:
+							featureModel.setDeadFeatures(data.result);
+							break;
+						case Check.COMMONALITIES:
+							featureModel.setCommonalities(data.result);
+							break;
+						case Check.CONJECTURES:
+							featureModel.getConjectures().forEach(conjecture => {
+								conjecture.setStatus(data.result.includes(conjecture.getId()));
+							});
+							break;
+						case Check.POSSIBLECONFIGURATIONS:
+							featureModel.setPossibleConfigurations(new BigNumber(data.result));
+							break;
+						case Check.ATOMICSETS:
+							featureModel.setAtomicSets(data.result);
+							break;
+					}
+
+					if (metric instanceof glencoe.Variability) {
+						let delta = metric.getValue().minus(expected).abs();
+						assert.ok(delta.isLessThanOrEqualTo(EPSILON), delta);
+						done();
+					}
+					else if (metric instanceof glencoe.Commonality) {
+						let delta = Math.abs(metric.getValue() - expected);
+						assert.ok(delta <= EPSILON, delta);
+						done();
+					}
+				}).catch(data => {
+					done(Utils.createExpectedResolvedError(data));
+				});
+			});
+		}
+	});
+
+	importer.import(fs.readFileSync(gfmFile));
 };
