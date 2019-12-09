@@ -3,17 +3,19 @@ const BigNumber = require("bignumber.js");
 const fs = require("fs");
 
 const glencoe = require("glencoe-lib");
+const AndTerm = glencoe.AndTerm;
 const Check = glencoe.Check;
 const Conjecture = glencoe.Conjecture;
 const Feature = glencoe.Feature;
 const FeatureModel = glencoe.FeatureModel;
 const FeatureTerm = glencoe.FeatureTerm;
 const FeatureType = glencoe.FeatureType;
+const NotTerm = glencoe.NotTerm;
 const generateUniqueID = glencoe.Common.generateUniqueID;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 
-const SOLVERS = ["CLASP", "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
+const SOLVERS = ["CLASP"];//, "MICROSAT", "MINIC2D", "MINISAT", "PICOSAT", "SPASS", "SPUR"];
 
 exports.buildModel = function (numberOfChildren, numberOfOptionalChildren, rootFeatureType, genorMin = null, genorMax = null) {
 	let rootFeature = new Feature("0", "0", false, rootFeatureType);
@@ -158,14 +160,6 @@ function setsAreEqual(set1, set2) {
 	return true;
 }
 
-exports.createExpectedResolvedError = function (data) {
-	return new Error(`Expected resolved promise, but promise rejected: ${data.message}`);
-};
-
-exports.createExpectedRejectedError = function (data) {
-	return new Error(`Expected rejected promise, but promise solved: ${data.result}`);
-};
-
 exports.fama = {};
 
 exports.fama.testCheck = function (gfmFile, checkId, expected) {
@@ -190,17 +184,46 @@ exports.fama.testCheck = function (gfmFile, checkId, expected) {
 };
 
 exports.fama.testProduct = function (gfmFile, selectedFeatures, expected) {
-	// TODO
+	let importer = new glencoe.GFMImporter();
+
+	importer.once(glencoe.Importer.COMPLETE, () => {
+		let featureModel = importer.getModels().values().next().value;
+
+		let conjectureId = generateUniqueID();
+		let conjectureTerm = new NotTerm(new AndTerm(selectedFeatures.map(featureId => new FeatureTerm(featureModel.getFeature(featureId)))));
+		featureModel.addConjecture(new Conjecture(conjectureId, conjectureTerm));
+
+		console.log(conjectureTerm.toString());
+
+		for (let solverId of SOLVERS) {
+			test(`Request to ${solverId} should return expected result for a conjecture that checks the buildability of a product`, done => {
+				SolverFarm.executeCheck(solverId, Check.CONJECTURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
+					console.dir(data.result);	// confirmed conjectures
+					/*if (correctness === true) {
+						assert.notDeepStrictEqual(new Set(data.result), new Set(validProducts.map(id => id.toString())));
+					}
+					else{
+						assert.deepStrictEqual((new Set(data.result) === new Set(validProducts.map(id => id.toString()))), correctness);
+					}*/
+					done();
+				}).catch(data => {
+					done(exports.createExpectedResolvedError(data));
+				});
+			});
+		}
+	});
+
+	importer.import(fs.readFileSync(gfmFile));
 };
 
 exports.fama.testMetric = function (gfmFile, metric, ...args) {
 	const EPSILON = 0.01;
 
 	if (args.length === 0) {
-		done(exports.createExpectedResolvedError(new Error("Missing argument")));
+		throw exports.createExpectedResolvedError(new Error("Missing argument"));
 	}
 	else if (args.length > 2) {
-		done(exports.createExpectedResolvedError(new Error("Too many arguments")));
+		throw exports.createExpectedResolvedError(new Error("Too many arguments"));
 	}
 
 	let featureId = args.length === 2 ? args[0] : null;
@@ -214,7 +237,7 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 		checkId = Check.COMMONALITIES;
 	}
 	else {
-		done(exports.createExpectedResolvedError(new Error("Unsupported metric")));
+		throw exports.createExpectedResolvedError(new Error("Unsupported metric"));
 	}
 
 	let importer = new glencoe.GFMImporter();
@@ -277,4 +300,12 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 	});
 
 	importer.import(fs.readFileSync(gfmFile));
+};
+
+exports.createExpectedResolvedError = function (data) {
+	return new Error(`Expected resolved promise, but promise rejected: ${data.message}`);
+};
+
+exports.createExpectedRejectedError = function (data) {
+	return new Error(`Expected rejected promise, but promise solved: ${data.result}`);
 };

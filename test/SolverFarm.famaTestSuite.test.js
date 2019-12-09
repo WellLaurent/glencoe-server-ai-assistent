@@ -12,8 +12,8 @@ License.disable();
 suite("FaMa Test Suite v1.2", function () {
 	this.timeout(SolverFarm.getTimeout() * 1.1);
 
-	suite("Void Feature Model (Consistency)", () => {
-		suite("VM-1", () => {
+	suite("Void Feature Model", () => {
+		/*suite("VM-1", () => {
 			Utils.fama.testCheck("./test/models/fama/VM-1.gfm.json", Check.CONSISTENCY, true);
 		});
 
@@ -107,11 +107,10 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("VM-24", () => {
 			Utils.fama.testCheck("./test/models/fama/VM-24.gfm.json", Check.CONSISTENCY, false);
-		});
+		});*/
 	});
 
 	suite("Valid Product", () => {
-		// TODO
 		/*suite("VP-1", () => {
 			Utils.fama.testProduct("./test/models/fama/VM-1.gfm.json", ["A", "B"], true);
 		});
@@ -126,7 +125,7 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("VP-4", () => {
 			Utils.fama.testProduct("./test/models/fama/VM-2.gfm.json", ["A", "B"], true);
-		});
+		});*/
 
 		suite("VP-5", () => {
 			Utils.fama.testProduct("./test/models/fama/VM-3.gfm.json", ["A", "B"], true);
@@ -140,7 +139,7 @@ suite("FaMa Test Suite v1.2", function () {
 			Utils.fama.testProduct("./test/models/fama/VM-3.gfm.json", ["A"], false);
 		});
 
-		suite("VP-8", () => {
+		/*suite("VP-8", () => {
 			Utils.fama.testProduct("./test/models/fama/VM-4.gfm.json", ["A", "B"], true);
 		});
 
@@ -369,8 +368,8 @@ suite("FaMa Test Suite v1.2", function () {
 		// Glencoe does not support the enumeration of all products.
 	});
 
-	suite("Number of Products (Possible Configurations)", () => {
-		suite("NP-1", () => {
+	suite("Number of Products", () => {
+		/*suite("NP-1", () => {
 			Utils.fama.testCheck("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
 		});
 
@@ -452,11 +451,11 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("NP-21", () => {
 			Utils.fama.testCheck("./test/models/fama/VM-24.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(0));
-		});
+		});*/
 	});
 
 	suite("Variability", () => {
-		let variability = new glencoe.Variability();
+		/*let variability = new glencoe.Variability();
 
 		suite("V-1", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-1.gfm.json", variability, 0.33);
@@ -484,7 +483,7 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("V-7", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-7.gfm.json", variability, 0.12);
-		});
+		});*/
 
 		// V-8 and V-9 cannot pass because the number of features differs due to emulation of unsupported type-mixed feature children.
 		/*suite("V-8", () => {
@@ -495,13 +494,13 @@ suite("FaMa Test Suite v1.2", function () {
 			Utils.fama.testProduct("./test/models/fama/VM-9.gfm.json", variability, 0.03);
 		});*/
 
-		suite("V-10", () => {
+		/*suite("V-10", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-10.gfm.json", variability, 0.14);
 		});
 
 		suite("V-11", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-11.gfm.json", variability, 0);
-		});
+		});*/
 
 		// V-12 - V14 cannot pass because the number of features differs due to emulation of unsupported type-mixed feature children.
 		/*suite("V-12", () => {
@@ -516,7 +515,7 @@ suite("FaMa Test Suite v1.2", function () {
 			Utils.fama.testProduct("./test/models/fama/VM-14.gfm.json", variability, 0.03);
 		});*/
 
-		suite("V-15", () => {
+		/*suite("V-15", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-15.gfm.json", variability, 0.28);
 		});
 
@@ -542,11 +541,11 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("V-21", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-24.gfm.json", variability, 0);
-		});
+		});*/
 	});
 
 	suite("Commonality", () => {
-		let commonality = new glencoe.Commonality();
+		/*let commonality = new glencoe.Commonality();
 
 		suite("C-1", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-1.gfm.json", commonality, "B", 1);
@@ -670,14 +669,14 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("C-31", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-20.gfm.json", commonality, "B", 1);
-		});
+		});*/
 
 		// C-32 cannot pass because evaluating a metric's value for a non-existent feature shall be indicated null value
 		/*suite("C-32", () => {
 			Utils.fama.testProduct("./test/models/fama/VM-2.gfm.json", commonalityMetric, "C", 0);
 		})*/
 
-		suite("C-33", () => {
+		/*suite("C-33", () => {
 			Utils.fama.testMetric("./test/models/fama/VM-24.gfm.json", commonality, "A", 0);
 
 			Utils.fama.testMetric("./test/models/fama/VM-24.gfm.json", commonality, "B", 0);
@@ -693,11 +692,11 @@ suite("FaMa Test Suite v1.2", function () {
 			Utils.fama.testMetric("./test/models/fama/VM-24.gfm.json", commonality, "G", 0);
 
 			Utils.fama.testMetric("./test/models/fama/VM-24.gfm.json", commonality, "H", 0);
-		});
+		});*/
 	});
 
 	suite("Dead Features", () => {
-		suite("DF-1", () => {
+		/*suite("DF-1", () => {
 			Utils.fama.testCheck("./test/models/fama/DF-1.gfm.json", Check.DEADFEATURES, ["D"]);
 		});
 
@@ -731,6 +730,6 @@ suite("FaMa Test Suite v1.2", function () {
 
 		suite("DF-9", () => {
 			Utils.fama.testCheck("./test/models/fama/DF-9.gfm.json", Check.DEADFEATURES, ["E"]);
-		});
+		});*/
 	});
 });
