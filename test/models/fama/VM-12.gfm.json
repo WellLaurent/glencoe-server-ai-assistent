@@ -1,0 +1,80 @@
+{
+  "id": "VM-12",
+  "name": "VM-12",
+  "timestamp": "2019-06-13T12:01:21.475Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "OR"
+    },
+    "A1": {
+      "name": "A1",
+      "optional": false,
+      "type": "OR"
+    },
+    "E": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "F": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "G": {
+      "name": "G",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "E"
+          },
+          {
+            "id": "F"
+          }
+        ]
+      },
+      {
+        "id": "A1",
+        "children": [
+          {
+            "id": "C",
+            "children": [
+              {
+                "id": "G"
+              }
+            ]
+          },
+          {
+            "id": "D"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {}
+}

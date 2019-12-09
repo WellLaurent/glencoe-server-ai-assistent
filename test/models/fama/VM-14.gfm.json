@@ -1,0 +1,106 @@
+{
+  "id": "VM-14",
+  "name": "VM-14",
+  "timestamp": "2019-06-13T12:04:01.353Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "A1": {
+      "name": "A1",
+      "optional": false,
+      "type": "XOR"
+    },
+    "A2": {
+      "name": "A2",
+      "optional": false,
+      "type": "OR"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "OR"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "E": {
+      "name": "E",
+      "optional": true,
+      "type": "XOR"
+    },
+    "F": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "G": {
+      "name": "G",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "H": {
+      "name": "H",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "I": {
+      "name": "I",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "A1",
+        "children": [
+          {
+            "id": "B",
+            "children": [
+              {
+                "id": "F"
+              },
+              {
+                "id": "G"
+              }
+            ]
+          },
+          {
+            "id": "C"
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "children": [
+          {
+            "id": "D"
+          },
+          {
+            "id": "E",
+            "children": [
+              {
+                "id": "H"
+              },
+              {
+                "id": "I"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {}
+}

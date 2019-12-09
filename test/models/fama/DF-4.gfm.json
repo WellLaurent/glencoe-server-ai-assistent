@@ -1,0 +1,52 @@
+{
+  "id": "DF-4",
+  "name": "DF-4",
+  "timestamp": "2019-05-01T18:58:54.145Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ]
+  },
+  "constraints": {
+    "cjv5l3cbv000q3b5jprekkrvi": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        }
+      ]
+    }
+  }
+}

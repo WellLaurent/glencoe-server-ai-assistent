@@ -1,0 +1,87 @@
+{
+  "id": "VM-21",
+  "name": "VM-21",
+  "timestamp": "2019-04-26T13:08:14.977Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "E": {
+      "name": "E",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "C"
+          },
+          {
+            "id": "D"
+          }
+        ]
+      },
+      {
+        "id": "E"
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy3ctpn001g3b5j17q4bgfn": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "E"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "cjuy3cz61001h3b5j2zemx7y3": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "E"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        }
+      ]
+    }
+  }
+}

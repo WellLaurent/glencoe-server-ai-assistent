@@ -1,0 +1,34 @@
+{
+  "id": "VM-3",
+  "name": "VM-3",
+  "timestamp": "2019-04-25T09:15:43.859Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "OR"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ]
+  },
+  "constraints": {}
+}

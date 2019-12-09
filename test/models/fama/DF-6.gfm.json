@@ -1,0 +1,52 @@
+{
+  "id": "DF-6",
+  "name": "DF-6",
+  "timestamp": "2019-05-01T19:01:11.186Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "XOR"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+        {
+            "id": "B"
+        },
+        {
+            "id": "C"
+        }
+    ]
+  },
+  "constraints": {
+    "cjv5l68rk00153b5jul74ww4b": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        }
+      ]
+    }
+  }
+}

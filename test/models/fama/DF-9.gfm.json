@@ -1,0 +1,70 @@
+{
+  "id": "DF-9",
+  "name": "DF-9",
+  "timestamp": "2019-05-01T19:03:43.047Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "XOR"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "E": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C",
+        "children": [
+          {
+            "id": "D"
+          },
+          {
+            "id": "E"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "cjv5l9b8y001n3b5jxl1vmxrz": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "D"
+          ]
+        }
+      ]
+    }
+  }
+}

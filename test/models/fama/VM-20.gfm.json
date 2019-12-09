@@ -1,0 +1,105 @@
+{
+  "id": "VM-20",
+  "name": "VM-20",
+  "timestamp": "2019-04-26T13:02:28.408Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "OR"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "E": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "F": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "G": {
+      "name": "G",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "D"
+          },
+          {
+            "id": "E"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "children": [
+          {
+            "id": "F"
+          },
+          {
+            "id": "G"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy35ews00183b5j73hkniqx": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "D"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "cjuy35l3400193b5j75wy2i8t": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "E"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "F"
+          ]
+        }
+      ]
+    }
+  }
+}

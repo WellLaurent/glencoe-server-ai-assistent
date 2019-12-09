@@ -1,0 +1,44 @@
+{
+  "id": "DF-7",
+  "name": "DF-7",
+  "timestamp": "2019-05-01T19:01:47.886Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      }
+    ]
+  },
+  "constraints": {
+    "cjv5l72uc001a3b5jvhfqmbco": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "A"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        }
+      ]
+    }
+  }
+}
