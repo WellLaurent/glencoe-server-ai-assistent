@@ -180,7 +180,7 @@ exports.fama.testCheck = function (gfmFile, checkId, expected) {
 					assert.deepStrictEqual(data.result, expected);
 					done();
 				}).catch(data => {
-					done(Utils.createExpectedResolvedError(data));
+					done(exports.createExpectedResolvedError(data));
 				});
 			});
 		}
@@ -197,10 +197,10 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 	const EPSILON = 0.01;
 
 	if (args.length === 0) {
-		done(Utils.createExpectedResolvedError(new Error("Missing argument")));
+		done(exports.createExpectedResolvedError(new Error("Missing argument")));
 	}
 	else if (args.length > 2) {
-		done(Utils.createExpectedResolvedError(new Error("Too many arguments")));
+		done(exports.createExpectedResolvedError(new Error("Too many arguments")));
 	}
 
 	let featureId = args.length === 2 ? args[0] : null;
@@ -214,7 +214,7 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 		checkId = Check.COMMONALITIES;
 	}
 	else {
-		done(Utils.createExpectedResolvedError(new Error("Unsupported metric")));
+		done(exports.createExpectedResolvedError(new Error("Unsupported metric")));
 	}
 
 	let importer = new glencoe.GFMImporter();
@@ -270,7 +270,7 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 						done();
 					}
 				}).catch(data => {
-					done(Utils.createExpectedResolvedError(data));
+					done(exports.createExpectedResolvedError(data));
 				});
 			});
 		}
