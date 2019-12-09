@@ -189,22 +189,27 @@ exports.fama.testProduct = function (gfmFile, selectedFeatures, expected) {
 	importer.once(glencoe.Importer.COMPLETE, () => {
 		let featureModel = importer.getModels().values().next().value;
 
-		let conjectureId = generateUniqueID();
-		let conjectureTerm = new NotTerm(new AndTerm(selectedFeatures.map(featureId => new FeatureTerm(featureModel.getFeature(featureId)))));
-		featureModel.addConjecture(new Conjecture(conjectureId, conjectureTerm));
+		let featureIds = Array.from(featureModel.getFeatures().keys());
+		selectedFeatures.forEach(featureId => {
+			if (!featureIds.includes(featureId)) {
+				throw exports.createExpectedResolvedError(new Error("Unknown feature"));
+			}
+		});
 
-		console.log(conjectureTerm.toString());
+		let conjectureId = generateUniqueID();
+		let conjectureTerm = new NotTerm(new AndTerm(featureIds.map(featureId => {
+			let featureTerm = new FeatureTerm(featureModel.getFeature(featureId));
+			if (!selectedFeatures.includes(featureId)) {
+				featureTerm = new NotTerm(featureTerm);
+			}
+			return featureTerm;
+		})));
+		featureModel.addConjecture(new Conjecture(conjectureId, conjectureTerm));
 
 		for (let solverId of SOLVERS) {
 			test(`Request to ${solverId} should return expected result for a conjecture that checks the buildability of a product`, done => {
 				SolverFarm.executeCheck(solverId, Check.CONJECTURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
-					console.dir(data.result);	// confirmed conjectures
-					/*if (correctness === true) {
-						assert.notDeepStrictEqual(new Set(data.result), new Set(validProducts.map(id => id.toString())));
-					}
-					else{
-						assert.deepStrictEqual((new Set(data.result) === new Set(validProducts.map(id => id.toString()))), correctness);
-					}*/
+					assert.strictEqual(!data.result.includes(conjectureId), expected);
 					done();
 				}).catch(data => {
 					done(exports.createExpectedResolvedError(data));
