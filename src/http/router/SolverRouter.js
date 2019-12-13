@@ -1,6 +1,7 @@
-const HTTPResponseType = require("glencoe-lib").HTTPResponseType;
+const glencoe = require("glencoe-lib");
+const HTTPResponse = glencoe.HTTPResponse;
+const HTTPResponseType = glencoe.HTTPResponseType;
 
-const HTTPResponse = require("../HTTPResponse");
 const Logger = require("../../Logger");
 const Router = require("./Router");
 const SolverFarm = require("../../solver/SolverFarm");
