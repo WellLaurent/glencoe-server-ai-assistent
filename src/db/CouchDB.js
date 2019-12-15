@@ -9,11 +9,7 @@ let requiredDatabases = new Set([User.DB_NAME]);
 let client = null;
 let username = null;
 
-exports.init = function (connection, requiredDatabaseNames, callback) {
-	for (let requiredDatabaseName of requiredDatabaseNames) {
-		requiredDatabases.add(requiredDatabaseName);
-	}
-
+exports.init = function (connection, callback) {
 	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
 	username = connection.username;
 

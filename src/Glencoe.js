@@ -13,7 +13,6 @@ const CHECK_LICENSE_INTERVAL = 3 * 60 * 60 * 1000;
 let args = null;
 
 (function main() {
-	console.log("Init Glencoe");
 	args = parseArguments(process.argv.slice(2));
 
 	if (args.help) {
@@ -41,21 +40,22 @@ let args = null;
 		process.exit(1);
 	}
 
+	if (args.couch && args.postgresql) {
+		process.exit(1);
+	}
+
 	if ((args.couch && !args.postgresql) || (!args.couch && args.postgresql) || args.google) {
 		let connectionString = "";
-		let requiredDatabasesOrTables = new Set();
-		let isCouchDB = true;
+		let isCouchDB = (args.couch && !args.postgresql);
 
-		if (args.couch) {
+		if (isCouchDB) {
 			connectionString = getDBConnectionFile("couch");
 		}
 		else {
 			connectionString = getDBConnectionFile("postgresql");
-			requiredDatabasesOrTables = new Set([Database.getRequiredUserTable(), Database.getRequiredFeatureModelTable()]);
-			isCouchDB = false;
 		}
 
-		if (connectionString === "") {
+		if (!connectionString) {
 			process.exit(1);
 		}
 
@@ -79,7 +79,7 @@ let args = null;
 
 		Email.setup(smtpConnectionFile);
 
-		Database.initDatabase(connectionString, requiredDatabasesOrTables, isCouchDB, error => {
+		Database.initDatabase(connectionString, isCouchDB, error => {
 			if (error) {
 				Logger.error(`Unable to initialize Database connection: ${error.message}`, false);
 				process.exit(1);
