@@ -1,8 +1,6 @@
 const crypto = require("crypto");
-
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
-
-const CouchDB = require("../CouchDB");
+const Database = require("../Database");
 const FeatureModel = require("./FeatureModel");
 
 class User {
@@ -51,16 +49,9 @@ class User {
 						callback(error, null);
 					}
 					else {
-						CouchDB.testDatabase(user._id, error => {
+						Database.initFeatureModelsForUser(user._id, user, error => {
 							if (error) {
-								CouchDB.createDatabase(user._id, error => {
-									if (error) {
-										callback(new Error(`Unable to init feature models for user '${user._id}'`), null);
-									}
-									else {
-										callback(null, user);
-									}
-								});
+								callback(new Error(`Unable to init feature models for user '${user._id}'`), null);
 							}
 							else {
 								callback(null, user);
@@ -156,9 +147,9 @@ class User {
 						callback(new Error(`Unable to delete feature models of user '${user._id}'`), null);
 					}
 					else {
-						CouchDB.getDatabase(User.DB_NAME).destroy(user._id, user._rev, error => {
+						Database.deleteUser(user._id, user._rev, error => {
 							if (error) {
-								callback(new Error(`Unable to delete user '${user._id}'`), null);
+								callback(new Error(error.message + `Unable to delete user '${user._id}'`), null);
 							}
 							else {
 								callback(null, id);
@@ -171,9 +162,9 @@ class User {
 	}
 
 	static store(user, callback) {
-		CouchDB.getDatabase(User.DB_NAME).insert(user, error => {
+		Database.storeUser(user, error => {
 			if (error) {
-				callback(new Error(`Unable to store user '${user._id}'`), null);
+				callback(new Error(error.message + `Unable to store user '${user._id}'`), null);
 			}
 			else {
 				callback(null, user);
@@ -182,9 +173,9 @@ class User {
 	}
 
 	static restore(id, callback) {
-		CouchDB.getDatabase(User.DB_NAME).get(id, (error, user) => {
+		Database.restoreUser(id, (error, user) => {
 			if (error) {
-				callback(new Error(`Unable to restore user '${id}'`), null);
+				callback(new Error(error.message + `Unable to restore user '${id}'`), null);
 			}
 			else {
 				callback(null, user);

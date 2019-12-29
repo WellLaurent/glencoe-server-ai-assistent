@@ -1,13 +1,8 @@
-const CouchDB = require("../CouchDB");
+const Database = require("../Database");
 
 class FeatureModel {
 	constructor(userId, gfm) {
-		// CouchDB does not allow _id starting with underscore
 		let _id = gfm.id;
-		while (_id[0] === "_") {
-			_id = _id.substring(1);
-		}
-
 		this._id = _id;
 		this.userId = userId;
 		this.gfm = gfm;
@@ -19,9 +14,9 @@ class FeatureModel {
 				callback(new Error(`Unable to delete feature model '${featureModel._id}': ${error.message}`), null);
 			}
 			else {
-				CouchDB.getDatabase(userId).destroy(featureModel._id, featureModel._rev, error => {
+				Database.deleteFeatureModel(userId, featureModel._id, featureModel._rev, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature model '${featureModel._id}'`), null);
+						callback(new Error(error.message + `Unable to delete feature model '${featureModel._id}'`), null);
 					}
 					else {
 						callback(null, null);
@@ -32,7 +27,7 @@ class FeatureModel {
 	}
 
 	static deleteAll(userId, callback) {
-		CouchDB.deleteDatabase(userId, callback);
+		Database.deleteAllFeatureModels(userId, callback);
 	}
 
 	static store(featureModel, callback) {
@@ -41,9 +36,9 @@ class FeatureModel {
 				featureModel._rev = existingFeatureModel._rev;
 			}
 
-			CouchDB.getDatabase(featureModel.userId).insert(featureModel, error => {
+			Database.storeFeatureModel(featureModel, error => {
 				if (error) {
-					callback(new Error(`Unable to store feature model '${featureModel._id}'`), null);
+					callback(new Error(error.message + `Unable to store feature model '${featureModel._id}'`), null);
 				}
 				else {
 					callback(null, null);
@@ -53,9 +48,9 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
-		CouchDB.getDatabase(userId).get(featureModelId, (error, featureModel) => {
+		Database.restoreFeatureModel(userId, featureModelId, (error, featureModel) => {
 			if (error) {
-				callback(new Error(`Unable to restore feature model '${featureModelId}'`), null);
+				callback(new Error(error.message + `Unable to restore feature model '${featureModelId}'`), null);
 			}
 			else {
 				callback(null, featureModel);
@@ -64,7 +59,7 @@ class FeatureModel {
 	}
 
 	static restoreAll(userId, callback) {
-		CouchDB.getAllDocuments(userId, callback);
+		Database.getAllFeatureModels(userId, callback);
 	}
 }
 

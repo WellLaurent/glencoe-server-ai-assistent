@@ -1,15 +1,12 @@
 const nano = require("nano");
-
-const User = require("./dao/User");
-
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
-let requiredDatabases = new Set([User.DB_NAME]);
-
+let requiredDatabases = null;
 let client = null;
 let username = null;
 
-exports.init = function (connection, callback) {
+exports.init = function (connection, aRequiredDatabases, callback) {
+	requiredDatabases = aRequiredDatabases;
 	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
 	username = connection.username;
 

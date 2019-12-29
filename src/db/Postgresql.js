@@ -2,13 +2,12 @@ const postgresql = require("pg");
 const Table = require("./Table.js");
 const Column = require("./Column.js");
 
-let requiredTables = new Set([getRequiredUserTable(), getRequiredFeatureModelTable()]);
 let connectionString = null;
 let databaseName = "glencoe";
 let testDatabaseClient = null;
 let initClient = null;
 
-exports.init = function (connection, callback) {
+exports.init = function (connection, requiredTables, callback) {
 	connectionString = (`postgresql://${connection.username}:${connection.password}@${connection.host}:${connection.port}/postgres`);
 	testDatabaseClient = new postgresql.Client(connectionString);
 	testDatabaseClient.connect();
