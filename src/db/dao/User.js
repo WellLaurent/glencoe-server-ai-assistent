@@ -149,7 +149,7 @@ class User {
 					else {
 						Database.deleteUser(user._id, user._rev, error => {
 							if (error) {
-								callback(new Error(error.message + `Unable to delete user '${user._id}'`), null);
+								callback(new Error(error.message + ` Unable to delete user '${user._id}'`), null);
 							}
 							else {
 								callback(null, id);
@@ -164,7 +164,7 @@ class User {
 	static store(user, callback) {
 		Database.storeUser(user, error => {
 			if (error) {
-				callback(new Error(error.message + `Unable to store user '${user._id}'`), null);
+				callback(new Error(error.message + ` Unable to store user '${user._id}'`), null);
 			}
 			else {
 				callback(null, user);
@@ -175,7 +175,7 @@ class User {
 	static restore(id, callback) {
 		Database.restoreUser(id, (error, user) => {
 			if (error) {
-				callback(new Error(error.message + `Unable to restore user '${id}'`), null);
+				callback(new Error(error.message + ` Unable to restore user '${id}'`), null);
 			}
 			else {
 				callback(null, user);

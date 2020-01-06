@@ -16,7 +16,7 @@ class FeatureModel {
 			else {
 				Database.deleteFeatureModel(userId, featureModel._id, featureModel._rev, error => {
 					if (error) {
-						callback(new Error(error.message + `Unable to delete feature model '${featureModel._id}'`), null);
+						callback(new Error(error.message + ` Unable to delete feature model '${featureModel._id}'`), null);
 					}
 					else {
 						callback(null, null);
@@ -38,7 +38,7 @@ class FeatureModel {
 
 			Database.storeFeatureModel(featureModel, error => {
 				if (error) {
-					callback(new Error(error.message + `Unable to store feature model '${featureModel._id}'`), null);
+					callback(new Error(error.message + ` Unable to store feature model '${featureModel._id}'`), null);
 				}
 				else {
 					callback(null, null);
@@ -50,7 +50,7 @@ class FeatureModel {
 	static restore(userId, featureModelId, callback) {
 		Database.restoreFeatureModel(userId, featureModelId, (error, featureModel) => {
 			if (error) {
-				callback(new Error(error.message + `Unable to restore feature model '${featureModelId}'`), null);
+				callback(new Error(error.message + ` Unable to restore feature model '${featureModelId}'`), null);
 			}
 			else {
 				callback(null, featureModel);
