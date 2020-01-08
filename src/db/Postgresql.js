@@ -1,11 +1,10 @@
 const postgresql = require("pg");
-const Table = require("./Table.js");
+const Table = require("./Table.js").Table;
+const StatementType = require("./Table.js").StatementType;
 const Column = require("./Column.js");
-const InsertOrUpdate = {
-	insert: 1,
-	update: 2
-};
 
+let userTable = null;
+let modelTable = null;
 let connectionString = null;
 let databaseName = "glencoe";
 let testDatabaseClient = null;
@@ -32,7 +31,6 @@ exports.init = function (connection, requiredTables, callback) {
 							callback(error, null);
 						}
 						else {
-							console.log("Callback Init Postgresql");
 							callback(null);
 						}
 					});
@@ -79,47 +77,50 @@ function connectToDatabase(connection, callback) {
 async function createTables(requiredTables, callback) {
 	for (let table of requiredTables) {
 		try {
-			await initClient.query(table.tableSQL);
+			await initClient.query(table.generateSQLStatement(StatementType.create, null));
 		}
 		catch (err) {
 			callback(new Error("Unable to create Tabel " + table.getTableName + " " + err.stack), null);
 		}
 	}
 
-	console.log("Callback Create Tabels");
 	callback(null);
 }
 
 exports.getRequiredUserTable = function () {
 	let columnPK = new Column("ID", "SERIAL", "PRIMARY KEY");
-	let columnAuthenticationProvider = new Column("AuthProvider", "varchar(255)", "", "", "Not NULL");
-	let columnAuthenticationID = new Column("AuthID", "varchar(255)", "", "", "Not NULL");
+	let columnGlencoeID = new Column("_id", "varchar(255)", "", "", "Unique Not NULL");
+	let columnAuthenticationProvider = new Column("authenticationProvider", "varchar(255)", "", "", "Not NULL");
 	let columnEMail = new Column("EMail", "varchar(255)", "", "", "Not NULL");
-	let columnPassword = new Column("Password", "varchar(255)", "", "", "Not NULL");
-	let columnLastRequest = new Column("LastRequest", "varchar(255)");
-	let columnResetCode = new Column("ResetCode", "varchar(255)", "", "", "Not NULL");
-	let columnActivated = new Column("Activated", "Boolean", "", "", "Default True Not NULL");
-	let columnActivationCode = new Column("ActivationCode", "varchar(255)", "", "", "Not NULL");
-	let columnFirstSignIn = new Column("FirstSignIn", "timestamp", "", "", "Default Now()");
+	let columnPassword = new Column("Password", "varchar(255)");
+	let columnLastRequest = new Column("LastResetRequest", "varchar(255)");
+	let columnResetCode = new Column("ResetCode", "varchar(255)");
+	let columnActivated = new Column("Activated", "Boolean", "", "", "Not NULL");
+	let columnActivationCode = new Column("ActivationCode", "varchar(255)");
+	let columnFirstSignIn = new Column("FirstSignIn", "timestamp");
 	let columnLastSignIn = new Column("LastSignIn", "timestamp");
-	let columns = new Set([columnPK, columnAuthenticationProvider, columnAuthenticationID, columnEMail, columnPassword, columnLastRequest, columnResetCode, columnActivated, columnActivationCode, columnFirstSignIn, columnLastSignIn]);
-	return new Table("Users", columns);
+	let columnSettings = new Column("Settings", "JSON");
+	let columns = new Set([columnPK, columnGlencoeID, columnAuthenticationProvider, columnEMail, columnPassword, columnLastRequest, columnResetCode, columnActivated, columnActivationCode, columnFirstSignIn, columnLastSignIn, columnSettings]);
+	userTable = new Table("Users", columns);
+	return userTable;
 };
 
 exports.getRequiredFeatureModelTable = function () {
 	let columnPK = new Column("ID", "SERIAL", "PRIMARY KEY");
-	let columnUserID = new Column("UserID", "integer", "", "REFERENCES Users(ID)");
-	let columnModel = new Column("Model", "JSON", "", "", "Not NULL");
-	return new Table("Models", new Set([columnPK, columnUserID, columnModel]));
+	let columnGlencoeID = new Column("_id", "varchar(255)", "", "", "Unique Not NULL");
+	let columnUserID = new Column("UserID", "integer", "", "REFERENCES Users(ID) Not NULL");
+	let columnModel = new Column("gfm", "JSON", "", "", "Not NULL");
+	modelTable = new Table("Models", new Set([columnPK, columnGlencoeID, columnUserID, columnModel]));
+	return modelTable;
 };
 
-function executeQuery(statement, values, needsResult = true, callback) {
+function executeQuery(statement, values, needsResult, callback) {
 	initClient.query(statement, values, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to execute SQL-Statement: " + statement + " with Values: " + values), null);
 		}
 		else if (needsResult) {
-			callback(null, res.rows);
+			callback(null, res);
 		}
 		else {
 			callback(null);
@@ -133,17 +134,29 @@ function checkIfInsertOrUpdate(statement, values, callback) {
 			callback(new Error("Unable to decide if update or insert"), null);
 		}
 		else if (res.rowCount === 0) {
-			callback(null, InsertOrUpdate.insert);
+			callback(null, StatementType.insert);
 		}
 		else {
-			callback(null, InsertOrUpdate.update);
+			callback(null, StatementType.update);
 		}
 	});
 }
 
+function parseRowsToJSON(rows) {
+	let jsonText = "";
+
+	for (let row of rows) {
+		jsonText += JSON.stringify(row);
+	}
+
+	return JSON.parse(jsonText);
+}
+
 function insertUser(user, callback) {
-	const statement = "Insert Into Users (AuthProvider, EMail, Password, LastRequest, ResetCode, Activated, ActivationCode, FirstSignIn, LastSignIn) Values($1, $2, $3, $4, $5, $6, $7, $8, $9)";
-	const values = [user.authenticationProvider, user.email, user.password, user.lastResetRequest, user.resetCode, user.activated, user.activationCode, user.firstSignIn, user.lastSignIn];
+	const columnsWithValues = new Map([["_id", user._id], ["authenticationProvider", user.authenticationProvider], ["EMail", user.email], ["Password", user.password], ["LastResetRequest", user.lastResetRequest], ["ResetCode", user.resetCode], ["Activated", user.activated], ["ActivationCode", user.activationCode], ["FirstSignIn", user.firstSignIn], ["LastSignIn", user.lastSignIn], ["Settings", user.settings]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.insert, null, columnsWithValues, null, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -156,8 +169,11 @@ function insertUser(user, callback) {
 }
 
 function updateUser(user, callback) {
-	const statement = "Update Users Set AuthProvider = $1, EMail = $2, Password = $3, LastRequest = $4, ResetCode = $5, Activated = $6, ActivationCode = $7, FirstSignIn = $8, LastSignIn = $9 Where ID = $10";
-	const values = [user.authenticationProvider, user.email, user.password, user.lastResetRequest, user.resetCode, user.activated, user.activationCode, user.firstSignIn, user.lastSignIn, user._id];
+	const columnsWithValues = new Map([["authenticationProvider", user.authenticationProvider], ["EMail", user.email], ["Password", user.password], ["LastResetRequest", user.lastResetRequest], ["ResetCode", user.resetCode], ["Activated", user.activated], ["ActivationCode", user.activationCode], ["FirstSignIn", user.firstSignIn], ["LastSignIn", user.lastSignIn], ["Settings", user.settings]]);
+	const whereValues = new Map([["_id", user._id]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.update, null, columnsWithValues, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -170,14 +186,16 @@ function updateUser(user, callback) {
 }
 
 exports.storeUser = function (user, callback) {
-	const statement = "Select * From Users Where ID = $1";
-	const values = [user._id];
+	const whereValues = new Map([["_id", user._id]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.select, "*", null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	checkIfInsertOrUpdate(statement, values, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to store User " + err.message), null);
 		}
-		else if (res === InsertOrUpdate.insert) {
+		else if (res === StatementType.insert) {
 			insertUser(user, callback);
 		}
 		else {
@@ -187,22 +205,29 @@ exports.storeUser = function (user, callback) {
 };
 
 exports.restoreUser = function (id, callback) {
-	const statement = "Select * From Users Where ID = $1";
-	const values = [id];
+	const whereValues = new Map([["_id", id]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.select, "*", null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
-	executeQuery(statement, values, (err, res) => {
+	executeQuery(statement, values, true, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to select User " + err.message), null);
 		}
+		else if (res.rowCount === 0) { // User.create() erwartet einen Fehler, wenn der User noch nicht existiert.
+			callback(new Error("Unable to select User, User doesn't exists."), null);
+		}
 		else {
-			callback(null, res);
+			callback(null, parseRowsToJSON(res.rows));
 		}
 	});
 };
 
 exports.deleteUser = function (aID, callback) {
-	const statement = "Delete From Users Where ID = $1";
-	const values = [aID];
+	const whereValues = new Map([["_id", aID]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.delete, null, null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -215,8 +240,10 @@ exports.deleteUser = function (aID, callback) {
 };
 
 exports.deleteFeatureModel = function (aID, callback) {
-	const statement = "Delete From Models Where ID = $1";
-	const values = [aID];
+	const whereValues = new Map([["_id", aID]]);
+	const statementWithValues = modelTable.generateSQLStatement(StatementType.delete, null, null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -229,8 +256,11 @@ exports.deleteFeatureModel = function (aID, callback) {
 };
 
 exports.deleteAllFeatureModels = function (userID, callback) {
-	const statement = "Delete From Models Where UserID = $1";
-	const values = [userID];
+	const subSelectValues = new Map([["_id", userID]]);
+	const subSelectWithValues = userTable.generateSQLStatement(StatementType.select, "ID", null, subSelectValues, "");
+	const subSelect = subSelectWithValues.keys().next().value;
+	const values = subSelectWithValues.values().next().value;
+	const statement = modelTable.generateSQLStatement(StatementType.delete, null, null, null, " Where UserID = (" + subSelect + ")");
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -242,23 +272,51 @@ exports.deleteAllFeatureModels = function (userID, callback) {
 	});
 };
 
-function insertFeatureModel(featureModel, callback) {
-	const statement = "Insert into Models Values ($1, $2)";
-	const values = [featureModel._id, featureModel.gfm];
+function selectPKFromUser(aID, callback) {
+	const whereValues = new Map([["_id", aID]]);
+	const statementWithValues = userTable.generateSQLStatement(StatementType.select, "ID", null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
-	executeQuery(statement, values, false, (err) => {
+	executeQuery(statement, values, true, (err, res) => {
 		if (err) {
-			callback(new Error("Unable to insert Model " + err.message), null);
+			callback(new Error("Unable to select PrimaryKey from User " + err.message), null);
 		}
 		else {
-			callback(null);
+			callback(null, res.rows[0].id);
+		}
+	});
+}
+
+function insertFeatureModel(featureModel, callback) {
+	selectPKFromUser(featureModel.userId, (err, id) => {
+		if (err) {
+			callback(err, null);
+		}
+		else {
+			const columnsWithValues = new Map([["_id", featureModel._id], ["UserID", id], ["gfm", JSON.stringify(featureModel.gfm)]]);
+			const statementWithValues = modelTable.generateSQLStatement(StatementType.insert, null, columnsWithValues, null, "");
+			const statement = statementWithValues.keys().next().value;
+			const values = statementWithValues.values().next().value;
+
+			executeQuery(statement, values, false, (err) => {
+				if (err) {
+					callback(new Error("Unable to insert Model " + err.message), null);
+				}
+				else {
+					callback(null);
+				}
+			});
 		}
 	});
 }
 
 function updateFeatureModel(featureModel, callback) {
-	const statement = "Update Models Set Model = $1 Where ID = $2";
-	const values = [featureModel.gfm, featureModel._id];
+	const columnsWithValues = new Map([["gfm", featureModel.gfm]]);
+	const whereValues = new Map([["_id", featureModel._id]]);
+	const statementWithValues = modelTable.generateSQLStatement(StatementType.update, null, columnsWithValues, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	executeQuery(statement, values, false, (err) => {
 		if (err) {
@@ -271,14 +329,16 @@ function updateFeatureModel(featureModel, callback) {
 }
 
 exports.storeFeatureModel = function (featureModel, callback) {
-	const statement = "Select * From Models Where ID = $1";
-	const values = [featureModel._id];
+	const whereValues = new Map([["_id", featureModel._id]]);
+	const statementWithValues = modelTable.generateSQLStatement(StatementType.select, "*", null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
 	checkIfInsertOrUpdate(statement, values, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to store FeatureModel"), null);
 		}
-		else if (res === InsertOrUpdate.insert) {
+		else if (res === StatementType.insert) {
 			insertFeatureModel(featureModel, callback);
 		}
 		else {
@@ -287,30 +347,41 @@ exports.storeFeatureModel = function (featureModel, callback) {
 	});
 };
 
-exports.restoreFeatureModel = function (featureModel, callback) {
-	const statement = "Select * From Models Where ID = $1";
-	const values = [featureModel._id];
+exports.restoreFeatureModel = function (featureModelID, callback) {
+	const whereValues = new Map([["_id", featureModelID]]);
+	const statementWithValues = modelTable.generateSQLStatement(StatementType.select, "*", null, whereValues, "");
+	const statement = statementWithValues.keys().next().value;
+	const values = statementWithValues.values().next().value;
 
-	executeQuery(statement, values, (err, res) => {
+	executeQuery(statement, values, true, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to select FeatureModel: " + err.message), null);
 		}
+		else if (res.rowCount === 0) {
+			callback(null, JSON.stringify(res.rows));
+		}
 		else {
-			callback(null, res);
+			callback(null, parseRowsToJSON(res.rows));
 		}
 	});
 };
 
 exports.getAllFeatureModels = function (userID, callback) {
-	const statement = "Select * From Models Where UserID = $1";
-	const values = [userID];
+	const subSelectValues = new Map([["_id", userID]]);
+	const subSelectWithValues = userTable.generateSQLStatement(StatementType.select, "ID", null, subSelectValues, "");
+	const subSelect = subSelectWithValues.keys().next().value;
+	const values = subSelectWithValues.values().next().value;
+	const statement = modelTable.generateSQLStatement(StatementType.select, "*", null, null, " Where UserID = (" + subSelect + ")");
 
-	executeQuery(statement, values, (err, res) => {
+	executeQuery(statement, values, true, (err, res) => {
 		if (err) {
 			callback(new Error("Unable to select all FeatureModels: " + err.message), null);
 		}
+		else if (res.rowCount === 0) {
+			callback(null, JSON.stringify(res.rows));
+		}
 		else {
-			callback(null, res);
+			callback(null, JSON.parse(JSON.stringify(res.rows)));
 		}
 	});
 };

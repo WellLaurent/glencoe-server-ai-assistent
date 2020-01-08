@@ -76,7 +76,7 @@
 		"copy:webapp": "cp -r ../glencoe-webapp/build/. build",
 		"copy:markdown": "mkdir -p build/md && cp LICENSE.md build/md && cp LEGAL.md build/md && cp CHANGELOG.md build/md",
 		"start": "node build/Glencoe.js --license config/glencoe.key --http 8080",
-		"start:db": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --couch config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
+		"start:couchdb": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --couch config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"start:postgresql": "echo 'IMPORTANT NOTE: Please start Redis first. \n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --targets=node10-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",

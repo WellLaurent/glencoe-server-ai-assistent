@@ -41,7 +41,7 @@ class User {
 	static create(user, callback) {
 		User.restore(user._id, (error, existingUser) => {
 			if (!error) {
-				callback(new Error(`User '${existingUser._id}' already exists`), null);
+				callback(new Error(`User '${existingUser._id}' already exists ` + error.message), null);
 			}
 			else {
 				User.store(user, error => {
@@ -70,11 +70,12 @@ class User {
 			}
 			else {
 				let now = new Date().toUTCString();
+
 				if (!user.firstSignIn) {
 					user.firstSignIn = now;
 				}
-				user.lastSignIn = now;
 
+				user.lastSignIn = now;
 				User.store(user, callback);
 			}
 		});
@@ -144,7 +145,7 @@ class User {
 			else {
 				FeatureModel.deleteAll(user._id, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature models of user '${user._id}'`), null);
+						callback(new Error(`Unable to delete feature models of user '${user._id}' ` + error.message), null);
 					}
 					else {
 						Database.deleteUser(user._id, user._rev, error => {

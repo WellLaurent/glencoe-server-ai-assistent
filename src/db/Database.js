@@ -73,7 +73,7 @@ exports.restoreUser = function (id, callback) {
 				callback(new Error("Unable to restore user in PostgreSQL: " + error.message), null);
 			}
 			else {
-				callback(null, user);
+				callback(error, user);
 			}
 		});
 	}
@@ -102,7 +102,7 @@ exports.deleteUser = function (id, rev, callback) {
 	}
 };
 
-// Only for CouchDB
+// Only for CouchDB -> when PostgreSQL call callback
 exports.initFeatureModelsForUser = function (id, user, callback) {
 	if (this.Databasetype === Databasetype.couchDB) {
 		CouchDB.testDatabase(id, error => {
@@ -121,6 +121,9 @@ exports.initFeatureModelsForUser = function (id, user, callback) {
 			}
 		});
 	}
+	else {
+		callback(null, user);
+	}
 };
 
 exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, callback) {
@@ -135,7 +138,7 @@ exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, 
 		});
 	}
 	else {
-		Postgresql.deleteFeatureModel(userId, error => {
+		Postgresql.deleteFeatureModel(featureModelID, error => {
 			if (error) {
 				callback(new Error("Unable to delete feature model in PostgreSQL: " + error.message), null);
 			}
