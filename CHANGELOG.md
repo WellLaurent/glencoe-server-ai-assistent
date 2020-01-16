@@ -1,6 +1,7 @@
 # Changelog
 
 ## NEXT
+* Fixed default feature type when importing or exporting v.control files
 * Added solver *SPUR* to solver farm
 * Minor improvements and fixes
 
