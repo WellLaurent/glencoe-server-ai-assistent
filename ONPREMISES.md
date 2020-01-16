@@ -164,7 +164,7 @@ Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den 
 	{
 		"host": "localhost",
 		"port": 6379,
-		"pass": "<YOUR_REDIS_PASSWORD>"
+		"password": "<YOUR_REDIS_PASSWORD>"
 	}
 
 Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *pass* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.

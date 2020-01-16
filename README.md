@@ -209,7 +209,7 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 	{
 		"host": "localhost",
 		"port": 6379,
-		"pass": "<YOUR_REDIS_PASSWORD>"
+		"password": "<YOUR_REDIS_PASSWORD>"
 	}
 
 #### STMP-Konfigurationsdatei
