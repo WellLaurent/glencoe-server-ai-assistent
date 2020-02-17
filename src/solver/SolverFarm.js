@@ -84,11 +84,6 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 			return;
 		}
 
-		if (!solverExists(solverId)) {
-			reject(`Solver '${solverId}' does not exist`);
-			return;
-		}
-
 		if (!checkExists(checkId)) {
 			reject(`Check '${checkId}' does not exist`);
 			return;
