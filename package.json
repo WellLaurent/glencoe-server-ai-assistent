@@ -60,7 +60,7 @@
 		"lint:lib": "cd ../glencoe-lib && npm run lint",
 		"lint:md": "cd ../glencoe-md && npm run lint",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint",
-		"lint:server": "eslint -c .eslintrc.json src/**",
+		"lint:server": "eslint -c .eslintrc.json src/** test/**/*.js",
 		"test": "npm run test:lib && npm run test:server",
 		"test:lib": "cd ../glencoe-lib && npm test",
 		"test:server": "mocha --ui tdd --recursive --exit",
