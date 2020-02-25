@@ -7,7 +7,7 @@ const SolverFarm = require("../../solver/SolverFarm");
 
 let router = Router.create();
 
-router.get("/list", (request, response) => {
+router.get("/", (request, response) => {
 	response.json(new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
 });
 
