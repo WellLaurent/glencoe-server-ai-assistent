@@ -9,7 +9,7 @@ const SolverFarm = require("../../solver/SolverFarm");
 let router = Router.create();
 
 router.get("/", (request, response) => {
-	response.json(new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
+	Router.send(response, new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
 });
 
 router.post("/check", async (request, response) => {
@@ -17,22 +17,22 @@ router.post("/check", async (request, response) => {
 
 	if (!body.solverId) {
 		body.message = "Property 'solverId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.checkId) {
 		body.message = "Property 'checkId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.modelId) {
 		body.message = "Property 'modelId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.formulae) {
 		body.message = "Property 'formulae' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 
@@ -41,11 +41,11 @@ router.post("/check", async (request, response) => {
 	try {
 		let data = await SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae);
 		Logger.success(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
-		response.json(new HTTPResponse(HTTPResponseType.OK, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.OK, data));
 	}
 	catch (data) {
 		Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, data));
 	}
 });
 
@@ -54,22 +54,22 @@ router.post("/config", async (request, response) => {
 
 	if (!body.mode) {
 		body.message = "Property 'mode' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.modelId) {
 		body.message = "Property 'modelId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.configurationId) {
 		body.message = "Property 'configurationId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.formulae) {
 		body.message = "Property 'formulae' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 
@@ -78,11 +78,11 @@ router.post("/config", async (request, response) => {
 	try {
 		let data = await SolverFarm.executeConfiguration(body.mode, body.modelId, body.configurationId, body.formulae);
 		Logger.success(`Config success:\t${data.modelId} / ${body.configurationId} / ${data.mode}: ${data.result.status}`);
-		response.json(new HTTPResponse(HTTPResponseType.OK, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.OK, data));
 	}
 	catch (data) {
 		Logger.error(`Config fail:   \t${data.modelId} / ${body.configurationId} / ${data.mode}: ${data.message}`);
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, data));
 	}
 });
 
@@ -91,12 +91,12 @@ router.post("/dimacs", async (request, response) => {
 
 	if (!body.modelId) {
 		body.message = "Property 'modelId' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 	if (!body.formulae) {
 		body.message = "Property 'formulae' not found";
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, body));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
 
@@ -105,11 +105,11 @@ router.post("/dimacs", async (request, response) => {
 	try {
 		let data = await SolverFarm.convertToDIMACS(body.modelId, body.formulae);
 		Logger.success(`DIMACS success:\t${data.modelId}: ${data.result.substring(0, data.result.indexOf("\n"))}…`);
-		response.json(new HTTPResponse(HTTPResponseType.OK, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.OK, data));
 	}
 	catch (data) {
 		Logger.error(`DIMACS fail:   \t${data.modelId}: ${data.message}`);
-		response.json(new HTTPResponse(HTTPResponseType.ERROR, data));
+		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, data));
 	}
 });
 

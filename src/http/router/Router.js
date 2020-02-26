@@ -26,6 +26,10 @@ exports.create = function (useJSONParser = true) {
 	return router;
 };
 
+exports.send = function (response, json) {
+	response.send(json);
+};
+
 exports.sendError = function (response, message, statusCode = 500) {
 	response.status(statusCode).json({
 		error: true,
