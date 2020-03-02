@@ -1,0 +1,52 @@
+{
+  "id": "VM-5",
+  "name": "VM-5",
+  "timestamp": "2019-04-08T19:11:03.241Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ]
+  },
+  "constraints": {
+    "cju8pb105000j3a5j9mkbh5o4": {
+      "type": "ImpliesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        }
+      ]
+    }
+  }
+}

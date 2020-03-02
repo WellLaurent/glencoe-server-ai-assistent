@@ -96,7 +96,7 @@ class Microsat extends SATSolver {
 
 	parseConfigurationStatus(output) {
 		let status = output.match(/^s ([A-Z]+)$/m);
-		if (!status || status.length !== 2) {
+		if (!(status && status.length === 2)) {
 			throw new Error("Unable to determine configuration status");
 		}
 		return {

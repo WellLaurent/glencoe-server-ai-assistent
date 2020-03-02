@@ -52,6 +52,7 @@ Die folgenden Kommandozeilenwerkzeuge werden für die Analyse von Feature-Modell
 * [MiniSat](http://minisat.se/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [SPUR](https://github.com/ZaydH/spur)
 
 Glencoe wird als Archivdatei ausgeliefert. Das Archiv muss zunächst entpackt werden:
 
@@ -163,7 +164,7 @@ Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den 
 	{
 		"host": "localhost",
 		"port": 6379,
-		"pass": "<YOUR_REDIS_PASSWORD>"
+		"password": "<YOUR_REDIS_PASSWORD>"
 	}
 
 Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *pass* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.
@@ -194,8 +195,8 @@ Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmelded
 
 Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0-Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
 
-![Google OAuth 2.0 API-Anmeldedaten](./assets/google-oauth2-ids.png)
-![Neue Google OAuth 2.0-Client-ID anlegen](./assets/google-oauth2-create.png)
+![Google OAuth 2.0 API-Anmeldedaten](./assets/images/google-oauth2-ids.png)
+![Neue Google OAuth 2.0-Client-ID anlegen](./assets/images/google-oauth2-create.png)
 
 Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in der o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
 

@@ -13,6 +13,7 @@ const MiniC2D = require("./binding/MiniC2D");
 const MiniSat = require("./binding/MiniSat");
 const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
+const SPUR = require("./binding/SPUR");
 
 const TIMEOUT = 30000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
@@ -29,6 +30,7 @@ const spass = new SPASS(TIMEOUT);
 addSolver(new MiniSat());
 addSolver(new PicoSAT());
 addSolver(microsat);
+addSolver(new SPUR());
 addSolver(new MiniC2D());
 addSolver(spass);
 addSolver(new Clasp());
@@ -79,11 +81,6 @@ exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!License.isValid()) {
 			reject(License.ERROR_MESSAGE);
-			return;
-		}
-
-		if (!solverExists(solverId)) {
-			reject(`Solver '${solverId}' does not exist`);
 			return;
 		}
 

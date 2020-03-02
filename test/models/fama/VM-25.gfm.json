@@ -1,0 +1,44 @@
+{
+  "id": "VM-25",
+  "name": "VM-25",
+  "timestamp": "2019-05-07T13:12:00.883Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "XOR"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "C"
+          },
+          {
+            "id": "D"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {}
+}

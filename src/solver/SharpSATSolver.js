@@ -43,7 +43,7 @@ class SharpSATSolver extends SATSolver {
 		let result = {};
 		for (let i = 0; i < possibleConfigurationsForEachVariable.length; i++) {
 			let possibleConfigurationsForCurrentVariable = possibleConfigurationsForEachVariable[i];
-			result[variables[i + 1]] = possibleConfigurationsForCurrentVariable === 0 ? 0 : (possibleConfigurationsForEachVariable[i] / possibleConfigurations);
+			result[variables[i + 1]] = possibleConfigurationsForCurrentVariable.isZero() ? 0 : (possibleConfigurationsForEachVariable[i].div(possibleConfigurations).toNumber());
 		}
 		return result;
 	}

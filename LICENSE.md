@@ -59,6 +59,8 @@ The following third-party software products and media assets are redistributed a
 * pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
+* redis: Copyright © 2016 NodeRedis
+* SPUR: Copyright © 2018 Zayd Hammoudeh & Dimitris Achlioptas
 * tmp: Copyright © 2014 Karaszi István
 * xmldom: Copyright © 2012 jindw (jindw@xidea.org)
 * xxhashjs: Copyright © 2013 Pierre Curto
@@ -83,6 +85,7 @@ The following third-party software products and media assets are redistributed a
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
 * nano: Copyright © 2014 nuno job (http://nunojob.com)
+* Roboto font: Copyright © 2011 Google/Christian Robertson
 
 ### SIL Open Font License, Version 1.1
 * Fira Sans font: Copyright © 2012-2015 The Mozilla Foundation and Telefonica S.A.

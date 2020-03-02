@@ -1,0 +1,80 @@
+{
+  "id": "VM-9",
+  "name": "VM-9",
+  "timestamp": "2019-06-13T11:59:24.025Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "XOR"
+    },
+    "A1": {
+      "name": "A1",
+      "optional": false,
+      "type": "XOR"
+    },
+    "E": {
+      "name": "E",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "F": {
+      "name": "F",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "G": {
+      "name": "G",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "E"
+          },
+          {
+            "id": "F"
+          }
+        ]
+      },
+      {
+        "id": "A1",
+        "children": [
+          {
+            "id": "C",
+            "children": [
+              {
+                "id": "G"
+              }
+            ]
+          },
+          {
+            "id": "D"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {}
+}

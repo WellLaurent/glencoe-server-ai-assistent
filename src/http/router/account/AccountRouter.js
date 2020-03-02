@@ -12,7 +12,7 @@ let router = Router.create();
 let providers = [AuthenticationProvider.LOCAL];
 
 router.get("/providers", (request, response) => {
-	response.json(providers);
+	Router.send(response, providers);
 });
 
 router.use("/local", LocalAuthRouter);
@@ -29,7 +29,7 @@ router.get("/user", Router.checkAuthentication, (request, response) => {
 				}
 				else {
 					user.featureModels = featureModels;
-					response.json(user);
+					Router.send(response, user);
 				}
 			});
 		}

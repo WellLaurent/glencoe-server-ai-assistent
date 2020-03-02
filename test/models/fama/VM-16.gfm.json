@@ -1,0 +1,52 @@
+{
+  "id": "VM-16",
+  "name": "VM-16",
+  "timestamp": "2019-04-26T12:42:39.340Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "OR"
+    },
+    "B": {
+      "name": "B",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ]
+  },
+  "constraints": {
+    "cjuy2fz3w00093b5jy30g5f9m": {
+      "type": "ExcludesTerm",
+      "operands": [
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "B"
+          ]
+        },
+        {
+          "type": "FeatureTerm",
+          "operands": [
+            "C"
+          ]
+        }
+      ]
+    }
+  }
+}

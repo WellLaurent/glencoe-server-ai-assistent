@@ -1,0 +1,54 @@
+{
+  "id": "VM-7",
+  "name": "VM-7",
+  "timestamp": "2019-04-08T19:11:06.241Z",
+  "features": {
+    "A": {
+      "name": "A",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "B": {
+      "name": "B",
+      "optional": false,
+      "type": "FEATURE"
+    },
+    "C": {
+      "name": "C",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "D": {
+      "name": "D",
+      "optional": true,
+      "type": "FEATURE"
+    },
+    "E": {
+      "name": "E",
+      "optional": false,
+      "type": "FEATURE"
+    }
+  },
+  "tree": {
+    "id": "A",
+    "children": [
+      {
+        "id": "B",
+        "children": [
+          {
+            "id": "D"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "children": [
+          {
+            "id": "E"
+          }
+        ]
+      }
+    ]
+  },
+  "constraints": {}
+}

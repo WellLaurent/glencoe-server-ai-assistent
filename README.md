@@ -32,7 +32,7 @@ Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gi
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 10.15.x LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 12.2.0 LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
@@ -76,6 +76,7 @@ Die Installation der folgenden Solver ist nur dann erforderlich, wenn während d
 * [MiniSat](http://minisat.se/)
 * [PicoSAT](http://fmv.jku.at/picosat/)
 * [SPASS](http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/)
+* [SPUR](https://github.com/ZaydH/spur)
 
 Je nach Betriebssystem bzw. Distribution können die Solver als Binärpakete über ein Paketverwaltungsysteme (z.B. apt, Homebrew, MacPorts, pkg) installiert werden oder sie müssen zunächst aus den Quellen kompiliert werden.
 
@@ -208,7 +209,7 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 	{
 		"host": "localhost",
 		"port": 6379,
-		"pass": "<YOUR_REDIS_PASSWORD>"
+		"password": "<YOUR_REDIS_PASSWORD>"
 	}
 
 #### STMP-Konfigurationsdatei

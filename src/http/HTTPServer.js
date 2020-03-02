@@ -7,6 +7,7 @@ const https = require("https");
 const os = require("os");
 const passport = require("passport");
 const path = require("path");
+const redis = require("redis");
 const session = require("express-session");
 const RedisStore = require("connect-redis")(session);
 
@@ -100,8 +101,12 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 function setupSessionManagement(app, redisConfiguration) {
 	app.use(bodyParser.urlencoded({ extended: false }));
+
+	let redisClient = redis.createClient(redisConfiguration);
+	redisClient.on("error", Logger.error);
+
 	app.use(session({
-		store: new RedisStore(redisConfiguration),
+		store: new RedisStore({ client: redisClient }),
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
 		resave: false

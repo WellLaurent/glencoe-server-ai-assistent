@@ -1,5 +1,11 @@
 # Changelog
 
+## 2020-01-16
+* Fixed default feature type when importing or exporting v.control files
+* Added solver *SPUR* to solver farm
+* Changed UI font
+* Minor improvements and fixes
+
 ## 2019-11-04
 * Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
 * Show icons instead of text labels on sidebar tabs
