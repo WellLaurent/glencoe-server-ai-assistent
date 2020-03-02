@@ -55,6 +55,7 @@ The following third-party software products and media assets are redistributed a
 * passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (http://jaredhanson.net)
 * passport-local: Copyright © 2011-2014 Jared Hanson (http://jaredhanson.net)
 * password-validator: Copyright © 2016 Tarun Batra
+* pg: Copyright © 2010-2020 Brian Carlson
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * pkg: Copyright © 2016 Zeit, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
