@@ -189,6 +189,6 @@ class User {
 	}
 }
 
-User.DB_NAME = "users";
+User.DB_NAME = "users";	// TODO: move into bindings?
 
 module.exports = User;

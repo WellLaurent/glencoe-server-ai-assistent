@@ -3,6 +3,7 @@ const fs = require("fs");
 const parseArguments = require("minimist");
 
 const Database = require("./db/Database");
+const DatabaseBinding = require("./db/DatabaseBinding");
 const Email = require("./Email");
 const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
@@ -42,53 +43,55 @@ let args = null;
 		process.exit(1);
 	}
 
-	if (args.postgresql && args.couchdb) {
-		Logger.error("Arguments --postgresql and --couchdb are mutually exclusive", false);
-		process.exit(1);
-	}
-
-	if ((args.couchdb && !args.postgresql) || (!args.couchdb && args.postgresql) || args.google) {
-		let connectionString = "";
-		let isCouchDB = (args.couchdb && !args.postgresql);
-
-		if (isCouchDB) {
-			connectionString = getDBConnectionFile("couch");
-		}
-		else {
-			connectionString = getDBConnectionFile("postgresql");
-		}
-
-		if (!connectionString) {
+	if (args.postgresql || args.couchdb || args.redis || args.smtp || args.google) {
+		if (args.postgresql && args.couchdb) {
+			Logger.error("Arguments --postgresql and --couchdb are mutually exclusive", false);
 			process.exit(1);
 		}
 
-		let redisConnectionFile = getRedisConnectionFile();
-		if (!redisConnectionFile) {
+		let dbBinding = null;
+		let dbConnection = null;
+
+		if (args.postgresql) {
+			dbBinding = DatabaseBinding.POSTGRESQL;
+			dbConnection = getDBConnection("postgresql");
+		}
+		else if (args.couchdb) {
+			dbBinding = DatabaseBinding.COUCHDB;
+			dbConnection = getDBConnection("couchdb");
+		}
+
+		if (!(dbBinding && bConnection)) {
 			process.exit(1);
 		}
 
-		let smtpConnectionFile = getSMTPConnectionFile();
-		if (!smtpConnectionFile) {
+		let redisConnection = getRedisConnection();
+		if (!redisConnection) {
 			process.exit(1);
 		}
 
-		let googleOAuthClientIDFile = null;
+		let smtpConnection = getSMTPConnection();
+		if (!smtpConnection) {
+			process.exit(1);
+		}
+
+		let googleOAuthClientConfiguration = null;
 		if (args.google) {
-			googleOAuthClientIDFile = getGoogleOAuthClientIDFile();
-			if (!googleOAuthClientIDFile) {
+			googleOAuthClientConfiguration = getGoogleOAuthClientConfiguration();
+			if (!googleOAuthClientConfiguration) {
 				process.exit(1);
 			}
 		}
 
-		Email.setup(smtpConnectionFile);
+		Email.setup(smtpConnection);
 
-		Database.initDatabase(connectionString, isCouchDB, error => {
+		Database.init(dbBinding, dbConnection, error => {
 			if (error) {
-				Logger.error(`Unable to initialize Database connection: ${error.message}`, false);
+				Logger.error(error.message, false);
 				process.exit(1);
 			}
 			else {
-				HTTPServer.start(httpPort, httpsConfiguration, redisConnectionFile, { google: googleOAuthClientIDFile });
+				HTTPServer.start(httpPort, httpsConfiguration, redisConnection, { google: googleOAuthClientConfiguration });
 			}
 		});
 	}
@@ -98,7 +101,7 @@ let args = null;
 })();
 
 function printUsage() {
-	Logger.log("Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [(--postgresql PATH_TO_POSTGRESQL_JSON | --couch PATH_TO_COUCHDB_JSON) --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n", false);
+	Logger.log("Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [(--postgresql PATH_TO_POSTGRESQL_JSON | --couchdb PATH_TO_COUCHDB_JSON) --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n", false);
 	Logger.log("   --help         Prints this usage information.", false);
 	Logger.log("", false);
 	Logger.log("   --license      Path to license file.", false);
@@ -191,8 +194,8 @@ function getFile(argument) {
 	return file;
 }
 
-function getDBConnectionFile(db) {
-	return getConfigurationFile(db, {
+function getDBConnection(argument) {
+	return getConfigurationFile(argument, {
 		protocol: "string",
 		host: "string",
 		port: "number",
@@ -201,14 +204,14 @@ function getDBConnectionFile(db) {
 	});
 }
 
-function getRedisConnectionFile() {
+function getRedisConnection() {
 	return getConfigurationFile("redis", {
 		host: "string",
 		port: "number"
 	});
 }
 
-function getSMTPConnectionFile() {
+function getSMTPConnection() {
 	return getConfigurationFile("smtp", {
 		from: "string",
 		host: "string",
@@ -216,7 +219,7 @@ function getSMTPConnectionFile() {
 	});
 }
 
-function getGoogleOAuthClientIDFile() {
+function getGoogleOAuthClientConfiguration() {
 	return getConfigurationFile("google", {
 		clientID: "string",
 		clientSecret: "string",
