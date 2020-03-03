@@ -1,35 +1,109 @@
 class Table {
 	constructor(name, columns) {
 		this.name = name;
-		this.columns = new Set(columns);
+		this.columns = columns;
+		this.columnNames = columns.map(column => column.name);
 	}
 
-	get name() {
-		return this.name;
-	}
-
-	createSQL(type, columnsToSelect, columnsWithValues, whereValues, whereClause) {
-		switch (type) {
-			case Table.CREATE: return this.createCREATE();
-			case Table.INSERT: return this.createINSERT(columnsWithValues);
-			case Table.SELECT: return this.createSELECT(columnsToSelect, whereValues, whereClause);
-			case Table.UPDATE: return this.createUPDATE(columnsWithValues, whereValues, whereClause);
-			case Table.DELETE: return this.createDELETE(whereValues, whereClause);
-			default: throw new Error(`Unknown type '${type}'`);
+	getCreateStatement() {
+		let columnsDefinition = "";
+		for (let column of this.columns) {
+			columnsDefinition += `${column.definition},`;
 		}
+
+		return `CREATE TABLE IF NOT EXISTS ${this.name} (${removeTrailingComma(columnsDefinition)})`;
 	}
 
-	createCREATE() {
-		let sql = `CREATE TABLE IF NOT EXISTS ${this.name} (`;
+	getSelectStatement(columnNames = null, conditionParams = null) {
+		let columnsClause = "*";
+		if (columnNames) {
+			columnsClause = "(";
+
+			for (let columnName of columnNames) {
+				columnsClause += `${columnName},`;
+			}
+			columnsClause = removeTrailingComma(columnsClause);
+
+			columnsClause += ")"
+		}
+
+		let conditionClause = "";
+		if (conditionParams) {
+			conditionClause = " WHERE";
+
+			let valueIndex = 1;
+			for (let paramName of conditionParams) {
+				conditionClause += `${paramName}=%${valueIndex++} AND`;
+			}
+			conditionClause = removeTrailingAND(conditionClause);
+		}
+
+		return `SELECT ${columnsClause} FROM ${this.name}${conditionClause}`;
+	}
+
+	getInsertStatement() {
+		let columnsClause = "(";
+		let valuesClause = "(";
 
 		for (let column of this.columns) {
-			sql += column.toSQL() + ",";
+			columnsClause += `${column.name},`;
+			valuesClause += `%${valueIndex++},`;
 		}
-		sql = removeTrailingComma(sql);
-		sql += ")";
+		columnsClause = removeTrailingComma(columnsClause);
+		valuesClause = removeTrailingComma(valuesClause);
 
-		return sql;
+		columnsClause += ")"
+		valuesClause += ")"
+
+		return `INSERT INTO ${this.name} ${columnsClause} VALUES ${valuesClause}`;
 	}
+
+	getUpdateStatement(columnNames, conditionParams = null) {
+		let columnsClause = "(";
+
+		let valueIndex = 1;
+		for (let columnName of columnNames) {
+			columnsClause += `${columnName}=%${valueIndex++},`;
+		}
+		columnsClause = removeTrailingComma(columnsClause);
+
+		columnsClause += ")"
+
+		let conditionClause = "";
+		if (conditionParams) {
+			conditionClause = " WHERE";
+
+			for (let paramName of conditionParams) {
+				conditionClause += `${paramName}=%${valueIndex++} AND`;
+			}
+			conditionClause = removeTrailingAND(conditionClause);
+		}
+
+		return `UPDATE ${this.name} SET ${columnsClause}${conditionClause}`;
+	}
+
+	getDeleteStatement(conditionParams = null) {
+		let conditionClause = "";
+		if (conditionParams) {
+			conditionClause = " WHERE";
+
+			let valueIndex = 1;
+			for (let paramName of conditionParams) {
+				conditionClause += `${paramName}=${valueIndex++} AND`;
+			}
+			conditionClause = removeTrailingAND(conditionClause);
+		}
+
+		return `DELETE FROM ${this.name}${conditionClause}`;
+	}
+
+
+
+
+
+
+
+
 
 	createINSERT(columnsWithValues) {
 		let sql = "Insert into " + this.name;
@@ -139,16 +213,15 @@ class Table {
 }
 
 function removeTrailingComma(str) {
-	if (str[str.length - 1] === ",") {
-		return str.substring(0, str.length - 1);
-	}
-	return str;
+	return str[str.length - 1] === "," ? str.substring(0, str.length - 1) : str;
 }
 
-Table.CREATE = "CREATE";
+function removeTrailingAND(str) {
+	return str.slice(-4) === " AND" ? str.substring(0, str.length - 4) : str;
+}
+
 Table.INSERT = "INSERT";
 Table.SELECT = "SELECT";
 Table.UPDATE = "UPDATE";
-Table.DELETE = "DELETE";
 
 module.exports = Table;

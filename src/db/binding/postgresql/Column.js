@@ -5,23 +5,18 @@ class Column {
 		this.primaryKey = primaryKey;
 		this.foreignKey = foreignKey;
 		this.constraints = constraints;
-	}
 
-	toSQL() {
-		let sql = `${this.name} ${this.type} `;
-
+		this.definition = `${this.name} ${this.type} `;
 		if (this.primaryKey) {
-			sql += `PRIMARY KEY `;
+			this.definition += `PRIMARY KEY `;
 		}
 		else if (this.foreignKey) {
-			sql += `${this.foreignKey} `;
+			this.definition += `${this.foreignKey} `;
 		}
-
 		if (this.constraints) {
-			sql += this.constraints;
+			this.definition += this.constraints;
 		}
-
-		return sql.trim();
+		this.definition.trim();
 	}
 }
 
