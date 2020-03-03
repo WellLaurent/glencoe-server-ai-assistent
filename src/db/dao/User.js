@@ -14,7 +14,7 @@ class User {
 		if (typeof id !== "string" || id.length === 0) {
 			throw new TypeError("Argument 'id' must be a non-empty string");
 		}
-		this._id = `${authenticationProvider}-${id}`;
+		this.id = `${authenticationProvider}-${id}`;
 
 		if (typeof email !== "string" || email.length === 0) {
 			throw new TypeError("Argument 'email' must be a non-empty string");
@@ -40,9 +40,9 @@ class User {
 	}
 
 	static create(user, callback) {
-		User.restore(user._id, (error, restoredUser) => {
+		User.restore(user.id, (error, restoredUser) => {
 			if (!error) {
-				callback(new Error(`Unable to create user: User '${restoredUser._id}' already exists`), null);
+				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);
 			}
 			else {
 				Database.createUser(user, callback);
@@ -126,7 +126,7 @@ class User {
 	static store(user, callback) {
 		Database.storeUser(user, (error, storedUser) => {
 			if (error) {
-				callback(new Error(`Unable to store user '${user._id}'`), null);
+				callback(new Error(`Unable to store user '${user.id}'`), null);
 			}
 			else {
 				callback(null, storedUser);

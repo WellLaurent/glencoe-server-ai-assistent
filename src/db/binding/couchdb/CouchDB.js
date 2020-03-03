@@ -32,18 +32,20 @@ function createUsersDatabase(callback) {
 exports.createUser = function (user, callback) {
 	createDatabaseForUser(user, error => {
 		if (error) {
-			callback(new Error(`Unable to create database for user '${user._id}'`), null);
+			callback(new Error(`Unable to create database for user '${user.id}'`), null);
 		}
 		else {
+			user._id = user.id;
+			delete user.id;
 			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
 		}
 	});
 };
 
 function createDatabaseForUser(user, callback) {
-	testDatabase(user._id, error => {
+	testDatabase(user.id, error => {
 		if (error) {
-			createDatabase(user._id, callback);
+			createDatabase(user.id, callback);
 		}
 		else {
 			callback(null, null);
@@ -52,64 +54,103 @@ function createDatabaseForUser(user, callback) {
 }
 
 exports.storeUser = function (user, callback) {
-	exports.restoreUser(user._id, (error, restoredUser) => {
+	restoreUser(user.id, (error, restoredUser) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
+			user._id = restoredUser._id;
 			user._rev = restoredUser._rev;
+			delete user.id;
 			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
 		}
 	});
 };
 
-exports.restoreUser = function (id, callback) {
-	getDatabase(USERS_DATABASE_NAME).get(id, callback);
+exports.restoreUser = function (userId, callback) {
+	restoreUser(userId, callback, true);
 };
 
-exports.deleteUser = function (id, callback) {
-	exports.restoreUser(id, (error, restoredUser) => {
+exports.deleteUser = function (userId, callback) {
+	restoreUser(userId, (error, restoredUser) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			getDatabase(USERS_DATABASE_NAME).destroy(id, restoredUser._rev, callback);
+			getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, callback);
 		}
 	});
 };
 
-/* FeatureModel */
-
-exports.storeFeatureModel = function (featureModel, callback) {
-	exports.restoreFeatureModel(featureModel.userId, featureModel._id, (error, restoredFeatureModel) => {
+function restoreUser(userId, callback, removeCouchDBProperties = false) {
+	getDatabase(USERS_DATABASE_NAME).get(userId, (error, restoredUser) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			featureModel._id = removeLeadingUnderscores(featureModel._id);
+			if (removeCouchDBProperties) {
+				restoredUser.id = restoredUser._id;
+				delete restoredUser._id;
+				delete restoredUser._rev;
+			}
+
+			callback(null, restoredUser);
+		}
+	});
+}
+
+/* FeatureModel */
+
+exports.storeFeatureModel = function (featureModel, callback) {
+	restoreFeatureModel(featureModel.userId, featureModel.id, (error, restoredFeatureModel) => {
+		if (error) {
+			featureModel._id = removeLeadingUnderscores(featureModel.id);
+			delete featureModel.id;
+			getDatabase(featureModel.userId).insert(featureModel, callback);
+		}
+		else {
+			featureModel._id = restoredFeatureModel._id;
 			featureModel._rev = restoredFeatureModel._rev;
+			delete featureModel.id;
 			getDatabase(featureModel.userId).insert(featureModel, callback);
 		}
 	});
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	getDatabase(userId).get(removeLeadingUnderscores(featureModelId), callback);
+	restoreFeatureModel(userId, featureModelId, callback, true);
 };
 
 exports.deleteFeatureModel = function (userId, featureModelId, callback) {
-	exports.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
+	restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			getDatabase(userId).destroy(removeLeadingUnderscores(featureModelId), restoredFeatureModel._rev, callback);
+			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, callback);
 		}
 	});
 };
 
+function restoreFeatureModel(userId, featureModelId, callback, removeCouchDBProperties = false) {
+	getDatabase(userId).get(removeLeadingUnderscores(featureModelId), (error, restoredFeatureModel) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			if (removeCouchDBProperties) {
+				restoredFeatureModel.id = restoredFeatureModel._id;
+				delete restoredFeatureModel._id;
+				delete restoredFeatureModel._rev;
+			}
+
+			callback(null, restoredFeatureModel);
+		}
+	});
+}
+
 function removeLeadingUnderscores(id) {
-	while (id[0] === "_") {	// CouchDB does not allow _id starting with underscore
+	while (id[0] === "_") {	// CouchDB does not allow value of _id starting with underscore
 		id = id.substring(1);
 	}
 	return id;
@@ -118,7 +159,7 @@ function removeLeadingUnderscores(id) {
 exports.restoreAllFeatureModels = function (userId, callback) {
 	getDatabase(userId).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
 		if (error) {
-			callback(null, []);
+			callback(error, null);
 		}
 		else {
 			callback(null, body.rows.map(row => row.doc));

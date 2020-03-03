@@ -27,13 +27,13 @@ exports.setup = function (credentials) {
 						return done(error, null);
 					}
 					else {
-						Logger.success(`Created Google account: ${user._id}`);
-						return signin(user._id, done);
+						Logger.success(`Created Google account: ${user.id}`);
+						return signin(user.id, done);
 					}
 				});
 			}
 			else {
-				return signin(user._id, done);
+				return signin(user.id, done);
 			}
 		});
 	}));
@@ -52,8 +52,8 @@ function signin(id, done) {
 			return done(error, null);
 		}
 		else {
-			Logger.success(`Signed in with Google account: ${user._id}`);
-			return done(null, user._id);
+			Logger.success(`Signed in with Google account: ${user.id}`);
+			return done(null, user.id);
 		}
 	});
 }

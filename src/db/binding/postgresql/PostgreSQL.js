@@ -8,7 +8,7 @@ const DATABASE_NAME = "glencoe";
 let usersTable = null;
 let featureModelsTable = null;
 
-const TABLES = [	// TODO: create indexes?
+const TABLES = [
 	usersTable = new Table("Users", [
 		new Column("id", "text", "NOT NULL"),
 		new Column("authenticationProvider", "text", "NOT NULL"),

@@ -2,7 +2,7 @@ const Database = require("../Database");
 
 class FeatureModel {
 	constructor(userId, gfm) {
-		this._id = gfm.id;
+		this.id = gfm.id;
 		this.userId = userId;
 		this.gfm = gfm;
 	}
@@ -10,7 +10,7 @@ class FeatureModel {
 	static store(featureModel, callback) {
 		Database.storeFeatureModel(featureModel, (error, storedFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to store feature model '${featureModel._id}'`), null);
+				callback(new Error(`Unable to store feature model '${featureModel.id}'`), null);
 			}
 			else {
 				callback(null, storedFeatureModel);

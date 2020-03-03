@@ -277,7 +277,7 @@ router.post("/resetPassword", (request, response) => {
 									Router.sendError(response, error.message);
 								}
 								else {
-									Logger.success(`Resetted password for account '${user._id}'`);
+									Logger.success(`Resetted password for account '${user.id}'`);
 									Router.sendSuccess(response);
 								}
 							});
@@ -311,12 +311,12 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 					return done(new Error("Password mismatch"), null);
 				}
 				else {
-					User.signin(user._id, (error, user) => {
+					User.signin(user.id, (error, user) => {
 						if (error) {
 							return done(error, null);
 						}
 						else {
-							return done(null, user._id);
+							return done(null, user.id);
 						}
 					});
 				}
