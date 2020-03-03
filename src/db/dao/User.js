@@ -51,6 +51,7 @@ class User {
 						callback(error, null);
 					}
 					else {
+						// TODO: move into CouchDB
 						Database.initFeatureModelsForUser(user._id, user, error => {
 							if (error) {
 								callback(new Error(`Unable to init feature models for user '${user._id}'`), null);
@@ -76,6 +77,7 @@ class User {
 					user.firstSignIn = now;
 				}
 				user.lastSignIn = now;
+
 				User.store(user, callback);
 			}
 		});
