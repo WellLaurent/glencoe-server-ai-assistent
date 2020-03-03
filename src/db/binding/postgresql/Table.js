@@ -1,30 +1,97 @@
-// colmuns = set[column]
-const StatementType = {
-	create: 1,
-	select: 2,
-	insert: 3,
-	update: 4,
-	delete: 5
-};
-
-function removeLastCommaOfString(aString) {
-	let out = aString;
-
-	if (aString.lastIndexOf(",") === aString.length - 2) {
-		out = aString.slice(0, -2);
-	}
-
-	return out;
-}
-
 class Table {
-	constructor(tableName, columns) {
-		this.tableName = tableName;
-		this.columns = columns;
+	constructor(name, columns) {
+		this.name = name;
+		this.columns = new Set(columns);
 	}
 
-	get getTableName() {
-		return this.tableName;
+	get name() {
+		return this.name;
+	}
+
+	createSQL(type, columnsToSelect, columnsWithValues, whereValues, whereClause) {
+		switch (type) {
+			case Table.CREATE: return this.createCREATE();
+			case Table.INSERT: return this.createINSERT(columnsWithValues);
+			case Table.SELECT: return this.createSELECT(columnsToSelect, whereValues, whereClause);
+			case Table.UPDATE: return this.createUPDATE(columnsWithValues, whereValues, whereClause);
+			case Table.DELETE: return this.createDELETE(whereValues, whereClause);
+			default: throw new Error(`Unknown type '${type}'`);
+		}
+	}
+
+	createCREATE() {
+		let sql = `CREATE TABLE IF NOT EXISTS ${this.name} (`;
+
+		for (let column of this.columns) {
+			sql += column.toSQL() + ",";
+		}
+		sql = removeTrailingComma(sql);
+		sql += ")"
+
+		return sql;
+	}
+
+	createINSERT(columnsWithValues) {
+		let sql = "Insert into " + this.name;
+		let sqlColumns = "(";
+		let sqlValues = "Values (";
+		let nextValueNumber = 1;
+		let values = [];
+
+		for (let [column, value] of columnsWithValues) {
+			if ((typeof (value) !== "undefined") && (value !== null)) {
+				sqlColumns += column + ",";
+				sqlValues += "$" + nextValueNumber + ",";
+				values.push(value);
+				nextValueNumber++;
+			}
+		}
+
+		sqlColumns = removeTrailingComma(sqlColumns) + ")";
+		sqlValues = removeTrailingComma(sqlValues) + ")";
+		sql += sqlColumns + sqlValues;
+
+		return new Map([[sql, values]]);
+	}
+
+	createSELECT(columnsToSelect, whereValues, aWhereClause) {
+		return this.createSELECTorDELETE(Table.SELECT, columnsToSelect, whereValues, aWhereClause);
+	}
+
+	createUPDATE(columnsWithValues, whereValues, aWhereClause) {
+		let sql = "Update " + this.name + " Set ";
+		let setClause = "";
+		let whereClause = aWhereClause;
+		let values = [];
+		let nextValueNumber = 1;
+
+		for (let [column, value] of columnsWithValues) {
+			if ((typeof (value) !== "undefined") && (value !== null)) {
+				setClause += column + " = $" + nextValueNumber + ",";
+				values.push(value);
+				nextValueNumber++;
+			}
+		}
+
+		for (let [where, value] of whereValues) {
+			if (whereClause !== "") {
+				whereClause += " and " + where + " = $" + nextValueNumber;
+			}
+			else {
+				whereClause += " Where " + where + " = $" + nextValueNumber;
+			}
+
+			values.push(value);
+			nextValueNumber++;
+		}
+
+		setClause = removeTrailingComma(setClause);
+		sql += setClause + whereClause;
+		return new Map([[sql, values]]);
+	}
+
+	createDELETE(whereValues, aWhereClause) {
+		return this.createSELECTorDELETE(Table.DELETE, "", whereValues, aWhereClause);
 	}
 
 	generateWhereClauseWithValues(whereValues, aWhereClause) {
@@ -47,17 +114,17 @@ class Table {
 		return new Map([[whereClause, values]]);
 	}
 
-	generateDeleteOrSelectSQL(type, columnsToSelect, whereValues, aWhereClause) {
+	createSELECTorDELETE(type, columnsToSelect, whereValues, aWhereClause) {
 		let sql = "";
 
-		if (type === StatementType.select) {
-			sql = "Select " + columnsToSelect + " From " + this.tableName;
+		if (type === Table.SELECT) {
+			sql = `SELECT ${columnsToSelect} FROM ${this.name}`;
 		}
 		else {
-			sql = "Delete From " + this.tableName;
+			sql = `DELETE FROM ${this.name}`;
 		}
 
-		if ((typeof (whereValues) !== "undefined") && (whereValues !== null)) {
+		if (whereValues !== null && whereValues !== undefined) {
 			let whereClauseWithValues = this.generateWhereClauseWithValues(whereValues, aWhereClause);
 			let whereClause = whereClauseWithValues.keys().next().value;
 			let values = whereClauseWithValues.values().next().value;
@@ -67,100 +134,19 @@ class Table {
 			return sql + aWhereClause;
 		}
 	}
-
-	generateCreateSQL() {
-		let SQL = "Create Table If not Exists " + this.tableName + " (";
-		let count = 0;
-
-		for (let aColumn of this.columns) {
-			if (count === this.columns.size - 1) {
-				SQL += aColumn.columnSQL;
-			}
-			else {
-				SQL += aColumn.columnSQL + ",";
-			}
-
-			count++;
-		}
-
-		return (SQL += ")");
-	}
-
-	generateInsertSQL(columnsWithValues) {
-		let sql = "Insert into " + this.tableName;
-		let sqlColumns = "(";
-		let sqlValues = "Values (";
-		let nextValueNumber = 1;
-		let values = [];
-
-		for (let [column, value] of columnsWithValues) {
-			if ((typeof (value) !== "undefined") && (value !== null)) {
-				sqlColumns += column + ", ";
-				sqlValues += "$" + nextValueNumber + ", ";
-				values.push(value);
-				nextValueNumber++;
-			}
-		}
-
-		sqlColumns = removeLastCommaOfString(sqlColumns) + ")";
-		sqlValues = removeLastCommaOfString(sqlValues) + ")";
-		sql += sqlColumns + sqlValues;
-		return new Map([[sql, values]]);
-	}
-
-	generateSelectSQL(columnsToSelect, whereValues, aWhereClause) {
-		return this.generateDeleteOrSelectSQL(StatementType.select, columnsToSelect, whereValues, aWhereClause);
-	}
-
-	generateDeleteSQL(whereValues, aWhereClause) {
-		return this.generateDeleteOrSelectSQL(StatementType.delete, "", whereValues, aWhereClause);
-	}
-
-	generateUpdateSQL(columnsWithValues, whereValues, aWhereClause) {
-		let sql = "Update " + this.tableName + " Set ";
-		let setClause = "";
-		let whereClause = aWhereClause;
-		let values = [];
-		let nextValueNumber = 1;
-
-		for (let [column, value] of columnsWithValues) {
-			if ((typeof (value) !== "undefined") && (value !== null)) {
-				setClause += column + " = $" + nextValueNumber + ", ";
-				values.push(value);
-				nextValueNumber++;
-			}
-		}
-
-		for (let [where, value] of whereValues) {
-			if (whereClause !== "") {
-				whereClause += " and " + where + " = $" + nextValueNumber;
-			}
-			else {
-				whereClause += " Where " + where + " = $" + nextValueNumber;
-			}
-
-			values.push(value);
-			nextValueNumber++;
-		}
-
-		setClause = removeLastCommaOfString(setClause);
-		sql += setClause + whereClause;
-		return new Map([[sql, values]]);
-	}
-
-	generateSQLStatement(type, columnsToSelect, columnsWithValues, whereValues, whereClause) {
-		switch (type) {
-			case StatementType.create: return this.generateCreateSQL();
-			case StatementType.select: return this.generateSelectSQL(columnsToSelect, whereValues, whereClause);
-			case StatementType.insert: return this.generateInsertSQL(columnsWithValues);
-			case StatementType.update: return this.generateUpdateSQL(columnsWithValues, whereValues, whereClause);
-			case StatementType.delete: return this.generateDeleteSQL(whereValues, whereClause);
-			default:
-				return "";
-		}
-	}
 }
 
-module.exports.StatementType = StatementType;
-module.exports.Table = Table;
+function removeTrailingComma(str) {
+	if (str[str.length - 1] === ",") {
+		return str.substring(0, str.length - 1);
+	}
+	return str;
+}
 
+Table.CREATE = "CREATE";
+Table.INSERT = "INSERT";
+Table.SELECT = "SELECT";
+Table.UPDATE = "UPDATE";
+Table.DELETE = "DELETE";
+
+module.exports = Table;

@@ -2,11 +2,11 @@ const nano = require("nano");
 
 const User = require("../../dao/User");
 
+const REQUIRED_DATABASES = [User.DB_NAME];
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
 let client = null;
 let username = null;
-let requiredDatabases = [User.DB_NAME];
 
 /* init */
 
@@ -14,13 +14,13 @@ exports.init = function (connection, callback) {
 	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
 	username = connection.username;
 
-	requiredDatabases = new Set(requiredDatabases);
-	for (let databaseName of requiredDatabases) {
-		initRequiredDatabase(databaseName, callback);
+	let requiredDatbases = new Set(REQUIRED_DATABASES);
+	for (let databaseName of requiredDatbases) {
+		createRequiredDatabase(databaseName, callback);
 	}
 };
 
-function initRequiredDatabase(databaseName, callback) {
+function createRequiredDatabase(databaseName, callback) {
 	exports.testDatabase(databaseName, error => {
 		if (error) {
 			exports.createDatabase(databaseName, error => {
@@ -28,23 +28,23 @@ function initRequiredDatabase(databaseName, callback) {
 					callback(error, null);
 				}
 				else {
-					onInitializedRequiredDatabase(databaseName, () => {
+					onCreatedRequiredDatabase(databaseName, () => {
 						callback(null, client);
 					});
 				}
 			});
 		}
 		else {
-			onInitializedRequiredDatabase(databaseName, () => {
+			onCreatedRequiredDatabase(databaseName, () => {
 				callback(null, client);
 			});
 		}
 	});
 }
 
-function onInitializedRequiredDatabase(databaseName, callback) {
-	requiredDatabases.delete(databaseName);
-	if (requiredDatabases.size === 0) {
+function onCreatedRequiredDatabase(databaseName, callback) {
+	REQUIRED_DATABASES.delete(databaseName);
+	if (REQUIRED_DATABASES.size === 0) {
 		callback();
 	}
 }
@@ -99,7 +99,7 @@ function removeLeadingUnderscores(id) {	// TODO: redundant?
 	return id;
 }
 
-/* Common */
+/* Common */	// TOOD: check export
 
 exports.testDatabase = function (databaseName, callback) {
 	getSecurityObject(databaseName, error => {

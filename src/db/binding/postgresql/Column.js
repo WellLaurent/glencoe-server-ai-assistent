@@ -1,27 +1,27 @@
 class Column {
-	constructor(columnName, type, PK = "", FK = "", condition = "") {
-		this.columnName = columnName;
+	constructor(name, type, primaryKey = false, foreignKey = null, constraints = null) {
+		this.name = name;
 		this.type = type;
-		this.PK = PK;
-		this.FK = FK;
-		this.condition = condition;
+		this.primaryKey = primaryKey;
+		this.foreignKey = foreignKey;
+		this.constraints = constraints;
 	}
 
-	get columnSQL() {
-		let SQL = this.columnName + " " + this.type + " ";
+	toSQL() {
+		let sql = `${this.name} ${this.type} `;
 
-		if (this.PK !== "") {
-			SQL += this.PK + " ";
+		if (this.primaryKey) {
+			sql += `"PRIMARY KEY" `;
 		}
-		else if (this.FK !== "") {
-			SQL += this.FK + " ";
-		}
-
-		if (this.condition !== "") {
-			SQL += this.condition;
+		else if (this.foreignKey) {
+			sql += `${this.foreignKey} `;
 		}
 
-		return SQL;
+		if (this.constraints) {
+			sql += this.constraints;
+		}
+
+		return sql;
 	}
 }
 
