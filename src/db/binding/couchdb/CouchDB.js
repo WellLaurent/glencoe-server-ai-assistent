@@ -1,7 +1,6 @@
 const nano = require("nano");
 
 const USERS_DATABASE_NAME = "users";
-const REQUIRED_DATABASES = [USERS_DATABASE_NAME];
 
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
@@ -14,39 +13,18 @@ exports.setup = function (connection, callback) {
 	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
 	username = connection.username;
 
-	let requiredDatbases = new Set(REQUIRED_DATABASES);
-	for (let databaseName of requiredDatbases) {
-		createRequiredDatabase(databaseName, callback);
-	}
+	createUsersDatabase(callback);
 };
 
-function createRequiredDatabase(databaseName, callback) {
-	testDatabase(databaseName, error => {
+function createUsersDatabase(callback) {
+	testDatabase(USERS_DATABASE_NAME, error => {
 		if (error) {
-			createDatabase(databaseName, error => {
-				if (error) {
-					callback(error, null);
-				}
-				else {
-					onCreatedRequiredDatabase(databaseName, () => {
-						callback(null, null);
-					});
-				}
-			});
+			createDatabase(USERS_DATABASE_NAME, callback);
 		}
 		else {
-			onCreatedRequiredDatabase(databaseName, () => {
-				callback(null, null);
-			});
+			callback(null, null);
 		}
 	});
-}
-
-function onCreatedRequiredDatabase(databaseName, callback) {
-	REQUIRED_DATABASES.delete(databaseName);
-	if (REQUIRED_DATABASES.size === 0) {
-		callback();
-	}
 }
 
 /* User */

@@ -94,8 +94,6 @@ class Table {
 		return this.createSELECTorDELETE(Table.DELETE, "", whereValues, aWhereClause);
 	}
 
-
-
 	createSELECTorDELETE(type, columnsToSelect, whereValues, aWhereClause) {
 		let sql = null;
 

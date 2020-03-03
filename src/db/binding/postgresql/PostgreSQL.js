@@ -5,7 +5,7 @@ const Table = require("./Table");
 
 const DATABASE_NAME = "glencoe";
 
-const REQUIRED_TABLES = [
+const TABLES = [
 	new Table("Users", [
 		new Column("ID", "serial", true),
 		new Column("_id", "text", false, null, "UNIQUE NOT NULL"),
@@ -35,26 +35,26 @@ let modelTable = null;
 /* Setup */
 
 exports.setup = function (connection, callback) {
-	createRequiredDatabase(connection, error => {
+	createDatabase(connection, error => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			connectClient(connection, DATABASE_NAME, (error, connectedClient) => {
+			connect(connection, DATABASE_NAME, (error, connectedClient) => {
 				if (error) {
 					callback(error, null);
 				}
 				else {
 					client = connectedClient;
-					createRequiredTables(callback);
+					createTables(callback);
 				}
 			});
 		}
 	});
 };
 
-function createRequiredDatabase(connection, callback) {
-	connectClient(connection, "postgres", (error, connectedClient) => {
+function createDatabase(connection, callback) {
+	connect(connection, "postgres", (error, connectedClient) => {
 		if (error) {
 			callback(error, null);
 		}
@@ -62,18 +62,89 @@ function createRequiredDatabase(connection, callback) {
 			connectedClient.query(`SELECT datname FROM pg_catalog.pg_database WHERE lower(datname) = lower('${DATABASE_NAME}')`, (error, result) => {
 				if (error) {
 					connectedClient.end();
-					callback(error, null);
+					callback(new Error(`Unable to create database: ${error.message}`), null);
 				}
 				else if (result.rowCount === 0) {
 					connectedClient.query(`CREATE DATABASE ${DATABASE_NAME}`, error => {
 						connectedClient.end();
 						if (error) {
-							callback(new Error(`Unable to create database '${DATABASE_NAME}'`), null);
+							callback(new Error(`Unable to create database '${DATABASE_NAME}': ${error.message}`), null);
 						}
 						else {
-							callback(null);
+							callback(null, null);
 						}
 					});
+				}
+				else {
+					callback(null, null);
+				}
+			});
+		}
+	});
+}
+
+function connect(connection, databaseName, callback) {
+	let client = new pg.Client(`postgresl://${connection.username}:${connection.password}@${connection.host}:${connection.port}/${databaseName}`);
+
+	client.connect(error => {
+		if (error) {
+			callback(new Error(`Unable to connect: ${error.message}`), null);
+		}
+		else {
+			callback(null, client);
+		}
+	});
+}
+
+async function createTables(callback) {
+	for (let table of TABLES) {
+		try {
+			await client.query(table.createSQL(Table.CREATE, null));
+		}
+		catch (error) {
+			callback(new Error(`Unable to create table '${table.name}'`), null);
+		}
+	}
+
+	callback(null, null);
+}
+
+/* User */
+
+/* FeatureModel */
+
+exports.storeFeatureModel = function (featureModel, callback) {
+	let statementWithValues = modelTable.createSQL(Table.SELECT, "*", null, new Map([["_id", featureModel._id]]), "");
+	let statement = statementWithValues.keys().next().value;
+	let values = statementWithValues.values().next().value;
+
+	testRowExistence(statement, values, (error, type) => {
+		if (error) {
+			callback(error, null);
+		}
+		else if (type === Table.INSERT) {
+			insertFeatureModel(featureModel, callback);
+		}
+		else {
+			updateFeatureModel(featureModel, callback);
+		}
+	});
+};
+
+function insertFeatureModel(featureModel, callback) {
+	selectPKFromUser(featureModel.userId, (error, id) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			let columnsWithValues = new Map([["_id", featureModel._id], ["UserID", id], ["gfm", JSON.stringify(featureModel.gfm)]]);
+			let statementWithValues = modelTable.createSQL(Table.INSERT, null, columnsWithValues, null, "");
+			let statement = statementWithValues.keys().next().value;
+			let values = statementWithValues.values().next().value;
+
+			client.query(statement, values, error => {
+				if (error) {
+					callback(new Error("Unable to insert Model " + error.message), null);
 				}
 				else {
 					callback(null);
@@ -83,44 +154,22 @@ function createRequiredDatabase(connection, callback) {
 	});
 }
 
-function connectClient(connection, dbName, callback) {
-	let client = new pg.Client(`postgresl://${connection.username}:${connection.password}@${connection.host}:${connection.port}/${dbName}`);
+function updateFeatureModel(featureModel, callback) {
+	let columnsWithValues = new Map([["gfm", featureModel.gfm]]);
+	let whereValues = new Map([["_id", featureModel._id]]);
+	let statementWithValues = modelTable.createSQL(Table.UPDATE, null, columnsWithValues, whereValues, "");
+	let statement = statementWithValues.keys().next().value;
+	let values = statementWithValues.values().next().value;
 
-	client.connect(error => {
-		if (error) {
-			callback(new Error(`Unable to connect client: ${error.message}`), null);
-		}
-		else {
-			callback(null, client);
-		}
-	});
+	client.query(statement, values, callback);
 }
-
-async function createRequiredTables(callback) {
-	let requiredTables = new Set(REQUIRED_TABLES);
-	for (let requiredTable of requiredTables) {
-		try {
-			await client.query(requiredTable.createSQL(Table.CREATE, null));
-		}
-		catch (error) {
-			callback(new Error(`Unable to create required table '${requiredTable.name}'`), null);
-		}
-	}
-	callback(null);
-}
-
-/* User */
-
-/* FeatureModel */
 
 /* Common */
 
-/* TODO */
-
-function checkIfInsertOrUpdate(statement, values, callback) {
+function testRowExistence(statement, values, callback) {
 	client.query(statement, values, (error, result) => {
 		if (error) {
-			callback(new Error("Unable to decide if update or insert"), null);
+			callback(new Error(`Unable to test row existence:; ${error.message}`), null);
 		}
 		else if (result.rowCount === 0) {
 			callback(null, Table.INSERT);
@@ -130,6 +179,10 @@ function checkIfInsertOrUpdate(statement, values, callback) {
 		}
 	});
 }
+
+/* TODO */
+
+
 
 function parseRowsToJSON(rows) {
 	let jsonText = "";
@@ -263,24 +316,7 @@ function updateFeatureModel(featureModel, callback) {
 	});
 }
 
-exports.storeFeatureModel = function (featureModel, callback) {
-	let whereValues = new Map([["_id", featureModel._id]]);
-	let statementWithValues = modelTable.createSQL(Table.SELECT, "*", null, whereValues, "");
-	let statement = statementWithValues.keys().next().value;
-	let values = statementWithValues.values().next().value;
 
-	checkIfInsertOrUpdate(statement, values, (error, result) => {
-		if (error) {
-			callback(new Error("Unable to store FeatureModel"), null);
-		}
-		else if (result === Table.INSERT) {
-			insertFeatureModel(featureModel, callback);
-		}
-		else {
-			updateFeatureModel(featureModel, callback);
-		}
-	});
-};
 
 exports.restoreFeatureModel = function (userId, featureModelID, callback) {
 	let whereValues = new Map([["_id", featureModelID]]);
@@ -327,7 +363,7 @@ exports.createUser = exports.storeUser = function (user, callback) {
 	let statement = statementWithValues.keys().next().value;
 	let values = statementWithValues.values().next().value;
 
-	checkIfInsertOrUpdate(statement, values, (error, result) => {
+	testRowExistence(statement, values, (error, result) => {
 		if (error) {
 			callback(new Error("Unable to store User " + error.message), null);
 		}
