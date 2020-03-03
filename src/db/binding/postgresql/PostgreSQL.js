@@ -1,8 +1,8 @@
 const pg = require("pg");
 
-const Table = require("../Table").Table;
-const StatementType = require("../Table").StatementType;
-const Column = require("../Column");
+const Table = require("./Table").Table;
+const StatementType = require("./Table").StatementType;
+const Column = require("./Column");
 
 const DB_NAME = "glencoe";
 
@@ -240,8 +240,8 @@ exports.deleteUser = function (aID, callback) {
 	});
 };
 
-exports.deleteFeatureModel = function (aID, callback) {
-	const whereValues = new Map([["_id", aID]]);
+exports.deleteFeatureModel = function (userId, fetureModel,dcallback) {
+	const whereValues = new Map([["_id", featureModelId]]);
 	const statementWithValues = modelTable.generateSQLStatement(StatementType.delete, null, null, whereValues, "");
 	const statement = statementWithValues.keys().next().value;
 	const values = statementWithValues.values().next().value;
@@ -348,7 +348,7 @@ exports.storeFeatureModel = function (featureModel, callback) {
 	});
 };
 
-exports.restoreFeatureModel = function (featureModelID, callback) {
+exports.restoreFeatureModel = function (userId, featureModelID, callback) {
 	const whereValues = new Map([["_id", featureModelID]]);
 	const statementWithValues = modelTable.generateSQLStatement(StatementType.select, "*", null, whereValues, "");
 	const statement = statementWithValues.keys().next().value;
@@ -367,7 +367,7 @@ exports.restoreFeatureModel = function (featureModelID, callback) {
 	});
 };
 
-exports.getAllFeatureModels = function (userID, callback) {
+exports.restoreAllFeatureModels = function (userID, callback) {
 	const subSelectValues = new Map([["_id", userID]]);
 	const subSelectWithValues = userTable.generateSQLStatement(StatementType.select, "ID", null, subSelectValues, "");
 	const subSelect = subSelectWithValues.keys().next().value;

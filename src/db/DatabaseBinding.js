@@ -1,4 +1,4 @@
 module.exports = Object.freeze({
-	COUCHDB: require("./binding/CouchDB"),
-	POSTGRESQL: require("./binding/PostgreSQL")
+	COUCHDB: require("./binding/couchdb/CouchDB"),
+	POSTGRESQL: require("./binding/postgresql/PostgreSQL")
 });

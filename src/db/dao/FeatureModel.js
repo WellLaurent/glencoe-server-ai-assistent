@@ -59,7 +59,7 @@ class FeatureModel {
 	}
 
 	static restoreAll(userId, callback) {
-		Database.getAllFeatureModels(userId, callback);
+		Database.restoreAllFeatureModels(userId, callback);
 	}
 }
 

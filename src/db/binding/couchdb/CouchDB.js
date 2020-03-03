@@ -1,6 +1,6 @@
 const nano = require("nano");
 
-const User = require("../dao/User");
+const User = require("../../dao/User");
 
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
@@ -55,10 +55,18 @@ exports.storeUser = function (user, callback) {
 	exports.getDatabase(User.DB_NAME).insert(user, callback);
 };
 
-/* Common */
+exports.restoreUser = function (id, callback) {
+	exports.getDatabase(User.DB_NAME).get(id, callback);
+};
 
-exports.getAllDocuments = function (databaseName, callback) {
-	exports.getDatabase(databaseName).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
+exports.deleteUser = function (id, rev, callback) {
+	exports.getDatabase(User.DB_NAME).destroy(id, rev, callback);
+};
+
+/* FeatureModel */
+
+exports.restoreAllFeatureModels = function (userId, callback) {
+	exports.getDatabase(userId).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
 		if (error) {
 			callback(null, []);
 		}
@@ -67,6 +75,31 @@ exports.getAllDocuments = function (databaseName, callback) {
 		}
 	});
 };
+
+exports.deleteAllFeatureModels = function (userId, callback) {
+	client.db.destroy(userId, callback);
+};
+
+exports.storeFeatureModel = function (featureModel, callback) {
+	exports.getDatabase(featureModel.userId).insert(featureModel, callback);
+};
+
+exports.restoreFeatureModel = function (userId, featureModelId, callback) {
+	exports.getDatabase(userId).get(removeLeadingUnderscores(featureModelId), callback);
+};
+
+exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, callback) {	// TODO: remove rev
+	exports.getDatabase(userId).destroy(removeLeadingUnderscores(featureModelID), featureModelRev, callback);
+};
+
+function removeLeadingUnderscores(id) {	// TODO: redundant?
+	while (id[0] === "_") {	// CouchDB does not allow _id starting with underscore
+		id = id.substring(1);
+	}
+	return id;
+}
+
+/* Common */
 
 exports.testDatabase = function (databaseName, callback) {
 	getSecurityObject(databaseName, error => {
@@ -139,13 +172,30 @@ exports.getDatabase = function (databaseName) {
 	return client.use(databaseName);
 };
 
-exports.deleteDatabase = function (databaseName, callback) {
-	client.db.destroy(databaseName, error => {
-		if (error) {
-			callback(new Error(`Unable to delete database '${databaseName}': ${error.message}`), null);
-		}
-		else {
-			callback(null, null);
-		}
-	});
+
+
+
+// Only for CouchDB -> when PostgreSQL call callback	// TODO
+exports.initFeatureModelsForUser = function (id, user, callback) {
+	if (db === Databasetype.couchDB) {
+		CouchDB.testDatabase(id, error => {
+			if (error) {
+				CouchDB.createDatabase(id, error => {
+					if (error) {
+						callback(new Error(`Unable to init feature models for user: ${error.message}`), null);
+					}
+					else {
+						callback(null, user);
+					}
+				});
+			}
+			else {
+				callback(null, user);
+			}
+		});
+	}
+	else {
+		callback(null, user);
+	}
 };
+
