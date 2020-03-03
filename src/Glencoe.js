@@ -61,7 +61,7 @@ let args = null;
 			dbConnection = getDBConnection("couchdb");
 		}
 
-		if (!(dbBinding && bConnection)) {
+		if (!(dbBinding && dbConnection)) {
 			process.exit(1);
 		}
 

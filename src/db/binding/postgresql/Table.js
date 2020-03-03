@@ -39,7 +39,7 @@ class Table {
 			valuesClause += `%${i},`;
 		}
 		valuesClause = removeTrailingComma(valuesClause);
-		valuesClause += ")"
+		valuesClause += ")";
 
 		return `INSERT INTO ${this.name} ${columnsClause} VALUES ${valuesClause}`;
 	}
@@ -53,7 +53,7 @@ class Table {
 		}
 		columnsClause = removeTrailingComma(columnsClause);
 
-		columnsClause += ")"
+		columnsClause += ")";
 
 		let conditionClause = "";
 		if (conditionParams) {
@@ -76,7 +76,7 @@ class Table {
 			valuesClause += `%${i},`;
 		}
 		valuesClause = removeTrailingComma(valuesClause);
-		valuesClause += ")"
+		valuesClause += ")";
 
 		let setClause = "";
 		let valueIndex = 1;

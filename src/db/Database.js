@@ -19,7 +19,7 @@ exports.setup = function (binding, connection, callback) {
 
 exports.createUser = function (user, callback) {
 	db.createUser(user, callback);
-}
+};
 
 exports.storeUser = function (user, callback) {
 	db.storeUser(user, callback);
@@ -37,7 +37,7 @@ exports.deleteUser = function (userId, callback) {
 		else {
 			db.deleteUser(userId, callback);
 		}
-	})
+	});
 };
 
 /* FeatureModel */
