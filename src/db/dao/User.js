@@ -1,5 +1,7 @@
 const crypto = require("crypto");
+
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
+
 const Database = require("../Database");
 const FeatureModel = require("./FeatureModel");
 
@@ -41,7 +43,7 @@ class User {
 	static create(user, callback) {
 		User.restore(user._id, (error, existingUser) => {
 			if (!error) {
-				callback(new Error(`User '${existingUser._id}' already exists ` + error.message), null);
+				callback(new Error(`User '${existingUser._id}' already exists`), null);
 			}
 			else {
 				User.store(user, error => {
@@ -165,7 +167,7 @@ class User {
 	static store(user, callback) {
 		Database.storeUser(user, error => {
 			if (error) {
-				callback(new Error(error.message + ` Unable to store user '${user._id}'`), null);
+				callback(new Error(`Unable to store user '${user._id}'`), null);
 			}
 			else {
 				callback(null, user);
@@ -176,7 +178,7 @@ class User {
 	static restore(id, callback) {
 		Database.restoreUser(id, (error, user) => {
 			if (error) {
-				callback(new Error(error.message + ` Unable to restore user '${id}'`), null);
+				callback(new Error(`Unable to restore user '${id}'`), null);
 			}
 			else {
 				callback(null, user);
