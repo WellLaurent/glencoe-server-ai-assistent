@@ -2,8 +2,7 @@ const Database = require("../Database");
 
 class FeatureModel {
 	constructor(userId, gfm) {
-		let _id = gfm.id;
-		this._id = _id;
+		this._id = gfm.id;
 		this.userId = userId;
 		this.gfm = gfm;
 	}

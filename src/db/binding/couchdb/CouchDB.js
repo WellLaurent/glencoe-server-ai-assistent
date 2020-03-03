@@ -81,6 +81,7 @@ exports.deleteAllFeatureModels = function (userId, callback) {
 };
 
 exports.storeFeatureModel = function (featureModel, callback) {
+	featureModel._id = removeLeadingUnderscores(featureModel._id);
 	exports.getDatabase(featureModel.userId).insert(featureModel, callback);
 };
 
@@ -92,7 +93,7 @@ exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, 
 	exports.getDatabase(userId).destroy(removeLeadingUnderscores(featureModelID), featureModelRev, callback);
 };
 
-function removeLeadingUnderscores(id) {	// TODO: redundant?
+function removeLeadingUnderscores(id) {
 	while (id[0] === "_") {	// CouchDB does not allow _id starting with underscore
 		id = id.substring(1);
 	}
