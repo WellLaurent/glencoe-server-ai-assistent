@@ -2,109 +2,64 @@ const User = require("./dao/User");
 
 let db = null;
 
-/* init */
+/* Setup */
 
-exports.init = function (binding, connection, callback) {
+exports.setup = function (binding, connection, callback) {
 	db = binding;
 
-	db.init(connection, error => {
+	db.setup(connection, error => {
 		if (error) {
-			callback(new Error(`Unable to initalize database: ${error.message}`), null);
+			callback(new Error(`Unable to setup database: ${error.message}`), null);
 		}
 		else {
-			callback(null);
+			callback(null, null);
 		}
 	});
 };
 
 /* User */
 
+exports.createUser = function (user, callback) {
+	db.createUser(user, callback);
+}
+
 exports.storeUser = function (user, callback) {
-	db.storeUser(user, error => {
-		if (error) {
-			callback(new Error(`Unable to store user: ${error.message}`), null);
-		}
-		else {
-			callback(null);
-		}
-	});
+	db.storeUser(user, callback);
 };
 
 exports.restoreUser = function (userId, callback) {
-	db.restoreUser(userId, (error, user) => {
-		if (error) {
-			callback(new Error(`Unable to restore user: ${error.message}`), null);
-		}
-		else {
-			callback(error, user);
-		}
-	});
+	db.restoreUser(userId, callback);
 };
 
-exports.deleteUser = function (userId, rev, callback) {	// TODO: remove rev
-	db.deleteUser(userId, error => {
+exports.deleteUser = function (userId, callback) {
+	exports.deleteAllFeatureModels(userId, error => {
 		if (error) {
-			callback(new Error(`Unable to delete user: ${error.message}`), null);
+			callback(error, null);
 		}
 		else {
-			callback(null);
+			db.deleteUser(userId, callback);
 		}
-	});
+	})
 };
 
 /* FeatureModel */
 
-exports.restoreAllFeatureModels = function (userId, callback) {
-	db.restoreAllFeatureModels(userId, (error, featureModels) => {
-		if (error) {
-			callback(new Error(`Unable to restore all feature models: ${error.message}`), null);
-		}
-		else {
-			callback(null, featureModels);
-		}
-	});
-};
-
-exports.deleteAllFeatureModels = function (userId, callback) {
-	db.deleteAllFeatureModels(userId, error => {
-		if (error) {
-			callback(new Error(`Unable to delete all feature models: ${error.message}`), null);
-		}
-		else {
-			callback(null);
-		}
-	});
-};
-
 exports.storeFeatureModel = function (featureModel, callback) {
-	db.storeFeatureModel(featureModel, error => {
-		if (error) {
-			callback(new Error(`Unable to store feature model: ${error.message}`), null);
-		}
-		else {
-			callback(null);
-		}
-	});
+	db.storeFeatureModel(featureModel, callback);
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	db.restoreFeatureModel(userId, featureModelId, (error, featureModel) => {
-		if (error) {
-			callback(new Error(`Unable to restore feature model: ${error.message}`), null);
-		}
-		else {
-			callback(null, featureModel);
-		}
-	});
+	db.restoreFeatureModel(userId, featureModelId, callback);
 };
 
-exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, callback) {	// TODO: remove rev
-	db.deleteFeatureModel(userId, featureModelID, error => {
-		if (error) {
-			callback(new Error(`Unable to delete feature model: ${error.message}`), null);
-		}
-		else {
-			callback(null);
-		}
-	});
+exports.deleteFeatureModel = function (userId, featureModelID, callback) {
+	db.deleteFeatureModel(userId, featureModelID, callback);
+};
+
+exports.restoreAllFeatureModels = function (userId, callback) {
+	db.restoreAllFeatureModels(userId, callback);
+};
+
+exports.deleteAllFeatureModels = function (userId, callback) {
+	db.deleteAllFeatureModels(userId, callback);
 };

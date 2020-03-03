@@ -1,16 +1,16 @@
 const nano = require("nano");
 
-const User = require("../../dao/User");
+const USERS_DATABASE_NAME = "users";
+const REQUIRED_DATABASES = [USERS_DATABASE_NAME];
 
-const REQUIRED_DATABASES = [User.DB_NAME];
 const SECURITY_OBJECT_DOC_NAME = "_security";
 
 let client = null;
 let username = null;
 
-/* init */
+/* Setup */
 
-exports.init = function (connection, callback) {
+exports.setup = function (connection, callback) {
 	client = nano(`${connection.protocol}://${connection.username}:${connection.password}@${connection.host}:${connection.port}`);
 	username = connection.username;
 
@@ -21,22 +21,22 @@ exports.init = function (connection, callback) {
 };
 
 function createRequiredDatabase(databaseName, callback) {
-	exports.testDatabase(databaseName, error => {
+	testDatabase(databaseName, error => {
 		if (error) {
-			exports.createDatabase(databaseName, error => {
+			createDatabase(databaseName, error => {
 				if (error) {
 					callback(error, null);
 				}
 				else {
 					onCreatedRequiredDatabase(databaseName, () => {
-						callback(null, client);
+						callback(null, null);
 					});
 				}
 			});
 		}
 		else {
 			onCreatedRequiredDatabase(databaseName, () => {
-				callback(null, client);
+				callback(null, null);
 			});
 		}
 	});
@@ -51,22 +51,94 @@ function onCreatedRequiredDatabase(databaseName, callback) {
 
 /* User */
 
+exports.createUser = function (user, callback) {
+	createDatabaseForUser(user, error => {
+		if (error) {
+			callback(new Error(`Unable to create database for user '${user._id}'`), null);
+		}
+		else {
+			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
+		}
+	});
+};
+
+function createDatabaseForUser(user, callback) {
+	testDatabase(user._id, error => {
+		if (error) {
+			createDatabase(user._id, callback);
+		}
+		else {
+			callback(null, null);
+		}
+	});
+}
+
 exports.storeUser = function (user, callback) {
-	exports.getDatabase(User.DB_NAME).insert(user, callback);
+	exports.restoreUser(user._id, (error, restoredUser) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			user._rev = restoredUser._rev;
+			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
+		}
+	});
 };
 
 exports.restoreUser = function (id, callback) {
-	exports.getDatabase(User.DB_NAME).get(id, callback);
+	getDatabase(USERS_DATABASE_NAME).get(id, callback);
 };
 
-exports.deleteUser = function (id, rev, callback) {
-	exports.getDatabase(User.DB_NAME).destroy(id, rev, callback);
+exports.deleteUser = function (id, callback) {
+	exports.restoreUser(id, (error, restoredUser) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			getDatabase(USERS_DATABASE_NAME).destroy(id, restoredUser._rev, callback);
+		}
+	});
 };
 
 /* FeatureModel */
 
+exports.storeFeatureModel = function (featureModel, callback) {
+	exports.restoreFeatureModel(featureModel.userId, featureModel._id, (error, restoredFeatureModel) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			featureModel._id = removeLeadingUnderscores(featureModel._id);
+			featureModel._rev = restoredFeatureModel._rev;
+			getDatabase(featureModel.userId).insert(featureModel, callback);
+		}
+	});
+};
+
+exports.restoreFeatureModel = function (userId, featureModelId, callback) {
+	getDatabase(userId).get(removeLeadingUnderscores(featureModelId), callback);
+};
+
+exports.deleteFeatureModel = function (userId, featureModelId, callback) {
+	exports.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			getDatabase(userId).destroy(removeLeadingUnderscores(featureModelId), restoredFeatureModel._rev, callback);
+		}
+	});
+};
+
+function removeLeadingUnderscores(id) {
+	while (id[0] === "_") {	// CouchDB does not allow _id starting with underscore
+		id = id.substring(1);
+	}
+	return id;
+}
+
 exports.restoreAllFeatureModels = function (userId, callback) {
-	exports.getDatabase(userId).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
+	getDatabase(userId).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
 		if (error) {
 			callback(null, []);
 		}
@@ -80,58 +152,38 @@ exports.deleteAllFeatureModels = function (userId, callback) {
 	client.db.destroy(userId, callback);
 };
 
-exports.storeFeatureModel = function (featureModel, callback) {
-	featureModel._id = removeLeadingUnderscores(featureModel._id);
-	exports.getDatabase(featureModel.userId).insert(featureModel, callback);
-};
+/* Common */
 
-exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	exports.getDatabase(userId).get(removeLeadingUnderscores(featureModelId), callback);
-};
-
-exports.deleteFeatureModel = function (userId, featureModelID, featureModelRev, callback) {	// TODO: remove rev
-	exports.getDatabase(userId).destroy(removeLeadingUnderscores(featureModelID), featureModelRev, callback);
-};
-
-function removeLeadingUnderscores(id) {
-	while (id[0] === "_") {	// CouchDB does not allow _id starting with underscore
-		id = id.substring(1);
-	}
-	return id;
-}
-
-/* Common */	// TOOD: check export
-
-exports.testDatabase = function (databaseName, callback) {
+function testDatabase(databaseName, callback) {
 	getSecurityObject(databaseName, error => {
 		if (error) {
 			callback(new Error(`Unable to access database '${databaseName}'`), null);
 		}
 		else {
-			callback(null, exports.getDatabase(databaseName));
+			callback(null, null);
 		}
 	});
-};
+}
 
-exports.createDatabase = function (databaseName, callback) {
+function createDatabase(databaseName, callback) {
 	client.db.create(databaseName, error => {
 		if (error) {
 			callback(new Error(`Unable to create database '${databaseName}'`), null);
 		}
 		else {
-			exports.addDatabaseMember(databaseName, error => {
+			addDatabaseMember(databaseName, error => {
 				if (error) {
 					callback(new Error(`Unable to add member to database '${databaseName}'`), null);
 				}
 				else {
-					callback(null, exports.getDatabase(databaseName));
+					callback(null, getDatabase(databaseName));
 				}
 			});
 		}
 	});
-};
+}
 
-exports.addDatabaseMember = function (databaseName, callback) {
+function addDatabaseMember(databaseName, callback) {
 	getSecurityObject(databaseName, (error, securityObject) => {
 		if (error) {
 			callback(error, null);
@@ -156,10 +208,10 @@ exports.addDatabaseMember = function (databaseName, callback) {
 			});
 		}
 	});
-};
+}
 
 function getSecurityObject(databaseName, callback) {
-	exports.getDatabase(databaseName).get(SECURITY_OBJECT_DOC_NAME, (error, securityObject) => {
+	getDatabase(databaseName).get(SECURITY_OBJECT_DOC_NAME, (error, securityObject) => {
 		if (error) {
 			callback(new Error(`Unable to get security object for database '${databaseName}'`), null);
 		}
@@ -169,34 +221,6 @@ function getSecurityObject(databaseName, callback) {
 	});
 }
 
-exports.getDatabase = function (databaseName) {
+function getDatabase(databaseName) {
 	return client.use(databaseName);
-};
-
-
-
-
-// Only for CouchDB -> when PostgreSQL call callback	// TODO
-exports.initFeatureModelsForUser = function (id, user, callback) {
-	if (db === Databasetype.couchDB) {
-		CouchDB.testDatabase(id, error => {
-			if (error) {
-				CouchDB.createDatabase(id, error => {
-					if (error) {
-						callback(new Error(`Unable to init feature models for user: ${error.message}`), null);
-					}
-					else {
-						callback(null, user);
-					}
-				});
-			}
-			else {
-				callback(null, user);
-			}
-		});
-	}
-	else {
-		callback(null, user);
-	}
-};
-
+}

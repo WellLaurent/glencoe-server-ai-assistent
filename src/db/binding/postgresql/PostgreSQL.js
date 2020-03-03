@@ -1,4 +1,4 @@
-let pg = require("pg");
+const pg = require("pg");
 
 const Column = require("./Column");
 const Table = require("./Table");
@@ -32,15 +32,15 @@ let client = null;
 let userTable = null;
 let modelTable = null;
 
-/* init */
+/* Setup */
 
-exports.init = function (connection, callback) {
+exports.setup = function (connection, callback) {
 	createRequiredDatabase(connection, error => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			connectClient(connection, DB_NAME, (error, connectedClient) => {
+			connectClient(connection, DATABASE_NAME, (error, connectedClient) => {
 				if (error) {
 					callback(error, null);
 				}
@@ -174,7 +174,7 @@ function updateUser(user, callback) {
 	});
 }
 
-exports.deleteFeatureModel = function (userId, fetureModel,dcallback) {
+exports.deleteFeatureModel = function (userId, fetureModel, dcallback) {
 	let whereValues = new Map([["_id", featureModelId]]);
 	let statementWithValues = modelTable.createSQL(Table.DELETE, null, null, whereValues, "");
 	let statement = statementWithValues.keys().next().value;
@@ -321,7 +321,7 @@ exports.restoreAllFeatureModels = function (userID, callback) {
 	});
 };
 
-exports.storeUser = function (user, callback) {
+exports.createUser = exports.storeUser = function (user, callback) {
 	let whereValues = new Map([["_id", user._id]]);
 	let statementWithValues = userTable.createSQL(Table.SELECT, "*", null, whereValues, "");
 	let statement = statementWithValues.keys().next().value;

@@ -11,7 +11,7 @@ class Column {
 		let sql = `${this.name} ${this.type} `;
 
 		if (this.primaryKey) {
-			sql += `"PRIMARY KEY" `;
+			sql += `PRIMARY KEY `;
 		}
 		else if (this.foreignKey) {
 			sql += `${this.foreignKey} `;
@@ -21,7 +21,7 @@ class Column {
 			sql += this.constraints;
 		}
 
-		return sql;
+		return sql.trim();
 	}
 }
 

@@ -7,58 +7,59 @@ class FeatureModel {
 		this.gfm = gfm;
 	}
 
-	static delete(userId, featureModelId, callback) {
-		FeatureModel.restore(userId, featureModelId, (error, featureModel) => {
+	static store(featureModel, callback) {
+		Database.storeFeatureModel(featureModel, (error, storedFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to delete feature model '${featureModel._id}': ${error.message}`), null);
+				callback(new Error(`Unable to store feature model '${featureModel._id}'`), null);
 			}
 			else {
-				Database.deleteFeatureModel(userId, featureModel._id, featureModel._rev, error => {
-					if (error) {
-						callback(new Error(`Unable to delete feature model '${featureModel._id}'`), null);
-					}
-					else {
-						callback(null, null);
-					}
-				});
+				callback(null, storedFeatureModel);
 			}
-		});
-	}
-
-	static deleteAll(userId, callback) {
-		Database.deleteAllFeatureModels(userId, callback);
-	}
-
-	static store(featureModel, callback) {
-		FeatureModel.restore(featureModel.userId, featureModel._id, (error, existingFeatureModel) => {
-			if (existingFeatureModel) {
-				featureModel._rev = existingFeatureModel._rev;
-			}
-
-			Database.storeFeatureModel(featureModel, error => {
-				if (error) {
-					callback(new Error(`Unable to store feature model '${featureModel._id}'`), null);
-				}
-				else {
-					callback(null, null);
-				}
-			});
 		});
 	}
 
 	static restore(userId, featureModelId, callback) {
-		Database.restoreFeatureModel(userId, featureModelId, (error, featureModel) => {
+		Database.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
 			if (error) {
 				callback(new Error(`Unable to restore feature model '${featureModelId}'`), null);
 			}
 			else {
-				callback(null, featureModel);
+				callback(null, restoredFeatureModel);
+			}
+		});
+	}
+
+	static delete(userId, featureModelId, callback) {
+		Database.deleteFeatureModel(userId, featureModelId, error => {
+			if (error) {
+				callback(new Error(`Unable to delete feature model '${featureModelId}'`), null);
+			}
+			else {
+				callback(null, null);
 			}
 		});
 	}
 
 	static restoreAll(userId, callback) {
-		Database.restoreAllFeatureModels(userId, callback);
+		Database.restoreAllFeatureModels(userId, (error, featureModels) => {
+			if (error) {
+				callback(new Error(`Unable to restore all feature models of user '${userId}': ${error.message}`), null);
+			}
+			else {
+				callback(null, featureModels);
+			}
+		});
+	}
+
+	static deleteAll(userId, callback) {
+		Database.deleteAllFeatureModels(userId, error => {
+			if (error) {
+				callback(new Error(`Unable to delete all feature models of user '${userId}': ${error.message}`), null);
+			}
+			else {
+				callback(null, null);
+			}
+		});
 	}
 }
 

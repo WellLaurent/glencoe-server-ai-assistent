@@ -85,7 +85,7 @@ let args = null;
 
 		Email.setup(smtpConnection);
 
-		Database.init(dbBinding, dbConnection, error => {
+		Database.setup(dbBinding, dbConnection, error => {
 			if (error) {
 				Logger.error(error.message, false);
 				process.exit(1);

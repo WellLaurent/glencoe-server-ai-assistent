@@ -3,7 +3,6 @@ const crypto = require("crypto");
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const Database = require("../Database");
-const FeatureModel = require("./FeatureModel");
 
 class User {
 	constructor(authenticationProvider, id, email, password = null, options = null) {
@@ -25,14 +24,14 @@ class User {
 		this.password = password;
 
 		if (options) {
-			this[authenticationProvider] = options;
+			this[authenticationProvider] = options;	// TODO: does this get stored to PostgreSQL?
 		}
 
 		this.lastResetRequest = null;
 		this.resetCode = null;
 
 		this.activated = false;
-		this.activationCode = User.generateCode();
+		this.activationCode = generateCode();
 
 		this.firstSignIn = null;
 		this.lastSignIn = null;
@@ -41,156 +40,125 @@ class User {
 	}
 
 	static create(user, callback) {
-		User.restore(user._id, (error, existingUser) => {
+		User.restore(user._id, (error, restoredUser) => {
 			if (!error) {
-				callback(new Error(`User '${existingUser._id}' already exists`), null);
+				callback(new Error(`Unable to create user: User '${restoredUser._id}' already exists`), null);
 			}
 			else {
-				User.store(user, error => {
-					if (error) {
-						callback(error, null);
-					}
-					else {
-						// TODO: move into CouchDB
-						Database.initFeatureModelsForUser(user._id, user, error => {
-							if (error) {
-								callback(new Error(`Unable to init feature models for user '${user._id}'`), null);
-							}
-							else {
-								callback(null, user);
-							}
-						});
-					}
-				});
+				Database.createUser(user, callback);
 			}
 		});
 	}
 
 	static signin(id, callback) {
-		User.restore(id, (error, user) => {
+		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to sign in: ${error.message}'`), null);
 			}
 			else {
 				let now = new Date().toUTCString();
-				if (!user.firstSignIn) {
-					user.firstSignIn = now;
+				if (!restoredUser.firstSignIn) {
+					restoredUser.firstSignIn = now;
 				}
-				user.lastSignIn = now;
+				restoredUser.lastSignIn = now;
 
-				User.store(user, callback);
+				User.store(restoredUser, callback);
 			}
 		});
 	}
 
 	static activate(id, callback) {
-		User.restore(id, (error, user) => {
+		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to activate: ${error.message}'`), null);
 			}
 			else {
-				user.activated = true;
-				user.activationCode = null;
+				restoredUser.activated = true;
+				restoredUser.activationCode = null;
 
-				User.store(user, callback);
+				User.store(restoredUser, callback);
 			}
 		});
 	}
 
 	static storeSettings(id, settings, callback) {
-		User.restore(id, (error, user) => {
+		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to store settings: ${error.message}`), null);
+				callback(new Error(`Unable to store settings: ${error.message}'`), null);
 			}
 			else {
-				user.settings = settings;
+				restoredUser.settings = settings;
 
-				User.store(user, callback);
+				User.store(restoredUser, callback);
 			}
 		});
 	}
 
 	static requestResetPassword(id, callback) {
-		User.restore(id, (error, user) => {
+		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to request password reset: ${error.message}'`), null);
 			}
 			else {
-				user.lastResetRequest = Date.now();
-				user.resetCode = User.generateCode();
+				restoredUser.lastResetRequest = Date.now();
+				restoredUser.resetCode = generateCode();
 
-				User.store(user, callback);
+				User.store(restoredUser, callback);
 			}
 		});
 	}
 
 	static resetPassword(id, password, callback) {
-		User.restore(id, (error, user) => {
+		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(error, null);
+				callback(new Error(`Unable to reset password: ${error.message}'`), null);
 			}
 			else {
-				user.password = password;
-				user.lastResetRequest = null;
-				user.resetCode = null;
+				restoredUser.password = password;
+				restoredUser.lastResetRequest = null;
+				restoredUser.resetCode = null;
 
-				User.store(user, callback);
-			}
-		});
-	}
-
-	static delete(id, callback) {
-		User.restore(id, (error, user) => {
-			if (error) {
-				callback(new Error(`Unable to delete user '${user._id}': ${error.message}`), null);
-			}
-			else {
-				FeatureModel.deleteAll(user._id, error => {
-					if (error) {
-						callback(new Error(`Unable to delete feature models of user '${user._id}'`), null);
-					}
-					else {
-						Database.deleteUser(user._id, user._rev, error => {
-							if (error) {
-								callback(new Error(`Unable to delete user '${user._id}'`), null);
-							}
-							else {
-								callback(null, id);
-							}
-						});
-					}
-				});
+				User.store(restoredUser, callback);
 			}
 		});
 	}
 
 	static store(user, callback) {
-		Database.storeUser(user, error => {
+		Database.storeUser(user, (error, storedUser) => {
 			if (error) {
 				callback(new Error(`Unable to store user '${user._id}'`), null);
 			}
 			else {
-				callback(null, user);
+				callback(null, storedUser);
 			}
 		});
 	}
 
 	static restore(id, callback) {
-		Database.restoreUser(id, (error, user) => {
+		Database.restoreUser(id, (error, restoredUser) => {
 			if (error) {
 				callback(new Error(`Unable to restore user '${id}'`), null);
 			}
 			else {
-				callback(null, user);
+				callback(null, restoredUser);
 			}
 		});
 	}
 
-	static generateCode() {
-		return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
+	static delete(id, callback) {
+		Database.deleteUser(id, error => {
+			if (error) {
+				callback(new Error(`Unable to delete user '${id}'`), null);
+			}
+			else {
+				callback(null, null);
+			}
+		});
 	}
 }
 
-User.DB_NAME = "users";	// TODO: move into bindings?
+function generateCode() {
+	return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
+}
 
 module.exports = User;

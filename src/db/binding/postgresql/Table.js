@@ -26,7 +26,7 @@ class Table {
 			sql += column.toSQL() + ",";
 		}
 		sql = removeTrailingComma(sql);
-		sql += ")"
+		sql += ")";
 
 		return sql;
 	}
@@ -94,6 +94,31 @@ class Table {
 		return this.createSELECTorDELETE(Table.DELETE, "", whereValues, aWhereClause);
 	}
 
+
+
+	createSELECTorDELETE(type, columnsToSelect, whereValues, aWhereClause) {
+		let sql = null;
+
+		if (type === Table.SELECT) {
+			sql = `SELECT ${columnsToSelect} FROM ${this.name}`;
+		}
+		else if (type === Table.DELETE)  {
+			sql = `DELETE FROM ${this.name}`;
+		}
+
+		if (whereValues !== null && whereValues !== undefined) {
+			let whereClauseWithValues = this.generateWhereClauseWithValues(whereValues, aWhereClause);
+
+			let whereClause = whereClauseWithValues.keys().next().value;
+			let values = whereClauseWithValues.values().next().value;
+
+			return new Map([[sql + whereClause, values]]);
+		}
+		else {
+			return sql + aWhereClause;
+		}
+	}
+
 	generateWhereClauseWithValues(whereValues, aWhereClause) {
 		let whereClause = aWhereClause;
 		let nextValueNumber = 1;
@@ -112,27 +137,6 @@ class Table {
 		}
 
 		return new Map([[whereClause, values]]);
-	}
-
-	createSELECTorDELETE(type, columnsToSelect, whereValues, aWhereClause) {
-		let sql = "";
-
-		if (type === Table.SELECT) {
-			sql = `SELECT ${columnsToSelect} FROM ${this.name}`;
-		}
-		else {
-			sql = `DELETE FROM ${this.name}`;
-		}
-
-		if (whereValues !== null && whereValues !== undefined) {
-			let whereClauseWithValues = this.generateWhereClauseWithValues(whereValues, aWhereClause);
-			let whereClause = whereClauseWithValues.keys().next().value;
-			let values = whereClauseWithValues.values().next().value;
-			return new Map([[sql + whereClause, values]]);
-		}
-		else {
-			return sql + aWhereClause;
-		}
 	}
 }
 
