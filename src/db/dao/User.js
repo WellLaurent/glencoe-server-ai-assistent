@@ -72,11 +72,9 @@ class User {
 			}
 			else {
 				let now = new Date().toUTCString();
-
 				if (!user.firstSignIn) {
 					user.firstSignIn = now;
 				}
-
 				user.lastSignIn = now;
 				User.store(user, callback);
 			}
@@ -147,12 +145,12 @@ class User {
 			else {
 				FeatureModel.deleteAll(user._id, error => {
 					if (error) {
-						callback(new Error(`Unable to delete feature models of user '${user._id}' ` + error.message), null);
+						callback(new Error(`Unable to delete feature models of user '${user._id}'`), null);
 					}
 					else {
 						Database.deleteUser(user._id, user._rev, error => {
 							if (error) {
-								callback(new Error(error.message + ` Unable to delete user '${user._id}'`), null);
+								callback(new Error(`Unable to delete user '${user._id}'`), null);
 							}
 							else {
 								callback(null, id);
