@@ -1,22 +1,13 @@
 class Column {
-	constructor(name, type, primaryKey = false, foreignKey = null, constraints = null) {
+	constructor(name, type, constraints = null) {
 		this.name = name;
 		this.type = type;
-		this.primaryKey = primaryKey;
-		this.foreignKey = foreignKey;
 		this.constraints = constraints;
 
-		this.definition = `${this.name} ${this.type} `;
-		if (this.primaryKey) {
-			this.definition += `PRIMARY KEY `;
+		this.definition = `${name} ${type}`;
+		if (constraints) {
+			this.definition += ` ${constraints}`;
 		}
-		else if (this.foreignKey) {
-			this.definition += `${this.foreignKey} `;
-		}
-		if (this.constraints) {
-			this.definition += this.constraints;
-		}
-		this.definition.trim();
 	}
 }
 

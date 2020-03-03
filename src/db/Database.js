@@ -1,5 +1,3 @@
-const User = require("./dao/User");
-
 let db = null;
 
 /* Setup */
@@ -52,8 +50,8 @@ exports.restoreFeatureModel = function (userId, featureModelId, callback) {
 	db.restoreFeatureModel(userId, featureModelId, callback);
 };
 
-exports.deleteFeatureModel = function (userId, featureModelID, callback) {
-	db.deleteFeatureModel(userId, featureModelID, callback);
+exports.deleteFeatureModel = function (userId, featureModelId, callback) {
+	db.deleteFeatureModel(userId, featureModelId, callback);
 };
 
 exports.restoreAllFeatureModels = function (userId, callback) {

@@ -10,27 +10,26 @@ let featureModelsTable = null;
 
 const TABLES = [	// TODO: create indexes?
 	usersTable = new Table("Users", [
-		new Column("_id", "text", true, null, "UNIQUE NOT NULL"),
-		new Column("authenticationProvider", "text", false, null, "NOT NULL"),
-		new Column("email", "text", false, null, "NOT NULL"),
+		new Column("id", "text", "NOT NULL"),
+		new Column("authenticationProvider", "text", "NOT NULL"),
+		new Column("email", "text", "NOT NULL"),
 		new Column("password", "text"),
 		new Column("lastResetRequest", "timestamp"),
 		new Column("resetCode", "text"),
-		new Column("activated", "boolean", false, null, "NOT NULL"),
+		new Column("activated", "boolean", "NOT NULL"),
 		new Column("activationCode", "text"),
-		new Column("firstSignIn", "timestamp"),
-		new Column("lastSignIn", "timestamp"),
-		new Column("settings", "json")
-	]),
+		new Column("firstSignIn", "timestamp", "NOT NULL"),
+		new Column("lastSignIn", "timestamp", "NOT NULL"),
+		new Column("settings", "json", "NOT NULL")
+	], ["id"]),
 	featureModelsTable = new Table("Models", [
-		new Column("_id", "text", true, null, "UNIQUE NOT NULL"),
-		new Column("userId", "integer", false, "REFERENCES Users(_id) NOT NULL"),
-		new Column("gfm", "json", false, null, "NOT NULL")
-	])
+		new Column("id", "text", "NOT NULL"),
+		new Column("userId", "text", "NOT NULL REFERENCES Users(id)"),
+		new Column("gfm", "json", "NOT NULL")
+	], ["id", "userId"])
 ];
 
 let client = null;
-
 
 /* Setup */
 
@@ -111,65 +110,9 @@ async function createTables(callback) {
 
 /* User */
 
-exports.restoreUser = function (id, callback) {
-	client.query(usersTable.getSelectStatement(null, ["_id"]), [userId], (error, result) => {
-		if (error) {
-			callback(error, null);
-		}
-		else if (result.rowCount === 0) {
-			callback(new Error(`User '${id}' does not exist`), null);
-		}
-		else {
-			callback(null, parseRowsToJSON(result.rows));
-		}
-	});
-};
-
-exports.deleteUser = function (userId, callback) {
-	client.query(usersTable.getDeleteStatement(["_id"]), [userId], callback);
-};
-
-/* FeatureModel */
-
-function insertFeatureModel(featureModel, callback) {
-	client.query(featureModelsTable.getInsertStatement(), [featureModel._id, featureModel.userId, featureModel.gfm], callback);
-}
-
-function updateFeatureModel(featureModel, callback) {
-	client.query(featureModelsTable.getUpdateStatement(["gfm"], ["_id"]), [featureModel.gfm, featureModel._id], callback);
-}
-
-exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	client.query(featureModelsTable.getSelectStatement(null, ["_id"]), [featureModelId], (error, result) => {
-		if (error) {
-			callback(error, null);
-		}
-		else if (result.rowCount === 0) {
-			callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
-		}
-		else {
-			callback(null, parseRowsToJSON(result.rows));
-		}
-	});
-};
-
-exports.deleteFeatureModel = function (userId, featureModelId, callback) {
-	client.query(featureModelsTable.getDeleteStatement(["_id"]), [featureModelId], callback);
-};
-
-exports.deleteAllFeatureModels = function (userId, callback) {
-	client.query(featureModelsTable.getDeleteStatement(["userId"]), [userId], callback);
-};
-
-/* Common */
-
-
-
-/* TODO */
-
 exports.createUser = function (user, callback) {
 	client.query(usersTable.getInsertStatement(), [
-		user._id,
+		user.id,
 		user.authenticationProvider,
 		user.email,
 		user.password,
@@ -184,7 +127,18 @@ exports.createUser = function (user, callback) {
 };
 
 exports.storeUser = function (user, callback) {
-	client.query(usersTable.getUpdateStatement([], ["userId"]), [
+	client.query(usersTable.getUpdateStatement([
+		"authenticationProvider",
+		"email",
+		"password",
+		"lastResetRequest",
+		"resetCode",
+		"activated",
+		"activationCode",
+		"firstSignIn",
+		"lastSignIn",
+		"settings",
+	], ["userId"]), [
 		user.authenticationProvider,
 		user.email,
 		user.password,
@@ -195,68 +149,78 @@ exports.storeUser = function (user, callback) {
 		user.firstSignIn,
 		user.lastSignIn,
 		user.settings,
-		userId
+		user.id
 	], callback);
 };
 
-exports.storeFeatureModel = function (featureModel, callback) {
-	let statementWithValues = modelTable.createSQL(Table.SELECT, "*", null, new Map([["_id", featureModel._id]]), "");
-	let statement = statementWithValues.keys().next().value;
-	let values = statementWithValues.values().next().value;
-
-	testRowExistence(statement, values, (error, type) => {
+exports.restoreUser = function (userId, callback) {
+	client.query(usersTable.getSelectStatement(null, ["id"]), [userId], (error, result) => {
 		if (error) {
 			callback(error, null);
 		}
-		else if (type === Table.INSERT) {
-			insertFeatureModel(featureModel, callback);
+		else if (result.rowCount === 0) {
+			callback(new Error(`User '${userId}' does not exist`), null);
 		}
 		else {
-			updateFeatureModel(featureModel, callback);
+			callback(null, parseRowsToJSON(result.rows));
 		}
 	});
 };
 
-function testRowExistence(statement, values, callback) {
-	client.query(statement, values, (error, result) => {
+exports.deleteUser = function (userId, callback) {
+	client.query(usersTable.getDeleteStatement(["id"]), [userId], callback);
+};
+
+/* FeatureModel */
+
+exports.storeFeatureModel = function (featureModel, callback) {
+	client.query(featureModelsTable.getInsertOrUpdateStatement(), [featureModel.gfm], callback);
+};
+
+exports.restoreFeatureModel = function (userId, featureModelId, callback) {
+	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {
 		if (error) {
-			callback(new Error(`Unable to test row existence: ${error.message}`), null);
+			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(null, Table.INSERT);
+			callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
 		}
 		else {
-			callback(null, Table.UPDATE);
+			callback(null, parseRowsToJSON(result.rows));
 		}
 	});
-}
+};
 
-function parseRowsToJSON(rows) {
-	let jsonText = "";
+exports.deleteFeatureModel = function (userId, featureModelId, callback) {
+	client.query(featureModelsTable.getDeleteStatement(["id", "userId"]), [featureModelId, userId], callback);
+};
+
+exports.restoreAllFeatureModels = function (userId, callback) {
+	client.query(featureModelsTable.getSelectStatement(null, ["userId"]), [userId], (error, result) => {
+		if (error) {
+			callback(error, null);
+		}
+		else if (result.rowCount === 0) {
+			callback(null, []);
+		}
+		else {
+			callback(null, parseRowsToJSON(result.rows));
+		}
+	});
+};
+
+exports.deleteAllFeatureModels = function (userId, callback) {
+	client.query(featureModelsTable.getDeleteStatement(["userId"]), [userId], callback);
+};
+
+/* Common */
+
+function parseRowsToJSON(rows) {	// TODO: should return single object or array?
+	let result = "";
 
 	for (let row of rows) {
-		jsonText += JSON.stringify(row);
+		result += JSON.stringify(row);
 	}
 
-	return JSON.parse(jsonText);
+	return JSON.parse(result);
 }
-
-exports.restoreAllFeatureModels = function (userID, callback) {
-	let subSelectValues = new Map([["_id", userID]]);
-	let subSelectWithValues = usersTable.createSQL(Table.SELECT, "ID", null, subSelectValues, "");
-	let subSelect = subSelectWithValues.keys().next().value;
-	let values = subSelectWithValues.values().next().value;
-	let statement = modelTable.createSQL(Table.SELECT, "*", null, null, " Where UserID = (" + subSelect + ")");
-
-	client.query(statement, values, (error, result) => {
-		if (error) {
-			callback(new Error("Unable to select all FeatureModels: " + error.message), null);
-		}
-		else if (result.rowCount === 0) {
-			callback(null, JSON.stringify(result.rows));
-		}
-		else {
-			callback(null, JSON.parse(JSON.stringify(result.rows)));
-		}
-	});
-};
