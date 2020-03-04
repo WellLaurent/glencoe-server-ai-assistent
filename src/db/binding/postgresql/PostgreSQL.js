@@ -101,7 +101,7 @@ async function createTables(callback) {
 			await client.query(table.getCreateStatement());
 		}
 		catch (error) {
-			callback(new Error(`Unable to create table '${table.name}'`), null);
+			callback(new Error(`Unable to create table '${table.name}': ${error.message}`), null);
 		}
 	}
 
