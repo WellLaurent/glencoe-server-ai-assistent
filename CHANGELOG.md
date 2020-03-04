@@ -1,5 +1,9 @@
 # Changelog
 
+## NEXT
+* Renamed "Check" to "Analysis"
+* Minor improvements and fixes
+
 ## 2020-01-16
 * Fixed default feature type when importing or exporting v.control files
 * Added solver *SPUR* to solver farm
