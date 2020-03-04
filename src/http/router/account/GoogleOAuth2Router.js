@@ -19,9 +19,7 @@ exports.setup = function (credentials) {
 	passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
 		User.restore(getIdByProfile(profile), (error, user) => {	// eslint-disable-line consistent-return
 			if (error) {
-				User.create(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, null, {
-					displayName: profile.displayName
-				}), (error, user) => {
+				User.create(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, null), (error, user) => {
 					if (error) {
 						Logger.error(`Unable to create Google account: ${error.message}`);
 						return done(error, null);

@@ -5,7 +5,7 @@ const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 const Database = require("../Database");
 
 class User {
-	constructor(authenticationProvider, id, email, password = null, options = null) {
+	constructor(authenticationProvider, id, email, password = null) {
 		if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
 			throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
 		}
@@ -22,10 +22,6 @@ class User {
 		this.email = email;
 
 		this.password = password;
-
-		if (options) {
-			this[authenticationProvider] = options;	// TODO: does this get stored to PostgreSQL?
-		}
 
 		this.lastResetRequest = null;
 		this.resetCode = null;
