@@ -11,7 +11,7 @@ class Solver {
 		this._name = name;
 		this.cmd = cmd;
 
-		this.checks = new Map();
+		this.analyses = new Map();
 	}
 
 	get id() {
@@ -22,26 +22,26 @@ class Solver {
 		return this._name;
 	}
 
-	addCheck(checkId, checkFunction) {
-		if (this.checks.has(checkId)) {
-			throw new Error(`Check '${checkId}' already added to solver '${this.name}'`);
+	addAnalysis(analysisId, analysisFunction) {
+		if (this.analyses.has(analysisId)) {
+			throw new Error(`Analysis '${analysisId}' already added to solver '${this.name}'`);
 		}
-		this.checks.set(checkId, checkFunction.bind(this));
+		this.analyses.set(analysisId, analysisFunction.bind(this));
 	}
 
-	supportsCheck(checkId) {
-		return this.checks.has(checkId);
+	supportsAnalysis(analysisId) {
+		return this.analyses.has(analysisId);
 	}
 
-	get supportedChecks() {
-		return this.checks.keys();
+	get supportedAnalyses() {
+		return this.analyses.keys();
 	}
 
-	executeCheck(checkId, formulae) {
-		if (!this.supportsCheck(checkId)) {
-			throw new Error(`Solver '${this.name}' does not support check '${checkId}'`);
+	executeAnalysis(analysisId, formulae) {
+		if (!this.supportsAnalysis(analysisId)) {
+			throw new Error(`Solver '${this.name}' does not support analysis '${analysisId}'`);
 		}
-		return this.checks.get(checkId)(formulae);
+		return this.analyses.get(analysisId)(formulae);
 	}
 
 	execMultiple(fileContents, args, parseOutput = this.parseSAT) {

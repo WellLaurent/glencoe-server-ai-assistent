@@ -1,7 +1,7 @@
 const assert = require("assert");
 
 const glencoe = require("glencoe-lib");
-const Check = glencoe.Check;
+const Analysis = glencoe.Analysis;
 const FeatureType = glencoe.FeatureType;
 
 const Utils = require("./Utils");
@@ -10,14 +10,14 @@ const SolverFarm = require("../src/solver/SolverFarm");
 const License = require("../src/License");
 License.disable();
 
-suite("SolverFarm.executeCheck()", function () {
+suite("SolverFarm.executeAnalysis()", function () {
 	this.timeout(SolverFarm.getTimeout() * 1.1);
 
 	suite("Invalid request parameters", () => {
 		let featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
 		test("should reject request on unknown solver", done => {
-			SolverFarm.executeCheck("UNKNOWN_SOLVER", Check.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			SolverFarm.executeAnalysis("UNKNOWN_SOLVER", Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				done(Utils.createExpectedRejectedError(data));
 			}).catch(data => {
 				assert.ok(data.message);
@@ -25,8 +25,8 @@ suite("SolverFarm.executeCheck()", function () {
 			});
 		});
 
-		test("should reject request on unknown check", done => {
-			SolverFarm.executeCheck("CLASP", "UNKNOWN_CHECK", featureModel.getId(), featureModel.getFormulae()).then(data => {
+		test("should reject request on unknown analysis", done => {
+			SolverFarm.executeAnalysis("CLASP", "UNKNOWN_ANALYSIS", featureModel.getId(), featureModel.getFormulae()).then(data => {
 				done(Utils.createExpectedRejectedError(data));
 			}).catch(data => {
 				assert.ok(data.message);
@@ -232,7 +232,7 @@ suite("SolverFarm.executeCheck()", function () {
 		let featureModel = Utils.buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
 		test("should reject request after timeout", done => {
-			SolverFarm.executeCheck("CLASP", Check.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
+			SolverFarm.executeAnalysis("CLASP", Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
 				done(Utils.createExpectedRejectedError(data));
 			}).catch(data => {
 				assert.ok(data.message);
