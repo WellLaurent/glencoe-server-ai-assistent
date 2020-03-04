@@ -1,4 +1,4 @@
-const PK_CONSTRAINT = "pk";
+const PK_CONSTRAINT_NAME = "_pk";
 
 class Table {
 	constructor(name, columns, primaryKeys) {
@@ -8,7 +8,7 @@ class Table {
 	}
 
 	getCreateStatement() {
-		return `CREATE TABLE IF NOT EXISTS ${this.name} (${this.columns.map(column => column.definition).join(",")},CONSTRAINT ${PK_CONSTRAINT} PRIMARY KEY(${this.primaryKeys.join(",")}))`;
+		return `CREATE TABLE IF NOT EXISTS ${this.name} (${this.columns.map(column => column.definition).join(",")},CONSTRAINT ${this.name}${PK_CONSTRAINT_NAME} PRIMARY KEY(${this.primaryKeys.join(",")}))`;
 	}
 
 	getSelectStatement(columnNames = null, conditionParams = null) {
@@ -87,7 +87,7 @@ class Table {
 		}
 		setClause = removeTrailingComma(columnsClause);
 
-		return `INSERT INTO ${this.name} ${columnsClause} VALUES ${valuesClause} ON CONFLICT(${PK_CONSTRAINT}) DO UPDATE SET ${setClause}`;
+		return `INSERT INTO ${this.name} ${columnsClause} VALUES ${valuesClause} ON CONFLICT(${this.name}${PK_CONSTRAINT_NAME}) DO UPDATE SET ${setClause}`;
 	}
 
 	getDeleteStatement(conditionParams = null) {
