@@ -1,7 +1,7 @@
 const BigNumber = require("bignumber.js");
 
 const glencoe = require("glencoe-lib");
-const Analysis = glencoe.Analysis;
+const Check = glencoe.Check;
 
 const SolverFarm = require("../src/solver/SolverFarm");
 const Utils = require("./Utils");
@@ -14,99 +14,99 @@ suite("FaMa Test Suite v1.2", function () {
 
 	suite("Void Feature Model", () => {
 		suite("VM-1", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-1.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-1.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-2", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-2.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-2.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-3", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-3.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-3.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-4", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-4.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-4.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-5", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-5.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-5.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-6", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-6.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-6.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-7", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-7.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-7.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-8", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-8.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-8.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-9", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-9.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-9.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-10", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-10.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-10.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-11", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-11.gfm.json", Analysis.CONSISTENCY, false);
+			Utils.fama.testCheck("./test/models/fama/VM-11.gfm.json", Check.CONSISTENCY, false);
 		});
 
 		suite("VM-12", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-12.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-12.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-13", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-13.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-13.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-14", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-14.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-14.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-15", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-15.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-15.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-16", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-16.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-16.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-17", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-17.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-17.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-18", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-18.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-18.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-19", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-19.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-19.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-20", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-20.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-20.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-21", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-21.gfm.json", Analysis.CONSISTENCY, false);
+			Utils.fama.testCheck("./test/models/fama/VM-21.gfm.json", Check.CONSISTENCY, false);
 		});
 
 		suite("VM-22", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-22.gfm.json", Analysis.CONSISTENCY, true);
+			Utils.fama.testCheck("./test/models/fama/VM-22.gfm.json", Check.CONSISTENCY, true);
 		});
 
 		suite("VM-23", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-23.gfm.json", Analysis.CONSISTENCY, false);
+			Utils.fama.testCheck("./test/models/fama/VM-23.gfm.json", Check.CONSISTENCY, false);
 		});
 
 		suite("VM-24", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-24.gfm.json", Analysis.CONSISTENCY, false);
+			Utils.fama.testCheck("./test/models/fama/VM-24.gfm.json", Check.CONSISTENCY, false);
 		});
 	});
 
@@ -374,87 +374,87 @@ suite("FaMa Test Suite v1.2", function () {
 
 	suite("Number of Products", () => {
 		suite("NP-1", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-1.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(1));
+			Utils.fama.testCheck("./test/models/fama/VM-1.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
 		});
 
 		suite("NP-2", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-2.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-2.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-3", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-3.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(3));
+			Utils.fama.testCheck("./test/models/fama/VM-3.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(3));
 		});
 
 		suite("NP-4", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-4.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-4.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-5", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-5.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(3));
+			Utils.fama.testCheck("./test/models/fama/VM-5.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(3));
 		});
 
 		suite("NP-6", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-6.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(3));
+			Utils.fama.testCheck("./test/models/fama/VM-6.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(3));
 		});
 
 		suite("NP-7", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-7.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(4));
+			Utils.fama.testCheck("./test/models/fama/VM-7.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(4));
 		});
 
 		suite("NP-8", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-8.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(9));
+			Utils.fama.testCheck("./test/models/fama/VM-8.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(9));
 		});
 
 		suite("NP-9", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-9.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(4));
+			Utils.fama.testCheck("./test/models/fama/VM-9.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(4));
 		});
 
 		suite("NP-10", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-10.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(1));
+			Utils.fama.testCheck("./test/models/fama/VM-10.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
 		});
 
 		suite("NP-11", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-11.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(0));
+			Utils.fama.testCheck("./test/models/fama/VM-11.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(0));
 		});
 
 		suite("NP-12", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-12.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(20));
+			Utils.fama.testCheck("./test/models/fama/VM-12.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(20));
 		});
 
 		suite("NP-13", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-13.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(9));
+			Utils.fama.testCheck("./test/models/fama/VM-13.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(9));
 		});
 
 		suite("NP-14", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-14.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(20));
+			Utils.fama.testCheck("./test/models/fama/VM-14.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(20));
 		});
 
 		suite("NP-15", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-15.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-15.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-16", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-16.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-16.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-17", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-17.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(1));
+			Utils.fama.testCheck("./test/models/fama/VM-17.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(1));
 		});
 
 		suite("NP-18", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-18.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-18.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-19", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-19.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(2));
+			Utils.fama.testCheck("./test/models/fama/VM-19.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(2));
 		});
 
 		suite("NP-20", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-20.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(4));
+			Utils.fama.testCheck("./test/models/fama/VM-20.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(4));
 		});
 
 		suite("NP-21", () => {
-			Utils.fama.testAnalysis("./test/models/fama/VM-24.gfm.json", Analysis.POSSIBLECONFIGURATIONS, new BigNumber(0));
+			Utils.fama.testCheck("./test/models/fama/VM-24.gfm.json", Check.POSSIBLECONFIGURATIONS, new BigNumber(0));
 		});
 	});
 
@@ -702,39 +702,39 @@ suite("FaMa Test Suite v1.2", function () {
 
 	suite("Dead Features", () => {
 		suite("DF-1", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-1.gfm.json", Analysis.DEADFEATURES, ["D"]);
+			Utils.fama.testCheck("./test/models/fama/DF-1.gfm.json", Check.DEADFEATURES, ["D"]);
 		});
 
 		suite("DF-2", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-2.gfm.json", Analysis.DEADFEATURES, ["E"]);
+			Utils.fama.testCheck("./test/models/fama/DF-2.gfm.json", Check.DEADFEATURES, ["E"]);
 		});
 
 		suite("DF-3", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-3.gfm.json", Analysis.DEADFEATURES, ["D"]);
+			Utils.fama.testCheck("./test/models/fama/DF-3.gfm.json", Check.DEADFEATURES, ["D"]);
 		});
 
 		suite("DF-4", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-4.gfm.json", Analysis.DEADFEATURES, ["C"]);
+			Utils.fama.testCheck("./test/models/fama/DF-4.gfm.json", Check.DEADFEATURES, ["C"]);
 		});
 
 		suite("DF-5", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-5.gfm.json", Analysis.DEADFEATURES, ["A", "B", "C"]);
+			Utils.fama.testCheck("./test/models/fama/DF-5.gfm.json", Check.DEADFEATURES, ["A", "B", "C"]);
 		});
 
 		suite("DF-6", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-6.gfm.json", Analysis.DEADFEATURES, ["B"]);
+			Utils.fama.testCheck("./test/models/fama/DF-6.gfm.json", Check.DEADFEATURES, ["B"]);
 		});
 
 		suite("DF-7", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-7.gfm.json", Analysis.DEADFEATURES, ["A", "B"]);
+			Utils.fama.testCheck("./test/models/fama/DF-7.gfm.json", Check.DEADFEATURES, ["A", "B"]);
 		});
 
 		suite("DF-8", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-8.gfm.json", Analysis.DEADFEATURES, ["B"]);
+			Utils.fama.testCheck("./test/models/fama/DF-8.gfm.json", Check.DEADFEATURES, ["B"]);
 		});
 
 		suite("DF-9", () => {
-			Utils.fama.testAnalysis("./test/models/fama/DF-9.gfm.json", Analysis.DEADFEATURES, ["E"]);
+			Utils.fama.testCheck("./test/models/fama/DF-9.gfm.json", Check.DEADFEATURES, ["E"]);
 		});
 	});
 });

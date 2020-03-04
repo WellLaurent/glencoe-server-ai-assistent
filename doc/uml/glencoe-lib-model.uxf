@@ -680,7 +680,7 @@ decisions: Map&lt;Feature, FeatureDecision&gt;</panel_attributes>
       <h>180</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enumeration&gt;&gt;
-Analysis
+Check
 --
 ATOMICSETS
 COMMONALITIES

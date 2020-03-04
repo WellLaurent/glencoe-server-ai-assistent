@@ -1,5 +1,5 @@
 const glencoe = require("glencoe-lib");
-const Analysis = glencoe.Analysis;
+const Check = glencoe.Check;
 const Common = glencoe.Common;
 const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
@@ -20,7 +20,7 @@ const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
 const SHARPSAT_SOLVERS = new Set();
-const SOLVERS_SUPPORTING_ANALYSIS = new Map();
+const SOLVERS_SUPPORTING_CHECK = new Map();
 
 const SOLVER_INFO = new Map();
 
@@ -45,36 +45,36 @@ function addSolver(solver) {
 	SOLVERS.set(solverId, solver);
 	SOLVER_INFO.set(solverId, {
 		name: solver.name,
-		analyses: Array.from(solver.supportedAnalyses)
+		checks: Array.from(solver.supportedChecks)
 	});
 
 	if (solver instanceof SharpSATSolver) {
 		SHARPSAT_SOLVERS.add(solver);
 	}
 
-	for (let analysisId of solver.supportedAnalyses) {
-		addAnalysis(solverId, analysisId);
+	for (let checkId of solver.supportedChecks) {
+		addCheck(solverId, checkId);
 	}
 }
 
-function addAnalysis(solverId, analysisId) {
-	if (!SOLVERS_SUPPORTING_ANALYSIS.has(analysisId)) {
-		SOLVERS_SUPPORTING_ANALYSIS.set(analysisId, new Set());
+function addCheck(solverId, checkId) {
+	if (!SOLVERS_SUPPORTING_CHECK.has(checkId)) {
+		SOLVERS_SUPPORTING_CHECK.set(checkId, new Set());
 	}
-	SOLVERS_SUPPORTING_ANALYSIS.get(analysisId).add(solverId);
+	SOLVERS_SUPPORTING_CHECK.get(checkId).add(solverId);
 }
 
 exports.getList = function () {
 	return {
 		solvers: Common.mapToObject(SOLVER_INFO),
-		analyses: [Analysis.CONSISTENCY, Analysis.COMMONFEATURES, Analysis.UNIQUEFEATURES, Analysis.DEADFEATURES, Analysis.COMMONALITIES, Analysis.ATOMICSETS, Analysis.CONJECTURES, Analysis.POSSIBLECONFIGURATIONS]
+		checks: [Check.CONSISTENCY, Check.COMMONFEATURES, Check.UNIQUEFEATURES, Check.DEADFEATURES, Check.COMMONALITIES, Check.ATOMICSETS, Check.CONJECTURES, Check.POSSIBLECONFIGURATIONS]
 	};
 };
 
-exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
+exports.executeCheck = function (solverId, checkId, modelId, formulae) {
 	let data = {
 		solverId,
-		analysisId,
+		checkId,
 		modelId
 	};
 
@@ -84,19 +84,19 @@ exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
 			return;
 		}
 
-		if (!analysisExists(analysisId)) {
-			reject(`Analysis '${analysisId}' does not exist`);
+		if (!checkExists(checkId)) {
+			reject(`Check '${checkId}' does not exist`);
 			return;
 		}
 
-		solverId = data.solverId = selectSolver(solverId, analysisId, formulae);
+		solverId = data.solverId = selectSolver(solverId, checkId, formulae);
 		if (!solverId) {
 			reject("No supporting solver found");
 			return;
 		}
 
-		(solverId !== spass.id ? addDIMACS(formulae, Analysis.requiresEquivalencePreservation(analysisId)) : Promise.resolve(formulae)).then(formulae => {
-			return getSolver(solverId).executeAnalysis(analysisId, formulae);
+		(solverId !== spass.id ? addDIMACS(formulae, Check.requiresEquivalencePreservation(checkId)) : Promise.resolve(formulae)).then(formulae => {
+			return getSolver(solverId).executeCheck(checkId, formulae);
 		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
@@ -115,39 +115,39 @@ function solverExists(solverId) {
 	return SOLVERS.has(solverId);
 }
 
-function analysisExists(analysisId) {
-	return Object.values(Analysis).includes(analysisId);
+function checkExists(checkId) {
+	return Object.values(Check).includes(checkId);
 }
 
 function modeExists(mode) {
 	return Object.values(ConfigurationMode).includes(mode);
 }
 
-function selectSolver(solverId, analysisId, formulae) {
-	if (Analysis.requiresEquivalencePreservation(analysisId) && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
+function selectSolver(solverId, checkId, formulae) {
+	if (Check.requiresEquivalencePreservation(checkId) && Object.keys(formulae[FormulaField.VARIABLES]).length > NUMBER_OF_VARIABLES_OF_LARGE_MODEL) {
 		let solver = SOLVERS.get(solverId);
 		if (!(solver && SHARPSAT_SOLVERS.has(solver))) {
 			solverId = SHARPSAT_SOLVERS.values().next().value.id;
 		}
 	}
 
-	if (!solverSupportsAnalysis(solverId, analysisId)) {
-		solverId = getSolverSupportingAnalysis(analysisId);
+	if (!solverSupportsCheck(solverId, checkId)) {
+		solverId = getSolverSupportingCheck(checkId);
 	}
 
 	return solverId;
 }
 
-function solverSupportsAnalysis(solverId, analysisId) {
-	return solverExists(solverId) && getSolver(solverId).supportsAnalysis(analysisId);
+function solverSupportsCheck(solverId, checkId) {
+	return solverExists(solverId) && getSolver(solverId).supportsCheck(checkId);
 }
 
 function getSolver(solverId) {
 	return solverExists(solverId) ? SOLVERS.get(solverId) : null;
 }
 
-function getSolverSupportingAnalysis(analysisId) {
-	return SOLVERS_SUPPORTING_ANALYSIS.has(analysisId) ? SOLVERS_SUPPORTING_ANALYSIS.get(analysisId).values().next().value : null;
+function getSolverSupportingCheck(checkId) {
+	return SOLVERS_SUPPORTING_CHECK.has(checkId) ? SOLVERS_SUPPORTING_CHECK.get(checkId).values().next().value : null;
 }
 
 function addDIMACS(formulae, preserveEquivalence = false) {

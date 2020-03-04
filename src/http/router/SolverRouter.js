@@ -12,7 +12,7 @@ router.get("/", (request, response) => {
 	Router.send(response, new HTTPResponse(HTTPResponseType.OK, SolverFarm.getList()));
 });
 
-router.post("/analysis", async (request, response) => {
+router.post("/check", async (request, response) => {
 	let body = request.body;
 
 	if (!body.solverId) {
@@ -20,8 +20,8 @@ router.post("/analysis", async (request, response) => {
 		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
-	if (!body.analysisId) {
-		body.message = "Property 'analysisId' not found";
+	if (!body.checkId) {
+		body.message = "Property 'checkId' not found";
 		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, body));
 		return;
 	}
@@ -36,15 +36,15 @@ router.post("/analysis", async (request, response) => {
 		return;
 	}
 
-	Logger.log(`Analysis request:\t${body.modelId} / ${body.solverId} / ${body.analysisId}`);
+	Logger.log(`Check request:\t${body.modelId} / ${body.solverId} / ${body.checkId}`);
 
 	try {
-		let data = await SolverFarm.executeAnalysis(body.solverId, body.analysisId, body.modelId, body.formulae);
-		Logger.success(`Analysis success:\t${data.modelId} / ${data.solverId} / ${data.analysisId}: ${data.result}`);
+		let data = await SolverFarm.executeCheck(body.solverId, body.checkId, body.modelId, body.formulae);
+		Logger.success(`Check success:\t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.result}`);
 		Router.send(response, new HTTPResponse(HTTPResponseType.OK, data));
 	}
 	catch (data) {
-		Logger.error(`Analysis fail:   \t${data.modelId} / ${data.solverId} / ${data.analysisId}: ${data.message}`);
+		Logger.error(`Check fail:   \t${data.modelId} / ${data.solverId} / ${data.checkId}: ${data.message}`);
 		Router.send(response, new HTTPResponse(HTTPResponseType.ERROR, data));
 	}
 });
