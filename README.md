@@ -56,7 +56,7 @@ Zunächst muss PostgreSQL 12.x installiert werden:
 
 [PostgreSQL](https://www.postgresql.org)
 
-Anschließend sollte ein Datenbank-Nutzer angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
+Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
 
 [pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/4.18/role_dialog.html)
 
