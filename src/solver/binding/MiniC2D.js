@@ -1,6 +1,6 @@
 const BigNumber = require("bignumber.js");
 
-const Check = require("glencoe-lib").Check;
+const Analysis = require("glencoe-lib").Analysis;
 
 const SharpSATSolver = require("../SharpSATSolver");
 
@@ -11,13 +11,13 @@ class MiniC2D extends SharpSATSolver {
 	constructor() {
 		super("miniC2D", CMD);
 
-		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
-		this.addCheck(Check.CONJECTURES, this.checkConjectures);
-		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
-		this.addCheck(Check.UNIQUEFEATURES, this.checkUniqueFeatures);
-		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
-		this.addCheck(Check.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
-		this.addCheck(Check.COMMONALITIES, this.checkCommonalities);
+		this.addAnalysis(Analysis.CONSISTENCY, this.checkConsistency);
+		this.addAnalysis(Analysis.CONJECTURES, this.checkConjectures);
+		this.addAnalysis(Analysis.COMMONFEATURES, this.checkCommonFeatures);
+		this.addAnalysis(Analysis.UNIQUEFEATURES, this.checkUniqueFeatures);
+		this.addAnalysis(Analysis.DEADFEATURES, this.checkDeadFeatures);
+		this.addAnalysis(Analysis.POSSIBLECONFIGURATIONS, this.checkPossibleConfigurations);
+		this.addAnalysis(Analysis.COMMONALITIES, this.checkCommonalities);
 	}
 
 	checkConsistency(formulae) {
