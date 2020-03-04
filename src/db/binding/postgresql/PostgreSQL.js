@@ -61,7 +61,7 @@ function createDatabase(connection, callback) {
 			connectedClient.query(`SELECT datname FROM pg_catalog.pg_database WHERE lower(datname) = lower('${DATABASE_NAME}')`, (error, result) => {
 				if (error) {
 					connectedClient.end();
-					callback(new Error(`Unable to create database: ${error.message}`), null);
+					callback(new Error(`Unable to access database: ${error.message}`), null);
 				}
 				else if (result.rowCount === 0) {
 					connectedClient.query(`CREATE DATABASE ${DATABASE_NAME}`, error => {
@@ -87,7 +87,7 @@ function connect(connection, databaseName, callback) {
 
 	client.connect(error => {
 		if (error) {
-			callback(new Error(`Unable to connect: ${error.message}`), null);
+			callback(new Error(`Unable to connect to database: ${error.message}`), null);
 		}
 		else {
 			callback(null, client);
