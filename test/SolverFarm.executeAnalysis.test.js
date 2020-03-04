@@ -16,12 +16,12 @@ suite("SolverFarm.executeAnalysis()", function () {
 	suite("Invalid request parameters", () => {
 		let featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
-		test("should reject request on unknown solver", done => {
+		test("should resolve request even with unknown solver", done => {
 			SolverFarm.executeAnalysis("UNKNOWN_SOLVER", Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
-				done(Utils.createExpectedRejectedError(data));
-			}).catch(data => {
-				assert.ok(data.message);
+				assert.ok(typeof data.result === "boolean");
 				done();
+			}).catch(data => {
+				done(Utils.createExpectedResolvedError(data));
 			});
 		});
 
