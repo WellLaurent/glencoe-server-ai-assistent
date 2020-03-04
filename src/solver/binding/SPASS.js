@@ -1,5 +1,5 @@
 const glencoe = require("glencoe-lib");
-const Check = glencoe.Check;
+const Analysis = glencoe.Analysis;
 const FormulaField = glencoe.FormulaField;
 
 const Solver = require("../Solver");
@@ -15,11 +15,11 @@ class SPASS extends Solver {
 
 		this.timeout = (timeout / 1000) * 1.1;
 
-		this.addCheck(Check.CONSISTENCY, this.checkConsistency);
-		this.addCheck(Check.CONJECTURES, this.checkConjectures);
-		this.addCheck(Check.COMMONFEATURES, this.checkCommonFeatures);
-		this.addCheck(Check.DEADFEATURES, this.checkDeadFeatures);
-		this.addCheck(Check.ATOMICSETS, this.checkAtomicSets);
+		this.addAnalysis(Analysis.CONSISTENCY, this.checkConsistency);
+		this.addAnalysis(Analysis.CONJECTURES, this.checkConjectures);
+		this.addAnalysis(Analysis.COMMONFEATURES, this.checkCommonFeatures);
+		this.addAnalysis(Analysis.DEADFEATURES, this.checkDeadFeatures);
+		this.addAnalysis(Analysis.ATOMICSETS, this.checkAtomicSets);
 	}
 
 	checkConsistency(formulae) {
