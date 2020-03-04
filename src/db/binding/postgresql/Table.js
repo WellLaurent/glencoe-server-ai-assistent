@@ -14,7 +14,7 @@ class Table {
 	getSelectStatement(columnNames = null, conditionParams = null) {
 		let columnsClause = "*";
 		if (columnNames) {
-			columnsClause = `(${columnNames.join(",")})`;
+			columnsClause = `(${columnNames.map(column => `"${column.name}"`).join(",")})`;
 		}
 
 		let conditionClause = "";
@@ -23,12 +23,12 @@ class Table {
 
 			let valueIndex = 1;
 			for (let paramName of conditionParams) {
-				conditionClause += `${paramName}=$${valueIndex++} AND`;
+				conditionClause += `"${paramName}"=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
 
-		return `SELECT ${columnsClause} FROM ${this.name}${conditionClause}`;
+		return `SELECT ${columnsClause} FROM "${this.name}"${conditionClause}`;
 	}
 
 	getInsertStatement() {
@@ -40,32 +40,30 @@ class Table {
 		}
 		valuesClause = removeTrailingComma(valuesClause);
 		valuesClause += ")";
-		console.log(`INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause}`);
+
 		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause}`;
 	}
 
 	getUpdateStatement(columnNames, conditionParams = null) {
-		let columnsClause = "(";
+		let columnsClause = "";
 
 		let valueIndex = 1;
 		for (let columnName of columnNames) {
-			columnsClause += `${columnName}=$${valueIndex++},`;
+			columnsClause += `"${columnName}"=$${valueIndex++},`;
 		}
 		columnsClause = removeTrailingComma(columnsClause);
 
-		columnsClause += ")";
-
 		let conditionClause = "";
 		if (conditionParams) {
-			conditionClause = " WHERE";
+			conditionClause = " WHERE ";
 
 			for (let paramName of conditionParams) {
-				conditionClause += `${paramName}=$${valueIndex++} AND`;
+				conditionClause += `"${paramName}"=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
 
-		return `UPDATE ${this.name} SET ${columnsClause}${conditionClause}`;
+		return `UPDATE "${this.name}" SET ${columnsClause}${conditionClause}`;
 	}
 
 	getInsertOrUpdateStatement() {

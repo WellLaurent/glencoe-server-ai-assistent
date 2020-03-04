@@ -26,7 +26,7 @@ class User {
 		this.lastResetRequest = null;
 		this.resetCode = null;
 
-		this.activated = false;
+		this.activated = false;	// TODO: set to true for google
 		this.activationCode = generateCode();
 
 		this.firstSignIn = null;
@@ -38,10 +38,17 @@ class User {
 	static create(user, callback) {
 		User.restore(user.id, (error, restoredUser) => {
 			if (!error) {
-				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);
+				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);	// TODO: eliminate redundant messages
 			}
 			else {
-				Database.createUser(user, callback);
+				Database.createUser(user, error => {
+					if (error) {
+						callback(error, null);
+					}
+					else {
+						callback(null, user);
+					}
+				});
 			}
 		});
 	}
@@ -49,7 +56,7 @@ class User {
 	static signin(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to sign in: ${error.message}'`), null);
+				callback(new Error(`Unable to sign in: ${error.message}`), null);
 			}
 			else {
 				let now = new Date().toUTCString();
@@ -66,7 +73,7 @@ class User {
 	static activate(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to activate: ${error.message}'`), null);
+				callback(new Error(`Unable to activate: ${error.message}`), null);
 			}
 			else {
 				restoredUser.activated = true;
@@ -80,7 +87,7 @@ class User {
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to store settings: ${error.message}'`), null);
+				callback(new Error(`Unable to store settings: ${error.message}`), null);
 			}
 			else {
 				restoredUser.settings = settings;
@@ -93,7 +100,7 @@ class User {
 	static requestResetPassword(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to request password reset: ${error.message}'`), null);
+				callback(new Error(`Unable to request password reset: ${error.message}`), null);
 			}
 			else {
 				restoredUser.lastResetRequest = Date.now();
@@ -107,7 +114,7 @@ class User {
 	static resetPassword(id, password, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to reset password: ${error.message}'`), null);
+				callback(new Error(`Unable to reset password: ${error.message}`), null);
 			}
 			else {
 				restoredUser.password = password;
@@ -122,10 +129,10 @@ class User {
 	static store(user, callback) {
 		Database.storeUser(user, (error, storedUser) => {
 			if (error) {
-				callback(new Error(`Unable to store user '${user.id}'`), null);
+				callback(new Error(`Unable to store user '${user.id}': ${error.message}`), null);
 			}
 			else {
-				callback(null, storedUser);
+				callback(null, user);	// TODO: return input on each success Database call
 			}
 		});
 	}
@@ -133,7 +140,7 @@ class User {
 	static restore(id, callback) {
 		Database.restoreUser(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to restore user '${id}'`), null);
+				callback(new Error(`Unable to restore user '${id}': ${error.message}`), null);
 			}
 			else {
 				callback(null, restoredUser);
@@ -144,7 +151,7 @@ class User {
 	static delete(id, callback) {
 		Database.deleteUser(id, error => {
 			if (error) {
-				callback(new Error(`Unable to delete user '${id}'`), null);
+				callback(new Error(`Unable to delete user '${id}': ${error.message}`), null);
 			}
 			else {
 				callback(null, null);

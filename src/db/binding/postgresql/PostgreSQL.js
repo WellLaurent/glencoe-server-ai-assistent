@@ -138,7 +138,7 @@ exports.storeUser = function (user, callback) {
 		"firstSignIn",
 		"lastSignIn",
 		"settings",
-	], ["userId"]), [
+	], ["id"]), [
 		user.authenticationProvider,
 		user.email,
 		user.password,
