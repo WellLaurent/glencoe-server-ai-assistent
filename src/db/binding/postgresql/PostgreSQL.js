@@ -17,10 +17,10 @@ const TABLES = [
 		new Column("lastResetRequest", "timestamp"),
 		new Column("resetCode", "text"),
 		new Column("activated", "boolean", "NOT NULL"),
-		new Column("activationCode", "text"),
-		new Column("firstSignIn", "timestamp", "NOT NULL"),
-		new Column("lastSignIn", "timestamp", "NOT NULL"),
-		new Column("settings", "json", "NOT NULL")
+		new Column("activationCode", "text", "NOT NULL"),
+		new Column("firstSignIn", "timestamp"),
+		new Column("lastSignIn", "timestamp"),
+		new Column("settings", "json")
 	], ["id"]),
 	featureModelsTable = new Table("Models", [
 		new Column("id", "text", "NOT NULL"),
