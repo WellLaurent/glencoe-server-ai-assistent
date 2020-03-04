@@ -24,7 +24,7 @@ const TABLES = [
 	], ["id"]),
 	featureModelsTable = new Table("Models", [
 		new Column("id", "text", "NOT NULL"),
-		new Column("userId", "text", "NOT NULL REFERENCES Users(id)"),
+		new Column("userId", "text", 'NOT NULL REFERENCES "Users"(id)'),
 		new Column("gfm", "json", "NOT NULL")
 	], ["id", "userId"])
 ];
@@ -64,7 +64,7 @@ function createDatabase(connection, callback) {
 					callback(new Error(`Unable to access database: ${error.message}`), null);
 				}
 				else if (result.rowCount === 0) {
-					connectedClient.query(`CREATE DATABASE ${DATABASE_NAME}`, error => {
+					connectedClient.query(`CREATE DATABASE "${DATABASE_NAME}"`, error => {
 						connectedClient.end();
 						if (error) {
 							callback(new Error(`Unable to create database '${DATABASE_NAME}': ${error.message}`), null);

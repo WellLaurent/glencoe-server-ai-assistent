@@ -1,4 +1,4 @@
-const PK_CONSTRAINT_NAME = "_pk";
+const PK_CONSTRAINT_NAME = "_PK";
 
 class Table {
 	constructor(name, columns, primaryKeys) {
@@ -8,7 +8,7 @@ class Table {
 	}
 
 	getCreateStatement() {
-		return `CREATE TABLE IF NOT EXISTS ${this.name} (${this.columns.map(column => column.definition).join(",")},CONSTRAINT ${this.name}${PK_CONSTRAINT_NAME} PRIMARY KEY(${this.primaryKeys.join(",")}))`;
+		return `CREATE TABLE IF NOT EXISTS "${this.name}" (${this.columns.map(column => column.definition).join(",")},CONSTRAINT "${this.name}${PK_CONSTRAINT_NAME}" PRIMARY KEY(${this.primaryKeys.map(primaryKey => `"${primaryKey}"`).join(",")}))`;
 	}
 
 	getSelectStatement(columnNames = null, conditionParams = null) {
@@ -23,7 +23,7 @@ class Table {
 
 			let valueIndex = 1;
 			for (let paramName of conditionParams) {
-				conditionClause += `${paramName}=%${valueIndex++} AND`;
+				conditionClause += `${paramName}=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
@@ -32,16 +32,16 @@ class Table {
 	}
 
 	getInsertStatement() {
-		let columnsClause = `(${this.columns.map(column => column.name).join(",")})`;
+		let columnsClause = `(${this.columns.map(column => `"${column.name}"`).join(",")})`;
 
 		let valuesClause = "(";
 		for (let i = 1, n = this.columns.length; i <= n; i++) {
-			valuesClause += `%${i},`;
+			valuesClause += `$${i},`;
 		}
 		valuesClause = removeTrailingComma(valuesClause);
 		valuesClause += ")";
-
-		return `INSERT INTO ${this.name} ${columnsClause} VALUES ${valuesClause}`;
+		console.log(`INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause}`);
+		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause}`;
 	}
 
 	getUpdateStatement(columnNames, conditionParams = null) {
@@ -49,7 +49,7 @@ class Table {
 
 		let valueIndex = 1;
 		for (let columnName of columnNames) {
-			columnsClause += `${columnName}=%${valueIndex++},`;
+			columnsClause += `${columnName}=$${valueIndex++},`;
 		}
 		columnsClause = removeTrailingComma(columnsClause);
 
@@ -60,7 +60,7 @@ class Table {
 			conditionClause = " WHERE";
 
 			for (let paramName of conditionParams) {
-				conditionClause += `${paramName}=%${valueIndex++} AND`;
+				conditionClause += `${paramName}=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
@@ -73,7 +73,7 @@ class Table {
 
 		let valuesClause = "(";
 		for (let i = 1, n = this.columns.length; i <= n; i++) {
-			valuesClause += `%${i},`;
+			valuesClause += `$${i},`;
 		}
 		valuesClause = removeTrailingComma(valuesClause);
 		valuesClause += ")";
@@ -82,7 +82,7 @@ class Table {
 		let valueIndex = 1;
 		for (let column of this.columns) {
 			if (!this.primaryKeys.includes(column.name)) {
-				setClause += `${column.name}=%${valueIndex++},`;
+				setClause += `${column.name}=$${valueIndex++},`;
 			}
 		}
 		setClause = removeTrailingComma(columnsClause);

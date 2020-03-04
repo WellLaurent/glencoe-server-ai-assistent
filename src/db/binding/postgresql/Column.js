@@ -4,7 +4,7 @@ class Column {
 		this.type = type;
 		this.constraints = constraints;
 
-		this.definition = `${name} ${type}`;
+		this.definition = `"${name}" ${type}`;
 		if (constraints) {
 			this.definition += ` ${constraints}`;
 		}
