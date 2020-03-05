@@ -21,6 +21,7 @@ exports.setup = function (credentials) {
 			if (error) {
 				let newUser = new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value);
 				newUser.activated = true;
+				newUser.activationCode = null;
 
 				User.create(newUser, (error, createdUser) => {
 					if (error) {
