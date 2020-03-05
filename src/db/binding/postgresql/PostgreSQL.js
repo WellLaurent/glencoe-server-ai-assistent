@@ -17,7 +17,7 @@ const TABLES = [
 		new Column("lastResetRequest", "timestamp"),
 		new Column("resetCode", "text"),
 		new Column("activated", "boolean", "NOT NULL"),
-		new Column("activationCode", "text"),
+		new Column("activationCode", "text", "NOT NULL"),
 		new Column("firstSignIn", "timestamp"),
 		new Column("lastSignIn", "timestamp"),
 		new Column("settings", "json")

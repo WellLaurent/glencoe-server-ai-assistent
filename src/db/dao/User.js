@@ -1,3 +1,5 @@
+const crypto = require("crypto");
+
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const Database = require("../Database");
@@ -25,7 +27,7 @@ class User {
 		this.resetCode = null;
 
 		this.activated = false;
-		this.activationCode = null;
+		this.activationCode = generateCode();
 
 		this.firstSignIn = null;
 		this.lastSignIn = null;
@@ -156,6 +158,10 @@ class User {
 			}
 		});
 	}
+}
+
+function generateCode() {
+	return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 }
 
 module.exports = User;
