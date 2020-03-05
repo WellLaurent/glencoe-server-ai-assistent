@@ -37,17 +37,7 @@ exports.createUser = function (user, callback) {
 		else {
 			user._id = user.id;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, (error, createdUser) => {
-				if (error) {
-					callback(error, null);
-				}
-				else {
-					createdUser.id = createdUser._id;
-					delete createdUser._id;
-					delete createdUser._rev;
-					callback(null, createdUser);
-				}
-			});
+			getDatabase(USERS_DATABASE_NAME).insert(user, normalize(callback));
 		}
 	});
 };
@@ -72,33 +62,13 @@ exports.storeUser = function (user, callback) {
 			user._id = restoredUser._id;
 			user._rev = restoredUser._rev;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, (error, storedUser) => {
-				if (error) {
-					callback(error, null);
-				}
-				else {
-					storedUser.id = storedUser._id;
-					delete storedUser._id;
-					delete storedUser._rev;
-					callback(null, storedUser);
-				}
-			});
+			getDatabase(USERS_DATABASE_NAME).insert(user, normalize(callback));
 		}
 	});
 };
 
 exports.restoreUser = function (userId, callback) {
-	restoreUser(userId, (error, restoredUser) => {
-		if (error) {
-			callback(error, null);
-		}
-		else {
-			restoredUser.id = restoredUser._id;
-			delete restoredUser._id;
-			delete restoredUser._rev;
-			callback(null, restoredUser);
-		}
-	});
+	restoreUser(userId, normalize(callback));
 };
 
 exports.deleteUser = function (userId, callback) {
@@ -130,30 +100,24 @@ function restoreUser(userId, callback) {
 	getDatabase(USERS_DATABASE_NAME).get(userId, callback);
 }
 
-function normalize(document) {
-	// TODO
-}
-
 /* FeatureModel */
 
 exports.storeFeatureModel = function (featureModel, callback) {
 	restoreFeatureModel(featureModel.userId, featureModel.id, (error, restoredFeatureModel) => {
 		if (error) {
 			featureModel._id = removeLeadingUnderscores(featureModel.id);
-			delete featureModel.id;
-			getDatabase(featureModel.userId).insert(featureModel, callback);
 		}
 		else {
 			featureModel._id = restoredFeatureModel._id;
 			featureModel._rev = restoredFeatureModel._rev;
-			delete featureModel.id;
-			getDatabase(featureModel.userId).insert(featureModel, callback);
 		}
+		delete featureModel.id;
+		getDatabase(featureModel.userId).insert(featureModel, normalize(callback));
 	});
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	restoreFeatureModel(userId, featureModelId, callback, true);
+	restoreFeatureModel(userId, featureModelId, normalize(callback));
 };
 
 exports.deleteFeatureModel = function (userId, featureModelId, callback) {
@@ -162,26 +126,20 @@ exports.deleteFeatureModel = function (userId, featureModelId, callback) {
 			callback(error, null);
 		}
 		else {
-			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, callback);
+			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, error => {
+				if (error) {
+					callback(error, null);
+				}
+				else {
+					callback(null, null);
+				}
+			});
 		}
 	});
 };
 
-function restoreFeatureModel(userId, featureModelId, callback, removeCouchDBProperties = false) {
-	getDatabase(userId).get(removeLeadingUnderscores(featureModelId), (error, restoredFeatureModel) => {
-		if (error) {
-			callback(error, null);
-		}
-		else {
-			if (removeCouchDBProperties) {
-				restoredFeatureModel.id = restoredFeatureModel._id;
-				delete restoredFeatureModel._id;
-				delete restoredFeatureModel._rev;
-			}
-
-			callback(null, restoredFeatureModel);
-		}
-	});
+function restoreFeatureModel(userId, featureModelId, callback) {
+	getDatabase(userId).get(removeLeadingUnderscores(featureModelId), callback);
 }
 
 function removeLeadingUnderscores(id) {
@@ -197,7 +155,7 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 			callback(error, null);
 		}
 		else {
-			callback(null, result.rows.map(row => row.doc.gfm));
+			callback(null, result.rows.map(row => normalizeDocument(row.doc)));
 		}
 	});
 };
@@ -230,7 +188,7 @@ function createDatabase(databaseName, callback) {
 					callback(new Error(`Unable to add member to database '${databaseName}'`), null);
 				}
 				else {
-					callback(null, getDatabase(databaseName));
+					callback(null, null);
 				}
 			});
 		}
@@ -277,4 +235,22 @@ function getSecurityObject(databaseName, callback) {
 
 function getDatabase(databaseName) {
 	return client.use(databaseName);
+}
+
+function normalize(callback) {
+	return (error, document) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			callback(null, normalizeDocument(document));
+		}
+	}
+}
+
+function normalizeDocument(document) {
+	document.id = document._id;
+	delete document._id;
+	delete document._rev;
+	return document;
 }
