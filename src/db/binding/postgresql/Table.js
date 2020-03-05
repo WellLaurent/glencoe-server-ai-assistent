@@ -47,7 +47,6 @@ class Table {
 		setClause = removeTrailingComma(setClause);
 		valuesClause += ")";
 
-		console.log(`INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause} ON CONFLICT ON CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" DO UPDATE SET ${setClause};`);	// TODO
 		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause} ON CONFLICT ON CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" DO UPDATE SET ${setClause};`;
 	}
 
