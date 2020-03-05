@@ -17,7 +17,7 @@ router.get("/callback", passport.authenticate("google"), (request, response) => 
 
 exports.setup = function (credentials) {
 	passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-		User.restore(getIdByProfile(profile), (error, restoredUser) => {	// eslint-disable-line consistent-return
+		User.restore(getUserId(profile), (error, restoredUser) => {	// eslint-disable-line consistent-return
 			if (error) {
 				let newUser = new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value);
 				newUser.activated = true;
@@ -43,12 +43,12 @@ exports.setup = function (credentials) {
 	return router;
 };
 
-function getIdByProfile(profile) {
+function getUserId(profile) {
 	return `${AuthenticationProvider.GOOGLE}-${profile.id}`;
 }
 
-function signin(id, done) {
-	User.signin(id, (error, user) => {
+function signin(userId, done) {
+	User.signin(userId, (error, user) => {
 		if (error) {
 			Logger.error(`Unable to sign in with Google account: ${error.message}`);
 			return done(error, null);
