@@ -37,7 +37,17 @@ exports.createUser = function (user, callback) {
 		else {
 			user._id = user.id;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
+			getDatabase(USERS_DATABASE_NAME).insert(user, (error, createdUser) => {
+				if (error) {
+					callback(error, null);
+				}
+				else {
+					createdUser.id = createdUser._id;
+					delete createdUser._id;
+					delete createdUser._rev;
+					callback(null, createdUser);
+				}
+			});
 		}
 	});
 };
@@ -62,13 +72,33 @@ exports.storeUser = function (user, callback) {
 			user._id = restoredUser._id;
 			user._rev = restoredUser._rev;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, callback);
+			getDatabase(USERS_DATABASE_NAME).insert(user, (error, storedUser) => {
+				if (error) {
+					callback(error, null);
+				}
+				else {
+					storedUser.id = storedUser._id;
+					delete storedUser._id;
+					delete storedUser._rev;
+					callback(null, storedUser);
+				}
+			});
 		}
 	});
 };
 
 exports.restoreUser = function (userId, callback) {
-	restoreUser(userId, callback, true);
+	restoreUser(userId, (error, restoredUser) => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			restoredUser.id = restoredUser._id;
+			delete restoredUser._id;
+			delete restoredUser._rev;
+			callback(null, restoredUser);
+		}
+	});
 };
 
 exports.deleteUser = function (userId, callback) {
@@ -82,28 +112,26 @@ exports.deleteUser = function (userId, callback) {
 					callback(error, null);
 				}
 				else {
-					getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, callback);
+					getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, error => {
+						if (error) {
+							callback(error, null);
+						}
+						else {
+							callback(null, null);
+						}
+					});
 				}
 			});
 		}
 	});
 };
 
-function restoreUser(userId, callback, removeCouchDBProperties = false) {
-	getDatabase(USERS_DATABASE_NAME).get(userId, (error, restoredUser) => {
-		if (error) {
-			callback(error, null);
-		}
-		else {
-			if (removeCouchDBProperties) {
-				restoredUser.id = restoredUser._id;
-				delete restoredUser._id;
-				delete restoredUser._rev;
-			}
+function restoreUser(userId, callback) {
+	getDatabase(USERS_DATABASE_NAME).get(userId, callback);
+}
 
-			callback(null, restoredUser);
-		}
-	});
+function normalize(document) {
+	// TODO
 }
 
 /* FeatureModel */
