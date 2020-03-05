@@ -1,6 +1,8 @@
 const bcrypt = require("bcryptjs");
-const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
+const passport = require("passport");
+
+const crypto = require("crypto");
 
 const glencoe = require("glencoe-lib");
 const AuthenticationProvider = glencoe.AuthenticationProvider;
@@ -44,13 +46,18 @@ router.post("/create", (request, response) => {
 					Router.sendError(response, error.message);
 				}
 				else {
-					User.create(new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email, hash), (error, user) => {
+					let newUser = new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email);
+					newUser.pasword = hash;
+					newUser.activated = false;
+					newUser.activationCode = generateCode();
+
+					User.create(newUser, error => {
 						if (error) {
 							Logger.error(`Unable to create local account: ${error.message}`);
 							Router.sendError(response, error.message);
 						}
 						else {
-							Email.sendActivateAccountLink(request, body.email, user.activationCode);
+							Email.sendActivateAccountLink(request, body.email, newUser.activationCode);
 							Logger.success(`Created local account: ${userId}`);
 							Router.sendSuccess(response, 201);
 						}
@@ -331,4 +338,8 @@ function getIdByEmail(email, providerSpecificUserId = getProviderSpecificUserId(
 
 function getProviderSpecificUserId(email) {
 	return Common.hash(email, true);	// use hashed email as provider-specific user id to get rid of chars that couchdb does not like
+}
+
+function generateCode() {
+	return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 }

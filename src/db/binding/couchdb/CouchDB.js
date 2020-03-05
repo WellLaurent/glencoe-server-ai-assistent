@@ -32,7 +32,7 @@ function createUsersDatabase(callback) {
 exports.createUser = function (user, callback) {
 	createDatabaseForUser(user, error => {
 		if (error) {
-			callback(new Error(`Unable to create database for user '${user.id}'`), null);
+			callback(new Error(`Unable to create database '${user.id}': ${error.message}`), null);
 		}
 		else {
 			user._id = user.id;

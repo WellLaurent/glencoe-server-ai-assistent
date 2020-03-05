@@ -17,21 +17,24 @@ router.get("/callback", passport.authenticate("google"), (request, response) => 
 
 exports.setup = function (credentials) {
 	passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-		User.restore(getIdByProfile(profile), (error, user) => {	// eslint-disable-line consistent-return
+		User.restore(getIdByProfile(profile), (error, restoredUser) => {	// eslint-disable-line consistent-return
 			if (error) {
-				User.create(new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value, null), (error, user) => {
+				let newUser = new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value);
+				newUser.activated = true;
+
+				User.create(newUser, (error, createdUser) => {
 					if (error) {
 						Logger.error(`Unable to create Google account: ${error.message}`);
 						return done(error, null);
 					}
 					else {
-						Logger.success(`Created Google account: ${user.id}`);
-						return signin(user.id, done);
+						Logger.success(`Created Google account: ${createdUser.id}`);
+						return signin(createdUser.id, done);
 					}
 				});
 			}
 			else {
-				return signin(user.id, done);
+				return signin(restoredUser.id, done);
 			}
 		});
 	}));

@@ -17,7 +17,7 @@ const TABLES = [
 		new Column("lastResetRequest", "timestamp"),
 		new Column("resetCode", "text"),
 		new Column("activated", "boolean", "NOT NULL"),
-		new Column("activationCode", "text", "NOT NULL"),
+		new Column("activationCode", "text"),
 		new Column("firstSignIn", "timestamp"),
 		new Column("lastSignIn", "timestamp"),
 		new Column("settings", "json")
@@ -174,7 +174,8 @@ exports.deleteUser = function (userId, callback) {
 /* FeatureModel */
 
 exports.storeFeatureModel = function (featureModel, callback) {
-	client.query(featureModelsTable.getInsertOrUpdateStatement(), [featureModel.gfm], callback);
+	console.log(typeof featureModel.gfm);
+	client.query(featureModelsTable.getUpsertStatement(["gfm"]), [featureModel.gfm], callback);
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {

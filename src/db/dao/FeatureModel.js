@@ -10,7 +10,7 @@ class FeatureModel {
 	static store(featureModel, callback) {
 		Database.storeFeatureModel(featureModel, (error, storedFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to store feature model '${featureModel.id}'`), null);
+				callback(new Error(`Unable to store feature model '${featureModel.id}': ${error.message}`), null);
 			}
 			else {
 				callback(null, storedFeatureModel);
@@ -21,7 +21,7 @@ class FeatureModel {
 	static restore(userId, featureModelId, callback) {
 		Database.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to restore feature model '${featureModelId}'`), null);
+				callback(new Error(`Unable to restore feature model '${featureModelId}': ${error.message}`), null);
 			}
 			else {
 				callback(null, restoredFeatureModel);
@@ -32,7 +32,7 @@ class FeatureModel {
 	static delete(userId, featureModelId, callback) {
 		Database.deleteFeatureModel(userId, featureModelId, error => {
 			if (error) {
-				callback(new Error(`Unable to delete feature model '${featureModelId}'`), null);
+				callback(new Error(`Unable to delete feature model '${featureModelId}': ${error.message}`), null);
 			}
 			else {
 				callback(null, null);

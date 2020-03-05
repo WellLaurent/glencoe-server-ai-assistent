@@ -1,11 +1,9 @@
-const crypto = require("crypto");
-
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const Database = require("../Database");
 
 class User {
-	constructor(authenticationProvider, id, email, password = null) {
+	constructor(authenticationProvider, id, email) {
 		if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
 			throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
 		}
@@ -21,13 +19,13 @@ class User {
 		}
 		this.email = email;
 
-		this.password = password;
+		this.password = null;
 
 		this.lastResetRequest = null;
 		this.resetCode = null;
 
-		this.activated = false;	// TODO: set to true for google
-		this.activationCode = generateCode();
+		this.activated = false;
+		this.activationCode = null;
 
 		this.firstSignIn = null;
 		this.lastSignIn = null;
@@ -56,7 +54,7 @@ class User {
 	static signin(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to sign in: ${error.message}`), null);
+				callback(new Error(`Unable to sign in user '${id}': ${error.message}`), null);
 			}
 			else {
 				let now = new Date().toUTCString();
@@ -73,7 +71,7 @@ class User {
 	static activate(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to activate: ${error.message}`), null);
+				callback(new Error(`Unable to activate user '${id}': ${error.message}`), null);
 			}
 			else {
 				restoredUser.activated = true;
@@ -87,7 +85,7 @@ class User {
 	static storeSettings(id, settings, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to store settings: ${error.message}`), null);
+				callback(new Error(`Unable to store settings of user '${id}': ${error.message}`), null);
 			}
 			else {
 				restoredUser.settings = settings;
@@ -100,7 +98,7 @@ class User {
 	static requestResetPassword(id, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to request password reset: ${error.message}`), null);
+				callback(new Error(`Unable to request password reset for user '${id}': ${error.message}`), null);
 			}
 			else {
 				restoredUser.lastResetRequest = Date.now();
@@ -114,7 +112,7 @@ class User {
 	static resetPassword(id, password, callback) {
 		User.restore(id, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to reset password: ${error.message}`), null);
+				callback(new Error(`Unable to reset password of user '${id}': ${error.message}`), null);
 			}
 			else {
 				restoredUser.password = password;
@@ -127,12 +125,12 @@ class User {
 	}
 
 	static store(user, callback) {
-		Database.storeUser(user, (error, storedUser) => {
+		Database.storeUser(user, error => {
 			if (error) {
 				callback(new Error(`Unable to store user '${user.id}': ${error.message}`), null);
 			}
 			else {
-				callback(null, user);	// TODO: return input on each success Database call
+				callback(null, user);
 			}
 		});
 	}
@@ -158,10 +156,6 @@ class User {
 			}
 		});
 	}
-}
-
-function generateCode() {
-	return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 }
 
 module.exports = User;
