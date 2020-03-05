@@ -162,7 +162,7 @@ exports.restoreUser = function (userId, callback) {
 			callback(new Error(`User '${userId}' does not exist`), null);
 		}
 		else {
-			callback(null, parseRowsToJSON(result.rows));
+			callback(null, result.rows[0]);
 		}
 	});
 };
@@ -186,7 +186,7 @@ exports.restoreFeatureModel = function (userId, featureModelId, callback) {
 			callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
 		}
 		else {
-			callback(null, parseRowsToJSON(result.rows));
+			callback(null, result.rows[0]);
 		}
 	});
 };
@@ -204,7 +204,7 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 			callback(null, []);
 		}
 		else {
-			callback(null, parseRowsToJSON(result.rows));
+			callback(null, result.rows);
 		}
 	});
 };
@@ -212,15 +212,3 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 exports.deleteAllFeatureModels = function (userId, callback) {
 	client.query(featureModelsTable.getDeleteStatement(["userId"]), [userId], callback);
 };
-
-/* Common */
-
-function parseRowsToJSON(rows) {	// TODO: returns array of objects now. should return single object or array? remove?
-	let result = "";
-
-	for (let row of rows) {
-		result += JSON.stringify(row);
-	}
-
-	return JSON.parse(result);
-}
