@@ -30,7 +30,7 @@ function createUsersDatabase(callback) {
 /* User */
 
 exports.createUser = function (user, callback) {
-	createDatabaseForUser(user, error => {
+	createModelsDatabaseForUser(user, error => {
 		if (error) {
 			callback(new Error(`Unable to create database '${user.id}': ${error.message}`), null);
 		}
@@ -42,7 +42,7 @@ exports.createUser = function (user, callback) {
 	});
 };
 
-function createDatabaseForUser(user, callback) {
+function createModelsDatabaseForUser(user, callback) {
 	testDatabase(user.id, error => {
 		if (error) {
 			createDatabase(user.id, callback);
@@ -71,7 +71,7 @@ exports.restoreUser = function (userId, callback) {
 	restoreUser(userId, callback, true);
 };
 
-exports.deleteUser = function (userId, callback) {	//  TODO: id vs _id
+exports.deleteUser = function (userId, callback) {
 	restoreUser(userId, (error, restoredUser) => {
 		if (error) {
 			callback(error, null);
@@ -164,12 +164,12 @@ function removeLeadingUnderscores(id) {
 }
 
 exports.restoreAllFeatureModels = function (userId, callback) {
-	getDatabase(userId).list({ include_docs: true }, (error, body) => {	// eslint-disable-line camelcase
+	getDatabase(userId).list({ include_docs: true }, (error, result) => {	// eslint-disable-line camelcase
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			callback(null, body.rows.map(row => row.doc));
+			callback(null, result.rows.map(row => row.doc.gfm));
 		}
 	});
 };

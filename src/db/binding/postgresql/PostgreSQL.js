@@ -204,7 +204,7 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 			callback(null, []);
 		}
 		else {
-			callback(null, result.rows);
+			callback(null, result.rows.map(row => row.gfm));
 		}
 	});
 };
