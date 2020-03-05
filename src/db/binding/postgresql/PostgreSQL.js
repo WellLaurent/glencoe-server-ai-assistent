@@ -14,12 +14,12 @@ const TABLES = [
 		new Column("authenticationProvider", "text", "NOT NULL"),
 		new Column("email", "text", "NOT NULL"),
 		new Column("password", "text"),
-		new Column("lastResetRequest", "timestamp"),
+		new Column("lastResetRequest", "bigint"),
 		new Column("resetCode", "text"),
 		new Column("activated", "boolean", "NOT NULL"),
 		new Column("activationCode", "text"),
-		new Column("firstSignIn", "timestamp"),
-		new Column("lastSignIn", "timestamp"),
+		new Column("firstSignIn", "text"),
+		new Column("lastSignIn", "text"),
 		new Column("settings", "json")
 	], ["id"]),
 	featureModelsTable = new Table("Models", [
@@ -174,8 +174,7 @@ exports.deleteUser = function (userId, callback) {
 /* FeatureModel */
 
 exports.storeFeatureModel = function (featureModel, callback) {
-	console.log(typeof featureModel.gfm);
-	client.query(featureModelsTable.getUpsertStatement(["gfm"]), [featureModel.gfm], callback);
+	client.query(featureModelsTable.getUpsertStatement(), [featureModel.id, featureModel.userId, featureModel.gfm], callback);
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
@@ -216,7 +215,7 @@ exports.deleteAllFeatureModels = function (userId, callback) {
 
 /* Common */
 
-function parseRowsToJSON(rows) {	// TODO: should return single object or array?
+function parseRowsToJSON(rows) {	// TODO: returns array of objects now. should return single object or array? remove?
 	let result = "";
 
 	for (let row of rows) {

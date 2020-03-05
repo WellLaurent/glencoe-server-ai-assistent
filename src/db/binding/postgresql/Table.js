@@ -11,19 +11,19 @@ class Table {
 		return `CREATE TABLE IF NOT EXISTS "${this.name}" (${this.columns.map(column => column.definition).join(",")},CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" PRIMARY KEY(${this.primaryKeys.map(primaryKey => `"${primaryKey}"`).join(",")}));`;
 	}
 
-	getSelectStatement(columnNames = null, conditionParams = null) {
+	getSelectStatement(selectColumns = null, conditionColumns = null) {
 		let columnsClause = "*";
-		if (columnNames) {
-			columnsClause = `(${columnNames.map(column => `"${column.name}"`).join(",")})`;
+		if (selectColumns) {
+			columnsClause = `(${selectColumns.map(column => `"${column.name}"`).join(",")})`;
 		}
 
 		let conditionClause = "";
-		if (conditionParams) {
-			conditionClause = " WHERE";
+		if (conditionColumns) {
+			conditionClause = " WHERE ";
 
 			let valueIndex = 1;
-			for (let paramName of conditionParams) {
-				conditionClause += `"${paramName}"=$${valueIndex++} AND`;
+			for (let column of conditionColumns) {
+				conditionClause += `"${column}"=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
@@ -31,23 +31,23 @@ class Table {
 		return `SELECT ${columnsClause} FROM "${this.name}"${conditionClause};`;
 	}
 
-	getUpsertStatement(columnNames) {
+	getUpsertStatement() {
 		let columnsClause = `(${this.columns.map(column => `"${column.name}"`).join(",")})`;
 
 		let valuesClause = "(";
-		for (let i = 1, n = this.columns.length; i <= n; i++) {
-			valuesClause += `$${i},`;
+		let setClause = "";
+
+		let valueIndex = 1;
+		for (let column of this.columns) {
+			valuesClause += `$${valueIndex},`;
+			setClause += `"${column.name}"=$${valueIndex},`;
+			valueIndex++;
 		}
 		valuesClause = removeTrailingComma(valuesClause);
+		setClause = removeTrailingComma(setClause);
 		valuesClause += ")";
 
-		let setClause = "";
-		let valueIndex = 1;
-		for (let columnName of columnNames) {
-			setClause += `"${columnName}"=$${valueIndex++},`;
-		}
-		setClause = removeTrailingComma(setClause);
-
+		console.log(`INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause} ON CONFLICT ON CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" DO UPDATE SET ${setClause};`);	// TODO
 		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause} ON CONFLICT ON CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" DO UPDATE SET ${setClause};`;
 	}
 
@@ -64,21 +64,20 @@ class Table {
 		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause};`;
 	}
 
-	getUpdateStatement(columnNames, conditionParams = null) {
+	getUpdateStatement(updateColumns, conditionColumns = null) {
 		let columnsClause = "";
-
 		let valueIndex = 1;
-		for (let columnName of columnNames) {
-			columnsClause += `"${columnName}"=$${valueIndex++},`;
+		for (let column of updateColumns) {
+			columnsClause += `"${column}"=$${valueIndex++},`;
 		}
 		columnsClause = removeTrailingComma(columnsClause);
 
 		let conditionClause = "";
-		if (conditionParams) {
+		if (conditionColumns) {
 			conditionClause = " WHERE ";
 
-			for (let paramName of conditionParams) {
-				conditionClause += `"${paramName}"=$${valueIndex++} AND`;
+			for (let column of conditionColumns) {
+				conditionClause += `"${column}"=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}
@@ -86,14 +85,14 @@ class Table {
 		return `UPDATE "${this.name}" SET ${columnsClause}${conditionClause};`;
 	}
 
-	getDeleteStatement(conditionParams = null) {
+	getDeleteStatement(conditionColumns = null) {
 		let conditionClause = "";
-		if (conditionParams) {
-			conditionClause = " WHERE";
+		if (conditionColumns) {
+			conditionClause = " WHERE ";
 
 			let valueIndex = 1;
-			for (let paramName of conditionParams) {
-				conditionClause += `"${paramName}"=${valueIndex++} AND`;
+			for (let column of conditionColumns) {
+				conditionClause += `"${column}"=$${valueIndex++} AND`;
 			}
 			conditionClause = removeTrailingAND(conditionClause);
 		}

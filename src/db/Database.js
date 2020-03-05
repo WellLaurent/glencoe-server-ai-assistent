@@ -30,7 +30,7 @@ exports.restoreUser = function (userId, callback) {
 };
 
 exports.deleteUser = function (userId, callback) {
-	exports.deleteAllFeatureModels(userId, error => {
+	exports.deleteAllFeatureModels(userId, error => {	// TODO: db specific?
 		if (error) {
 			callback(error, null);
 		}
