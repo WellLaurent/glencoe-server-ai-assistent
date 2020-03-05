@@ -32,7 +32,7 @@ function createUsersDatabase(callback) {
 exports.createUser = function (user, callback) {
 	createModelsDatabaseForUser(user, error => {
 		if (error) {
-			callback(new Error(`Unable to create database '${user.id}': ${error.message}`), null);
+			callback(error, null);
 		}
 		else {
 			user._id = user.id;
@@ -169,7 +169,7 @@ function deleteAllFeatureModels(userId, callback) {
 function testDatabase(databaseName, callback) {
 	getSecurityObject(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to access database '${databaseName}'`), null);
+			callback(error, null);
 		}
 		else {
 			callback(null, null);
@@ -180,12 +180,12 @@ function testDatabase(databaseName, callback) {
 function createDatabase(databaseName, callback) {
 	client.db.create(databaseName, error => {
 		if (error) {
-			callback(new Error(`Unable to create database '${databaseName}'`), null);
+			callback(new Error(`Unable to create database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			addDatabaseMember(databaseName, error => {
 				if (error) {
-					callback(new Error(`Unable to add member to database '${databaseName}'`), null);
+					callback(new Error(`Unable to add member to database '${databaseName}': ${error.message}`), null);
 				}
 				else {
 					callback(null, null);
@@ -212,7 +212,7 @@ function addDatabaseMember(databaseName, callback) {
 				body: securityObject
 			}, error => {
 				if (error) {
-					callback(new Error(`Unable to update security object for database '${databaseName}'`), null);
+					callback(new Error(`Unable to update security object for database '${databaseName}': ${error.message}`), null);
 				}
 				else {
 					callback(null, null);
@@ -225,7 +225,7 @@ function addDatabaseMember(databaseName, callback) {
 function getSecurityObject(databaseName, callback) {
 	getDatabase(databaseName).get(SECURITY_OBJECT_DOC_NAME, (error, securityObject) => {
 		if (error) {
-			callback(new Error(`Unable to get security object for database '${databaseName}'`), null);
+			callback(new Error(`Unable to get security object for database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			callback(null, securityObject);

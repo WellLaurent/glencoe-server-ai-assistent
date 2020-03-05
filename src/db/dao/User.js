@@ -38,7 +38,7 @@ class User {
 	static create(user, callback) {
 		User.restore(user.id, (error, restoredUser) => {
 			if (!error) {
-				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);	// TODO: eliminate redundant messages
+				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);
 			}
 			else {
 				Database.createUser(user, error => {

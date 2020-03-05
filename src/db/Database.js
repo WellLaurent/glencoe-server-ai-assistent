@@ -4,15 +4,7 @@ let db = null;
 
 exports.setup = function (binding, connection, callback) {
 	db = binding;
-
-	db.setup(connection, error => {
-		if (error) {
-			callback(new Error(`Unable to setup database: ${error.message}`), null);
-		}
-		else {
-			callback(null, null);
-		}
-	});
+	db.setup(connection, callback);
 };
 
 /* User */

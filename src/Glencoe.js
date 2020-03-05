@@ -87,7 +87,7 @@ let args = null;
 
 		Database.setup(dbBinding, dbConnection, error => {
 			if (error) {
-				Logger.error(error.message, false);
+				Logger.error(`Unable to setup database: ${error.message}`, false);
 				process.exit(1);
 			}
 			else {
