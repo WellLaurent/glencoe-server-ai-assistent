@@ -43,9 +43,10 @@ class Table {
 			setClause += `"${column.name}"=$${valueIndex},`;
 			valueIndex++;
 		}
+
 		valuesClause = removeTrailingComma(valuesClause);
-		setClause = removeTrailingComma(setClause);
 		valuesClause += ")";
+		setClause = removeTrailingComma(setClause);
 
 		return `INSERT INTO "${this.name}" ${columnsClause} VALUES ${valuesClause} ON CONFLICT ON CONSTRAINT "${this.name}${PK_CONSTRAINT_SUFFIX}" DO UPDATE SET ${setClause};`;
 	}
