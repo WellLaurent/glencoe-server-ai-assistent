@@ -24,7 +24,7 @@ const TABLES = [
 	], ["id"]),
 	featureModelsTable = new Table("Models", [
 		new Column("id", "text", "NOT NULL"),
-		new Column("userId", "text", 'NOT NULL REFERENCES "Users"(id)'),
+		new Column("userId", "text", 'NOT NULL REFERENCES "Users"("id") ON DELETE CASCADE'),
 		new Column("gfm", "json", "NOT NULL")
 	], ["id", "userId"])
 ];
@@ -207,8 +207,4 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 			callback(null, result.rows);
 		}
 	});
-};
-
-exports.deleteAllFeatureModels = function (userId, callback) {
-	client.query(featureModelsTable.getDeleteStatement(["userId"]), [userId], callback);
 };

@@ -30,14 +30,7 @@ exports.restoreUser = function (userId, callback) {
 };
 
 exports.deleteUser = function (userId, callback) {
-	exports.deleteAllFeatureModels(userId, error => {	// TODO: db specific?
-		if (error) {
-			callback(error, null);
-		}
-		else {
-			db.deleteUser(userId, callback);
-		}
-	});
+	db.deleteUser(userId, callback);
 };
 
 /* FeatureModel */
@@ -56,8 +49,4 @@ exports.deleteFeatureModel = function (userId, featureModelId, callback) {
 
 exports.restoreAllFeatureModels = function (userId, callback) {
 	db.restoreAllFeatureModels(userId, callback);
-};
-
-exports.deleteAllFeatureModels = function (userId, callback) {
-	db.deleteAllFeatureModels(userId, callback);
 };

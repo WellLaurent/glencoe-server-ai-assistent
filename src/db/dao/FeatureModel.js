@@ -50,17 +50,6 @@ class FeatureModel {
 			}
 		});
 	}
-
-	static deleteAll(userId, callback) {
-		Database.deleteAllFeatureModels(userId, error => {
-			if (error) {
-				callback(new Error(`Unable to delete all feature models of user '${userId}': ${error.message}`), null);
-			}
-			else {
-				callback(null, null);
-			}
-		});
-	}
 }
 
 module.exports = FeatureModel;

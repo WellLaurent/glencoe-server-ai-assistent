@@ -71,13 +71,20 @@ exports.restoreUser = function (userId, callback) {
 	restoreUser(userId, callback, true);
 };
 
-exports.deleteUser = function (userId, callback) {
+exports.deleteUser = function (userId, callback) {	//  TODO: id vs _id
 	restoreUser(userId, (error, restoredUser) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, callback);
+			deleteAllFeatureModels(userId, error => {
+				if (error) {
+					callback(error, null);
+				}
+				else {
+					getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, callback);
+				}
+			});
 		}
 	});
 };
@@ -167,9 +174,9 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 	});
 };
 
-exports.deleteAllFeatureModels = function (userId, callback) {
+function deleteAllFeatureModels(userId, callback) {
 	client.db.destroy(userId, callback);
-};
+}
 
 /* Common */
 
