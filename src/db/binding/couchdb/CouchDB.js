@@ -126,6 +126,7 @@ exports.deleteFeatureModel = function (userId, featureModelId, callback) {
 			callback(error, null);
 		}
 		else {
+			// eslint-disable-next-line sonarjs/no-identical-functions
 			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, error => {
 				if (error) {
 					callback(error, null);
@@ -167,6 +168,7 @@ function deleteAllFeatureModels(userId, callback) {
 /* Common */
 
 function testDatabase(databaseName, callback) {
+	// eslint-disable-next-line sonarjs/no-identical-functions
 	getSecurityObject(databaseName, error => {
 		if (error) {
 			callback(error, null);
@@ -245,7 +247,7 @@ function normalize(callback) {
 		else {
 			callback(null, normalizeDocument(document));
 		}
-	}
+	};
 }
 
 function normalizeDocument(document) {
