@@ -2,6 +2,7 @@
 
 ## NEXT
 * Renamed "Check" to "Analysis"
+* Added database binding for PostgreSQL
 * Minor improvements and fixes
 
 ## 2020-01-16
