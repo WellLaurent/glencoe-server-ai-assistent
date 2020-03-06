@@ -37,7 +37,8 @@ exports.createUser = function (user, callback) {
 		else {
 			user._id = user.id;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, normalize(callback));
+
+			getDatabase(USERS_DATABASE_NAME).insert(user, returnNormalizedDocument(callback, user));
 		}
 	});
 };
@@ -62,13 +63,14 @@ exports.storeUser = function (user, callback) {
 			user._id = restoredUser._id;
 			user._rev = restoredUser._rev;
 			delete user.id;
-			getDatabase(USERS_DATABASE_NAME).insert(user, normalize(callback));
+
+			getDatabase(USERS_DATABASE_NAME).insert(user, returnNormalizedDocument(callback, user));
 		}
 	});
 };
 
 exports.restoreUser = function (userId, callback) {
-	restoreUser(userId, normalize(callback));
+	restoreUser(userId, returnNormalizedDocument(callback));
 };
 
 exports.deleteUser = function (userId, callback) {
@@ -82,14 +84,7 @@ exports.deleteUser = function (userId, callback) {
 					callback(error, null);
 				}
 				else {
-					getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, error => {
-						if (error) {
-							callback(error, null);
-						}
-						else {
-							callback(null, null);
-						}
-					});
+					getDatabase(USERS_DATABASE_NAME).destroy(restoredUser._id, restoredUser._rev, returnNullOnSuccess(callback));
 				}
 			});
 		}
@@ -112,12 +107,13 @@ exports.storeFeatureModel = function (featureModel, callback) {
 			featureModel._rev = restoredFeatureModel._rev;
 		}
 		delete featureModel.id;
-		getDatabase(featureModel.userId).insert(featureModel, normalize(callback));
+
+		getDatabase(featureModel.userId).insert(featureModel, returnNormalizedDocument(callback, featureModel));
 	});
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	restoreFeatureModel(userId, featureModelId, normalize(callback));
+	restoreFeatureModel(userId, featureModelId, returnNormalizedDocument(callback));
 };
 
 exports.deleteFeatureModel = function (userId, featureModelId, callback) {
@@ -126,15 +122,7 @@ exports.deleteFeatureModel = function (userId, featureModelId, callback) {
 			callback(error, null);
 		}
 		else {
-			// eslint-disable-next-line sonarjs/no-identical-functions
-			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, error => {
-				if (error) {
-					callback(error, null);
-				}
-				else {
-					callback(null, null);
-				}
-			});
+			getDatabase(userId).destroy(restoredFeatureModel._id, restoredFeatureModel._rev, returnNullOnSuccess(callback));
 		}
 	});
 };
@@ -156,7 +144,7 @@ exports.restoreAllFeatureModels = function (userId, callback) {
 			callback(error, null);
 		}
 		else {
-			callback(null, result.rows.map(row => normalizeDocument(row.doc)));
+			callback(null, result.rows.map(row => normalize(row.doc)));
 		}
 	});
 };
@@ -168,15 +156,7 @@ function deleteAllFeatureModels(userId, callback) {
 /* Common */
 
 function testDatabase(databaseName, callback) {
-	// eslint-disable-next-line sonarjs/no-identical-functions
-	getSecurityObject(databaseName, error => {
-		if (error) {
-			callback(error, null);
-		}
-		else {
-			callback(null, null);
-		}
-	});
+	getSecurityObject(databaseName, returnNullOnSuccess(callback));
 }
 
 function createDatabase(databaseName, callback) {
@@ -239,20 +219,33 @@ function getDatabase(databaseName) {
 	return client.use(databaseName);
 }
 
-function normalize(callback) {
+function returnNullOnSuccess(callback) {
+	return error => {
+		if (error) {
+			callback(error, null);
+		}
+		else {
+			callback(null, null);
+		}
+	};
+}
+
+function returnNormalizedDocument(callback, overrideDocument = null) {
 	return (error, document) => {
 		if (error) {
 			callback(error, null);
 		}
 		else {
-			callback(null, normalizeDocument(document));
+			callback(null, normalize(overrideDocument || document));
 		}
 	};
 }
 
-function normalizeDocument(document) {
-	document.id = document._id;
+function normalize(document) {
+	document.id = document.id || document._id;
 	delete document._id;
 	delete document._rev;
+	delete document.rev;
+	delete document.ok;
 	return document;
 }
