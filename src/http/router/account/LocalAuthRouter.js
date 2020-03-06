@@ -45,7 +45,7 @@ router.post("/create", (request, response) => {
 				}
 				else {
 					let newUser = new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email);
-					newUser.pasword = hash;
+					newUser.password = hash;
 					newUser.activated = false;
 
 					User.create(newUser, error => {
