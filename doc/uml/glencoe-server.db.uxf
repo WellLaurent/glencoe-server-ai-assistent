@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="14.3.0">
+  <help_text/>
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>40</y>
+      <w>140</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Glencoe</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>180</y>
+      <w>560</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>Database
+--
+setup(binding: DatabaseBinding, connection: Object, callback: Function)
+createUser(user: User, callback: Function)
+storeUser(user: User, callback: Function)
+restoreUser(userId: String, callback: Function)
+deleteUser(userId: String, callback: Function)
+storeFeatureModel(featureModel: FeatureModel, callback: Function)
+restoreFeatureModel(userId: String, featureModelId: String, callback: Function)
+deleteFeatureModel(userId: String, featureModelId: String, callback: Function)
+restoreAllFeatureModels(userId: String, callback: Function)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>820</y>
+      <w>630</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>Table
+--
+name: String
+primaryKeys: Array&lt;String&gt;
+--
+Table(name: String, columns: Array&lt;Column&gt;, primaryKeys: Array&lt;String&gt;)
+getCreateStatement(): String
+getSelectStatement(selectColumns: String = null, conditionColumns: String = null): String
+getUpsertStatement(): String
+getInsertStatement(): String
+getUpdateStatement(updateColumns: String, conditionColumns: String = null): String
+getDeleteStatement(conditionColumns: String = null): String
+ </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>1090</y>
+      <w>440</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>Column
+--
+name: String
+type: String
+constraints: String
+/definition: String
+--
+Column(name: String, type: String, constraints: String = null)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>680</y>
+      <w>140</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>PostgreSQL</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>60</x>
+      <y>680</y>
+      <w>140</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>CouchDB</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>70</x>
+      <y>70</y>
+      <w>30</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>990</x>
+      <y>180</y>
+      <w>630</w>
+      <h>380</h>
+    </coordinates>
+    <panel_attributes>User
+--
+authenticationProvider: glencoe-lib.AuthenticationProvider
+id: String
+email: String
+password: String
+lastResetRequest: Number
+resetCode: String
+activated: boolean
+activationCode: String
+firstSignIn: String
+lastSignIn: String
+settings: Object
+--
+User(authenticationProvider: glencoe-lib.AuthenticationProvider, id: String, email: String)
+_create(user: User, callback: Function)_
+_signin(id: String, callback: Function)_
+_activate(id: String, callback: Function)_
+_storeSettings(id: String, settings: Object, callback: Function)_
+_requestResetPassword(id: String, callback: Function)_
+_resetPassword(id: String, password: String, callback: Function)_
+_store(user: User, callback: Function)_
+_restore(id: String, callback: Function)_
+_delete(id: String, callback: Function)_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>990</x>
+      <y>600</y>
+      <w>460</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>FeatureModel
+--
+id: String
+userId: String
+gfm: Object
+--
+FeatureModel(userId: String, gfm: Object)
+_store(featureModel: FeatureModel, callback: Function)_
+_restore(userId: String, featureModelId: String, callback: Function)_
+_delete(userId: String, featureModelId: String, callback: Function)_
+_restoreAll(userId: String, callback: Function)_
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>470</y>
+      <w>160</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enumeration&gt;&gt;
+DatabaseBinding</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>270</x>
+      <y>1000</y>
+      <w>90</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+columns</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>270</x>
+      <y>710</y>
+      <w>80</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+TABLES</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>590</x>
+      <y>210</y>
+      <w>420</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;400.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>590</x>
+      <y>210</y>
+      <w>420</w>
+      <h>450</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;340.0;10.0;340.0;430.0;400.0;430.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>1720</x>
+      <y>140</y>
+      <w>240</w>
+      <h>260</h>
+    </coordinates>
+    <panel_attributes>http.router.account</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>40</x>
+      <y>640</y>
+      <w>850</w>
+      <h>590</h>
+    </coordinates>
+    <panel_attributes>db.binding</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>70</x>
+      <y>360</y>
+      <w>50</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+db</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>70</x>
+      <y>510</y>
+      <w>110</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+COUCHDB</panel_attributes>
+    <additional_attributes>90.0;170.0;90.0;90.0;10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>70</x>
+      <y>510</y>
+      <w>290</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+POSTGRESQL</panel_attributes>
+    <additional_attributes>270.0;170.0;270.0;50.0;10.0;50.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>970</x>
+      <y>140</y>
+      <w>670</w>
+      <h>660</h>
+    </coordinates>
+    <panel_attributes>db.dao</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1760</x>
+      <y>320</y>
+      <w>160</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>AccountRouter</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1760</x>
+      <y>260</y>
+      <w>160</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>LocalAuthRouter</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1760</x>
+      <y>200</y>
+      <w>160</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>GoogleOAuth2Router</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1610</x>
+      <y>210</y>
+      <w>170</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;150.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1610</x>
+      <y>210</y>
+      <w>170</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;70.0;10.0;70.0;70.0;150.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1610</x>
+      <y>210</y>
+      <w>170</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;70.0;10.0;70.0;130.0;150.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1440</x>
+      <y>350</y>
+      <w>340</w>
+      <h>310</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;290.0;240.0;290.0;240.0;10.0;320.0;10.0</additional_attributes>
+  </element>
+</diagram>
