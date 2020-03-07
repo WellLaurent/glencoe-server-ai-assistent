@@ -17,17 +17,17 @@ for (let mdFilename of mdFilenames) {
 let router = Router.create(false);
 
 router.get("/", (request, response) => {
-	response.status(400).type("text").send("Missing parameter");
+	Router.sendText(response, "Missing parameter", 400);
 });
 
 router.get("/:id", (request, response) => {
 	let id = request.params.id;
 
 	if (!mdFiles.has(id)) {
-		response.status(404).type("text").send(`Invalid parameter value '${id}'`);
+		Router.sendText(response, `Invalid parameter value '${id}'`, 404);
 	}
 	else {
-		response.send(md2html(mdFiles.get(id), { title: id }));
+		Router.send(response, md2html(mdFiles.get(id), { title: id }));
 	}
 });
 

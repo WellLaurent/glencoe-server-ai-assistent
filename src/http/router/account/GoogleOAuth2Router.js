@@ -11,9 +11,7 @@ let router = Router.create(false);
 
 router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-router.get("/callback", passport.authenticate("google"), (request, response) => {
-	response.redirect(Router.WEBAPP_ROUTE);
-});
+router.get("/callback", passport.authenticate("google"), Router.createRedirect(Router.WEBAPP_ROUTE));
 
 exports.setup = function (credentials) {
 	passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {

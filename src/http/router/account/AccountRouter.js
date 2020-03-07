@@ -7,15 +7,23 @@ const Logger = require("../../../Logger");
 const Router = require("../Router");
 const User = require("../../../db/dao/User");
 
-let router = Router.create();
-
 let providers = [AuthenticationProvider.LOCAL];
 
-router.get("/providers", (request, response) => {
+let router = Router.create();
+router.use("/local", LocalAuthRouter);
+
+exports.setup = function (oAuthConfiguration) {
+	if (oAuthConfiguration.google) {
+		providers.push(AuthenticationProvider.GOOGLE);
+		router.use("/google", GoogleOAuth2Router.setup(oAuthConfiguration.google));
+	}
+
+	return router;
+};
+
+router.get("/", (request, response) => {
 	Router.send(response, providers);
 });
-
-router.use("/local", LocalAuthRouter);
 
 router.get("/user", Router.checkAuthentication, (request, response) => {
 	User.restore(request.user, (error, user) => {
@@ -44,57 +52,40 @@ router.delete("/user", Router.checkAuthentication, (request, response) => {
 		else {
 			Logger.success(`Deleted account: ${request.user}`);
 			Router.signOff(request);
-			onSuccess(response);
+			Router.send(response);
 		}
 	});
 });
 
 router.post("/settings", Router.checkAuthentication, (request, response) => {
-	User.storeSettings(request.user, request.body, error => {
-		onResult(response, error);
-	});
+	User.storeSettings(request.user, request.body, createDefaultHandler(response));
 });
 
 router.post("/featuremodel", Router.checkAuthentication, (request, response) => {
-	FeatureModel.store(new FeatureModel(request.user, request.body), error => {
-		onResult(response, error);
-	});
+	FeatureModel.store(new FeatureModel(request.user, request.body), createDefaultHandler(response));
 });
 
 router.delete("/featuremodel/:id", Router.checkAuthentication, (request, response) => {
-	FeatureModel.delete(request.user, request.params.id, error => {
-		onResult(response, error);
-	});
+	FeatureModel.delete(request.user, request.params.id, createDefaultHandler(response));
 });
 
 router.get("/signoff", (request, response) => {
 	Router.signOff(request);
-	response.redirect(Router.WEBAPP_ROUTE);
+	Router.redirect(response, Router.WEBAPP_ROUTE);
 });
 
-function onResult(response, error) {
-	if (error) {
-		onError(response, error);
-	}
-	else {
-		onSuccess(response);
-	}
+function createDefaultHandler(response) {
+	return error => {
+		if (error) {
+			onError(response, error);
+		}
+		else {
+			Router.send(response);
+		}
+	};
 }
 
 function onError(response, error) {
 	Logger.error(error.message);
-	Router.sendError(response, error.message);
+	Router.send(response, error, 500);
 }
-
-function onSuccess(response) {
-	Router.sendSuccess(response);
-}
-
-exports.setup = function (oAuthConfiguration) {
-	if (oAuthConfiguration.google) {
-		providers.push(AuthenticationProvider.GOOGLE);
-		router.use("/google", GoogleOAuth2Router.setup(oAuthConfiguration.google));
-	}
-
-	return router;
-};

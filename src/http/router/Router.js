@@ -18,7 +18,7 @@ exports.create = function (useJSONParser = true) {
 			else {
 				let message = `Unable to parse request: ${error.message}`;
 				Logger.error(message);
-				exports.sendError(response, message, 400);
+				exports.send(response, new Error(message), 400);
 			}
 		});
 	}
@@ -26,19 +26,27 @@ exports.create = function (useJSONParser = true) {
 	return router;
 };
 
-exports.send = function (response, json) {
-	response.send(json);
+exports.createRedirect = function (location) {
+	return (request, response) => {
+		exports.redirect(response, location);
+	};
 };
 
-exports.sendError = function (response, message, statusCode = 500) {
-	response.status(statusCode).json({
-		error: true,
-		message
-	});
+exports.redirect = function (response, location) {
+	response.redirect(301, location);
 };
 
-exports.sendSuccess = function (response, statusCode = 200) {
-	response.status(statusCode).json({ error: false });
+exports.send = function (response, body = undefined, statusCode = 200) {
+	if (typeof body === "undefined") {
+		response.sendStatus(statusCode);
+	}
+	else {
+		response.status(statusCode).send(body);
+	}
+};
+
+exports.sendText = function (response, text, statusCode = 200) {
+	response.status(statusCode).type("text/plain").send(text);
 };
 
 exports.checkAuthentication = function (request, response, next) {
