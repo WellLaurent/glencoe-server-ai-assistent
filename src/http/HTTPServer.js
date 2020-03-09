@@ -125,7 +125,12 @@ function setupSessionManagement(app, redisConfiguration) {
 }
 
 function startHTTPServer(app, httpPort, redirectToHTTPS) {
-	let httpServer = http.createServer(redirectToHTTPS ? (request, response) => { Router.redirect(response, `https://${request.headers.host}${request.url}`); } : app);
+	let redirection = (request, response) => {
+		response.writeHead(301, { Location: `https://${request.headers.host}${request.url}` });
+		response.end();
+	};
+
+	let httpServer = http.createServer(redirectToHTTPS ? redirection : app);
 	httpServer.listen(httpPort, () => {
 		Logger.success(`${getProcessType()} process is listening for HTTP requests on port ${httpPort}`);
 	}).on("error", error => {
