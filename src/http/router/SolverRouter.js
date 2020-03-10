@@ -35,7 +35,7 @@ router.post("/analysis", (request, response) => {
 	Logger.log(`Analysis request:\t${body.modelId} / ${body.solverId} / ${body.analysisId}`);
 
 	SolverFarm.executeAnalysis(body.solverId, body.analysisId, body.modelId, body.formulae).then(data => {
-		Logger.success(`Analysis success:\t${data.modelId} / ${data.solverId} / ${data.analysisId}: ${data.result}`);
+		Logger.success(`Analysis success:\t${data.modelId} / ${data.solverId} / ${data.analysisId}: ${JSON.stringify(data.result)}`);
 		Router.send(response, data);
 	}).catch(data => {
 		Logger.error(`Analysis fail:   \t${data.modelId} / ${data.solverId} / ${data.analysisId}: ${data.message}`);
