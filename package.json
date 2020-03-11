@@ -51,7 +51,7 @@
 		"clean:webapp": "cd ../glencoe-webapp && npm run clean",
 		"clean:server": "npm run clean:build && npm run clean:pkg && npm run clean:modules",
 		"clean:build": "rm -rf build",
-		"clean:pkg": "rm -f pkg/content/glencoe-server && rm -f pkg/content/LEGAL.md && rm -rf pkg/content/LICENSE.md && rm -f pkg/content/CHANGELOG.md && rm -f pkg/glencoe.tgz",
+		"clean:pkg": "rm -f pkg/content/glencoe-server && rm -f pkg/content/*.pdf && rm -f pkg/glencoe.tgz",
 		"clean:modules": "rm -rf node_modules",
 		"update": "npm run update:lib && npm run update:md && npm run update:webapp && npm run update:server",
 		"update:lib": "cd ../glencoe-lib && npm update --dev",
@@ -82,7 +82,7 @@
 		"start:couchdb": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --couchdb config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --targets=node12-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
-		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.md --output pkg/content/README.pdf && glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
+		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.de.md --output pkg/content/README.de.pdf && glencoe-md ONPREMISES.en.md --output pkg/content/README.en.pdf && glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	},
 	"bin": "build/Glencoe.js",
