@@ -9,7 +9,7 @@ let disabled = false;
 let isValid = null;
 let expirationDate = null;
 
-exports.ERROR_MESSAGE = "Invalid or expired license. Please contact the publisher.";
+exports.ERROR_MESSAGE = "Invalid or expired license. Please contact the administrator.";
 
 exports.disable = function () {
 	disabled = true;
