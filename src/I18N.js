@@ -13,6 +13,17 @@ const LOCALES = {
 	})
 };
 
+const KEYS = Object.keys(LOCALES[DEFAULT_LOCALE].phrases);
+
+exports.has = function (key) {
+	return KEYS.includes(key);
+};
+
+exports.td = function (...args) {
+	let polyglot = LOCALES[DEFAULT_LOCALE];
+	return polyglot.t(...args);
+};
+
 exports.t = function (request, ...args) {
 	let userLocales = request.get("Accept-Language");
 
