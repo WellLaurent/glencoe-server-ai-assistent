@@ -29,5 +29,11 @@
 	"UnableStoreUser_userId": "Unable to store user '%{userId}'",
 	"UnableStoreUserSettings_userId": "Unable to store settings of user '%{userId}'",
 	"UserAlreadyExists_userId": "Unable to create user: User '%{userId}' already exists",
-	"UserNotExists_userId": "User '%{userId}' does not exist"
+	"UserNotExists_userId": "User '%{userId}' does not exist",
+
+	"ActivationMail.subject": "Activate your account",
+	"ActivationMail.text_link": "Welcome to Glencoe!\n\nFollow this link to confirm your e-mail address and activate your account:\n%{link}",
+	"ResetMail.subject": "Reset your password",
+	"ResetMail.text_link": "You have requested to reset your password.\n\nFollow this link to reset your password:\n%{link}",
+	"Mail.signature_link": "\n\n-----\nGlencoe\n\nTrier University of Applied Sciences\nDepartment of Computer Science\nSchneidershof · 54293 Trier · Germany\n\nLegal information and privacy policy:\n%{link}"
 }
