@@ -15,7 +15,7 @@
 	"MissingParameter": "缺少参数",
 	"PasswordMismatch": "密码错误",
 	"ResetMail.subject": "重置你的密码",
-	"ResetMail.text_link": "您已要求重设密码.\n\n点击此链接重置密码:\n%{link}",
+	"ResetMail.text_link": "您已要求重设密码。\n\n点击此链接重置密码:\n%{link}",
 	"ResetPasswordNotRequested": "尚未要求重设密码",
 	"ResetRequestTooOld_maxAge": "要求重设密码的时间不得早于 ％{maxAge} 小时",
 	"TimeoutExceeded": "超过超时",
