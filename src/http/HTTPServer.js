@@ -1,3 +1,5 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const bodyParser = require("body-parser");
 const cluster = require("cluster");
 const compression = require("compression");
@@ -8,11 +10,13 @@ const os = require("os");
 const passport = require("passport");
 const path = require("path");
 const redis = require("redis");
+
 const session = require("express-session");
 const RedisStore = require("connect-redis")(session);
 
 const AccountRouter = require("./router/account/AccountRouter");
 const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
+const I18N = require("../I18N");
 const License = require("../License");
 const Logger = require("../Logger");
 const MarkdownRouter = require("./router/MarkdownRouter");
@@ -88,6 +92,12 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
+	}
+
+	setupContext(app);
+	// no middleware should be used after setupContext()
+
+	if (redisConfiguration && oAuthConfiguration) {
 		app.use("/account", AccountRouter.setup(oAuthConfiguration));
 	}
 
@@ -121,6 +131,21 @@ function setupSessionManagement(app, redisConfiguration) {
 
 	passport.deserializeUser((user, done) => {
 		done(null, user);
+	});
+}
+
+function setupContext(app) {
+	app.use(httpContext.middleware);
+
+	app.use((request, response, next) => {
+		let userLocale = request.get("Accept-Language");
+		let firstComma = userLocale.indexOf(",");
+		if (firstComma !== -1) {
+			userLocale = userLocale.substring(0, firstComma);
+		}
+
+		httpContext.set(I18N.CONTEXT, userLocale);
+		next();
 	});
 }
 

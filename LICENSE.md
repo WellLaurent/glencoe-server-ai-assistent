@@ -30,6 +30,7 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2009-2014 TJ Holowaychuk (tj@vision-media.ca)
 	* Copyright © 2013-2014 Roman Shtylman (shtylman+expressjs@gmail.com)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
+* express-http-context: Copyright © 2017 Steve Konves
 * express-session:
 	* Copyright © 2010 Sencha Inc.
 	* Copyright © 2011 TJ Holowaychuk (tj@vision-media.ca)

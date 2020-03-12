@@ -1,3 +1,5 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const Polyglot = require("node-polyglot");
 
 const DEFAULT_LOCALE = "en-US";
@@ -23,14 +25,11 @@ exports.td = function (...args) {
 	return LOCALES[DEFAULT_LOCALE].t(...args);
 };
 
-exports.t = function (request, ...args) {
-	let userLocales = request.get("Accept-Language");
-
-	let firstComma = userLocales.indexOf(",");
-	if (firstComma !== -1) {
-		userLocales = userLocales.substring(0, firstComma);
-	}
-
-	let polyglot = LOCALES[userLocales] || LOCALES[DEFAULT_LOCALE];
+exports.t = function (...args) {
+	let userLocale = httpContext.get(exports.CONTEXT);
+	console.log(userLocale);
+	let polyglot = LOCALES[userLocale] || LOCALES[DEFAULT_LOCALE];
 	return polyglot.t(...args);
 };
+
+exports.CONTEXT = "userLocale";
