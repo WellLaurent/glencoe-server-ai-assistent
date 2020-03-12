@@ -6,6 +6,7 @@ const glencoe = require("glencoe-lib");
 const AuthenticationProvider = glencoe.AuthenticationProvider;
 const Common = glencoe.Common;
 
+const I18N = require("../../../I18N");
 const Email = require("../../../Email");
 const Logger = require("../../../Logger");
 const Router = require("../Router");
@@ -313,7 +314,7 @@ module.exports = router;
 passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
 	User.restore(getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {
-			return done(new Error(`Account with e-mail address '${email}' does not exist`), null);
+			return done(new Error(I18N.t("AccountDoesNotExist_email", { email })), null);
 		}
 		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 			return done(new Error("Account is not authenticated by local provider"), null);
