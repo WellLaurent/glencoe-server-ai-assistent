@@ -315,7 +315,6 @@ module.exports = router;
 
 passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, done) => {
 	let userLocale = httpContext.get(I18N.CONTEXT);
-	console.log(userLocale);	// TODO: test and remove
 
 	User.restore(getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {

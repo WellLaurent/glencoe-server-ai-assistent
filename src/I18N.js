@@ -27,7 +27,7 @@ exports.td = function (...args) {
 
 exports.t = function (requestOrUserLocale, ...args) {
 	let userLocale = requestOrUserLocale;
-	if (requestOrUserLocale instanceof http.IncomingMessage) {	// TODO: test
+	if (requestOrUserLocale instanceof http.IncomingMessage) {
 		userLocale = exports.getUserLocale(requestOrUserLocale);
 	}
 

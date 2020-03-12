@@ -223,7 +223,7 @@ function timeout() {
 
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
-			reject(I18N.t(userLocale, "TimeoutExceeded"));	// TODO: test
+			reject(I18N.t(userLocale, "TimeoutExceeded"));
 		}, TIMEOUT);
 	});
 }

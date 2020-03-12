@@ -152,7 +152,6 @@ function setupContext(app) {
 
 	app.use((request, response, next) => {
 		httpContext.ns.bindEmitter(request);
-		httpContext.ns.bindEmitter(response);	// TODO: necc?
 		httpContext.set(I18N.CONTEXT, I18N.getUserLocale(request));
 		next();
 	});
