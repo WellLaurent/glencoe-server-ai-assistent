@@ -185,12 +185,12 @@ exports.storeFeatureModel = function (featureModel, callback) {
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
 	let userLocale = httpContext.get(I18N.CONTEXT);
 
-	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {	// eslint-disable-line sonarjs/no-identical-functions
+	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {
 		if (error) {
 			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(new Error(I18N.t(userLocale, "UserNotExists_userId", { userId })), null);
+			callback(new Error(I18N.t(userLocale, "FeatureModelNotExists_featureModelId", { featureModelId })), null);
 		}
 		else {
 			callback(null, result.rows[0]);
