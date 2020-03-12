@@ -12,6 +12,10 @@ const POLYGLOT = {
 	"de-DE": new Polyglot({
 		locale: "de-DE",
 		phrases: require("./locales/de-DE")
+	}),
+	"zh-CN": new Polyglot({
+		locale: "zh-CN",
+		phrases: require("./locales/zh-CN")
 	})
 };
 

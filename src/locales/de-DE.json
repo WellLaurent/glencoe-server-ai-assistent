@@ -19,7 +19,7 @@
 	"ResetPasswordNotRequested": "Zurücksetzen des Passworts wurde nicht angefordert",
 	"ResetRequestTooOld_maxAge": "Anforderung zum Zurücksetzen des Passwords darf nicht älter als %{maxAge} Stunden sein",
 	"TimeoutExceeded": "Zeitüberschreitung",
-	"UlimitExceeded": "Die Obergrenze für systemweite Ressourcen (ulimit) wurde überschritten",
+	"UlimitExceeded": "Die Obergrenze für systemweite Ressourcen wurde überschritten",
 	"UnableActivateUser_userId": "Aktivierung des Kontos '%{userId}' fehlgeschlagen",
 	"UnableDeleteFeatureModel_featureModelId": "Löschen des Feature-Modells '%{featureModelId}' fehlgeschlagen",
 	"UnableDeleteUser_userId": "Löschen des Kontos '%{userId}' fehlgeschlagen",
