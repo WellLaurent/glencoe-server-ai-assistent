@@ -318,7 +318,7 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 
 	User.restore(getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {
-			return done(new Error(I18N.t("AccountDoesNotExist_email", { email })), null);
+			return done(new Error(I18N.t(userLocale, "AccountDoesNotExist_email", { email })), null);
 		}
 		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 			return done(new Error(I18N.t(userLocale, "AccountNotLocal"), null));
