@@ -13,7 +13,7 @@
 	"InvalidParameter_id": "Ungültiger Parameter '%{id}'",
 	"Mail.signature_link": "\n\n-----\nGlencoe\n\nHochschule Trier\nFachbereich Informatik\nSchneidershof · 54293 Trier · Deutschland\n\nImpressum und Datenschutzerklärung:\n%{link}",
 	"MissingParameter": "Fehlender Parameter",
-	"PasswordMismatch": "Passwörter stimmen nicht überein",
+	"PasswordMismatch": "Falsches Passwort",
 	"ResetMail.subject": "Passwort zurücksetzen",
 	"ResetMail.text_link": "Sie haben das Zurücksetzen Ihres Passworts angefordert.\n\nFolgen Sie diesem Link, um Ihr Passwort zurückzusetzen:\n%{link}",
 	"ResetPasswordNotRequested": "Zurücksetzen des Passworts wurde nicht angefordert",
