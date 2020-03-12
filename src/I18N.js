@@ -31,8 +31,7 @@ exports.t = function (requestOrUserLocale, ...args) {
 		userLocale = exports.getUserLocale(requestOrUserLocale);
 	}
 
-	let polyglot = POLYGLOT[userLocale] || POLYGLOT[DEFAULT_LOCALE];
-	return polyglot.t(...args);
+	return (POLYGLOT[userLocale] || POLYGLOT[DEFAULT_LOCALE]).t(...args);
 };
 
 exports.getUserLocale = function (request) {

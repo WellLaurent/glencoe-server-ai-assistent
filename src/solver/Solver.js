@@ -66,12 +66,14 @@ class Solver {
 	}
 
 	execFile(file, args, parseOutput = this.parseSAT) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		return new Promise((resolve, reject) => {
 			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
 				TempFile.delete(file);
 
 				if (error && error.code === "EAGAIN") {
-					reject(I18N.t(httpContext.get(I18N.CONTEXT), "UlimitExceeded"));	// TODO: test
+					reject(I18N.t(userLocale, "UlimitExceeded"));
 				}
 
 				try {
@@ -127,11 +129,11 @@ class Solver {
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableDetermineSAT"));
+		throw new Error("Unable to determine satisfiability");
 	}
 
 	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableDetermineSHARPSAT"));
+		throw new Error("Unable to determine the number of satisfying assignments");
 	}
 
 	checkConjectures(conjectureFileContents, conjectureIds, args) {
@@ -149,7 +151,7 @@ class Solver {
 	}
 
 	getConjectureFileContent(formula, conjecture) {	// eslint-disable-line no-unused-vars
-		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableGetFileContent"));
+		throw new Error("Unable to get file content");
 	}
 
 	parseConfirmedConjectures(results, conjectureIds) {

@@ -56,8 +56,6 @@ exports.setup = function (connection, callback) {
 };
 
 function createDatabase(connection, callback) {
-	let userLocale = httpContext.get(I18N.CONTEXT);
-
 	connect(connection, "postgres", (error, connectedClient) => {
 		if (error) {
 			callback(error, null);
@@ -66,13 +64,13 @@ function createDatabase(connection, callback) {
 			connectedClient.query(`SELECT datname FROM pg_catalog.pg_database WHERE lower(datname) = lower('${DATABASE_NAME}')`, (error, result) => {
 				if (error) {
 					connectedClient.end();
-					callback(new Error(`${I18N.t(userLocale, "UnableAccessDatabase")}: ${error.message}`), null);
+					callback(new Error(`Unable to access database: ${error.message}`), null);
 				}
 				else if (result.rowCount === 0) {
 					connectedClient.query(`CREATE DATABASE "${DATABASE_NAME}"`, error => {
 						connectedClient.end();
 						if (error) {
-							callback(new Error(`${I18N.t(userLocale, "UnableCreateDatabase_databaseName", { databaseName: DATABASE_NAME })}: ${error.message}`), null);
+							callback(new Error(`Unable to create database '${DATABASE_NAME}': ${error.message}`), null);
 						}
 						else {
 							callback(null, null);
@@ -88,13 +86,11 @@ function createDatabase(connection, callback) {
 }
 
 function connect(connection, databaseName, callback) {
-	let userLocale = httpContext.get(I18N.CONTEXT);
-
 	let client = new pg.Client(`postgresl://${connection.username}:${connection.password}@${connection.host}:${connection.port}/${databaseName}`);
 
 	client.connect(error => {
 		if (error) {
-			callback(new Error(`${I18N.t(userLocale, "UnableConnectDatabase_databaseName", { databaseName })}: ${error.message}`), null);
+			callback(new Error(`Unable to connect to database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			callback(null, client);
@@ -103,14 +99,12 @@ function connect(connection, databaseName, callback) {
 }
 
 async function createTables(callback) {
-	let userLocale = httpContext.get(I18N.CONTEXT);
-
 	for (let table of TABLES) {
 		try {
 			await client.query(table.getCreateStatement());
 		}
 		catch (error) {
-			callback(new Error(`${I18N.t(userLocale, "UnableCreateTable_tableName", { tableName: table.name })}: ${error.message}`), null);
+			callback(new Error(`Unable to create table '${table.name}': ${error.message}`), null);
 		}
 	}
 

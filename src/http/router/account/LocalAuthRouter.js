@@ -38,15 +38,15 @@ router.post("/create", (request, response) => {
 
 	User.restore(getIdByEmail(body.email), error => {
 		if (!error) {
+			Logger.error(`Unable to create local account: ${I18N.td("AccountAlreadyExists_email", { email: body.email })}`);
 			body.message = I18N.t(request, "AccountAlreadyExists_email", { email: body.email });
-			Logger.error(`Unable to create local account: ${body.message}`);
 			Router.send(response, body, 409);
 		}
 		else {
 			bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {
 				if (error) {
+					Logger.error(`Unable to create local account: ${error.message}`);
 					body.message = error.message;
-					Logger.error(`Unable to create local account: ${body.message}`);
 					Router.send(response, body, 500);
 				}
 				else {
@@ -56,13 +56,13 @@ router.post("/create", (request, response) => {
 
 					User.create(newUser, error => {
 						if (error) {
+							Logger.error(`Unable to create local account: ${error.message}`);
 							body.message = error.message;
-							Logger.error(`Unable to create local account: ${body.message}`);
 							Router.send(response, body, 500);
 						}
 						else {
-							Email.sendActivateAccountLink(request, body.email, newUser.activationCode);
 							Logger.success(`Created local account: ${userId}`);
+							Email.sendActivateAccountLink(request, body.email, newUser.activationCode);
 							Router.send(response);
 						}
 					});
@@ -83,19 +83,19 @@ router.post("/requestActivation", (request, response) => {
 
 	User.restore(getIdByEmail(body.email), (error, user) => {
 		if (error) {
+			Logger.error(`Unable to send activation link: ${I18N.td("AccountDoesNotExist_email", { email: body.email })}`);
 			body.message = I18N.t(request, "AccountDoesNotExist_email", { email: body.email });
-			Logger.error(`Unable to send activation link: ${body.message}`);
 			Router.send(response, body, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				Logger.error(`Unable to send activation link: ${I18N.td("AccountNotLocal")}`);
 				body.message = I18N.t(request, "AccountNotLocal");
-				Logger.error(`Unable to send activation link: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (user.activated) {
+				Logger.error(`Unable to send activation link: ${I18N.td("AccountAlreadyActivated")}`);
 				body.message = I18N.t(request, "AccountAlreadyActivated");
-				Logger.error(`Unable to send activation link: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else {
@@ -125,31 +125,31 @@ router.post("/activate", (request, response) => {
 
 	User.restore(userId, (error, user) => {
 		if (error) {
+			Logger.error(`Unable to activate local account: ${I18N.td("AccountDoesNotExist_email", { email: body.email })}`);
 			body.message = I18N.t(request, "AccountDoesNotExist_email", { email: body.email });
-			Logger.error(`Unable to activate local account: ${body.message}`);
 			Router.send(response, body, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				Logger.error(`Unable to activate local account: ${I18N.td("AccountNotLocal")}`);
 				body.message = I18N.t(request, "AccountNotLocal");
-				Logger.error(`Unable to activate local account: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (user.activated) {
+				Logger.error(`Unable to activate local account: ${I18N.td("AccountAlreadyActivated")}`);
 				body.message = I18N.t(request, "AccountAlreadyActivated");
-				Logger.error(`Unable to activate local account: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (body.activationCode !== user.activationCode) {
+				Logger.error(`Unable to activate local account: ${I18N.td("IncorrectActivationCode")}`);
 				body.message = I18N.t(request, "IncorrectActivationCode");
-				Logger.error(`Unable to activate local account: ${body.message}`);
 				Router.send(response, body, 400);
 			}
 			else {
 				User.activate(userId, error => {
 					if (error) {
+						Logger.error(`Unable to activate local account: ${error.message}`);
 						body.message = error.message;
-						Logger.error(`Unable to activate local account: ${body.message}`);
 						Router.send(response, body, 500);
 					}
 					else {
@@ -196,26 +196,26 @@ router.post("/requestResetPassword", (request, response) => {
 
 	User.restore(userId, (error, user) => {
 		if (error) {
+			Logger.error(`Unable to send reset link: ${I18N.td("AccountDoesNotExist_email", { email: body.email })}`);
 			body.message = I18N.t(request, "AccountDoesNotExist_email", { email: body.email });
-			Logger.error(`Unable to send reset link: ${body.message}`);
 			Router.send(response, body, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				Logger.error(`Unable to send reset link: ${I18N.td("AccountNotLocal")}`);
 				body.message = I18N.t(request, "AccountNotLocal");
-				Logger.error(`Unable to send reset link: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (!user.activated) {
+				Logger.error(`Unable to send reset link: ${I18N.td("AccountNotActivated")}`);
 				body.message = I18N.t(request, "AccountNotActivated");
-				Logger.error(`Unable to send reset link: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else {
 				User.requestResetPassword(userId, (error, user) => {
 					if (error) {
+						Logger.error(`Unable to send reset link: ${error.message}`);
 						body.message = error.message;
-						Logger.error(`Unable to send reset link: ${body.message}`);
 						Router.send(response, body, 500);
 					}
 					else {
@@ -252,50 +252,50 @@ router.post("/resetPassword", (request, response) => {
 
 	User.restore(userId, (error, user) => {
 		if (error) {
+			Logger.error(`Unable ro reset password: ${I18N.td("AccountDoesNotExist_email", { email: body.email })}`);
 			body.message = I18N.t(request, "AccountDoesNotExist_email", { email: body.email });
-			Logger.error(`Unable ro reset password: ${body.message}`);
 			Router.send(response, body, 404);
 		}
 		else {
 			if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+				Logger.error(`Unable ro reset password: ${I18N.td("AccountNotLocal")}`);
 				body.message = I18N.t(request, "AccountNotLocal");
-				Logger.error(`Unable ro reset password: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (!user.activated) {
+				Logger.error(`Unable ro reset password: ${I18N.td("AccountNotActivated")}`);
 				body.message = I18N.t(request, "AccountNotActivated");
-				Logger.error(`Unable ro reset password: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (!user.resetCode) {
+				Logger.error(`Unable ro reset password: ${I18N.td("ResetPasswordNotRequested")}`);
 				body.message = I18N.t(request, "ResetPasswordNotRequested");
-				Logger.error(`Unable ro reset password: ${body.message}`);
 				Router.send(response, body, 409);
 			}
 			else if (body.resetCode !== user.resetCode) {
+				Logger.error(`Unable to reset password: ${I18N.td("IncorrectResetCode")}`);
 				body.message = I18N.t(request, "IncorrectResetCode");
-				Logger.error(`Unable to reset password: ${body.message}`);
 				Router.send(response, body, 400);
 			}
 			else {
 				let age = (Date.now() - user.lastResetRequest) / (1000 * 60 * 60);
 				if (age > MAXIMUM_RESET_PASSWORD_REQUEST_AGE) {
+					Logger.error(`Unable to reset password: ${I18N.td("ResetRequestTooOld_maxAge", { maxAge: MAXIMUM_RESET_PASSWORD_REQUEST_AGE })}`);
 					body.message = I18N.t(request, "ResetRequestTooOld_maxAge", { maxAge: MAXIMUM_RESET_PASSWORD_REQUEST_AGE });
-					Logger.error(`Unable to reset password: ${body.message}`);
 					Router.send(response, body, 400);
 				}
 				else {
 					bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, (error, hash) => {
 						if (error) {
+							Logger.error(`Unable to reset password: ${error.message}`);
 							body.message = error.message;
-							Logger.error(`Unable to reset password: ${body.message}`);
 							Router.send(response, body, 500);
 						}
 						else {
 							User.resetPassword(userId, hash, error => {
 								if (error) {
+									Logger.error(`Unable to reset password: ${error.message}`);
 									body.message = error.message;
-									Logger.error(`Unable to reset password: ${body.message}`);
 									Router.send(response, body, 500);
 								}
 								else {

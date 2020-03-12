@@ -1,8 +1,4 @@
-const httpContext = require("express-http-context");	// must be the first required module
-
 const nano = require("nano");
-
-const I18N = require("../../../I18N");
 
 const USERS_DATABASE_NAME = "users";
 
@@ -164,16 +160,14 @@ function testDatabase(databaseName, callback) {
 }
 
 function createDatabase(databaseName, callback) {
-	let userLocale = httpContext.get(I18N.CONTEXT);
-
 	client.db.create(databaseName, error => {
 		if (error) {
-			callback(new Error(`${I18N.t(userLocale, "UnableCreateDatabase_databaseName", { databaseName })}: ${error.message}`), null);
+			callback(new Error(`Unable to create database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			addDatabaseMember(databaseName, error => {
 				if (error) {
-					callback(new Error(`${I18N.t(userLocale, "UnableAddDatabaseMember_databaseName", { databaseName })}: ${error.message}`), null);
+					callback(new Error(`Unable to to add member to database '${databaseName}': ${error.message}`), null);
 				}
 				else {
 					callback(null, null);

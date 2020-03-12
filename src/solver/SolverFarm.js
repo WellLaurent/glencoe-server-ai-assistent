@@ -219,9 +219,11 @@ function executePromiseWithTimeout(promise) {
 }
 
 function timeout() {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
-			reject(I18N.t(httpContext.get(I18N.CONTEXT), "TimeoutExceeded"));	// TODO: test
+			reject(I18N.t(userLocale, "TimeoutExceeded"));	// TODO: test
 		}, TIMEOUT);
 	});
 }
