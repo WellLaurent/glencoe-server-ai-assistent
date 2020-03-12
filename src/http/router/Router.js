@@ -9,7 +9,7 @@ exports.create = function (useJSONParser = true) {
 	let router = express.Router();	// eslint-disable-line new-cap
 
 	if (useJSONParser) {
-		router.use(bodyParser.json({ limit: 1024 * 1024 }));
+		/*router.use(bodyParser.json({ limit: 1024 * 1024 }));
 
 		router.use((error, request, response, next) => {
 			if (response.headersSent) {
@@ -20,7 +20,7 @@ exports.create = function (useJSONParser = true) {
 				Logger.error(message);
 				exports.send(response, new Error(message), 400);
 			}
-		});
+		});*/
 	}
 
 	return router;

@@ -132,14 +132,14 @@ settings: Object
 --
 User(authenticationProvider: glencoe-lib.AuthenticationProvider, id: String, email: String)
 _create(user: User, callback: Function)_
-_signin(id: String, callback: Function)_
-_activate(id: String, callback: Function)_
-_storeSettings(id: String, settings: Object, callback: Function)_
-_requestResetPassword(id: String, callback: Function)_
-_resetPassword(id: String, password: String, callback: Function)_
+_signin(userId: String, callback: Function)_
+_activate(userId: String, callback: Function)_
+_storeSettings(userId: String, settings: Object, callback: Function)_
+_requestResetPassword(userId: String, callback: Function)_
+_resetPassword(userId: String, password: String, callback: Function)_
 _store(user: User, callback: Function)_
-_restore(id: String, callback: Function)_
-_delete(id: String, callback: Function)_</panel_attributes>
+_restore(userId: String, callback: Function)_
+_delete(userId: String, callback: Function)_</panel_attributes>
     <additional_attributes/>
   </element>
   <element>

@@ -1,4 +1,7 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const Database = require("../Database");
+const I18N = require("../../I18N");
 
 class FeatureModel {
 	constructor(userId, gfm) {
@@ -8,9 +11,11 @@ class FeatureModel {
 	}
 
 	static store(featureModel, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		Database.storeFeatureModel(featureModel, (error, storedFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to store feature model '${featureModel.id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableStoreFeatureModel_featureModelId", { featureModelId: featureModel.id })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, storedFeatureModel);
@@ -19,9 +24,11 @@ class FeatureModel {
 	}
 
 	static restore(userId, featureModelId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		Database.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
 			if (error) {
-				callback(new Error(`Unable to restore feature model '${featureModelId}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableRestoreFeatureModel_featureModelId", { featureModelId })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, restoredFeatureModel);
@@ -30,9 +37,11 @@ class FeatureModel {
 	}
 
 	static delete(userId, featureModelId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		Database.deleteFeatureModel(userId, featureModelId, error => {
 			if (error) {
-				callback(new Error(`Unable to delete feature model '${featureModelId}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableDeleteFeatureModel_featureModelId", { featureModelId })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, null);
@@ -41,9 +50,11 @@ class FeatureModel {
 	}
 
 	static restoreAll(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		Database.restoreAllFeatureModels(userId, (error, featureModels) => {
 			if (error) {
-				callback(new Error(`Unable to restore all feature models of user '${userId}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableRestoreAllFeatureModels_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, featureModels);

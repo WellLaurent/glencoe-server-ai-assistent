@@ -22,7 +22,7 @@ exports.setup = function (configuration) {
 
 	from = configuration.from;
 };
-
+// TODO
 exports.sendActivateAccountLink = function (request, to, activationCode) {
 	send(request, to, "Activate your account", `Welcome to Glencoe!\n\nFollow this link to confirm your e-mail address and activate your account:\n${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}`);
 };

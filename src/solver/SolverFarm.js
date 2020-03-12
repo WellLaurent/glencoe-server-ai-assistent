@@ -1,9 +1,12 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const glencoe = require("glencoe-lib");
 const Analysis = glencoe.Analysis;
 const Common = glencoe.Common;
 const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
+const I18N = require("../I18N");
 const License = require("../License");
 const SharpSATSolver = require("./SharpSATSolver");
 
@@ -78,9 +81,11 @@ exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
 		modelId
 	};
 
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!License.isValid()) {
-			reject(License.ERROR_MESSAGE);
+			reject(I18N.t(userLocale, "InvalidLicense"));
 			return;
 		}
 
@@ -164,9 +169,11 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 		configurationId
 	};
 
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	return executePromiseWithTimeout(new Promise((resolve, reject) => {
 		if (!License.isValid()) {
-			reject(License.ERROR_MESSAGE);
+			reject(I18N.t(userLocale, "InvalidLicense"));
 			return;
 		}
 
@@ -214,7 +221,7 @@ function executePromiseWithTimeout(promise) {
 function timeout() {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
-			reject("Timeout exceeded");
+			reject(I18N.t(httpContext.get(I18N.CONTEXT), "TimeoutExceeded"));	// TODO: test
 		}, TIMEOUT);
 	});
 }

@@ -1,6 +1,9 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const pg = require("pg");
 
 const Column = require("./Column");
+const I18N = require("../../../I18N");
 const Table = require("./Table");
 
 const DATABASE_NAME = "glencoe";
@@ -53,6 +56,8 @@ exports.setup = function (connection, callback) {
 };
 
 function createDatabase(connection, callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	connect(connection, "postgres", (error, connectedClient) => {
 		if (error) {
 			callback(error, null);
@@ -61,13 +66,13 @@ function createDatabase(connection, callback) {
 			connectedClient.query(`SELECT datname FROM pg_catalog.pg_database WHERE lower(datname) = lower('${DATABASE_NAME}')`, (error, result) => {
 				if (error) {
 					connectedClient.end();
-					callback(new Error(`Unable to access database: ${error.message}`), null);
+					callback(new Error(`${I18N.t(userLocale, "UnableAccessDatabase")}: ${error.message}`), null);
 				}
 				else if (result.rowCount === 0) {
 					connectedClient.query(`CREATE DATABASE "${DATABASE_NAME}"`, error => {
 						connectedClient.end();
 						if (error) {
-							callback(new Error(`Unable to create database '${DATABASE_NAME}': ${error.message}`), null);
+							callback(new Error(`${I18N.t(userLocale, "UnableCreateDatabase_databaseName", { databaseName: DATABASE_NAME })}: ${error.message}`), null);
 						}
 						else {
 							callback(null, null);
@@ -83,11 +88,13 @@ function createDatabase(connection, callback) {
 }
 
 function connect(connection, databaseName, callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	let client = new pg.Client(`postgresl://${connection.username}:${connection.password}@${connection.host}:${connection.port}/${databaseName}`);
 
 	client.connect(error => {
 		if (error) {
-			callback(new Error(`Unable to connect to database: ${error.message}`), null);
+			callback(new Error(`${I18N.t(userLocale, "UnableConnectDatabase_databaseName", { databaseName })}: ${error.message}`), null);
 		}
 		else {
 			callback(null, client);
@@ -96,12 +103,14 @@ function connect(connection, databaseName, callback) {
 }
 
 async function createTables(callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	for (let table of TABLES) {
 		try {
 			await client.query(table.getCreateStatement());
 		}
 		catch (error) {
-			callback(new Error(`Unable to create table '${table.name}': ${error.message}`), null);
+			callback(new Error(`${I18N.t(userLocale, "UnableCreateTable_tableName", { tableName: table.name })}: ${error.message}`), null);
 		}
 	}
 
@@ -154,12 +163,14 @@ exports.storeUser = function (user, callback) {
 };
 
 exports.restoreUser = function (userId, callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	client.query(usersTable.getSelectStatement(null, ["id"]), [userId], (error, result) => {
 		if (error) {
 			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(new Error(`User '${userId}' does not exist`), null);
+			callback(new Error(I18N.t(userLocale, "UserNotExists_userId", { userId })), null);
 		}
 		else {
 			callback(null, result.rows[0]);
@@ -178,12 +189,14 @@ exports.storeFeatureModel = function (featureModel, callback) {
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
+	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {	// eslint-disable-line sonarjs/no-identical-functions
 		if (error) {
 			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
+			callback(new Error(I18N.t(userLocale, "UserNotExists_userId", { userId })), null);
 		}
 		else {
 			callback(null, result.rows[0]);

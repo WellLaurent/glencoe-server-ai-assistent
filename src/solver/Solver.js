@@ -1,7 +1,10 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const proc = require("child_process");
 
 const Common = require("glencoe-lib").Common;
 
+const I18N = require("../I18N");
 const TempFile = require("./TempFile");
 
 const CHUNK_SIZE = 100;
@@ -68,7 +71,7 @@ class Solver {
 				TempFile.delete(file);
 
 				if (error && error.code === "EAGAIN") {
-					reject("Exceeded the limit for system-wide resources (ulimit)");
+					reject(I18N.t(httpContext.get(I18N.CONTEXT), "UlimitExceeded"));	// TODO: test
 				}
 
 				try {
@@ -124,11 +127,11 @@ class Solver {
 	}
 
 	parseSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to determine satisfiability");
+		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableDetermineSAT"));
 	}
 
 	parseSHARPSAT(output) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to determine the number of satisfying assignments");
+		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableDetermineSHARPSAT"));
 	}
 
 	checkConjectures(conjectureFileContents, conjectureIds, args) {
@@ -146,7 +149,7 @@ class Solver {
 	}
 
 	getConjectureFileContent(formula, conjecture) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to create file content");
+		throw new Error(I18N.t(httpContext.get(I18N.CONTEXT), "UnableGetFileContent"));
 	}
 
 	parseConfirmedConjectures(results, conjectureIds) {
