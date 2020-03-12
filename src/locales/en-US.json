@@ -1,2 +1,3 @@
 {
+	"AccountDoesNotExist_email": "Account with e-mail address '%{email}' does not exist"
 }
