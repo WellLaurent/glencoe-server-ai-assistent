@@ -90,19 +90,6 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 	app.use(compression());
 
-	app.use(bodyParser.json({ limit: 1024 * 1024 }));	// TODO: move back?
-
-	app.use((error, request, response, next) => {
-		if (response.headersSent) {
-			next(error);
-		}
-		/*else {
-			let message = `Unable to parse request: ${error.message}`;
-			Logger.error(message);
-			exports.send(response, new Error(message), 400);
-		}*/
-	});
-
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
 	}
