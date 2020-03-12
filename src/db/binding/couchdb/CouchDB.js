@@ -167,7 +167,7 @@ function createDatabase(databaseName, callback) {
 		else {
 			addDatabaseMember(databaseName, error => {
 				if (error) {
-					callback(new Error(`Unable to to add member to database '${databaseName}': ${error.message}`), null);
+					callback(new Error(`Unable to add member to database '${databaseName}': ${error.message}`), null);
 				}
 				else {
 					callback(null, null);
