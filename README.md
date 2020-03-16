@@ -32,17 +32,21 @@ Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gi
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 12.2.0 LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 12 LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
-Unter Linux und Windows Subsytem for Linux (aber nicht unter macOS) muss der Installationsordner für globale npm-Pakete angepasst werden:
+Unter Linux und WSL kann Node.js über den jeweiligen Paketmanager installiert werden:
+
+[Installing Node.js via package manager](https://nodejs.org/en/download/package-manager)
+
+Unter Linux und WSL (aber nicht unter macOS) muss anschließend der Installationsordner für globale npm-Pakete angepasst werden:
 
 [Manually change npm’s default directory](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally#manually-change-npms-default-directory)
 
 Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neueste Version aktualisiert werden:
 
-	npm update -g npm
+	sudo npm update -g npm
 
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt entweder das relationale DBMS PostgreSQL oder das dokumentenorientierte DBMS CouchDB in Frage.
