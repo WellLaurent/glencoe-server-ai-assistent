@@ -148,7 +148,7 @@ function setupContext(app) {
 
 	app.use((request, response, next) => {
 		httpContext.ns.bindEmitter(request);
-		httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));	// TODO: use context everywhere in order to reduce calls to getMatchingLocale(), alternatively cookie?
+		httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));
 		next();
 	});
 }

@@ -23,10 +23,7 @@ const SUPPORTED_LOCALES = Object.keys(POLYGLOT);
 const renderIndexFile = Handlebars.compile(fs.readFileSync(path.join(path.dirname(require.main.filename), "webapp", "index.hbs")).toString());
 
 exports.getIndexFile = function (request) {
-	let locale = request.cookies.LOCALE;
-	if (!locale) {
-		locale = exports.getMatchingLocale(request);
-	}
+	let locale = exports.getMatchingLocale(request);
 
 	return renderIndexFile({
 		locale,
@@ -50,6 +47,11 @@ exports.t = function (requestOrLocale, ...args) {
 
 exports.getMatchingLocale = function (request) {
 	const LOCALE_TAG_DELIMITER = "-";
+
+	let locale = request.cookies.LOCALE;
+	if (locale && SUPPORTED_LOCALES.includes(locale)) {
+		return locale;
+	}
 
 	let userLocales = getUserLocales(request);
 
