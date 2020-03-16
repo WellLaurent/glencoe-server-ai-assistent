@@ -6,6 +6,7 @@ const LocalAuthRouter = require("./LocalAuthRouter");
 const Logger = require("../../../Logger");
 const Router = require("../Router");
 const User = require("../../../db/dao/User");
+const WebappRouter = require("../WebappRouter");
 
 let providers = [AuthenticationProvider.LOCAL];
 
@@ -71,7 +72,7 @@ router.delete("/featuremodel/:id", Router.checkAuthentication, (request, respons
 
 router.get("/signoff", (request, response) => {
 	Router.signOff(request);
-	Router.redirect(response, Router.WEBAPP_ROUTE);
+	Router.redirect(response, WebappRouter.ROUTE);
 });
 
 function createDefaultHandler(response) {

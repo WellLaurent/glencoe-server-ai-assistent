@@ -1,14 +1,15 @@
 const httpContext = require("express-http-context");	// must be the first required module
 
-const bodyParser = require("body-parser");
 const cluster = require("cluster");
-const compression = require("compression");
-const express = require("express");
 const http = require("http");
 const https = require("https");
 const os = require("os");
-const passport = require("passport");
 const path = require("path");
+
+const bodyParser = require("body-parser");
+const compression = require("compression");
+const express = require("express");
+const passport = require("passport");
 const redis = require("redis");
 
 const session = require("express-session");
@@ -19,9 +20,8 @@ const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const I18N = require("../I18N");
 const License = require("../License");
 const Logger = require("../Logger");
-const MarkdownRouter = require("./router/MarkdownRouter");
-const Router = require("./router/Router");
 const SolverRouter = require("./router/SolverRouter");
+const WebappRouter = require("./router/WebappRouter");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
@@ -102,8 +102,7 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 	}
 
 	app.use("/solver", SolverRouter);
-	app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
-	app.use(Router.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
+	app.use(WebappRouter.ROUTE, WebappRouter);
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;
@@ -139,7 +138,7 @@ function setupContext(app) {
 
 	app.use((request, response, next) => {
 		httpContext.ns.bindEmitter(request);
-		httpContext.set(I18N.CONTEXT, I18N.getUserLocale(request));
+		httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));	// TODO: use context everywhere in order to reduce calls to getMatchingLocale()
 		next();
 	});
 }

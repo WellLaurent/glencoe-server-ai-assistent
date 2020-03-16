@@ -1,5 +1,8 @@
+const fs = require("fs");
 const http = require("http");
+const path = require("path");
 
+const Handlebars = require("handlebars");
 const Polyglot = require("node-polyglot");
 
 const DEFAULT_LOCALE = "en-US";
@@ -15,32 +18,64 @@ const POLYGLOT = {
 	})
 };
 
-const PHRASES = Object.keys(POLYGLOT[DEFAULT_LOCALE].phrases);
+const SUPPORTED_LOCALES = Object.keys(POLYGLOT);
 
-exports.has = function (phrase) {
-	return PHRASES.includes(phrase);
+const renderIndexFile = Handlebars.compile(fs.readFileSync(path.join(path.dirname(require.main.filename), "webapp", "index.hbs")).toString());
+
+exports.getIndexFile = function (request) {
+	let matchingLocale = exports.getMatchingLocale(request);
+
+	return renderIndexFile({
+		locale: matchingLocale,
+		locales: JSON.stringify(SUPPORTED_LOCALES),
+		phrases: JSON.stringify(POLYGLOT[matchingLocale].phrases)
+	});
 };
 
 exports.td = function (...args) {
 	return POLYGLOT[DEFAULT_LOCALE].t(...args);
 };
 
-exports.t = function (requestOrUserLocale, ...args) {
-	let userLocale = requestOrUserLocale;
-	if (requestOrUserLocale instanceof http.IncomingMessage) {
-		userLocale = exports.getUserLocale(requestOrUserLocale);
+exports.t = function (requestOrLocale, ...args) {
+	let locale = requestOrLocale;
+	if (requestOrLocale instanceof http.IncomingMessage) {
+		locale = exports.getMatchingLocale(requestOrLocale);
 	}
 
-	return (POLYGLOT[userLocale] || POLYGLOT[DEFAULT_LOCALE]).t(...args);
+	return (POLYGLOT[locale] || POLYGLOT[DEFAULT_LOCALE]).t(...args);
 };
 
-exports.getUserLocale = function (request) {
-	let userLocale = request.get("Accept-Language");
-	let firstComma = userLocale.indexOf(",");
-	if (firstComma !== -1) {
-		userLocale = userLocale.substring(0, firstComma);
+exports.getMatchingLocale = function (request) {
+	const LOCALE_TAG_DELIMITER = "-";
+
+	let userLocales = getUserLocales(request);
+
+	for (let i = 0, n = userLocales.length; i < n; i++) {
+		let userLocale = userLocales[i];
+
+		if (SUPPORTED_LOCALES.includes(userLocale)) {
+			return userLocale;
+		}
+
+		if (userLocale.includes(LOCALE_TAG_DELIMITER)) {
+			let primaryLanguage = userLocale.substring(0, userLocale.indexOf(LOCALE_TAG_DELIMITER));
+
+			for (let supportedLocale of SUPPORTED_LOCALES) {
+				if (supportedLocale.startsWith(primaryLanguage)) {
+					return supportedLocale;
+				}
+			}
+		}
 	}
-	return userLocale;
+
+	return DEFAULT_LOCALE;
 };
+
+function getUserLocales(request) {
+	return request.get("Accept-Language").split(",").map(locale => {
+		let qualitySeparatorIndex = locale.indexOf(";");
+		return qualitySeparatorIndex === -1 ? locale : locale.substring(0, qualitySeparatorIndex);
+	});
+}
 
 exports.CONTEXT = "userLocale";
