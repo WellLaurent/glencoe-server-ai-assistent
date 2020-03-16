@@ -21,8 +21,9 @@ const HTTPSServerConfiguration = require("./HTTPSServerConfiguration");
 const I18N = require("../I18N");
 const License = require("../License");
 const Logger = require("../Logger");
+const MarkdownRouter = require("./router/MarkdownRouter");
+const Router = require("./router/Router");
 const SolverRouter = require("./router/SolverRouter");
-const WebappRouter = require("./router/WebappRouter");
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
 
@@ -104,7 +105,14 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 	}
 
 	app.use("/solver", SolverRouter);
-	app.use(WebappRouter.ROUTE, WebappRouter);
+
+	app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
+
+	app.get(Router.WEBAPP_ROUTE, (request, response) => {
+		Router.send(response, I18N.getIndexFile(request));
+	});
+	app.use(Router.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), "webapp")));
+
 	app.use("/", express.static(path.join(path.dirname(require.main.filename), "webpage")));
 
 	return app;

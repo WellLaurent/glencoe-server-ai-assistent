@@ -6,13 +6,12 @@ const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 const Logger = require("../../../Logger");
 const Router = require("../Router");
 const User = require("../../../db/dao/User");
-const WebappRouter = require("../WebappRouter");
 
 let router = Router.create(false);
 
 router.get("/signin", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-router.get("/callback", passport.authenticate("google"), Router.createRedirect(WebappRouter.ROUTE));
+router.get("/callback", passport.authenticate("google"), Router.createRedirect(Router.WEBAPP_ROUTE));
 
 exports.setup = function (credentials) {
 	passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {

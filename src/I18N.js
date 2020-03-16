@@ -24,11 +24,9 @@ const renderIndexFile = Handlebars.compile(fs.readFileSync(path.join(path.dirnam
 
 exports.getIndexFile = function (request) {
 	let locale = request.cookies.LOCALE;
-	console.log(locale);	// TODO: remove
 	if (!locale) {
 		locale = exports.getMatchingLocale(request);
 	}
-	console.log(locale);	// TODO: remove
 
 	return renderIndexFile({
 		locale,

@@ -3,6 +3,8 @@ const express = require("express");
 
 const Logger = require("../../Logger");
 
+exports.WEBAPP_ROUTE = "/webapp";
+
 exports.create = function (useJSONParser = true) {
 	let router = express.Router();	// eslint-disable-line new-cap
 
