@@ -23,12 +23,17 @@ const SUPPORTED_LOCALES = Object.keys(POLYGLOT);
 const renderIndexFile = Handlebars.compile(fs.readFileSync(path.join(path.dirname(require.main.filename), "webapp", "index.hbs")).toString());
 
 exports.getIndexFile = function (request) {
-	let matchingLocale = exports.getMatchingLocale(request);
+	let locale = request.cookies.LOCALE;
+	console.log(locale);	// TODO: remove
+	if (!locale) {
+		locale = exports.getMatchingLocale(request);
+	}
+	console.log(locale);	// TODO: remove
 
 	return renderIndexFile({
-		locale: matchingLocale,
-		locales: JSON.stringify(SUPPORTED_LOCALES),
-		phrases: JSON.stringify(POLYGLOT[matchingLocale].phrases)
+		locale,
+		supportedLocales: JSON.stringify(SUPPORTED_LOCALES),
+		phrases: JSON.stringify(POLYGLOT[locale].phrases)
 	});
 };
 

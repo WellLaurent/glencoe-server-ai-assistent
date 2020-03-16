@@ -8,6 +8,7 @@ const path = require("path");
 
 const bodyParser = require("body-parser");
 const compression = require("compression");
+const cookieParser = require("cookie-parser");
 const express = require("express");
 const passport = require("passport");
 const redis = require("redis");
@@ -89,6 +90,7 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 	let app = express();
 
 	app.use(compression());
+	app.use(cookieParser());
 
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
@@ -138,7 +140,7 @@ function setupContext(app) {
 
 	app.use((request, response, next) => {
 		httpContext.ns.bindEmitter(request);
-		httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));	// TODO: use context everywhere in order to reduce calls to getMatchingLocale()
+		httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));	// TODO: use context everywhere in order to reduce calls to getMatchingLocale(), alternatively cookie?
 		next();
 	});
 }
