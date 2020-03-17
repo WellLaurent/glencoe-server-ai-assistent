@@ -53,17 +53,17 @@ Additionally the following data linked to your user account are permanently stor
 
 * date and time of the first sign in
 * date and time of the last sign in
-* personal application settings (display of demo feature model on startup, preferred solver, pseudonymization of feature models, visible side bars and active tabs)
+* personal application settings (preferred solver, pseudonymization of feature models, visible side bars and active tabs, decisions made within dialogs)
 * imported featured models
 
 If you choose to delete your account data the aforementioned data are permanently deleted.
 
 ## Cookies
-If you choose to sign in our web application requires cookies. Therefore we recommend allowing cookies for our website.
+Our web application requires cookies. Therefore we recommend allowing cookies for our website.
 
 Cookies are small text files your web browser can store on your computer. This action is called 'setting a cookie'. You can configure your web browser to let you decide upon, generally allow or disallow setting a cookie. Additionally you can configure your web browser to inform you about setting a cookie.
 
-Cookies can be utilized for different purposes, e.g. to detect whether your computer has been signed in to our web application before (permanent cookie) or to recognize multiple sequential requests by the same computer (session cookies).
+Cookies can be utilized for different purposes, e.g. to store the selected language (permanent cookie) or to recognize multiple sequential requests by the same computer (session cookies).
 
 ## Data protection and data security
 By taking technical and organizational measures your data are stored inaccessible to third persons. Transmission of sensitive data is secured by cryptographic protocols, e.g. SSL/TLS.
@@ -76,4 +76,4 @@ This privacy policy applies to the website glencoe.hochschule-trier.de. When fol
 ## Validity
 By using our web application you accept the aforementioned use of your personal data.
 
-This privacy policy is dated 01.07.2019. We reserve the right to amend the privacy policy due to further development at any time with effect for the future. We recommend reading the privacy policy periodically.
+This privacy policy is dated 16.03.2020. We reserve the right to amend the privacy policy due to further development at any time with effect for the future. We recommend reading the privacy policy periodically.

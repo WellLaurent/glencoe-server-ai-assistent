@@ -2,6 +2,7 @@ const fs = require("fs");
 const md2html = require("glencoe-md").md2html;
 const path = require("path");
 
+const I18N = require("../../I18N");
 const Router = require("./Router");
 
 const MARKDOWN_EXTENSION = ".md";
@@ -17,14 +18,14 @@ for (let mdFilename of mdFilenames) {
 let router = Router.create(false);
 
 router.get("/", (request, response) => {
-	Router.sendText(response, "Missing parameter", 400);
+	Router.sendText(response, I18N.t(request, "MissingParameter"), 400);
 });
 
 router.get("/:id", (request, response) => {
 	let id = request.params.id;
 
 	if (!mdFiles.has(id)) {
-		Router.sendText(response, `Invalid parameter value '${id}'`, 404);
+		Router.sendText(response, I18N.t(request, "InvalidParameter_id", { id }), 404);
 	}
 	else {
 		Router.send(response, md2html(mdFiles.get(id), { title: id }));

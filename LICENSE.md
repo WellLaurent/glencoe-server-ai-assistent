@@ -21,6 +21,9 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2014 Jonathan Ong (me@jongleberry.com)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
 * connect-redis: Copyright © 2010 TJ Holowaychuk (tj@vision-media.ca)
+* cookie-parser:
+	* Copyright © 2014 TJ Holowaychuk <tj@vision-media.ca>
+	* Copyright © 2015 Douglas Christopher Wilson <doug@somethingdoug.com>
 * cuid: Copyright © 2012 Eric Elliott
 * dom-to-image:
 	* Copyright © 2012 Paul Bakaus (http://paulbakaus.com)
@@ -30,13 +33,16 @@ The following third-party software products and media assets are redistributed a
 	* Copyright © 2009-2014 TJ Holowaychuk (tj@vision-media.ca)
 	* Copyright © 2013-2014 Roman Shtylman (shtylman+expressjs@gmail.com)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
+* express-http-context: Copyright © 2017 Steve Konves
 * express-session:
 	* Copyright © 2010 Sencha Inc.
 	* Copyright © 2011 TJ Holowaychuk (tj@vision-media.ca)
 	* Copyright © 2014-2015 Douglas Christopher Wilson (doug@somethingdoug.com)
 * file-saver: Copyright © 2016 Eli Grey (http://eligrey.com)
 * hammerjs: Copyright © 2011-2017 by Jorik Tangelder (Eight Media)
+* handlebars.js: Copyright © 2011-2019 by Yehuda Katz
 * html-pdf: Copyright © 2016 Contributors (https://github.com/marcbachmann/node-html-pdf/graphs/contributors)
+* js-cookie: Copyright © 2018 Klaus Hartl, Fagner Brack, GitHub Contributors
 * markdown: Copyright © 2009 by Dominic Baggott (dominic.baggott@gmail.com) and Ash Berlin (ash_markdownjs@firemirror.com)
 * microsat:
 	* Copyright © 2014-2018 Marijn Heule
@@ -70,6 +76,7 @@ The following third-party software products and media assets are redistributed a
 * sanitize-filename: Copyright © 2013 Parsha Pourkhomami
 
 ### The 2-Clause BSD License
+* node-polyglot: © 2012 Airbnb
 * SPASS: Copyright © 1996-2010 Max Planck Institute for Informatics
 
 ### The 3-Clause BSD License

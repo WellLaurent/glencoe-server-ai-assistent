@@ -1,8 +1,11 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const crypto = require("crypto");
 
 const AuthenticationProvider = require("glencoe-lib").AuthenticationProvider;
 
 const Database = require("../Database");
+const I18N = require("../../I18N");
 
 class User {
 	constructor(authenticationProvider, id, email) {
@@ -36,9 +39,11 @@ class User {
 	}
 
 	static create(user, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		User.restore(user.id, (error, restoredUser) => {
 			if (!error) {
-				callback(new Error(`Unable to create user: User '${restoredUser.id}' already exists`), null);
+				callback(new Error(I18N.t(userLocale, "UserAlreadyExists_userId", { userId: restoredUser.id })), null);
 			}
 			else {
 				Database.createUser(user, error => {
@@ -53,10 +58,12 @@ class User {
 		});
 	}
 
-	static signin(id, callback) {
-		User.restore(id, (error, restoredUser) => {
+	static signin(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		User.restore(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to sign in user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableSignInUser_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				let now = new Date().toUTCString();
@@ -70,10 +77,12 @@ class User {
 		});
 	}
 
-	static activate(id, callback) {
-		User.restore(id, (error, restoredUser) => {
+	static activate(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		User.restore(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to activate user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableActivateUser_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				restoredUser.activated = true;
@@ -84,10 +93,12 @@ class User {
 		});
 	}
 
-	static storeSettings(id, settings, callback) {
-		User.restore(id, (error, restoredUser) => {
+	static storeSettings(userId, settings, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		User.restore(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to store settings of user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableStoreUserSettings_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				restoredUser.settings = settings;
@@ -97,10 +108,12 @@ class User {
 		});
 	}
 
-	static requestResetPassword(id, callback) {
-		User.restore(id, (error, restoredUser) => {
+	static requestResetPassword(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		User.restore(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to request password reset for user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableRequestPasswordReset_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				restoredUser.lastResetRequest = Date.now();
@@ -111,10 +124,12 @@ class User {
 		});
 	}
 
-	static resetPassword(id, password, callback) {
-		User.restore(id, (error, restoredUser) => {
+	static resetPassword(userId, password, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		User.restore(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to reset password of user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableResetPassword_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				restoredUser.password = password;
@@ -127,9 +142,11 @@ class User {
 	}
 
 	static store(user, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		Database.storeUser(user, error => {
 			if (error) {
-				callback(new Error(`Unable to store user '${user.id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableStoreUser_userId", { userId: user.id })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, user);
@@ -137,10 +154,12 @@ class User {
 		});
 	}
 
-	static restore(id, callback) {
-		Database.restoreUser(id, (error, restoredUser) => {
+	static restore(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		Database.restoreUser(userId, (error, restoredUser) => {
 			if (error) {
-				callback(new Error(`Unable to restore user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableRestoreUser_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, restoredUser);
@@ -148,10 +167,12 @@ class User {
 		});
 	}
 
-	static delete(id, callback) {
-		Database.deleteUser(id, error => {
+	static delete(userId, callback) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
+		Database.deleteUser(userId, error => {
 			if (error) {
-				callback(new Error(`Unable to delete user '${id}': ${error.message}`), null);
+				callback(new Error(`${I18N.t(userLocale, "UnableDeleteUser_userId", { userId })}: ${error.message}`), null);
 			}
 			else {
 				callback(null, null);

@@ -1,6 +1,9 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const pg = require("pg");
 
 const Column = require("./Column");
+const I18N = require("../../../I18N");
 const Table = require("./Table");
 
 const DATABASE_NAME = "glencoe";
@@ -87,7 +90,7 @@ function connect(connection, databaseName, callback) {
 
 	client.connect(error => {
 		if (error) {
-			callback(new Error(`Unable to connect to database: ${error.message}`), null);
+			callback(new Error(`Unable to connect to database '${databaseName}': ${error.message}`), null);
 		}
 		else {
 			callback(null, client);
@@ -154,12 +157,14 @@ exports.storeUser = function (user, callback) {
 };
 
 exports.restoreUser = function (userId, callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	client.query(usersTable.getSelectStatement(null, ["id"]), [userId], (error, result) => {
 		if (error) {
 			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(new Error(`User '${userId}' does not exist`), null);
+			callback(new Error(I18N.t(userLocale, "UserNotExists_userId", { userId })), null);
 		}
 		else {
 			callback(null, result.rows[0]);
@@ -178,12 +183,14 @@ exports.storeFeatureModel = function (featureModel, callback) {
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
+	let userLocale = httpContext.get(I18N.CONTEXT);
+
 	client.query(featureModelsTable.getSelectStatement(null, ["id", "userId"]), [featureModelId, userId], (error, result) => {
 		if (error) {
 			callback(error, null);
 		}
 		else if (result.rowCount === 0) {
-			callback(new Error(`Feature model '${featureModelId}' does not exist`), null);
+			callback(new Error(I18N.t(userLocale, "FeatureModelNotExists_featureModelId", { featureModelId })), null);
 		}
 		else {
 			callback(null, result.rows[0]);

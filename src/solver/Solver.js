@@ -1,7 +1,10 @@
+const httpContext = require("express-http-context");	// must be the first required module
+
 const proc = require("child_process");
 
 const Common = require("glencoe-lib").Common;
 
+const I18N = require("../I18N");
 const TempFile = require("./TempFile");
 
 const CHUNK_SIZE = 100;
@@ -63,12 +66,14 @@ class Solver {
 	}
 
 	execFile(file, args, parseOutput = this.parseSAT) {
+		let userLocale = httpContext.get(I18N.CONTEXT);
+
 		return new Promise((resolve, reject) => {
 			proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
 				TempFile.delete(file);
 
 				if (error && error.code === "EAGAIN") {
-					reject("Exceeded the limit for system-wide resources (ulimit)");
+					reject(I18N.t(userLocale, "UlimitExceeded"));
 				}
 
 				try {
@@ -146,7 +151,7 @@ class Solver {
 	}
 
 	getConjectureFileContent(formula, conjecture) {	// eslint-disable-line no-unused-vars
-		throw new Error("Unable to create file content");
+		throw new Error("Unable to get file content");
 	}
 
 	parseConfirmedConjectures(results, conjectureIds) {

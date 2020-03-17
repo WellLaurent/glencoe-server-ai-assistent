@@ -8,6 +8,7 @@ const Email = require("./Email");
 const HTTPServer = require("./http/HTTPServer");
 const HTTPSServerConfiguration = require("./http/HTTPSServerConfiguration");
 const HTTPSServerCredentials = require("./http/HTTPSServerCredentials");
+const I18N = require("./I18N");
 const License = require("./License");
 const Logger = require("./Logger");
 
@@ -29,7 +30,7 @@ let args = null;
 	}
 
 	if (!License.isValid(licenseKey)) {
-		Logger.error(License.ERROR_MESSAGE, false);
+		Logger.error(I18N.td("InvalidLicense"), false);
 		process.exit(1);
 	}
 	else {
@@ -121,7 +122,7 @@ function printUsage() {
 function checkLicense() {
 	try {
 		if (!License.check(getFile("license"))) {
-			Logger.error(License.ERROR_MESSAGE);
+			Logger.error(I18N.td("InvalidLicense"));
 		}
 	}
 	catch (error) {
