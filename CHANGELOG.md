@@ -1,6 +1,7 @@
 # Changelog
 
 ## NEXT
+* Added German translation of user interface
 * Renamed "Check" to "Analysis"
 * Added database binding for PostgreSQL
 * Updated privacy policy
