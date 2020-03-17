@@ -135,7 +135,7 @@
 	"InvalidFileContent": "Invalid file content",
 	"InvalidLicense": "Invalid or expired license. Please contact the administrator.",
 	"InvalidParameter_id": "Invalid parameter '%{id}'",
-	"issue.DeadFeatures.description": "\"\" is not part of any configuration",
+	"issue.DeadFeatures.description": "\"%{identifier}\" is not part of any configuration",
 	"issue.DeadFeatures.name": "Dead Feature",
 	"issue.FalseOptionalFeatures.description": "\"%{identifier}\" is modeled optional but is part of every configuration",
 	"issue.FalseOptionalFeatures.name": "False Optional Feature",
