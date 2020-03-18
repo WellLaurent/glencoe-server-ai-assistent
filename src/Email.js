@@ -9,13 +9,13 @@ let from = null;
 exports.setup = function (configuration) {
 	let options = {
 		host: configuration.host,
-		port: configuration.port
+		port: configuration.port,
 	};
 
 	if (configuration.username && configuration.password) {
 		options.auth = {
 			user: configuration.username,
-			pass: configuration.password
+			pass: configuration.password,
 		};
 	}
 
@@ -38,7 +38,7 @@ function send(request, to, subject, text) {
 			from,
 			to,
 			subject: `Glencoe: ${subject}`,
-			text: `${text}${buildSignature(request)}`
+			text: `${text}${buildSignature(request)}`,
 		}, error => {
 			if (error) {
 				Logger.error(`Unable to send mail: ${error.message}`);

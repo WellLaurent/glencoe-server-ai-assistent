@@ -48,7 +48,7 @@ function addSolver(solver) {
 	SOLVERS.set(solverId, solver);
 	SOLVER_INFO.set(solverId, {
 		name: solver.name,
-		analyses: Array.from(solver.supportedAnalyses)
+		analyses: Array.from(solver.supportedAnalyses),
 	});
 
 	if (solver instanceof SharpSATSolver) {
@@ -70,7 +70,7 @@ function addAnalysis(solverId, analysisId) {
 exports.getList = function () {
 	return {
 		solvers: Common.mapToObject(SOLVER_INFO),
-		analyses: [Analysis.CONSISTENCY, Analysis.COMMONFEATURES, Analysis.UNIQUEFEATURES, Analysis.DEADFEATURES, Analysis.COMMONALITIES, Analysis.ATOMICSETS, Analysis.CONJECTURES, Analysis.POSSIBLECONFIGURATIONS]
+		analyses: [Analysis.CONSISTENCY, Analysis.COMMONFEATURES, Analysis.UNIQUEFEATURES, Analysis.DEADFEATURES, Analysis.COMMONALITIES, Analysis.ATOMICSETS, Analysis.CONJECTURES, Analysis.POSSIBLECONFIGURATIONS],
 	};
 };
 
@@ -78,7 +78,7 @@ exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
 	let data = {
 		solverId,
 		analysisId,
-		modelId
+		modelId,
 	};
 
 	let userLocale = httpContext.get(I18N.CONTEXT);
@@ -166,7 +166,7 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 	let data = {
 		mode,
 		modelId,
-		configurationId
+		configurationId,
 	};
 
 	let userLocale = httpContext.get(I18N.CONTEXT);
@@ -200,7 +200,7 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 
 exports.convertToDIMACS = function (modelId, formulae) {
 	let data = {
-		modelId
+		modelId,
 	};
 
 	return executePromiseWithTimeout(spass.toDIMACS(formulae).then(result => {

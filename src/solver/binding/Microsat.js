@@ -100,7 +100,7 @@ class Microsat extends SATSolver {
 			throw new Error("Unable to determine configuration status");
 		}
 		return {
-			status: status[1]
+			status: status[1],
 		};
 	}
 
@@ -116,7 +116,7 @@ class Microsat extends SATSolver {
 
 		return {
 			selected: decisions.filter(decision => decision > 0),
-			deselected: decisions.filter(decision => decision < 0).map(decision => Math.abs(decision))
+			deselected: decisions.filter(decision => decision < 0).map(decision => Math.abs(decision)),
 		};
 	}
 }

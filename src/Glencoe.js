@@ -201,14 +201,14 @@ function getDBConnection(argument) {
 		host: "string",
 		port: "number",
 		username: "string",
-		password: "string"
+		password: "string",
 	});
 }
 
 function getRedisConnection() {
 	return getConfigurationFile("redis", {
 		host: "string",
-		port: "number"
+		port: "number",
 	});
 }
 
@@ -216,7 +216,7 @@ function getSMTPConnection() {
 	return getConfigurationFile("smtp", {
 		from: "string",
 		host: "string",
-		port: "number"
+		port: "number",
 	});
 }
 
@@ -224,7 +224,7 @@ function getGoogleOAuthClientConfiguration() {
 	return getConfigurationFile("google", {
 		clientID: "string",
 		clientSecret: "string",
-		callbackURL: "string"
+		callbackURL: "string",
 	});
 }
 

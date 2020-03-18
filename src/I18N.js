@@ -10,12 +10,12 @@ const DEFAULT_LOCALE = "en-US";
 const POLYGLOT = {
 	[DEFAULT_LOCALE]: new Polyglot({
 		locale: DEFAULT_LOCALE,
-		phrases: require("./locales/en-US")
+		phrases: require("./locales/en-US"),
 	}),
 	"de-DE": new Polyglot({
 		locale: "de-DE",
-		phrases: require("./locales/de-DE")
-	})
+		phrases: require("./locales/de-DE"),
+	}),
 };
 
 const SUPPORTED_LOCALES = Object.keys(POLYGLOT);
@@ -28,7 +28,7 @@ exports.getIndexFile = function (request) {
 	return renderIndexFile({
 		locale,
 		supportedLocales: JSON.stringify(SUPPORTED_LOCALES),
-		phrases: JSON.stringify(POLYGLOT[locale].phrases)
+		phrases: JSON.stringify(POLYGLOT[locale].phrases),
 	});
 };
 

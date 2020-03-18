@@ -128,7 +128,7 @@ function setupSessionManagement(app, redisConfiguration) {
 		store: new RedisStore({ client: redisClient }),
 		secret: "BmrkDTMKX2MGYl69",
 		saveUninitialized: false,
-		resave: false
+		resave: false,
 	}));
 
 	app.use(passport.initialize());
@@ -174,7 +174,7 @@ function startHTTPSServer(app, configuration) {
 
 	let serverOptions = {
 		cert: configuration.credentials.publicCertificate,
-		key: configuration.credentials.privateKey
+		key: configuration.credentials.privateKey,
 	};
 
 	let httpsServer = https.createServer(serverOptions, app);

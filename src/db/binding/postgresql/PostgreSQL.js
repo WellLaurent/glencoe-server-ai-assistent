@@ -23,13 +23,13 @@ const TABLES = [
 		new Column("activationCode", "text"),
 		new Column("firstSignIn", "text"),
 		new Column("lastSignIn", "text"),
-		new Column("settings", "json")
+		new Column("settings", "json"),
 	], ["id"]),
 	featureModelsTable = new Table("Models", [
 		new Column("id", "text", "NOT NULL"),
 		new Column("userId", "text", 'NOT NULL REFERENCES "Users"("id") ON DELETE CASCADE'),
-		new Column("gfm", "json", "NOT NULL")
-	], ["id", "userId"])
+		new Column("gfm", "json", "NOT NULL"),
+	], ["id", "userId"]),
 ];
 
 let client = null;
@@ -125,7 +125,7 @@ exports.createUser = function (user, callback) {
 		user.activationCode,
 		user.firstSignIn,
 		user.lastSignIn,
-		user.settings
+		user.settings,
 	], callback);
 };
 
@@ -152,7 +152,7 @@ exports.storeUser = function (user, callback) {
 		user.firstSignIn,
 		user.lastSignIn,
 		user.settings,
-		user.id
+		user.id,
 	], callback);
 };
 

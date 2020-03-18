@@ -191,7 +191,7 @@ function addDatabaseMember(databaseName, callback) {
 				db: databaseName,
 				method: "PUT",
 				doc: SECURITY_OBJECT_DOC_NAME,
-				body: securityObject
+				body: securityObject,
 			}, error => {
 				if (error) {
 					callback(new Error(`Unable to update security object for database '${databaseName}': ${error.message}`), null);
