@@ -205,7 +205,7 @@ suite("SolverFarm.executeAnalysis()", function () {
 			"ck03jvgt600053h5jmgbf78v4",
 			"ck03jvv7n00063h5jfal3126a",
 			"ck03jw7xa00073h5j5z1i4w84",
-			"ck03jznqt00093h5j0yc1gza9"
+			"ck03jznqt00093h5j0yc1gza9",
 		], ["A", "B"], [], ["C1"], 4);
 	});
 
@@ -215,7 +215,7 @@ suite("SolverFarm.executeAnalysis()", function () {
 			"cjw2d3o2r00053b5j7g18cnsf",
 			"cjw2dm5yv000c3b5js5g1p5av",
 			"cjw2dvzc9000e3b5jyygaed64",
-			"cjw2dy1eg000f3b5j8ry7xlon"
+			"cjw2dy1eg000f3b5j8ry7xlon",
 		], [
 			"truck",
 			"weight",
@@ -224,7 +224,7 @@ suite("SolverFarm.executeAnalysis()", function () {
 			"cabin",
 			"axles",
 			"count",
-			"drivetrain"
+			"drivetrain",
 		], [], ["2beds"], 360);
 	});
 
