@@ -1,29 +1,9 @@
-const bodyParser = require("body-parser");
 const express = require("express");
-
-const Logger = require("../../Logger");
 
 exports.WEBAPP_ROUTE = "/webapp";
 
-exports.create = function (useJSONParser = true) {
-	let router = express.Router();	// eslint-disable-line new-cap
-
-	if (useJSONParser) {
-		router.use(bodyParser.json({ limit: 1024 * 1024 }));
-
-		router.use((error, request, response, next) => {
-			if (response.headersSent) {
-				next(error);
-			}
-			else {
-				let message = `Unable to parse request: ${error.message}`;
-				Logger.error(message);
-				exports.send(response, new Error(message), 400);
-			}
-		});
-	}
-
-	return router;
+exports.create = function () {
+	return express.Router();	// eslint-disable-line new-cap
 };
 
 exports.createRedirect = function (location) {

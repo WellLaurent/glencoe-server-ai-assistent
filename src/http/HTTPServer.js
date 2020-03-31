@@ -92,10 +92,21 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 
 	app.use(compression());
 	app.use(cookieParser());
+	app.use(bodyParser.json({ limit: 1024 * 1024 }));
 
 	if (redisConfiguration && oAuthConfiguration) {
 		setupSessionManagement(app, redisConfiguration);
 	}
+
+	app.use((error, request, response, next) => {
+		if (response.headersSent) {
+			next(error);
+		}
+		else {
+			Logger.error(error.message);
+			exports.send(response, new Error(error.message), 400);
+		}
+	});
 
 	setupContext(app);
 	// no middleware should be used after setupContext()
@@ -119,8 +130,6 @@ function setupExpressApp(redisConfiguration = null, oAuthConfiguration = null) {
 }
 
 function setupSessionManagement(app, redisConfiguration) {
-	app.use(bodyParser.urlencoded({ extended: false }));
-
 	let redisClient = redis.createClient(redisConfiguration);
 	redisClient.on("error", Logger.error);
 
