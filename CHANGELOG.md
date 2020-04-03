@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT
+## 2020-04-03
 * Added German translation of user interface
 * Renamed "Check" to "Analysis"
 * Added database binding for PostgreSQL
