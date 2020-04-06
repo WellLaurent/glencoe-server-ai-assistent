@@ -215,7 +215,7 @@ class SPASS extends Solver {
 		if (!(proof && proof.length === 3)) {
 			throw new Error("Unable to parse proof");
 		}
-		return proof[1];	// TODO: replace predicates?
+		return proof[1].split("\n").filter(step => step.trim().length > 0);	// TODO: replace predicates?
 	}
 }
 
