@@ -162,6 +162,21 @@ function addDIMACS(formulae, preserveEquivalence = false) {
 	});
 }
 
+exports.getProof = function (modelId, featureId, formulae) {
+	let data = {
+		modelId,
+		featureId,
+	};
+
+	return executePromiseWithTimeout(spass.getProof(formulae, featureId).then(result => {
+		data.result = result;
+		return Promise.resolve(data);
+	}).catch(reason => {
+		data.message = reason;
+		return Promise.reject(data);
+	}));
+};
+
 exports.executeConfiguration = function (mode, modelId, configurationId, formulae) {
 	let data = {
 		mode,

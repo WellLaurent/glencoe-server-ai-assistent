@@ -6,6 +6,7 @@ const Solver = require("../Solver");
 
 const CMD = "SPASS";
 const SAT_ARGS = [];
+const SAT_PROOF_ARGS = ["-PGiven", "-DocProof"];	// TODO: PGiven needed?
 const CNF_ARGS = ["-Flotter"];
 const CNF_NO_RENAMING_ARGS = CNF_ARGS.concat(["-CNFRenaming=0"]);
 
@@ -117,6 +118,31 @@ class SPASS extends Solver {
 		return result;
 	}
 
+	getProof(formulae, featureId) {
+		let variables = formulae[FormulaField.VARIABLES];
+		if (!variables) {
+			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
+		}
+
+		let predicate = variables.indexOf(featureId);
+		if (predicate <= 0) {
+			return Promise.reject(`Variable '${featureId}' not found`);
+		}
+
+		return this.checkConjectureAndParseProof(formulae, `not(${predicate})`);
+	}
+
+	checkConjectureAndParseProof(formulae, conjecture) {
+		let spass = formulae[FormulaField.SPASS];
+		if (!spass) {
+			return Promise.reject(Solver.SPASS_NOT_FOUND);
+		}
+
+		let fileContent = this.getConjectureFileContent(spass, conjecture);
+
+		return this.exec(fileContent, SAT_PROOF_ARGS, this.parseProof);
+	}
+
 	toDIMACSMultiple(fileContents, allowRenaming = true) {
 		return this.execMultiple(fileContents, this.getCNFArgs(allowRenaming), this.parseCNF);
 	}
@@ -182,6 +208,10 @@ class SPASS extends Solver {
 		});
 
 		return `p cnf ${numberOfPredicates} ${clauses.length}\n${clauses.join("\n")}\n`;
+	}
+
+	parseProof(output) {
+		return output;	// TODO
 	}
 }
 

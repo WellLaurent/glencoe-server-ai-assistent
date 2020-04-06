@@ -43,6 +43,36 @@ router.post("/analysis", (request, response) => {
 	});
 });
 
+router.post("/proof", (request, response) => {
+	let body = request.body;
+
+	if (!body.modelId) {
+		body.message = "Property 'modelId' not found";
+		Router.send(response, body, 400);
+		return;
+	}
+	if (!body.featureId) {
+		body.message = "Property 'featureId' not found";
+		Router.send(response, body, 400);
+		return;
+	}
+	if (!body.formulae) {
+		body.message = "Property 'formulae' not found";
+		Router.send(response, body, 400);
+		return;
+	}
+
+	Logger.log(`Proof request:\t${body.modelId} / ${body.featureId}`);
+
+	SolverFarm.getProof(body.modelId, body.featureId, body.formulae).then(data => {
+		Logger.success(`Proof success:\t${data.modelId} / ${data.featureId}: ${JSON.stringify(data.result)}`);
+		Router.send(response, data);
+	}).catch(data => {
+		Logger.error(`Proof fail:   \t${data.modelId} / ${data.featureId}: ${data.message}`);
+		Router.send(response, data, 500);
+	});
+});
+
 router.post("/config", (request, response) => {
 	let body = request.body;
 
