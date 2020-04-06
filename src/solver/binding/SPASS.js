@@ -6,7 +6,7 @@ const Solver = require("../Solver");
 
 const CMD = "SPASS";
 const SAT_ARGS = [];
-const SAT_PROOF_ARGS = ["-PGiven", "-DocProof"];	// TODO: PGiven needed?
+const SAT_PROOF_ARGS = SAT_ARGS.concat(["-DocProof"]);
 const CNF_ARGS = ["-Flotter"];
 const CNF_NO_RENAMING_ARGS = CNF_ARGS.concat(["-CNFRenaming=0"]);
 
