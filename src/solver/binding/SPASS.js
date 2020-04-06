@@ -211,7 +211,11 @@ class SPASS extends Solver {
 	}
 
 	parseProof(output) {
-		return output;	// TODO
+		let proof = output.match(/^Here is a proof with depth.*\n((.*\n)+)Formulae used in the proof/m);
+		if (!(proof && proof.length === 3)) {
+			throw new Error("Unable to parse proof");
+		}
+		return proof[1];	// TODO: replace predicates?
 	}
 }
 

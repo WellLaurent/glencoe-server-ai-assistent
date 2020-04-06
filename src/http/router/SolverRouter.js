@@ -65,7 +65,7 @@ router.post("/proof", (request, response) => {
 	Logger.log(`Proof request:\t${body.modelId} / ${body.featureId}`);
 
 	SolverFarm.getProof(body.modelId, body.featureId, body.formulae).then(data => {
-		Logger.success(`Proof success:\t${data.modelId} / ${data.featureId}: ${JSON.stringify(data.result)}`);
+		Logger.success(`Proof success:\t${data.modelId} / ${data.featureId}: ${JSON.stringify(data.result)}`);	// TODO: truncate result
 		Router.send(response, data);
 	}).catch(data => {
 		Logger.error(`Proof fail:   \t${data.modelId} / ${data.featureId}: ${data.message}`);
