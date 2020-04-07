@@ -218,14 +218,14 @@ class SPASS extends Solver {
 			throw new Error(ERROR_MESSAGE);
 		}
 		proof = proof[1];
-		// TODO: replace predicates?
+
 		return proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || ")).map(step => {
 			if (step.length < 2) {
 				throw new Error(ERROR_MESSAGE);
 			}
 
 			let usedClauses = step[0];
-			let term = step[1];
+			let term = step[1].replace(/\*/g, "");
 
 			let id = usedClauses.substring(0, usedClauses.indexOf("["));
 
