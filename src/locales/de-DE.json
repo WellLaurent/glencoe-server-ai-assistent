@@ -248,6 +248,8 @@
 	"PrivacyPolicy": "Datenschutzerklärung",
 	"PrivacyPolicyLabel": "Ich habe die <a href=\"/webapp/md/LEGAL\" target=\"_blank\">Datenschutzerklärung</a> gelesen und akzeptiere sie.",
 	"ProjectSupervisor": "Projektleiter",
+	"ProofComboBox.selectHint": "Zeige Beweis für...",
+	"Proofs": "Beweise",
 	"Publisher": "Herausgeber",
 	"PVNoSupportForMandatoryChildren": "pure::variants unterstützt keine verpflichtenden Kind-Features einer Alternative oder einer Auswahl",
 	"RedoDecision": "Entscheidung wiederholen",

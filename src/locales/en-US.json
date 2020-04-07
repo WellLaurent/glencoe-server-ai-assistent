@@ -248,6 +248,8 @@
 	"PrivacyPolicy": "Privacy policy",
 	"PrivacyPolicyLabel": "I have read and accept the <a href=\"/webapp/md/LEGAL\" target=\"_blank\">privacy policy</a>.",
 	"ProjectSupervisor": "Project Supervisor",
+	"ProofComboBox.selectHint": "Show proof for...",
+	"Proofs": "Proofs",
 	"Publisher": "Publisher",
 	"PVNoSupportForMandatoryChildren": "pure::variants does not support mandatory child features of alternatives or selections",
 	"RedoDecision": "Redo decision",
