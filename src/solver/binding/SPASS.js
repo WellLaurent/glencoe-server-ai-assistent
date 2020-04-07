@@ -1,5 +1,6 @@
 const glencoe = require("glencoe-lib");
 const Analysis = glencoe.Analysis;
+const Constraint = glencoe.Constraint;
 const FormulaField = glencoe.FormulaField;
 const ProofStepType = glencoe.ProofStepType;
 
@@ -226,10 +227,36 @@ class SPASS extends Solver {
 			}
 
 			let usedClauses = step[0];
-			let term = step[1].replace(/\*/g, "");
+			let term = step[1].replace(/\*/g, "").replace(/\./g, "");
+			let [leftTerm, rightTerm] = term.split(" -> ");
+
+			let hasLeftTerm = leftTerm.trim().length > 0;
+			if (hasLeftTerm) {
+				let leftOperands = leftTerm.split(" ");
+				leftTerm = leftOperands.join(", ");
+				if (leftOperands.length === 2) {
+					leftTerm = `${leftOperands[0]} ${Constraint.EXCLUDES_SIGN} ${leftOperands[1]}`;
+				}
+				if (leftOperands.length > 2) {
+					leftTerm = `excludes(${leftTerm})`;
+				}
+			}
+
+			let hasRightTerm = rightTerm.trim().length > 0;
+			if (hasRightTerm) {
+				let rightOperands = rightTerm.split(" ");
+				rightTerm = rightOperands.join(", ");
+				if (rightOperands.length > 1) {
+					rightTerm = `or(${rightTerm})`;
+				}
+			}
+
+			term = `${hasLeftTerm ? leftTerm : ""}${hasLeftTerm && hasRightTerm ? ` ${Constraint.IMPLIES_SIGN} ` : ""}${hasRightTerm ? rightTerm : ""}`;
 
 			let id = usedClauses.substring(0, usedClauses.indexOf("["));
+			let clauses = Array.from(new Set(usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
+			// TODO: type annahme und widerspruch
 			if (usedClauses.includes(":Inp")) {
 				return {
 					id,
@@ -242,7 +269,7 @@ class SPASS extends Solver {
 					id,
 					type: ProofStepType.RESOLUTION,
 					term,
-					clauses: usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(","),
+					clauses,
 				};
 			}
 			else {
