@@ -1,6 +1,7 @@
 const glencoe = require("glencoe-lib");
 const Analysis = glencoe.Analysis;
 const FormulaField = glencoe.FormulaField;
+const ProofStepType = glencoe.ProofStepType;
 
 const Solver = require("../Solver");
 
@@ -232,16 +233,16 @@ class SPASS extends Solver {
 			if (usedClauses.includes(":Inp")) {
 				return {
 					id,
-					type: "INPUT",
+					type: ProofStepType.INPUT,
 					term,
 				};
 			}
 			else if (usedClauses.includes(":MRR")) {
 				return {
 					id,
-					type: "RESOLUTION",
-					clauses: usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(","),
+					type: ProofStepType.RESOLUTION,
 					term,
+					clauses: usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(","),
 				};
 			}
 			else {
