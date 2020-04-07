@@ -250,6 +250,8 @@
 	"ProjectSupervisor": "Projektleiter",
 	"ProofComboBox.selectHint": "Zeige Beweis für...",
 	"Proofs": "Beweise",
+	"ProofStepType.ASSUMPTION": "Annahme",
+	"ProofStepType.CONTRADICTION": "Widerspruch",
 	"ProofStepType.INPUT": "Aus Eingabe",
 	"ProofStepType.RESOLUTION": "Durch Resolution",
 	"Publisher": "Herausgeber",

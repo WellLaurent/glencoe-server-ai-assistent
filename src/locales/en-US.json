@@ -250,6 +250,8 @@
 	"ProjectSupervisor": "Project Supervisor",
 	"ProofComboBox.selectHint": "Show proof for...",
 	"Proofs": "Proofs",
+	"ProofStepType.ASSUMPTION": "Assumption",
+	"ProofStepType.CONTRADICTION": "Contradiction",
 	"ProofStepType.INPUT": "From input",
 	"ProofStepType.RESOLUTION": "By resolution",
 	"Publisher": "Publisher",
