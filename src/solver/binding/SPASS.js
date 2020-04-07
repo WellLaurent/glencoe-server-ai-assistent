@@ -220,8 +220,11 @@ class SPASS extends Solver {
 			throw new Error(ERROR_MESSAGE);
 		}
 		proof = proof[1];
+		console.log(proof);	// TODO: remove
 
-		return proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || ")).map(step => {
+		proof = proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || "));
+
+		return proof.map(step => {
 			if (step.length < 2) {
 				throw new Error(ERROR_MESSAGE);
 			}
@@ -256,8 +259,21 @@ class SPASS extends Solver {
 			let id = usedClauses.substring(0, usedClauses.indexOf("["));
 			let clauses = Array.from(new Set(usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
-			// TODO: type annahme und widerspruch
-			if (usedClauses.includes(":Inp")) {
+			if (proof.indexOf(step) === 0) {
+				return {
+					id,
+					type: ProofStepType.ASSUMPTION,
+					term,
+				};
+			}
+			else if (proof.indexOf(step) === proof.length - 1) {
+				return {
+					id,
+					type: ProofStepType.CONTRADICTION,
+					clauses,
+				};
+			}
+			else if (usedClauses.includes(":Inp")) {
 				return {
 					id,
 					type: ProofStepType.INPUT,
