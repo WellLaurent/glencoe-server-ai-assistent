@@ -250,6 +250,8 @@
 	"ProjectSupervisor": "Projektleiter",
 	"ProofComboBox.selectHint": "Zeige Beweis für...",
 	"Proofs": "Beweise",
+	"ProofStepType.INPUT": "Aus Eingabe",
+	"ProofStepType.RESOLUTION": "Durch Resolution",
 	"Publisher": "Herausgeber",
 	"PVNoSupportForMandatoryChildren": "pure::variants unterstützt keine verpflichtenden Kind-Features einer Alternative oder einer Auswahl",
 	"RedoDecision": "Entscheidung wiederholen",
