@@ -211,11 +211,43 @@ class SPASS extends Solver {
 	}
 
 	parseProof(output) {
+		const ERROR_MESSAGE = "Unable to parse proof";
+
 		let proof = output.match(/^Here is a proof with depth.*\n((.*\n)+)Formulae used in the proof/m);
 		if (!(proof && proof.length === 3)) {
-			throw new Error("Unable to parse proof");
+			throw new Error(ERROR_MESSAGE);
 		}
-		return proof[1].split("\n").filter(step => step.trim().length > 0);	// TODO: replace predicates?
+		proof = proof[1];
+		// TODO: replace predicates?
+		return proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || ")).map(step => {
+			if (step.length < 2) {
+				throw new Error(ERROR_MESSAGE);
+			}
+
+			let usedClauses = step[0];
+			let term = step[1];
+
+			let id = usedClauses.substring(0, usedClauses.indexOf("["));
+
+			if (usedClauses.includes(":Inp")) {
+				return {
+					id,
+					type: "INPUT",
+					term,
+				};
+			}
+			else if (usedClauses.includes(":MRR")) {
+				return {
+					id,
+					type: "RESOLUTION",
+					clauses: usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(","),
+					term,
+				};
+			}
+			else {
+				throw new Error(ERROR_MESSAGE);
+			}
+		});
 	}
 }
 
