@@ -71,6 +71,7 @@
 	"ConstraintNotLinkItself": "A simple constraint must not link a feature to itself",
 	"Constraints": "Constraints",
 	"Continue": "Continue",
+	"ContradictsAssumption": "Contradicts assumption",
 	"Create": "Create",
 	"CreateAccount": "Create account",
 	"CreateAdvancedConstraintButton.hint": "Create new advanced constraint",

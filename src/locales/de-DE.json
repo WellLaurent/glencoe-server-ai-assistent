@@ -71,6 +71,7 @@
 	"ConstraintNotLinkItself": "Ein einfaches Constraint darf ein Feature nicht mit sich selbst verknüpfen",
 	"Constraints": "Constraints",
 	"Continue": "Weiter",
+	"ContradictsAssumption": "Widerspricht der Annahme",
 	"Create": "Anlegen",
 	"CreateAccount": "Konto anlegen",
 	"CreateAdvancedConstraintButton.hint": "Neues komplexes Constraint anlegen",
