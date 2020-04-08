@@ -220,7 +220,6 @@ class SPASS extends Solver {
 			throw new Error(ERROR_MESSAGE);
 		}
 		proof = proof[1];
-		console.log(proof);	// TODO: remove
 
 		proof = proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || "));
 
