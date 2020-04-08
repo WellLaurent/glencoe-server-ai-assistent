@@ -228,7 +228,7 @@ class SPASS extends Solver {
 				throw new Error(ERROR_MESSAGE);
 			}
 
-			let usedClauses = step[0];
+			let clauses = step[0];
 			let term = step[1].replace(/\*/g, "").replace(/\./g, "");
 			let [leftTerm, rightTerm] = term.split(" -> ");
 
@@ -255,8 +255,8 @@ class SPASS extends Solver {
 
 			term = `${hasLeftTerm ? leftTerm : ""}${hasLeftTerm && hasRightTerm ? ` ${Constraint.IMPLIES_SIGN} ` : ""}${hasRightTerm ? rightTerm : ""}`;
 
-			let id = usedClauses.substring(0, usedClauses.indexOf("["));
-			let clauses = Array.from(new Set(usedClauses.substring(usedClauses.lastIndexOf(":") + 1, usedClauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
+			let id = clauses.substring(0, clauses.indexOf("["));
+			let steps = Array.from(new Set(clauses.substring(clauses.lastIndexOf(":") + 1, clauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
 			if (proof.indexOf(step) === 0) {
 				return {
@@ -269,22 +269,22 @@ class SPASS extends Solver {
 				return {
 					id,
 					type: ProofStepType.CONTRADICTION,
-					clauses,
+					steps,
 				};
 			}
-			else if (usedClauses.includes(":Inp")) {
+			else if (clauses.includes(":Inp")) {
 				return {
 					id,
 					type: ProofStepType.INPUT,
 					term,
 				};
 			}
-			else if (usedClauses.includes(":MRR")) {
+			else if (clauses.includes(":MRR")) {
 				return {
 					id,
 					type: ProofStepType.RESOLUTION,
 					term,
-					clauses,
+					steps,
 				};
 			}
 			else {
