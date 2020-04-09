@@ -65,13 +65,6 @@ class SPASS extends Solver {
 		return super.checkConjectures(Array.from(fileContents.values()), Array.from(fileContents.keys()), SAT_ARGS);
 	}
 
-	getConjectureFileContent(spass, conjecture) {
-		const FORMULA_PREFIX = "formula(and(";
-
-		let insertPos = spass.indexOf(FORMULA_PREFIX);
-		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
-	}
-
 	checkCommonFeatures(formulae) {
 		return this.checkConjectureForEachVariable(formulae, Solver.VARIABLE_PLACEHOLDER);
 	}
@@ -120,21 +113,7 @@ class SPASS extends Solver {
 		return result;
 	}
 
-	getProof(formulae, featureId) {
-		let variables = formulae[FormulaField.VARIABLES];
-		if (!variables) {
-			return Promise.reject(Solver.VARIABLES_NOT_FOUND);
-		}
-
-		let predicate = variables.indexOf(featureId);
-		if (predicate <= 0) {
-			return Promise.reject(`Variable '${featureId}' not found`);
-		}
-
-		return this.checkConjectureAndParseProof(formulae, `not(${predicate})`);
-	}
-
-	checkConjectureAndParseProof(formulae, conjecture) {
+	getProof(formulae, conjecture) {
 		let spass = formulae[FormulaField.SPASS];
 		if (!spass) {
 			return Promise.reject(Solver.SPASS_NOT_FOUND);
@@ -143,6 +122,13 @@ class SPASS extends Solver {
 		let fileContent = this.getConjectureFileContent(spass, conjecture);
 
 		return this.exec(fileContent, SAT_PROOF_ARGS, this.parseProof);
+	}
+
+	getConjectureFileContent(spass, conjecture) {
+		const FORMULA_PREFIX = "formula(and(";
+
+		let insertPos = spass.indexOf(FORMULA_PREFIX);
+		return `${spass.substring(0, insertPos + FORMULA_PREFIX.length)}not(${conjecture}),${spass.substring(insertPos + FORMULA_PREFIX.length)}`;
 	}
 
 	toDIMACSMultiple(fileContents, allowRenaming = true) {
@@ -258,7 +244,7 @@ class SPASS extends Solver {
 			let id = clauses.substring(0, clauses.indexOf("["));
 			let steps = Array.from(new Set(clauses.substring(clauses.lastIndexOf(":") + 1, clauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
-			if (proof.indexOf(step) === 0) {
+			if (proof.indexOf(step) === 0) {	// TODO: all from conjectures!
 				return {
 					id,
 					type: ProofStepType.ASSUMPTION,

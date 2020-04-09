@@ -162,13 +162,14 @@ function addDIMACS(formulae, preserveEquivalence = false) {
 	});
 }
 
-exports.getProof = function (modelId, featureId, formulae) {
+exports.getProof = function (modelId, analysisId, conjecture, formulae) {
 	let data = {
 		modelId,
-		featureId,
+		analysisId,
+		conjecture,
 	};
 
-	return executePromiseWithTimeout(spass.getProof(formulae, featureId).then(result => {
+	return executePromiseWithTimeout(spass.getProof(formulae, conjecture).then(result => {
 		data.result = result;
 		return Promise.resolve(data);
 	}).catch(reason => {

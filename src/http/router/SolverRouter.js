@@ -51,8 +51,13 @@ router.post("/proof", (request, response) => {
 		Router.send(response, body, 400);
 		return;
 	}
-	if (!body.featureId) {
-		body.message = "Property 'featureId' not found";
+	if (!body.analysisId) {
+		body.message = "Property 'analysisId' not found";
+		Router.send(response, body, 400);
+		return;
+	}
+	if (!body.conjecture) {
+		body.message = "Property 'conjecture' not found";
 		Router.send(response, body, 400);
 		return;
 	}
@@ -62,13 +67,13 @@ router.post("/proof", (request, response) => {
 		return;
 	}
 
-	Logger.log(`Proof request:\t${body.modelId} / ${body.featureId}`);
+	Logger.log(`Proof request:\t${body.modelId} / ${body.analysisId} / ${body.conjecture}`);
 
-	SolverFarm.getProof(body.modelId, body.featureId, body.formulae).then(data => {
-		Logger.success(`Proof success:\t${data.modelId} / ${data.featureId}: Proof with length ${data.result.length} found`);
+	SolverFarm.getProof(body.modelId, body.analysisId, body.conjecture, body.formulae).then(data => {
+		Logger.success(`Proof success:\t${data.modelId} / ${data.analysisId} / ${data.conjecture}: Proof with length ${data.result.length} found`);
 		Router.send(response, data);
 	}).catch(data => {
-		Logger.error(`Proof fail:   \t${data.modelId} / ${data.featureId}: ${data.message}`);
+		Logger.error(`Proof fail:   \t${data.modelId} / ${data.analysisId} / ${data.conjecture}: ${data.message}`);
 		Router.send(response, data, 500);
 	});
 });
