@@ -215,7 +215,7 @@ class SPASS extends Solver {
 			}).sort((a, b) => a.id - b.id);
 		}
 		else {
-			let proof = output.match(/^Here is a proof with depth.*\n(?:(.*\n)+)Formulae used in the proof/m);
+			let proof = output.match(/^Here is a proof with depth.*\n((?:.*\n)+)Formulae used in the proof/m);
 			if (!(proof && proof.length === 2)) {
 				throw new Error(ERROR_MESSAGE);
 			}
