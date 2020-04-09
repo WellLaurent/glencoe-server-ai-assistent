@@ -226,7 +226,7 @@ class SPASS extends Solver {
 					leftTerm = `${leftOperands[0]} ${Constraint.EXCLUDES_SIGN} ${leftOperands[1]}`;
 				}
 				if (leftOperands.length > 2) {
-					leftTerm = `excludes(${leftTerm})`;
+					leftTerm = `not(and(${leftTerm}))`;
 				}
 			}
 
