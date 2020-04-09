@@ -201,75 +201,90 @@ class SPASS extends Solver {
 	parseProof(output) {
 		const ERROR_MESSAGE = "Unable to parse proof";
 
-		let proof = output.match(/^Here is a proof with depth.*\n((.*\n)+)Formulae used in the proof/m);
-		if (!(proof && proof.length === 3)) {
-			throw new Error(ERROR_MESSAGE);
+		if (this.parseSAT(output)) {
+			let model = output.match(/^SPASS Minimal Model: ((?:-?\d+,)*-?\d+)/m);
+			if (!(model && model.length === 2)) {
+				throw new Error(ERROR_MESSAGE);
+			}
+
+			return model[1].split(",").map(Number).map(index => {
+				return {
+					id: Math.abs(index),
+					type: index > 0 ? ProofStepType.COMPLETION_SELECTED : ProofStepType.COMPLETION_DESELECTED,
+				};
+			}).sort((a, b) => a.id - b.id);
 		}
-		proof = proof[1];
-
-		proof = proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || "));
-
-		return proof.map(step => {
-			if (step.length < 2) {
+		else {
+			let proof = output.match(/^Here is a proof with depth.*\n(?:(.*\n)+)Formulae used in the proof/m);
+			if (!(proof && proof.length === 2)) {
 				throw new Error(ERROR_MESSAGE);
 			}
+			proof = proof[1];
 
-			let clauses = step[0];
-			let term = step[1].replace(/\*/g, "").replace(/\./g, "");
-			let [leftTerm, rightTerm] = term.split(" -> ");
+			proof = proof.split("\n").filter(step => step.trim().length > 0).map(step => step.split(" || "));
 
-			let hasLeftTerm = leftTerm.trim().length > 0;
-			if (hasLeftTerm) {
-				let leftOperands = leftTerm.split(" ");
-				leftTerm = leftOperands.join(", ");
-				if (leftOperands.length === 2) {
-					leftTerm = `${leftOperands[0]} ${Constraint.EXCLUDES_SIGN} ${leftOperands[1]}`;
+			return proof.map(step => {
+				if (step.length < 2) {
+					throw new Error(ERROR_MESSAGE);
 				}
-				if (leftOperands.length > 2) {
-					leftTerm = `not(and(${leftTerm}))`;
+
+				let clauses = step[0];
+				let term = step[1].replace(/\*/g, "").replace(/\./g, "");
+				let [leftTerm, rightTerm] = term.split(" -> ");
+
+				let hasLeftTerm = leftTerm.trim().length > 0;
+				if (hasLeftTerm) {
+					let leftOperands = leftTerm.split(" ");
+					leftTerm = leftOperands.join(", ");
+					if (leftOperands.length === 2) {
+						leftTerm = `${leftOperands[0]} ${Constraint.EXCLUDES_SIGN} ${leftOperands[1]}`;
+					}
+					if (leftOperands.length > 2) {
+						leftTerm = `not(and(${leftTerm}))`;
+					}
 				}
-			}
 
-			let hasRightTerm = rightTerm.trim().length > 0;
-			if (hasRightTerm) {
-				let rightOperands = rightTerm.split(" ");
-				rightTerm = rightOperands.join(", ");
-				if (rightOperands.length > 1) {
-					rightTerm = `or(${rightTerm})`;
+				let hasRightTerm = rightTerm.trim().length > 0;
+				if (hasRightTerm) {
+					let rightOperands = rightTerm.split(" ");
+					rightTerm = rightOperands.join(", ");
+					if (rightOperands.length > 1) {
+						rightTerm = `or(${rightTerm})`;
+					}
 				}
-			}
 
-			term = `${hasLeftTerm ? leftTerm : ""}${hasLeftTerm && hasRightTerm ? ` ${Constraint.IMPLIES_SIGN} ` : ""}${hasRightTerm ? rightTerm : ""}`;
+				term = `${hasLeftTerm ? leftTerm : ""}${hasLeftTerm && hasRightTerm ? ` ${Constraint.IMPLIES_SIGN} ` : ""}${hasRightTerm ? rightTerm : ""}`;
 
-			let id = clauses.substring(0, clauses.indexOf("["));
-			let steps = Array.from(new Set(clauses.substring(clauses.lastIndexOf(":") + 1, clauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
+				let id = clauses.substring(0, clauses.indexOf("["));
+				let steps = Array.from(new Set(clauses.substring(clauses.lastIndexOf(":") + 1, clauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
-			if (proof.indexOf(step) === proof.length - 1) {
-				return {
-					id,
-					type: ProofStepType.CONTRADICTION,
-					steps,
-				};
-			}
-			else if (clauses.includes(":Inp")) {
-				return {
-					id,
-					type: ProofStepType.INPUT,
-					term,
-				};
-			}
-			else if (clauses.includes(":MRR")) {
-				return {
-					id,
-					type: ProofStepType.RESOLUTION,
-					term,
-					steps,
-				};
-			}
-			else {
-				throw new Error(ERROR_MESSAGE);
-			}
-		});
+				if (proof.indexOf(step) === proof.length - 1) {
+					return {
+						id,
+						type: ProofStepType.CONTRADICTION,
+						steps,
+					};
+				}
+				else if (clauses.includes(":Inp")) {
+					return {
+						id,
+						type: ProofStepType.INPUT,
+						term,
+					};
+				}
+				else if (clauses.includes(":MRR")) {
+					return {
+						id,
+						type: ProofStepType.RESOLUTION,
+						term,
+						steps,
+					};
+				}
+				else {
+					throw new Error(ERROR_MESSAGE);
+				}
+			});
+		}
 	}
 }
 
