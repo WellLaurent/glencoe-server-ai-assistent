@@ -250,6 +250,8 @@
 	"ProjectSupervisor": "Project Supervisor",
 	"ProofComboBox.selectHint": "Show proof for...",
 	"Proofs": "Proofs",
+	"ProofStepType.COMPLETION_DESELECTED": "Deselected in couterproof",
+	"ProofStepType.COMPLETION_SELECTED": "Selected in couterproof",
 	"ProofStepType.CONTRADICTION": "Contradiction",
 	"ProofStepType.INPUT": "Input",
 	"ProofStepType.RESOLUTION": "Resolution",

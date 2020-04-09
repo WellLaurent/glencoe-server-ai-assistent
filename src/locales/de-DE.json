@@ -250,6 +250,8 @@
 	"ProjectSupervisor": "Projektleiter",
 	"ProofComboBox.selectHint": "Zeige Beweis für...",
 	"Proofs": "Beweise",
+	"ProofStepType.COMPLETION_DESELECTED": "In Gegenbeweis deselektiert",
+	"ProofStepType.COMPLETION_SELECTED": "In Gegenbeweis selektiert",
 	"ProofStepType.CONTRADICTION": "Widerspruch",
 	"ProofStepType.INPUT": "Eingabe",
 	"ProofStepType.RESOLUTION": "Resolution",
