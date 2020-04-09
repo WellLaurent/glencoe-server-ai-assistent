@@ -244,14 +244,7 @@ class SPASS extends Solver {
 			let id = clauses.substring(0, clauses.indexOf("["));
 			let steps = Array.from(new Set(clauses.substring(clauses.lastIndexOf(":") + 1, clauses.lastIndexOf("]")).split(",").map(clause => clause.substring(0, clause.indexOf(".")))));
 
-			if (proof.indexOf(step) === 0) {	// TODO: all from conjectures!
-				return {
-					id,
-					type: ProofStepType.ASSUMPTION,
-					term,
-				};
-			}
-			else if (proof.indexOf(step) === proof.length - 1) {
+			if (proof.indexOf(step) === proof.length - 1) {
 				return {
 					id,
 					type: ProofStepType.CONTRADICTION,
