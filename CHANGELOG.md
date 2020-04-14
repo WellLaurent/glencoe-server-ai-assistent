@@ -1,5 +1,11 @@
 # Changelog
 
+## NEXT
+* Added new side-bar tab to display proofs for conjectures and dead features
+* Added button that exports the current feature model to a GFM file to the tab-bar on small screens
+* Discontinued support for Microsoft Edge with EdgeHMTL engine
+* Minor improvements and fixes
+
 ## 2020-04-03
 * Added German translation of user interface
 * Renamed "Check" to "Analysis"
@@ -15,7 +21,7 @@
 
 ## 2019-11-04
 * Added storage and recovery of feature models in/from local browser storage to prevent accidental data loss
-* Show icons instead of text labels on sidebar tabs
+* Show icons instead of text labels on side-bar tabs
 * Improved dialog to create or edit advanced constraints or conjectures
 	* Auto-format formula on opening the dialog
 	* Allowed to insert whitespace characters for spacing/indenting/line breaks
@@ -91,7 +97,7 @@
 
 ## 2018-11-19
 * Updated Glencoe's corporate design
-* Moved export functionalities from header bar to new sidebar tab on the left
+* Moved export functionalities from header bar to new side-bar tab on the left
 * Errors during import will now be displayed
 * Fixed a bug that allowed to import invalid constraints
 * Fixed a bug that caused dialogs to overflow the window
@@ -133,7 +139,7 @@
 * Minor improvements and fixes
 
 ## 2018-06-25
-* Added lists of common and dead features to right sidebar
+* Added lists of common and dead features to right side-bar
 * Added SVG export
 * Added *Z3* solver to solver farm
 * Fixed a bug that prevented importing v.control files containing constraints with nested n-ary terms
