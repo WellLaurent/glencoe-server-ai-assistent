@@ -5,6 +5,7 @@
 * Added button that exports the current feature model to a GFM file to the tab-bar on small screens
 * Allowed to clone feature model by right-clicking the tab
 * Allowed to clone configurations
+* Improved default names of new created configurations
 * Discontinued support for Microsoft Edge with EdgeHMTL engine
 * Minor improvements and fixes
 
