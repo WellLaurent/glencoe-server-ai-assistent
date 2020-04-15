@@ -8,6 +8,7 @@
 * Allowed to clone configurations
 * Improved default names of new created configurations
 * Discontinued support for Microsoft Edge with EdgeHMTL engine
+* Updated privacy policy
 * Minor improvements and fixes
 
 ## 2020-04-03
