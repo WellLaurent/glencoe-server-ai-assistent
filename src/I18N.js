@@ -78,10 +78,16 @@ exports.getMatchingLocale = function (request) {
 };
 
 function getUserLocales(request) {
-	return request.get("Accept-Language").split(",").map(locale => {
-		let qualitySeparatorIndex = locale.indexOf(";");
-		return qualitySeparatorIndex === -1 ? locale : locale.substring(0, qualitySeparatorIndex);
-	});
+	let acceptLanguage = request.get("Accept-Language");
+	if (acceptLanguage) {
+		return acceptLanguage.split(",").map(locale => {
+			let qualitySeparatorIndex = locale.indexOf(";");
+			return qualitySeparatorIndex === -1 ? locale : locale.substring(0, qualitySeparatorIndex);
+		});
+	}
+	else {
+		return [];
+	}
 }
 
 exports.CONTEXT = "userLocale";
