@@ -318,7 +318,7 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 
 	User.restore(getIdByEmail(email), (error, user) => {	// eslint-disable-line consistent-return
 		if (error) {
-			return done(new Error(I18N.t(userLocale, "AccountDoesNotExist_email", { email })), null);
+			return done(new Error(I18N.t(userLocale, "AccountDoesNotExistOrPasswordMismatch_email", { email })), null);
 		}
 		else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
 			return done(new Error(I18N.t(userLocale, "AccountNotLocal"), null));
@@ -332,7 +332,7 @@ passport.use(new LocalStrategy({ usernameField: "email" }, (email, password, don
 					return done(error, null);
 				}
 				else if (!result) {
-					return done(new Error(I18N.t(userLocale, "PasswordMismatch")), null);
+					return done(new Error(I18N.t(userLocale, "AccountDoesNotExistOrPasswordMismatch_email", { email })), null);
 				}
 				else {
 					User.signin(user.id, (error, user) => {
