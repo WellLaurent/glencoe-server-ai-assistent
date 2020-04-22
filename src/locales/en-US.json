@@ -265,7 +265,7 @@
 	"ProofStepType.RESOLUTION": "Resolution",
 	"Publisher": "Publisher",
 	"PVNoSupportForMandatoryChildren": "pure::variants does not support mandatory child features of alternatives or selections",
-	"RedoDecision": "Redo decision",
+	"Redo": "Redo",
 	"Remove_name": "Remove \"%{name}\"",
 	"Remove": "Remove",
 	"RemoveAll": "Remove all",

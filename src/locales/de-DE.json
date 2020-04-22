@@ -265,7 +265,7 @@
 	"ProofStepType.RESOLUTION": "Resolution",
 	"Publisher": "Herausgeber",
 	"PVNoSupportForMandatoryChildren": "pure::variants unterstützt keine verpflichtenden Kind-Features einer Alternative oder einer Auswahl",
-	"RedoDecision": "Entscheidung wiederholen",
+	"Redo": "Wiederholen",
 	"Remove_name": "Entferne \"%{name}\"",
 	"Remove": "Entfernen",
 	"RemoveAll": "Alle entfernen",
