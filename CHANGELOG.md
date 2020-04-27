@@ -1,6 +1,7 @@
 # Changelog
 
 ## NEXT
+* Allowed to undo/redo every modification of feature models
 * Added new side-bar tab to display proofs for conjectures and dead features
 * Added button that exports the current feature model to a GFM file to the tab-bar on small screens
 * Added keyboard shortcuts
