@@ -272,6 +272,7 @@
 	"RemoveAllConfigurationConfirmation": "Sind Sie sicher, dass Sie alle Konfigurationen<br>entfernen und das Feature-Modell entsperren wollen?",
 	"RemoveAllConfigurationsButton.hint": "Alle Konfigurationen entfernen und Feature-Modell entsperren",
 	"RemoveConfiguration": "Konfiguration entfernen",
+	"RemoveConstraint": "Constraint entfernen",
 	"removed": "entfernt",
 	"RemoveItem": "Element entfernen",
 	"RenameConfiguration": "Konfiguration umbenennen",

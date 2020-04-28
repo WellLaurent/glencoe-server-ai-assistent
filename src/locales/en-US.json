@@ -272,6 +272,7 @@
 	"RemoveAllConfigurationConfirmation": "Are you sure you want to remove all configurations<br>and unlock the feature model again?",
 	"RemoveAllConfigurationsButton.hint": "Remove all configurations and unlock feature model",
 	"RemoveConfiguration": "Remove configuration",
+	"RemoveConstraint": "Remove constraint",
 	"removed": "removed",
 	"RemoveItem": "Remove item",
 	"RenameConfiguration": "Rename configuration",
