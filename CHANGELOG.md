@@ -8,6 +8,7 @@
 * Allowed to clone feature model by right-clicking the tab
 * Allowed to clone configurations
 * Improved default names of new created configurations
+* Moved list of contraints into new submenus of a feature's context menu
 * Discontinued support for Microsoft Edge with EdgeHMTL engine
 * Updated privacy policy
 * Minor improvements and fixes
