@@ -9,6 +9,7 @@
 * Allowed to clone configurations
 * Improved default names of new created configurations
 * Moved list of contraints into new submenus of a feature's context menu
+* Hide list of simple constraints if there is no one
 * Discontinued support for Microsoft Edge with EdgeHMTL engine
 * Updated privacy policy
 * Minor improvements and fixes
