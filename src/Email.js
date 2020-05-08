@@ -1,7 +1,11 @@
 const nodemailer = require("nodemailer");
 
 const I18N = require("./I18N");
-const Logger = require("./Logger");
+
+const MAX_MAILS_PER_ADDRESS = 10;
+const RESET_TIME_MINUTES = 60;
+
+let counter = new Map();
 
 let smtp = null;
 let from = null;
@@ -24,16 +28,22 @@ exports.setup = function (configuration) {
 	from = configuration.from;
 };
 
-exports.sendActivateAccountLink = function (request, to, activationCode) {
-	send(request, to, I18N.t(request, "ActivationMail.subject"), I18N.t(request, "ActivationMail.text_link", { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }));
+exports.sendActivateAccountLink = function (request, to, activationCode, callback) {
+	send(request, to, I18N.t(request, "ActivationMail.subject"), I18N.t(request, "ActivationMail.text_link", { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }), callback);
 };
 
-exports.sendResetPasswordLink = function (request, to, securityCode) {
-	send(request, to, I18N.t(request, "ResetMail.subject"), I18N.t(request, "ResetMail.text_link", { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }));
+exports.sendResetPasswordLink = function (request, to, securityCode, callback) {
+	send(request, to, I18N.t(request, "ResetMail.subject"), I18N.t(request, "ResetMail.text_link", { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }), callback);
 };
 
-function send(request, to, subject, text) {
-	if (smtp && from) {
+function send(request, to, subject, text, callback) {
+	if (!(smtp && from)) {
+		callback(new Error(I18N.t(request, "MailSetupFailed")), null);
+	}
+	else if (!checkCounter(to)) {
+		callback(new Error(I18N.t(request, "MaxNumberRequestsReached")), null);
+	}
+	else {
 		smtp.sendMail({
 			from,
 			to,
@@ -41,9 +51,33 @@ function send(request, to, subject, text) {
 			text: `${text}${buildSignature(request)}`,
 		}, error => {
 			if (error) {
-				Logger.error(`Unable to send mail: ${error.message}`);
+				callback(error, null);
+			}
+			else {
+				updateCounter(to);
+				callback(null, null);
 			}
 		});
+	}
+}
+
+function checkCounter(to) {
+	let value = counter.get(to);
+	return !value || value < MAX_MAILS_PER_ADDRESS;
+}
+
+function updateCounter(to) {
+	let value = counter.get(to);
+
+	if (value) {
+		counter.set(to, value + 1);
+	}
+	else {
+		counter.set(to, 1);
+
+		setTimeout(() => {
+			counter.delete(to);
+		}, RESET_TIME_MINUTES * 60 * 1000);
 	}
 }
 

@@ -62,8 +62,7 @@ router.post("/create", (request, response) => {
 						}
 						else {
 							Logger.success(`Created local account: ${userId}`);
-							Email.sendActivateAccountLink(request, body.email, newUser.activationCode);
-							Router.send(response);
+							sendActivateAccountLink(request, response, body, newUser.activationCode);
 						}
 					});
 				}
@@ -99,13 +98,25 @@ router.post("/requestActivation", (request, response) => {
 				Router.send(response, body, 409);
 			}
 			else {
-				Email.sendActivateAccountLink(request, body.email, user.activationCode);
-				Logger.log(`Sent activation link to '${body.email}'`);
-				Router.send(response, undefined, 202);
+				sendActivateAccountLink(request, response, body, user.activationCode);
 			}
 		}
 	});
 });
+
+function sendActivateAccountLink(request, response, body, activationCode) {
+	Email.sendActivateAccountLink(request, body.email, activationCode, error => {
+		if (error) {
+			Logger.error(`Unable to send activation link: ${error.message}`);
+			body.message = error.message;
+			Router.send(response, body, 500);
+		}
+		else {
+			Logger.log(`Sent activation link to '${body.email}'`);
+			Router.send(response);
+		}
+	});
+}
 
 router.post("/activate", (request, response) => {
 	let body = request.body;
@@ -219,9 +230,17 @@ router.post("/requestResetPassword", (request, response) => {
 						Router.send(response, body, 500);
 					}
 					else {
-						Email.sendResetPasswordLink(request, body.email, user.resetCode);
-						Logger.log(`Sent reset link to '${body.email}'`);
-						Router.send(response, undefined, 202);
+						Email.sendResetPasswordLink(request, body.email, user.resetCode, error => {
+							if (error) {
+								Logger.error(`Unable to send reset link: ${error.message}`);
+								body.message = error.message;
+								Router.send(response, body, 500);
+							}
+							else {
+								Logger.log(`Sent reset link to '${body.email}'`);
+								Router.send(response);
+							}
+						});
 					}
 				});
 			}
