@@ -92,9 +92,10 @@ class Microsat extends SATSolver {
 	}
 
 	parseConfiguration(output) {
-		let result = this.parseConfigurationStatus(output);
-		result.decisions = this.parseConfigurationDecisions(output);
-		return result;
+		return {
+			status: this.parseConfigurationStatus(output),
+			decisions: this.parseConfigurationDecisions(output),
+		};
 	}
 
 	parseConfigurationStatus(output) {
@@ -102,9 +103,7 @@ class Microsat extends SATSolver {
 		if (!(status && status.length === 2)) {
 			throw new Error("Unable to determine configuration status");
 		}
-		return {
-			status: status[1],
-		};
+		return status[1];
 	}
 
 	parseConfigurationDecisions(output) {
