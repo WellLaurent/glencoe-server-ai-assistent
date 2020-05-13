@@ -1,6 +1,5 @@
 const glencoe = require("glencoe-lib");
 const Analysis = glencoe.Analysis;
-const ConfigurationMode = glencoe.ConfigurationMode;
 const FormulaField = glencoe.FormulaField;
 
 const SATSolver = require("../SATSolver");
@@ -40,11 +39,7 @@ class Microsat extends SATSolver {
 		return super.checkAtomicSets(formulae, SAT_ARGS);
 	}
 
-	configure(mode, formulae) {
-		if (mode !== ConfigurationMode.AUTOMATIC) {
-			return Promise.reject(SATSolver.MODE_NOT_SUPPORTED_YET);
-		}
-
+	configure(formulae) {
 		let dimacs = formulae[FormulaField.DIMACS];
 		if (!dimacs) {
 			return Promise.reject(SATSolver.DIMACS_NOT_FOUND);

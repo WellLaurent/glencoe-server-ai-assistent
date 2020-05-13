@@ -198,8 +198,13 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 			return;
 		}
 
+		if (mode !== ConfigurationMode.AUTOMATIC) {
+			reject(`Configuration mode'${mode}' is not supported yet`);
+			return;
+		}
+
 		addDIMACS(formulae, true).then(formulae => {
-			return microsat.configure(mode, formulae);
+			return microsat.configure(formulae);
 		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
