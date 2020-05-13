@@ -7,8 +7,7 @@ const SATSolver = require("../SATSolver");
 
 const CMD = "microsat";
 const SAT_ARGS = [];
-const EDIT_CONFIG_ARGS = ["--propagate"];
-const CHECK_CONFIG_ARGS = ["--status"];
+const CONFIG_ARGS = ["--propagate"];
 
 class Microsat extends SATSolver {
 	constructor() {
@@ -42,6 +41,10 @@ class Microsat extends SATSolver {
 	}
 
 	configure(mode, formulae) {
+		if (mode !== ConfigurationMode.AUTOMATIC) {
+			return Promise.reject(SATSolver.MODE_NOT_SUPPORTED_YET);
+		}
+
 		let dimacs = formulae[FormulaField.DIMACS];
 		if (!dimacs) {
 			return Promise.reject(SATSolver.DIMACS_NOT_FOUND);
@@ -64,7 +67,7 @@ class Microsat extends SATSolver {
 
 		dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
 
-		return this.exec(dimacs, mode === ConfigurationMode.AUTOMATIC ? EDIT_CONFIG_ARGS : CHECK_CONFIG_ARGS, mode === ConfigurationMode.AUTOMATIC ? this.parseConfiguration : this.parseConfigurationStatus);
+		return this.exec(dimacs, CONFIG_ARGS, this.parseConfiguration);
 	}
 
 	createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables) {
