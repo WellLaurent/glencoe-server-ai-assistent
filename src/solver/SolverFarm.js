@@ -206,6 +206,52 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 		addDIMACS(formulae, true).then(formulae => {
 			return microsat.configure(formulae);
 		}).then(result => {
+			// do not override same user decisions
+			let systemSelected = new Set(result.decisions.selected);
+			for (let userSelectedVariable of formulae[FormulaField.USER_SELECTED_VARIABLES]) {
+				systemSelected.delete(userSelectedVariable);
+			}
+
+			let systemDeselected = new Set(result.decisions.deselected);
+			for (let userDeselectedVariable of formulae[FormulaField.USER_DESELECTED_VARIABLES]) {
+				systemDeselected.delete(userDeselectedVariable);
+			}
+
+			result.decisions = {
+				selected: Array.from(systemSelected),
+				deselected: Array.from(systemDeselected),
+			};
+			return result;
+		}).then(result => {
+			// add user and system decided variables to DIMACS
+			for (let userSelectedVariable of formulae[FormulaField.USER_SELECTED_VARIABLES]) {
+				formulae[FormulaField.DIMACS] += `${userSelectedVariable} 0\n`;
+			}
+			for (let userDeselectedVariable of formulae[FormulaField.USER_DESELECTED_VARIABLES]) {
+				formulae[FormulaField.DIMACS] += `-${userDeselectedVariable} 0\n`;
+			}
+			for (let systemSelectedVariable of result.decisions.selected) {
+				formulae[FormulaField.DIMACS] += `${systemSelectedVariable} 0\n`;
+			}
+			for (let systemDeselectedVariable of result.decisions.deselected) {
+				formulae[FormulaField.DIMACS] += `-${systemDeselectedVariable} 0\n`;
+			}
+			return result;
+		}).then(result => {
+			// add dead features to system deselected variables
+			return getSolver(selectSolver(null, Analysis.DEADFEATURES, formulae)).executeAnalysis(Analysis.DEADFEATURES, formulae).then(deadFeatures => {
+				let variables = formulae[FormulaField.VARIABLES];
+				let userDeselectedVariables = formulae[FormulaField.USER_DESELECTED_VARIABLES];
+				for (let deadFeature of deadFeatures) {
+					let index = variables.indexOf(deadFeature);
+					if (!userDeselectedVariables.includes(index)) {
+						result.decisions.deselected.push(index);
+					}
+				}
+				result.decisions.deselected = Array.from(new Set(result.decisions.deselected));
+				return result;
+			});
+		}).then(result => {
 			resolve(result);
 		}).catch(reason => {
 			reject(reason);
