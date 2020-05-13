@@ -199,7 +199,7 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
 		}
 
 		if (mode !== ConfigurationMode.AUTOMATIC) {
-			reject(`Configuration mode'${mode}' is not supported yet`);
+			reject(`Configuration mode '${mode}' is not supported yet`);
 			return;
 		}
 
