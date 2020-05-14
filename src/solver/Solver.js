@@ -235,7 +235,6 @@ class Solver {
 Solver.VARIABLE_PLACEHOLDER = "{*VARIABLE*}";
 
 Solver.CONJECTURES_NOT_FOUND = "No conjectures found";
-Solver.DEAD_VARIABLES_NOT_FOUND = "No dead variables found";
 Solver.DESELECTED_VARIABLES_NOT_FOUND = "No deselected variables found";
 Solver.DIMACS_NOT_FOUND = "No DIMACS formula found";
 Solver.SELECTED_VARIABLES_NOT_FOUND = "No selected variables found";

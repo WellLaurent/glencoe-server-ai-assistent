@@ -55,17 +55,12 @@ class Microsat extends SATSolver {
 			return Promise.reject(SATSolver.DESELECTED_VARIABLES_NOT_FOUND);
 		}
 
-		let deadVariables = formulae[FormulaField.DEAD_VARIABLES];
-		if (!deadVariables) {
-			return Promise.reject(SATSolver.DEAD_VARIABLES_NOT_FOUND);
-		}
-
-		dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables)}${dimacs}`;
+		dimacs = `${this.createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables)}${dimacs}`;
 
 		return this.exec(dimacs, CONFIG_ARGS, this.parseConfiguration);
 	}
 
-	createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables, deadVariables) {
+	createDIMACSCommentsForConfiguration(selectedVariables, deselectedVariables) {
 		let commentLines = "";
 
 		commentLines += `c v${selectedVariables.length + deselectedVariables.length}`;
@@ -74,12 +69,6 @@ class Microsat extends SATSolver {
 		}
 		for (let deselectedVariable of deselectedVariables) {
 			commentLines += ` -${deselectedVariable}`;
-		}
-		commentLines += "\n";
-
-		commentLines += `c d${deadVariables.length}`;
-		for (let deadVariable of deadVariables) {
-			commentLines += ` ${deadVariable}`;
 		}
 		commentLines += "\n";
 
