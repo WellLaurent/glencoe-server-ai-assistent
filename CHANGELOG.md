@@ -9,6 +9,7 @@
 * Allowed to clone feature model by right-clicking the tab
 * Allowed to clone configurations
 * Improved default names of new created configurations
+* Fixed a bug that allowed to create invalid configurations
 * Moved list of contraints into new submenus of a feature's context menu
 * Hide list of simple constraints if there is no one
 * Allowed to resize editor for conjectures and advanced constraints
