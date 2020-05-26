@@ -1,5 +1,9 @@
 # Changelog
 
+## NEXT
+* Added centering of features from features and issues lists as well as when using the search field
+* Minor improvements and fixes
+
 ## 2020-05-25
 * Allowed to store a note for each feature
 * Allowed to undo/redo every modification of feature models
