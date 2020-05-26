@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT
+## 2020-05-25
 * Allowed to store a note for each feature
 * Allowed to undo/redo every modification of feature models
 * Added new side-bar tab to display proofs for conjectures and dead features
