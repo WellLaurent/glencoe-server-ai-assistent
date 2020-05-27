@@ -2,6 +2,7 @@
 
 ## NEXT
 * Sorted lists within side-bar where appropriate
+* Fixed a bug that caused to display another proof than selected
 * Minor improvements and fixes
 
 ## 2020-05-25
