@@ -1,6 +1,7 @@
 # Changelog
 
-## NEXT
+## 2020-05-27
+* Added centering of features from features and issues lists as well as when using the search field
 * Sorted lists within side-bar where appropriate
 * Fixed a bug that caused to display another proof than selected
 * Minor improvements and fixes
