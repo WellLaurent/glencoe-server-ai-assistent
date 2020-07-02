@@ -107,8 +107,8 @@ function printUsage() {
 	Logger.log("", false);
 	Logger.log("   --license      Path to license file.", false);
 	Logger.log("", false);
-	Logger.log(`   --http         Starts a single-process HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
-	Logger.log(`                  Otherwise starts a multi-process HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
+	Logger.log(`   --http         Starts a HTTP server if set. The port number may be given (Default: ${HTTPServer.DEFAULT_HTTP_PORT}).`, false);
+	Logger.log(`                  Otherwise starts a HTTPS server on port ${HTTPServer.DEFAULT_HTTPS_PORT} and a redirecting HTTP server on port ${HTTPServer.DEFAULT_HTTP_PORT}.`, false);
 	Logger.log("   --cert         Path to SSL public certificate file for HTTPS in PEM format. Mandatory if --http is not set.", false);
 	Logger.log("   --key          Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.", false);
 	Logger.log("", false);
