@@ -84,7 +84,7 @@
 		"start:postgresql": "echo 'IMPORTANT NOTE: Please start PostgreSQL and Redis first.\n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"start:couchdb": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/Glencoe.js --license config/glencoe.key --http 8080 --couchdb config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
-		"pkg": "pkg --targets=node16-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
+		"pkg": "pkg --targets=node12-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.de.md --output pkg/content/README.de.pdf && glencoe-md ONPREMISES.en.md --output pkg/content/README.en.pdf && glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	},
