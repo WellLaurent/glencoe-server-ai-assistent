@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2022-12-12
-* Increased timeout for analyses from 30 seconds to 60 seconds
+* Increased timeout for analyses from 30 seconds to 240 seconds
 
 ## 2020-05-27
 * Added centering of features from features and issues lists as well as when using the search field
