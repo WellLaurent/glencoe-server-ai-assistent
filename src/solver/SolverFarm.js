@@ -18,7 +18,7 @@ const PicoSAT = require("./binding/PicoSAT");
 const SPASS = require("./binding/SPASS");
 const SPUR = require("./binding/SPUR");
 
-const TIMEOUT = 30000;
+const TIMEOUT = 60000;
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
 const SOLVERS = new Map();
