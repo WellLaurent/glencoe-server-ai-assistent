@@ -9,7 +9,7 @@ const License = require("../src/License");
 License.disable();
 
 suite("SolverFarm.convertToDIMACS()", function () {
-	this.timeout(SolverFarm.getTimeout() * 1.1);
+	this.timeout(35000);
 
 	test("should convert a simple model", done => {
 		let featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);

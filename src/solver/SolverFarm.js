@@ -279,8 +279,6 @@ exports.convertToDIMACS = function (modelId, formulae) {
 	}));
 };
 
-exports.getTimeout = () => TIMEOUT;
-
 function executePromiseWithTimeout(promise) {
 	return Promise.race([promise, timeout()]);
 }
