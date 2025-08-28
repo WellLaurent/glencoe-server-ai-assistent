@@ -40,10 +40,6 @@ Unter Linux und WSL kann Node.js über den jeweiligen Paketmanager installiert w
 
 [Installing Node.js via package manager](https://nodejs.org/en/download/package-manager)
 
-Unter Linux und WSL (aber nicht unter macOS) muss anschließend der Installationsordner für globale npm-Pakete angepasst werden:
-
-[Manually change npm’s default directory](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally#manually-change-npms-default-directory)
-
 Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neueste Version aktualisiert werden:
 
 	sudo npm update -g npm
