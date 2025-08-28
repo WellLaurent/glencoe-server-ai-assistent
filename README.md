@@ -32,7 +32,7 @@ Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gi
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 12 LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 22 LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
@@ -52,7 +52,7 @@ Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
 #### PostgreSQL
-Zunächst muss PostgreSQL 12.x installiert werden:
+Zunächst muss PostgreSQL 17.x installiert werden:
 
 [PostgreSQL](https://www.postgresql.org)
 
@@ -74,9 +74,9 @@ Anschließend sollte ein Datenbank-Nutzer mit Administrator-Rechten angelegt wer
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
 #### Redis
-Redis 5.x muss installiert und ggf. konfiguriert werden:
+Redis 8.x muss installiert und ggf. konfiguriert werden:
 
-[Redis: Quick Start](https://redis.io/topics/quickstart)
+[Redis](https://redis.io/)
 
 Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
