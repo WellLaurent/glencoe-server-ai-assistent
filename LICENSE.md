@@ -24,7 +24,7 @@ The following third-party software products and media assets are redistributed a
 * cookie-parser:
 	* Copyright © 2014 TJ Holowaychuk <tj@vision-media.ca>
 	* Copyright © 2015 Douglas Christopher Wilson <doug@somethingdoug.com>
-* cuid: Copyright © 2012 Eric Elliott
+* cuid2: Copyright © 2022 Eric Elliott
 * dom-to-image:
 	* Copyright © 2012 Paul Bakaus (http://paulbakaus.com)
 	* Copyright © 2015 Anatolii Saienko (https://github.com/tsayen)
@@ -69,7 +69,9 @@ The following third-party software products and media assets are redistributed a
 * redis: Copyright © 2016 NodeRedis
 * SPUR: Copyright © 2018 Zayd Hammoudeh & Dimitris Achlioptas
 * tmp: Copyright © 2014 Karaszi István
-* xmldom: Copyright © 2012 jindw (jindw@xidea.org)
+* xmldom:
+	* Copyright 2019 - present Christopher J. Brody and other contributors, as listed in: https://github.com/xmldom/xmldom/graphs/contributors
+	* Copyright 2012 - 2017 @jindw <jindw@xidea.org> and other contributors, as listed in: https://github.com/jindw/xmldom/graphs/contributors
 * xxhashjs: Copyright © 2013 Pierre Curto
 
 ### ISC License
