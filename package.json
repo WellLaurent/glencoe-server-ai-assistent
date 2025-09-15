@@ -11,6 +11,14 @@
 		"url": "https://github.com/glnc/glencoe-server.git"
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
+	"bin": "build/Glencoe.js",
+	"pkg": {
+		"assets": [
+			"build/md/*.md",
+			"build/webapp/*",
+			"build/webpage/**/*"
+		]
+	},
 	"dependencies": {
 		"bcryptjs": "^2.4.3",
 		"bignumber.js": "^9.0.0",
@@ -38,10 +46,11 @@
 		"tmp": "^0.1.0"
 	},
 	"devDependencies": {
-		"eslint-plugin-sonarjs": "^0.5.0",
-		"eslint": "^6.8.0",
 		"mocha": "^7.1.1",
-		"pkg": "^4.4.6"
+		"npm-check": "^6.0.1",
+		"pkg": "^4.4.6",
+		"semistandard": "^17.0.0",
+		"snazzy": "^9.0.0"
 	},
 	"scripts": {
 		"prepare": "npm run install:lib && npm run install:md && npm run install:webapp",
@@ -65,7 +74,12 @@
 		"lint:lib": "cd ../glencoe-lib && npm run lint",
 		"lint:md": "cd ../glencoe-md && npm run lint",
 		"lint:webapp": "cd ../glencoe-webapp && npm run lint",
-		"lint:server": "eslint -c .eslintrc.json src test",
+		"lint:server": "semistandard src test | snazzy",
+		"format": "npm run format:lib && npm run format:md && npm run format:webapp && npm run format:server",
+		"format:lib": "cd ../glencoe-lib && npm run format",
+		"format:md": "cd ../glencoe-md && npm run format",
+		"format:webapp": "cd ../glencoe-webapp && npm run format",
+		"format:server": "semistandard --fix src test | snazzy",
 		"test": "npm run test:lib && npm run test:server",
 		"test:lib": "cd ../glencoe-lib && npm test",
 		"test:server": "mocha --ui tdd --recursive --exit",
@@ -87,13 +101,5 @@
 		"pkg": "pkg --targets=node12-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && glencoe-md ONPREMISES.de.md --output pkg/content/README.de.pdf && glencoe-md ONPREMISES.en.md --output pkg/content/README.en.pdf && glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
-	},
-	"bin": "build/Glencoe.js",
-	"pkg": {
-		"assets": [
-			"build/md/*.md",
-			"build/webapp/*",
-			"build/webpage/**/*"
-		]
 	}
 }
