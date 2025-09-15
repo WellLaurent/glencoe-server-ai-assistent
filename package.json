@@ -12,13 +12,6 @@
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
 	"bin": "build/Glencoe.js",
-	"pkg": {
-		"assets": [
-			"build/md/*.md",
-			"build/webapp/*",
-			"build/webpage/**/*"
-		]
-	},
 	"dependencies": {
 		"bcryptjs": "^2.4.3",
 		"bignumber.js": "^9.0.0",
@@ -51,6 +44,19 @@
 		"pkg": "^4.4.6",
 		"semistandard": "^17.0.0",
 		"snazzy": "^9.0.0"
+	},
+	"semistandard": {
+		"globals": [
+			"suite",
+			"test"
+		]
+	},
+	"pkg": {
+		"assets": [
+			"build/md/*.md",
+			"build/webapp/*",
+			"build/webpage/**/*"
+		]
 	},
 	"scripts": {
 		"prepare": "npm run install:lib && npm run install:md && npm run install:webapp",

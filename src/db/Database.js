@@ -3,42 +3,42 @@ let db = null;
 /* Setup */
 
 exports.setup = function (binding, connection, callback) {
-	db = binding;
-	db.setup(connection, callback);
+  db = binding;
+  db.setup(connection, callback);
 };
 
 /* User */
 
 exports.createUser = function (user, callback) {
-	db.createUser(user, callback);
+  db.createUser(user, callback);
 };
 
 exports.storeUser = function (user, callback) {
-	db.storeUser(user, callback);
+  db.storeUser(user, callback);
 };
 
 exports.restoreUser = function (userId, callback) {
-	db.restoreUser(userId, callback);
+  db.restoreUser(userId, callback);
 };
 
 exports.deleteUser = function (userId, callback) {
-	db.deleteUser(userId, callback);
+  db.deleteUser(userId, callback);
 };
 
 /* FeatureModel */
 
 exports.storeFeatureModel = function (featureModel, callback) {
-	db.storeFeatureModel(featureModel, callback);
+  db.storeFeatureModel(featureModel, callback);
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-	db.restoreFeatureModel(userId, featureModelId, callback);
+  db.restoreFeatureModel(userId, featureModelId, callback);
 };
 
 exports.deleteFeatureModel = function (userId, featureModelId, callback) {
-	db.deleteFeatureModel(userId, featureModelId, callback);
+  db.deleteFeatureModel(userId, featureModelId, callback);
 };
 
 exports.restoreAllFeatureModels = function (userId, callback) {
-	db.restoreAllFeatureModels(userId, callback);
+  db.restoreAllFeatureModels(userId, callback);
 };
