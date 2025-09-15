@@ -234,10 +234,7 @@ The configuration file for Google's OAuth 2.0 API referenced with the *--google*
 
 The values of the properties must be adjusted to match your Google OAuth 2.0 API credentials. Be sure to replace only the placeholders (including the angle brackets).
 
-To create new Google OAuth 2.0 API credentials, you will first need a [Google Account](accounts.google.com/signup/v2/webcreateaccount). After logging in to the [Google Developers Console](https://console.developers.google.com), you must first create a [new project](https://console.developers.google.com/projectcreate) there. After selecting the created project, the credentials for a [new Google OAuth 2.0 Client ID](https://console.developers.google.com/apis/credentials) can be created:
-
-![Google OAuth 2.0 API credentials](./assets/images/google-oauth2-credentials.en.png)
-![Create new Google OAuth 2.0 Client ID](./assets/images/google-oauth2-clientid.en.png)
+To create new Google OAuth 2.0 API credentials, you will first need a [Google Account](accounts.google.com/signup/v2/webcreateaccount). After logging in to the [Google Developers Console](https://console.developers.google.com), you must first create a [new project](https://console.developers.google.com/projectcreate) there. After selecting the created project, the credentials for a [new Google OAuth 2.0 Client ID](https://console.developers.google.com/apis/credentials) can be created.
 
 The values of the fields *clientID* (``<YOUR_GOOGLE_CLIENT_ID>``) and *clientSecret* (``<YOUR_GOOGLE_CLIENT_SECRET>``) in the above configuration file are displayed at the beginning of the creation dialog (*Client ID*, *Client secret*). The name of the client ID (*Release* in the screenshot) can be chosen freely.
 
