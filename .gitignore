@@ -1,8 +1,9 @@
-node_modules/
-build/
-pkg/content/glencoe-server
-pkg/content/*.pdf
-pkg/glencoe.tgz
-data.out
-*.tmp
 *.log
+*.tmp
+build/
+data.out
+node_modules/
+pkg/content/*.pdf
+pkg/content/glencoe-server
+pkg/glencoe.tgz
+test/*.pdf

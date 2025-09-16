@@ -1,8 +1,8 @@
 const fs = require('fs');
-const md2html = require('glencoe-md').md2html;
 const path = require('path');
 
 const I18N = require('../../I18N');
+const md2html = require('../../md/convert').md2html;
 const Router = require('./Router');
 
 const MARKDOWN_EXTENSION = '.md';
