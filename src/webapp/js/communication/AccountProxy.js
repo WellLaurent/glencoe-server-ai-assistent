@@ -1,7 +1,6 @@
-const GFMExporter = require('glencoe-lib').GFMExporter;
-
 const EventEmitter = require('../common/EventEmitter');
 const FetchUtils = require('./FetchUtils');
+const GFMExporter = require('../../../lib/exporter/GFMExporter');
 const Settings = require('../common/Settings');
 const Toast = require('../common/Toast');
 

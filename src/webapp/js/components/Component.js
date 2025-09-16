@@ -1,6 +1,6 @@
 const EventEmitter = require('events');
 
-const HTML = require('glencoe-lib').HTML;
+const HTML = require('../../../lib/dom/HTML');
 
 class Component extends EventEmitter {
   constructor (tagName = 'div', selector = null) {

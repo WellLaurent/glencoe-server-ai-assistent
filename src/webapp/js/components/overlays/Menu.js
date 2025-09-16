@@ -1,5 +1,4 @@
-const HTML = require('glencoe-lib').HTML;
-
+const HTML = require('../../../../lib/dom/HTML');
 const MenuItem = require('./MenuItem');
 const Overlay = require('./Overlay');
 

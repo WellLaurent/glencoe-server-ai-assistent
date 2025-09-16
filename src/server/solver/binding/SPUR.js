@@ -1,7 +1,6 @@
 const BigNumber = require('bignumber.js');
 
-const Analysis = require('glencoe-lib').Analysis;
-
+const Analysis = require('../../../lib/model/Analysis');
 const SharpSATSolver = require('../SharpSATSolver');
 
 const CMD = 'spur';

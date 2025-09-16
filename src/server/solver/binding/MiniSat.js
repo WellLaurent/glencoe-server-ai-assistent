@@ -1,5 +1,4 @@
-const Analysis = require('glencoe-lib').Analysis;
-
+const Analysis = require('../../../lib/model/Analysis');
 const SATSolver = require('../SATSolver');
 
 const CMD = 'minisat';

@@ -1,8 +1,7 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 
-const AuthenticationProvider = require('glencoe-lib').AuthenticationProvider;
-
+const AuthenticationProvider = require('../../../../lib/communication/AuthenticationProvider');
 const Logger = require('../../../Logger');
 const Router = require('../Router');
 const User = require('../../../db/dao/User');

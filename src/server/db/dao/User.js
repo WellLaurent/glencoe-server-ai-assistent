@@ -2,8 +2,7 @@ const httpContext = require('express-http-context'); // must be the first requir
 
 const crypto = require('crypto');
 
-const AuthenticationProvider = require('glencoe-lib').AuthenticationProvider;
-
+const AuthenticationProvider = require('../../../lib/communication/AuthenticationProvider');
 const Database = require('../Database');
 const I18N = require('../../I18N');
 

@@ -1,5 +1,4 @@
-const FormulaField = require('glencoe-lib').FormulaField;
-
+const FormulaField = require('../../lib/formula/FormulaField');
 const Solver = require('./Solver');
 const SPASS = require('./binding/SPASS');
 

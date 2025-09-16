@@ -1,6 +1,5 @@
-const HTML = require('glencoe-lib').HTML;
-
 const Component = require('../Component');
+const HTML = require('../../../../lib/dom/HTML');
 
 class SideBarTab extends Component {
   constructor (id, iconId, title, showTitle = true) {

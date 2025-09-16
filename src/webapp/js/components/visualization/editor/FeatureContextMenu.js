@@ -1,5 +1,4 @@
-const ConstraintType = require('glencoe-lib').ConstraintType;
-
+const ConstraintType = require('../../../../../lib/model/ConstraintType');
 const ContextMenu = require('../../overlays/ContextMenu');
 const Menu = require('../../overlays/Menu');
 const MenuItem = require('../../overlays/MenuItem');
