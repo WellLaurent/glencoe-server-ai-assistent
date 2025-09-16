@@ -6,4 +6,5 @@ node_modules/
 pkg/content/*.pdf
 pkg/content/glencoe-server
 pkg/glencoe.tgz
+src/lib/model/term/parser/grammar.js
 src/webapp/styles/*.css
