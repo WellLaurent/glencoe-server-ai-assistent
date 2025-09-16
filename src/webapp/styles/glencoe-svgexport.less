@@ -1,0 +1,23 @@
+@import "constants";
+@import (reference) "components/visualization/views/View";
+
+svg {
+	font-family: @font-family;
+	font-weight: @font-weight-light;
+	font-size: @font-size;
+	color: @font-color;
+
+	text-rendering: optimizeLegibility;
+
+	padding: 24px;
+
+	.view-svg();
+
+	&.config {
+		.view-config-svg();
+	}
+}
+
+@import "components/visualization/views/Circle";
+@import "components/visualization/views/Icicle";
+@import "components/visualization/views/Tree";

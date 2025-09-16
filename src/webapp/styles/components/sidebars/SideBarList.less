@@ -1,0 +1,88 @@
+.sideBar .content ol {
+	.flex-fill();
+
+	background-color: @gray-medium;
+
+	li {
+		.flex-horizontal();
+		.flex-center();
+
+		&:nth-child(even) {
+			background-color: @gray-medium-dark;
+		}
+
+		&.highlight, &:hover, &:active {
+			background-color: @gray-dark;
+		}
+
+		&.selected {
+			background-color: @highlight-color;
+		}
+
+		& > *:not(:first-child) {
+			margin-left: @clearance;
+		}
+
+		& > .indicator {
+			&.ok {
+				color: @green;
+			}
+
+			&.warning {
+				color: @yellow;
+			}
+
+			&.error {
+				color: @red;
+			}
+		}
+
+		& > .label {
+			.flex-fill();
+
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+
+		& > input[type="text"].label {
+			padding: 0;
+
+			border: 0;
+			outline: none;
+
+			background-color: transparent;
+		}
+
+		& > .iconButton {
+			min-width: @icon-size-small;
+			max-width: @icon-size-small;
+
+			&, &:hover, &:active {
+				background-color: transparent;
+			}
+		}
+
+		span.icon {
+			font-size: @icon-size-small;
+			line-height: @line-height;
+		}
+
+		.excludes, .implies {
+			font-size: @icon-size-small;
+		}
+
+		.excludes {
+			color: @excludes-color;
+		}
+
+		.implies {
+			color: @implies-color;
+		}
+	}
+
+	&.multiline li > .label {
+		white-space: normal;
+		line-height: 0.75 * @line-height;
+	}
+}

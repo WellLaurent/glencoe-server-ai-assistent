@@ -1,0 +1,25 @@
+@media screen and (max-width: 1279px) {
+	.hideLeftSideBar();
+
+	header .groups {
+		h1 {
+			display: none;
+		}
+
+		.iconLabelButton .label {
+			display: none;
+		}
+	}
+}
+
+.hideLeftSideBar() {
+	.sideBar.left {
+		display: none;
+	}
+
+	#visualizationGroup .tabBar .buttons {
+		.browseButton, .exportButton {
+			display: inherit;
+		}
+	}
+}

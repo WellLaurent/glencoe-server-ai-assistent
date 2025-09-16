@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="description" content="Glencoe is a easy to use web application which enables you to visualize, analyze and configure multivariant product lines. It is backed by well-known and industry approved concepts as well as state-of-the-art approaches based on current research." />
+	<meta name="keywords" content="Feature Model,Variants,Variability,Variant Management,Visualization,Analysis,Product Lines,Constraints,Consistency,Configuration,Dead Features,SAT,DIMACS,Hochschule Trier,Trier University of Applied Sciences" />
+	<meta name="author" content="C. Bettinger et al., Trier University of Applied Sciences" />
+	<meta name="robots" content="index, nofollow" />
+	<meta name="revisit-after" CONTENT="7 days" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Glencoe</title>
+	<link rel="icon" type="image/vnd.microsoft.icon" href="webapp/glencoe.ico" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body>
+	<div id="wrapper" class="divided">
+		<!-- Banner -->
+		<section class="banner style1 orient-left content-align-left image-position-left fullscreen onload-image-fade-in onload-content-fade-right">
+			<div class="content">
+				<header>
+					<img src="images/glencoe-logo-grey.svg" alt="Glencoe logo"/>
+					<h2>Specification, Visualization and Formal Analysis of Product Lines</h2>
+				</header>
+				<p class="major">Glencoe is an easy to use web application which enables you to visualize, analyze and configure multivariant product lines. It is backed by well-known and industry approved concepts as well as state-of-the-art approaches based on current research.</p>
+				<ul class="actions">
+					<li><a href="#mpl" class="button smooth-scroll-middle color2">More information</a></li>
+					<li><a href="/webapp" target="_blank" class="button special smooth-scroll-middle">Get started</a></li>
+				</ul>
+			</div>
+			<div class="image">
+				<img src="images/banner.png" alt="Full screenshot of Glencoe"/>
+			</div>
+		</section>
+
+		<!-- MPL -->
+		<section class="spotlight style5 orient-left content-align-left" id="mpl">
+			<div class="content">
+				<h2>Multivariant product lines</h2>
+				<p>Manufacturers of all business areas are increasingly forced to differentiate their product lines in order to satisfy the customer needs and to successfully compete within their markets. A common example are automotive manufacturers providing the opportunity to configure their cars down to the smallest detail. High customization possibilities usually lead to a wide product variance and therefore high production costs.</p>
+				<p>Systematic management of variants within product lines is the only profound way to master that complexity. We are convinced that visualizing multivariant product lines with their components and complex constraints in a concise manner plays a vital role in that process.</p>
+				<h3>Tutorial</h3>
+				<p>New to product line management using feature models? Start with our tutorial!</p>
+				<a href="webapp/Glencoe-Tutorial.pdf" target="_blank" class="button special small icon fa-download">Download Tutorial (PDF)</a>
+				<h3>Best Paper Award</h3>
+				<p>The Committee of the <a href="https://intsoctransde.org/?page_id=31" target="_blank">25th International Conference on Transdisciplinary Engineering</a> in Modena (Italy) honoured our paper <i>Glencoe - A Tool for Specification, Visualization and Formal Analysis of Product Lines</i> with the award for the best paper.</p>
+				<a href="http://ebooks.iospress.nl/volumearticle/49851" target="_blank" class="button special small icon fa-download">Download Paper (PDF)</a>
+			</div>
+			<div class="image">
+			  <img src="images/view-circle-rolf.png" alt="Screenshot of the Circle view"/>
+			</div>
+		</section>
+
+		<!-- Features -->
+		<section class="wrapper style1 align-center" id="features">
+			<div class="inner">
+				<h2>Features</h2>
+				<p>Glencoe is under <a href="webapp/md/CHANGELOG" target="_blank">active development</a> via GitHub.<br>
+					If you miss an important feature or want to participate in the development, please <a href="#footer" class="smooth-scroll-middle">contact us</a>.</p>
+				<div class="index align-left">
+					<section>
+						<header>
+							<h3>Views</h3>
+						</header>
+						<div class="content">
+							<ul class="alt">
+								<li><strong>Tree</strong> The traditional visualization<span class="image fit"><img src="images/view-tree.png" alt="Tree view"/></span></li>
+								<li><strong>Circle</strong> A visualization focussing on cross-tree constraints<span class="image fit"><img src="images/view-circle.png" alt="Circle view"/></span></li>
+								<li><strong>Icicle</strong> A compact visualization especially targeting mobile devices<span class="image fit"><img src="images/view-icicle.png" alt="Icicle view"/></span></li>
+								<li><strong>Table</strong> A conservative visualization focussing on feature properties<span class="image fit"><img src="images/view-table.png" alt="Table view"/></span></li>
+							</ul>
+						</div>
+					</section>
+
+					<section>
+							<header>
+								<h3>Configurator</h3>
+							</header>
+							<div class="content">
+								<span class="image fit"><img src="images/config.png" alt="Configuring a product"/></span>
+								<p>An interactive product configurator allows you to deduce all products of the product line by selecting features that the product must contain and deselecting features that the product must not contain. On each decision Glencoe determines and executes all consequences arising from the product line specification.</p>
+							</div>
+						</section>
+
+					<section>
+						<header>
+							<h3>Editor</h3>
+						</header>
+						<div class="content">
+							<div class="gallery style1 medium lightbox">
+								<article>
+									<a href="images/editor-create-model.png" class="image">
+										<img src="images/editor-create-model.png" alt="Create new feature models" />
+									</a>
+									<div class="caption">Create new feature models</div>
+								</article>
+								<article>
+									<a href="images/editor-context-menu.png" class="image">
+										<img src="images/editor-context-menu.png" alt="Create and edit features and constraints" />
+									</a>
+									<div class="caption">Create and edit features and constraints</div>
+								</article>
+								<article>
+									<a href="images/editor-edit-feature.png" class="image">
+										<img src="images/editor-edit-feature.png" alt="Edit feature" />
+									</a>
+									<div class="caption">Edit feature</div>
+								</article>
+								<article>
+									<a href="images/editor-create-simple-constraint.png" class="image">
+										<img src="images/editor-create-simple-constraint.png" alt="Create new simple constraint" />
+									</a>
+									<div class="caption">Create new simple constraint</div>
+								</article>
+								<article>
+									<a href="images/editor-create-advanced-constraint.png" class="image">
+										<img src="images/editor-create-advanced-constraint.png" alt="Create new advanced constraint" />
+									</a>
+									<div class="caption">Create new advanced constraint</div>
+								</article>
+								<article>
+									<a href="images/editor-clone-model.png" class="image">
+										<img src="images/editor-clone-model.png" alt="Clone feature models" />
+									</a>
+									<div class="caption">Clone feature models</div>
+								</article>
+							</div>
+						</div>
+					</section>
+
+					<section>
+						<header>
+							<h3>Storage</h3>
+						</header>
+						<div class="content">
+							<span class="image fit"><img src="images/signin.png" alt="Authentication providers"/></span>
+							<h4>Free cloud operation</h4>
+							<ul class="alt">
+								<li>Sign in with your e-mail address or with your existing Google account</li>
+								<li>Automatic synchronization of your feature models and settings<br>
+									using a remote storage service hosted at Trier University of Applied Sciences (Germany)<br>
+									in accordance with the GDPR/DSGVO at no cost</li>
+							</ul>
+							<h4>On-premises operation</h4>
+							<ul class="alt">
+								<li><em>On-premises operation is available. For individual licensing requests, please <a href="#footer" class="smooth-scroll-middle">contact us</a>.</em></li>
+							</ul>
+						</div>
+					</section>
+
+					<section>
+						<header>
+							<h3>Analysis</h3>
+						</header>
+						<div class="content">
+							<span class="image fit"><img src="images/analysis.png" alt="Analysis results"/></span>
+							<span class="image fit"><img src="images/conjectures.png" alt="Conjecture list"/></span>
+							<span class="image fit"><img src="images/issues.png" alt="Issue list"/></span>
+							<ul class="alt">
+								<li>Consistency</li>
+								<li>Conjectures</li>
+								<li>Common/unique/dead/false optional features</li>
+								<li>Commonalities</li>
+								<li>Atomic feature sets</li>
+								<li>Number of possible configurations</li>
+								<li>Incorrect feature types</li>
+								<li>Invalid, unnecessary or suspicious selection cardinalities</li>
+								<li>Suspicious constraints</li>
+								<li><a href="https://www.isa.us.es/fama/?FaMa_Test_Suite" target="_blank"><img src="images/fama-test-suite.jpg" alt="Glencoe has passed the FaMa Test Suite 1.2"/></a></li>
+							</ul>
+							<h4>Solver farm</h4>
+							<ul class="alt">
+								<li><a href="http://www.minisat.se" target="_blank">MiniSat</a> · <a href="http://fmv.jku.at/picosat" target="_blank">PicoSAT</a> · <a href="https://github.com/glnc/microsat" target="_blank">microsat</a> · <a href="https://github.com/ZaydH/spur" target="_blank">SPUR</a> · <a href="http://reasoning.cs.ucla.edu/minic2d" target="_blank">miniC2D</a> · <a href="http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover" target="_blank">SPASS</a> · <a href="https://potassco.org/clasp" target="_blank">clasp</a></li>
+							</ul>
+						</div>
+					</section>
+
+					<section>
+						<header>
+							<h3>Metrics</h3>
+						</header>
+						<div class="content">
+							<span class="image fit"><img src="images/metrics.png" alt="Metrics table"/></span>
+							<h4>Feature model</h3>
+							<ul class="alt">
+								<li>Number of (variant/common/unique/dead/optional/false optional) features</li>
+								<li>Number of atomic feature sets</li>
+								<li>Maximal/Average number of children per feature</li>
+								<li>Number of (simple/advanced) constraints</li>
+								<li>Maximal/Average number of constraints per feature</li>
+								<li>Number of (rejected) conjectures</li>
+								<li>Number of (possible) configurations</li>
+								<li>(Partial) Variability</li>
+								<li>Homogeneity</li>
+								<li>Height</li>
+							</ul>
+							<h4>Feature</h3>
+							<ul class="alt">
+								<li>Depth</li>
+								<li>Transitive closure cardinality</li>
+								<li>Impact</li>
+								<li>Commonality</li>
+							</ul>
+						</div>
+					</section>
+
+					<section>
+						<header>
+							<h3>Import & Export</h3>
+						</header>
+						<div class="content">
+							<span class="image fit"><img src="images/export.png" alt="Export formats and options"/></span>
+							<h4>Formats</h4>
+							<ul class="alt">
+								<li>GFM (Glencoe Feature Model)</li>
+								<li>SPASS (<a href="http://www.mpi-inf.mpg.de/departments/automation-of-logic/software/spass-workbench/classic-spass-theorem-prover/" target="_blank">Max Planck Institute for Informatics</a>)</li>
+								<li>v.control (<a href="http://www.logic4business.com/" target="_blank">Logic4Business</a>)</li>
+								<li>pure::variants (<a href="https://www.pure-systems.com/" target="_blank">pure-systems</a>)</li>
+								<li>DIMACS (<a href="http://people.sc.fsu.edu/~jburkardt/data/cnf/cnf.html" target="_blank">input format</a> for all common SAT solvers)</li>
+								<li><a href="https://www.w3.org/TR/SVG11/" target="_blank">SVG</a> · <a href="https://tools.ietf.org/html/rfc2083/" target="_blank">PNG</a></li>
+							</ul>
+							<h4>Options</h4>
+							<p>Pseudonymization of exported feature models</p>
+						</div>
+					</section>
+
+					<section>
+						<header>
+							<h3>Languages</h3>
+						</header>
+						<div class="content">
+							<ul class="alt">
+								<li>English · German</li>
+							</ul>
+						</div>
+					</section>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="wrapper style1 align-center" id="footer">
+			<div class="inner">
+				<h2>Contact</h2>
+				<div class="items style1 medium">
+					<section><div class="inner">
+						<p><strong>Prof. Dr. Georg Rock</strong><br>
+						Project Supervisor</p>
+						<span class="image fit"><img src="images/rockg.jpg" alt="Prof. Dr. Georg Rock"/></span>
+						<p><a href="mailto:g.rock@hochschule-trier.de" class="icon style2 fa-envelope"></a></p>
+					</div></section>
+					<section><div class="inner">
+						<p><strong>Christian Bettinger, M.Sc.</strong><br>
+						Lead Engineer</p>
+						<span class="image fit"><img src="images/bettingc.jpg" alt="Christian Bettinger, M.Sc."/></span>
+						<p><a href="mailto:c.bettinger@hochschule-trier.de" class="icon style2 fa-envelope"></a></p>
+					</div></section>
+					<section><div class="inner">
+						<div class="image fit"><img src="images/hst-logo.png" alt="Logo of Trier University of Applied Sciences"/></div>
+						<p><strong>Trier University of<br>Applied Sciences</strong><br>
+						<strong>Department of<br>Computer Science</strong><br>
+						Schneidershof<br>
+						54293 Trier<br>
+						Germany</p>
+						<p><a href="http://www.hochschule-trier.de/informatik" target="_blank" class="icon style2 fa-university"></a></p>
+					</div></section>
+				</div>
+			</div>
+			<p>&copy; 2012 C. Bettinger et al., Trier University of Applied Sciences, Department of Computer Science</p>
+			<p><a href="webapp/md/LEGAL" target="_blank">Legal information and privacy policy</a> · <a href="webapp/md/LICENSE" target="_blank">License information</a></p>
+			<p>Design: <a href="https://html5up.net" target="_blank">HTML5 UP</a></p>
+		</footer>
+	</div>
+
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrollex.min.js"></script>
+	<script src="assets/js/jquery.scrolly.min.js"></script>
+	<script src="assets/js/skel.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+#infoForm, #helpForm {
+	& > h1:not(:first-child) {
+		padding-top: @clearance-large;
+		padding-bottom: 0;
+	}
+
+	a {
+		display: block;
+	}
+}
+
+#infoForm {
+	line-height: @golden-ratio * @line-height;
+
+	a.logo {
+		width: 50%;
+		margin: 0 auto;
+	}
+}
+
+#helpForm {
+	line-height: 0.5 * @line-height;
+
+	.tabBar {
+		.flex-horizontal();
+
+		.iconButton {
+			margin: @clearance;
+
+			&:first-child {
+				margin-left: 0;
+			}
+
+			&.selected {
+				background-color: @gray-dark;
+			}
+		}
+	}
+
+	dl {
+		.flex();
+		flex-flow: row;
+		flex-wrap: wrap;
+
+		padding-top: 0;
+		padding-bottom: 0;
+
+		dt, dd {
+			flex: 0 0 50%;
+
+			overflow: hidden;
+			text-overflow: ellipsis;
+
+			text-align: left;
+		}
+
+		dt, kbd {
+			font-style: italic;
+		}
+
+		dd {
+			margin-left: auto;
+		}
+	}
+}
+
+#settingsForm {
+	select {
+		width: 100%;
+	}
+}

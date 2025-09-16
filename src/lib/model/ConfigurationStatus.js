@@ -1,0 +1,6 @@
+module.exports = Object.freeze({
+  BUILDABLE: 'BUILDABLE',
+  INCOMPLETE: 'INCOMPLETE',
+  INVALID: 'INVALID',
+  UNDEFINED: 'UNDEFINED'
+});

@@ -1,0 +1,100 @@
+.iziToast-wrapper {
+	.iziToast {
+		max-width: percentage(@golden-ratio);
+
+		.iziToast-body {
+			@font-size: 1rem;
+
+			.iziToast-title, .iziToast-message, .iziToast-buttons > button {
+				font-family: @font-family;
+				font-size: @font-size;
+				line-height: 1.5 * @font-size;
+				color: @font-color;
+
+				.smoothFonts();
+			}
+
+			.iziToast-title {
+				font-weight: @font-weight-medium;
+			}
+
+			.iziToast-message, .iziToast-buttons > button {
+				font-weight: @font-weight-light;
+			}
+
+			.iziToast-message {
+				& > h1:not(:first-child) {
+					padding-top: @clearance;
+				}
+
+				a {
+					display: block;
+					line-height: 2 * @font-size;
+				}
+
+				.inline {
+					.flex-horizontal();
+					.flex-center();
+				}
+			}
+
+			.iziToast-buttons > button {
+				.button();
+			}
+
+			iframe {
+				@size: 400px;
+
+				display: block;
+				width: 100%;
+				min-width: @size;
+				min-height: @size;
+				margin-top: @clearance;
+				background: white;
+			}
+		}
+
+		.iziToast-progressbar > div {
+			background-color: @font-color;
+		}
+
+		&.dialog, &.modalDialog {
+			.iziToast-body .iziToast-texts {
+				margin-bottom: 10px;
+			}
+
+			button.cta {
+				border-bottom: @border-width @border-line-style @font-color !important;
+			}
+		}
+	}
+
+	.iziToast.preformatted .iziToast-message {
+		white-space: pre;
+		.monospaced();
+	}
+
+	.iziToast-color-regular {
+		.iziToast-color(@highlight-color);
+	}
+
+	.iziToast-color-error {
+		.iziToast-color(@red);
+	}
+
+	.iziToast-color-centered {
+		.iziToast-color(@gray-medium, @gray-lighter, @gray-dark);
+	}
+
+	.iziToast-color(@background-color, @button-color: hsla(0, 0%, 100%, pow(@golden-ratio-complement, 2)), @button-color-hover: hsla(0, 0%, 100%, @golden-ratio-complement)) {
+		background-color: @background-color;
+
+		.iziToast-body .iziToast-buttons > button {
+			background-color: @button-color;
+
+			&:hover, &:active {
+				background-color: @button-color-hover;
+			}
+		}
+	}
+}

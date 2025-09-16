@@ -1,0 +1,19 @@
+.overlay(@background-color) {
+	position: absolute;
+
+	padding: @clearance;
+
+	border: @border-style;
+
+	background-color: @background-color;
+
+	z-index: 900;
+
+	& > h1:first-child {
+		padding-bottom: @clearance;
+
+		&:empty {
+			display: none;
+		}
+	}
+}

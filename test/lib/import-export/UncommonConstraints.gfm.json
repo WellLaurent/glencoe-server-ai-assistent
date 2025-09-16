@@ -1,0 +1,605 @@
+{
+	"id": "39786c72-7293-46d4-a636-0b4df7b83ba4",
+	"name": "Uncommon constraints",
+	"timestamp": "2019-05-27T14:22:00.000Z",
+	"features": {
+		"60b2a78d-f65e-4fd3-ac0c-59858b398e33": {
+			"name": "A",
+			"optional": false,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"AA": {
+			"name": "AA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"AB": {
+			"name": "AB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"a33b52b6-a9d4-4f5e-aec3-0ff0bc0fa4ad": {
+			"name": "AC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"76f8748e-ba00-47f4-bdd3-3bdc0e7b2f4c": {
+			"name": "AAA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"bcb0c3df-9041-4eca-8324-2d8a9b4b6b6a": {
+			"name": "AAB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"97ce3c6f-2e9c-4357-9255-daf73f8b0164": {
+			"name": "AAC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABA": {
+			"name": "ABA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABB": {
+			"name": "ABB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"6ab58bcf-fda7-4306-aca3-de2ee8d7bc55": {
+			"name": "ABC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ee220975-3801-47c7-8414-d767251106db": {
+			"name": "ACA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"fdb2164f-51eb-4507-b23e-2acf429433c4": {
+			"name": "ACB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ae78e2b6-b73d-409c-a75d-641a64f03492": {
+			"name": "ACC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"AAAA": {
+			"name": "AAAA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"4acc6591-0984-4946-8911-fdc980f2bddd": {
+			"name": "AAAB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"AAAC": {
+			"name": "AAAC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"5a63dcb1-9df8-4e2c-96a2-ba83ce1dd649": {
+			"name": "AABA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"AABB": {
+			"name": "AABB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"50300fde-141e-428c-8227-b3262857d687": {
+			"name": "AABC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"0410c371-aaf9-445d-baf1-05c61690a340": {
+			"name": "AACA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"100524e1-8970-48a7-b723-981b36a1757e": {
+			"name": "AACB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"9b381e50-0823-4f8c-a4b2-5af07e75e5f3": {
+			"name": "AACC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABAA": {
+			"name": "ABAA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"266facad-b0d3-4a1d-8c26-6ddee57b5b72": {
+			"name": "ABAB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"7c86ebc2-48fc-4e98-b9c7-25141863a8a0": {
+			"name": "ABAC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABBA": {
+			"name": "ABBA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABBB": {
+			"name": "ABBB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABBC": {
+			"name": "ABBC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABCA": {
+			"name": "ABCA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"0372baa6-b2d9-468c-830f-b242b7115eeb": {
+			"name": "ABCB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"ABCC": {
+			"name": "ABCC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"a7c8380c-3884-48cb-80a2-15cf08d5b9d2": {
+			"name": "ACAA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"38c231f6-d39e-45cc-81d2-c2f9b47abc88": {
+			"name": "ACAB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"c80c44a1-e5a1-49a1-aedd-6b97f79edb64": {
+			"name": "ACAC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"215261c0-8d67-42c4-816e-a761db0a0c7b": {
+			"name": "ACBA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"2333d432-e020-45fb-9c1d-695ebb7e6dad": {
+			"name": "ACBB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"e08d54af-b1d5-475d-a738-203815019c0c": {
+			"name": "ACBC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"77db74bb-231d-4fe1-961c-ea1039669b3b": {
+			"name": "ACCA",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"bc343e5c-fbb4-432c-a1c4-e956df3cb06f": {
+			"name": "ACCB",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		},
+		"2b413879-7ce8-470a-907e-919bf0ebaf7a": {
+			"name": "ACCC",
+			"optional": true,
+			"type": "FEATURE",
+			"note": ""
+		}
+	},
+	"tree": {
+		"id": "60b2a78d-f65e-4fd3-ac0c-59858b398e33",
+		"children": [
+			{
+				"id": "AA",
+				"children": [
+					{
+						"id": "76f8748e-ba00-47f4-bdd3-3bdc0e7b2f4c",
+						"children": [
+							{
+								"id": "AAAA"
+							},
+							{
+								"id": "4acc6591-0984-4946-8911-fdc980f2bddd"
+							},
+							{
+								"id": "AAAC"
+							}
+						]
+					},
+					{
+						"id": "bcb0c3df-9041-4eca-8324-2d8a9b4b6b6a",
+						"children": [
+							{
+								"id": "5a63dcb1-9df8-4e2c-96a2-ba83ce1dd649"
+							},
+							{
+								"id": "AABB"
+							},
+							{
+								"id": "50300fde-141e-428c-8227-b3262857d687"
+							}
+						]
+					},
+					{
+						"id": "97ce3c6f-2e9c-4357-9255-daf73f8b0164",
+						"children": [
+							{
+								"id": "0410c371-aaf9-445d-baf1-05c61690a340"
+							},
+							{
+								"id": "100524e1-8970-48a7-b723-981b36a1757e"
+							},
+							{
+								"id": "9b381e50-0823-4f8c-a4b2-5af07e75e5f3"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "AB",
+				"children": [
+					{
+						"id": "ABA",
+						"children": [
+							{
+								"id": "ABAA"
+							},
+							{
+								"id": "266facad-b0d3-4a1d-8c26-6ddee57b5b72"
+							},
+							{
+								"id": "7c86ebc2-48fc-4e98-b9c7-25141863a8a0"
+							}
+						]
+					},
+					{
+						"id": "ABB",
+						"children": [
+							{
+								"id": "ABBA"
+							},
+							{
+								"id": "ABBB"
+							},
+							{
+								"id": "ABBC"
+							}
+						]
+					},
+					{
+						"id": "6ab58bcf-fda7-4306-aca3-de2ee8d7bc55",
+						"children": [
+							{
+								"id": "ABCA"
+							},
+							{
+								"id": "0372baa6-b2d9-468c-830f-b242b7115eeb"
+							},
+							{
+								"id": "ABCC"
+							}
+						]
+					}
+				]
+			},
+			{
+				"id": "a33b52b6-a9d4-4f5e-aec3-0ff0bc0fa4ad",
+				"children": [
+					{
+						"id": "ee220975-3801-47c7-8414-d767251106db",
+						"children": [
+							{
+								"id": "a7c8380c-3884-48cb-80a2-15cf08d5b9d2"
+							},
+							{
+								"id": "38c231f6-d39e-45cc-81d2-c2f9b47abc88"
+							},
+							{
+								"id": "c80c44a1-e5a1-49a1-aedd-6b97f79edb64"
+							}
+						]
+					},
+					{
+						"id": "fdb2164f-51eb-4507-b23e-2acf429433c4",
+						"children": [
+							{
+								"id": "215261c0-8d67-42c4-816e-a761db0a0c7b"
+							},
+							{
+								"id": "2333d432-e020-45fb-9c1d-695ebb7e6dad"
+							},
+							{
+								"id": "e08d54af-b1d5-475d-a738-203815019c0c"
+							}
+						]
+					},
+					{
+						"id": "ae78e2b6-b73d-409c-a75d-641a64f03492",
+						"children": [
+							{
+								"id": "77db74bb-231d-4fe1-961c-ea1039669b3b"
+							},
+							{
+								"id": "bc343e5c-fbb4-432c-a1c4-e956df3cb06f"
+							},
+							{
+								"id": "2b413879-7ce8-470a-907e-919bf0ebaf7a"
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"constraints": {
+		"2d9c8d9d-926a-4c8c-bb8e-8028409daa4f": {
+			"type": "ImpliesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AAAA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABAA"
+					]
+				}
+			]
+		},
+		"d2ffce3f-a1c2-4639-99e6-30a1a06cfdeb": {
+			"type": "ImpliesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABAA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBB"
+					]
+				}
+			]
+		},
+		"34576adb-7f80-49af-97c8-ed1fd8db66e8": {
+			"type": "ExcludesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AABB"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBC"
+					]
+				}
+			]
+		},
+		"7b6c8c55-e5ed-4740-b30f-0594c731aa30": {
+			"type": "ExcludesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AAAA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBB"
+					]
+				}
+			]
+		},
+		"a777b4f9-7964-4942-a1cd-847c0150536f": {
+			"type": "ExcludesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBC"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABCA"
+					]
+				}
+			]
+		},
+		"44d22751-8d3e-40c0-971d-3f217bbce703": {
+			"type": "ExcludesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABA"
+					]
+				}
+			]
+		},
+		"adba6cdb-da7a-4218-80d4-1ac3545509a5": {
+			"type": "ExcludesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABCC"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABB"
+					]
+				}
+			]
+		},
+		"6ef4c0d9-3993-40e1-8ad9-d4011655a882": {
+			"type": "ImpliesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AAAC"
+					]
+				}
+			]
+		},
+		"57462d87-2046-4581-a36b-140ee69883f8": {
+			"type": "ImpliesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AB"
+					]
+				}
+			]
+		},
+		"uncommon1": {
+			"type": "ImpliesTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABBA"
+					]
+				},
+				{
+					"type": "OrTerm",
+					"operands": [
+						{
+							"type": "FeatureTerm",
+							"operands": [
+								"AA"
+							]
+						},
+						{
+							"type": "FeatureTerm",
+							"operands": [
+								"AB"
+							]
+						}
+					]
+				}
+			]
+		},
+		"uncommon2": {
+			"type": "AndTerm",
+			"operands": [
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"AAAA"
+					]
+				},
+				{
+					"type": "FeatureTerm",
+					"operands": [
+						"ABCA"
+					]
+				}
+			]
+		}
+	},
+	"conjectures": {},
+	"checks": {
+		"CONSISTENCY": null,
+		"CONJECTURES": null,
+		"COMMONFEATURES": null,
+		"UNIQUEFEATURES": null,
+		"DEADFEATURES": null,
+		"ATOMICSETS": null,
+		"POSSIBLECONFIGURATIONS": null,
+		"COMMONALITIES": null
+	},
+	"configurations": {}
+}

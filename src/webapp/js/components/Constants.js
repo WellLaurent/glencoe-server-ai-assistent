@@ -1,0 +1,6 @@
+exports.KEY_CODE_ENTER = 13;
+exports.KEY_CODE_ESCAPE = 27;
+
+exports.PRIMARY_MOUSE_BUTTON_ID = 0;
+
+exports.VISUALIZATION_PADDING = 10;

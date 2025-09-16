@@ -1,0 +1,25 @@
+svg.Circle {
+	.node {
+		.optionalIndicator, &.falseOptional .optionalIndicator {
+			stroke-width: @stroke-width;
+		}
+	}
+
+	.circle {
+		stroke: @node-color;
+		stroke-width: @stroke-width-bold;
+		fill: none;
+	}
+}
+
+.view.config svg.Circle, svg.config.Circle {
+	.circle-config();
+}
+
+.circle-config() {
+	.node {
+		.optionalIndicator, &.falseOptional .optionalIndicator {
+			stroke-width: @stroke-width;
+		}
+	}
+}

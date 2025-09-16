@@ -1,0 +1,12 @@
+em {
+	color: #FF2262;
+	font-style: normal;
+}
+
+.spotlight.style5 .content {
+	width: 50rem;
+}
+
+a.button + h3 {
+	margin-top: 2rem;
+}

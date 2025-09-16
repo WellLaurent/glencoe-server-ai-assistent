@@ -1,0 +1,38 @@
+.iconButton {
+	.flex-horizontal();
+	.flex-center();
+
+	justify-content: center;
+
+	margin: 0;
+	padding: 0;
+
+	&:disabled {
+		pointer-events: none;
+		.opaque();
+	}
+
+	&:not(.border) {
+		border: none;
+	}
+
+	&.border span.icon {
+		font-size: @icon-size-small;
+	}
+
+	&.hidden {
+		display: none;
+	}
+}
+
+div.iconButton {
+	.formElement();
+}
+
+* > .iconButton.showOnHover {
+	visibility: hidden;
+}
+
+*:hover > .iconButton.showOnHover {
+	visibility: inherit;
+}

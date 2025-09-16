@@ -1,0 +1,88 @@
+#visualizationGroup .tabBar {
+	width: 100%;
+	min-height: @line-height + 2 * @clearance;
+
+	.flex-horizontal();
+	.flex-stretch();
+
+	background-color: @gray-medium;
+
+	z-index: 40;
+
+	.iconButton {
+		margin: @clearance;
+	}
+
+	.buttons {
+		.flex-horizontal();
+		.flex-stretch();
+
+		background-color: @gray-dark;
+
+		.browseButton, .exportButton {
+			display: none;
+		}
+
+		&:empty {
+			display: none;
+		}
+
+		& + .buttons {
+			box-shadow: (-9 * @1px) 0 0 (-8 * @1px) @border-color;
+		}
+	}
+
+	.tabs {
+		.flex-fill();
+
+		.flex-horizontal();
+		.flex-stretch();
+
+		overflow: hidden;
+
+		.tab {
+			.flex-horizontal();
+			.flex-center();
+
+			padding-left: @clearance-large;
+
+			.lockIcon:not(:empty) {
+				margin-right: @clearance;
+
+				font-size: @icon-size-small;
+			}
+
+			.label {
+				max-width: 9rem;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.closeButton {
+				margin-left: @clearance-large;
+
+				background-color: @gray-medium;
+			}
+
+			&:hover, &:hover .closeButton {
+				background-color: @gray-dark;
+			}
+
+			&.selected, &.selected .closeButton {
+				&, &:hover {
+					background-color: @highlight-color;
+				}
+			}
+		}
+	}
+
+	.tabListButton {
+		background-color: @gray-medium;
+		color: @font-color;
+
+		&:hover {
+			background-color: @gray-dark;
+		}
+	}
+}

@@ -1,0 +1,31 @@
+.comboBox {
+	position: relative;
+
+	.flex-vertical();
+	.flex-stretch();
+
+	select {
+		z-index: 1;
+	}
+
+	button {
+		position: absolute;
+		left: 0;
+
+		border-width: @border-width 0 @border-width @border-width;
+
+		text-align: left;
+
+		z-index: 2;
+	}
+}
+
+.comboBox-width(@width: 10rem) {
+	select {
+		width: @width;
+	}
+
+	button {
+		width: @width - @line-height;
+	}
+}

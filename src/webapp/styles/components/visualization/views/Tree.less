@@ -1,0 +1,49 @@
+svg.Tree {
+	.edges {
+		line {
+			stroke-width: @stroke-width-thin;
+		}
+
+		:not(.optional) .optionalIndicator {
+			display: none;
+		}
+
+		.optionalIndicator {
+			.optionalIndicator();
+			fill-opacity: 1;
+		}
+
+		.falseOptional .optionalIndicator {
+			.falseOptionalIndicator();
+		}
+	}
+
+	.typeIndicators {
+		.cardinalitiesLabel {
+			text-anchor: middle;
+			dominant-baseline: central;
+		}
+
+		.circleSector {
+			fill: @node-color;
+			stroke: @node-color;
+			stroke-width: @1px;
+			fill-opacity: 0;
+
+			&.filled {
+				fill-opacity: 1;
+			}
+		}
+	}
+}
+
+.view.config svg.Tree, svg.config.Tree {
+	.tree-config();
+}
+
+.tree-config() {
+	.edges .falseOptional .optionalIndicator {
+		.optionalIndicator();
+		fill-opacity: 1;
+	}
+}

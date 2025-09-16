@@ -1,0 +1,48 @@
+@import "constants";
+@import (reference) "screen-small";
+
+@media screen {
+	.hideLeftSideBar();
+
+	#visualizationGroup .tabBar .tabs .tab {
+		padding: 0 3 * @icon-size;
+
+		.closeButton {
+			display: none;
+		}
+	}
+
+	.sideBar .content h1:not(:first-child) {
+		margin-top: 0.5 * @line-height;
+	}
+
+	.sideBarList li .iconButton.showOnHover {
+		display: none;
+	}
+
+	table {
+		th, td {
+			line-height: 0.85 * @line-height;
+		}
+	}
+
+	ol, ul {
+		li {
+			min-height: 1.5 * @line-height;
+		}
+	}
+
+	.propertiesForm > fieldset > div > label {
+		line-height: 1.25 * @line-height;
+	}
+
+	.termEditor {
+		@size: 75%;
+		width: @size;
+		height: @size;
+
+		.tags {
+			display: none;
+		}
+	}
+}

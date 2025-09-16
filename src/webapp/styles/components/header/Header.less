@@ -1,0 +1,48 @@
+header {
+	.flex-horizontal();
+	.flex-center();
+
+	@logo-height: 2.8rem;
+
+	min-height: @logo-height;
+
+	padding: @clearance-large @clearance;
+
+	background-color: @gray-dark;
+
+	border-bottom: @border-style;
+
+	overflow-y: auto;
+
+	.logo {
+		height: @logo-height;
+	}
+
+	.groups {
+		.flex-horizontal();
+		.flex-center();
+
+		.group {
+			.flex-horizontal();
+			.flex-center();
+
+			margin-left: @clearance-large;
+
+			& > *:not(:first-child) {
+				margin-left: @clearance;
+			}
+		}
+	}
+
+	.viewComboBox {
+		.comboBox-width(8rem);
+	}
+
+	.constraintDisplayComboBox {
+		.comboBox-width(15rem);
+	}
+
+	.analysisComboBox {
+		.comboBox-width(16rem);
+	}
+}

@@ -1,0 +1,32 @@
+svg.Icicle {
+	.node {
+		.optionalIndicator {
+			stroke: @font-color;
+		}
+
+		&.falseOptional .optionalIndicator {
+			stroke: @false-optional-color;
+		}
+
+		.typeIndicator {
+			stroke: @font-color;
+			stroke-width: @stroke-width-thin;
+		}
+
+		.impliesDirectionIndicator {
+			font-size: @icon-size-small;
+			text-anchor: end;
+			dominant-baseline: text-before-edge;
+		}
+	}
+}
+
+.view.config svg.Icicle, svg.config.Icicle {
+	.icicle-config();
+}
+
+.icicle-config() {
+	.node.falseOptional .optionalIndicator  {
+		stroke: @font-color;
+	}
+}

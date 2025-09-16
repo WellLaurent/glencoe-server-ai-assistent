@@ -1,0 +1,97 @@
+.sideBar {
+	.flex-horizontal();
+
+	background-color: @gray-dark;
+
+	z-index: 200;
+
+	.tabs {
+		.flex-vertical();
+
+		.iconButton {
+			margin: @clearance;
+		}
+	}
+
+	.content {
+		.flex-fill();
+
+		.flex-vertical();
+		.flex-stretch();
+
+		margin: @clearance;
+
+		.scrollable {
+			overflow: auto;
+		}
+
+		& > div {
+			.flex-fill();
+
+			.flex-vertical();
+			.flex-stretch();
+
+			h1, h2 {
+				margin-bottom: @clearance;
+			}
+
+			h1:not(:first-child) {
+				margin-top: @line-height;
+			}
+
+			h2:not(:first-of-type) {
+				margin-top: @clearance;
+			}
+
+			& > .iconButton, & > .comboBox, & > ol, & > ul, & > table {
+				& + .iconButton, & + .comboBox, & + ol, & + ul, & + table {
+					margin-top: @clearance;
+				}
+			}
+
+			input[type=checkbox] {
+				margin-top: @clearance-large;
+			}
+		}
+	}
+
+	&:not(.minimized) {
+		width: @sidebar-width;
+
+		.tab.selected {
+			.selectedTab();
+		}
+	}
+
+	&.minimized {
+		.content {
+			display: none;
+		}
+	}
+
+	&.left {
+		border-right: @border-style;
+
+		.content {
+			order: -1;
+
+			h1, h2 {
+				text-align: left;
+			}
+		}
+	}
+
+	&.right {
+		border-left: @border-style;
+
+		.content {
+			h1, h2 {
+				text-align: right;
+			}
+		}
+	}
+
+	.selectedTab() {
+		background-color: @gray-medium;
+	}
+}

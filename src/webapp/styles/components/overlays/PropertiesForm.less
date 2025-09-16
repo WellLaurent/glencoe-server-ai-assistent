@@ -1,0 +1,80 @@
+.propertiesForm {
+	.flex-vertical();
+	.flex-stretch();
+
+	.overlay(@gray-medium);
+	.formElements(@gray-medium, @gray-dark, @gray-medium, @gray-light);
+
+	& > * {
+		padding: @clearance;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	div, fieldset {
+		.flex-vertical();
+		.flex-stretch();
+	}
+
+	& > fieldset, & > div {
+		& > label:first-child {
+			.h();
+
+			display: block;
+
+			margin-bottom: @clearance-small;
+		}
+	}
+
+	& > fieldset > div, & > div.inline {
+		.flex-horizontal();
+		.flex-center();
+
+		& > label {
+			line-height: @line-height;
+
+			& + input[type="checkbox"] {
+				margin-left: @clearance;
+			}
+		}
+
+		label + input[type="number"], input[type="number"] + label {
+			margin-left: @clearance;
+		}
+	}
+
+	.buttons {
+		justify-content: flex-end;
+
+		button {
+			.button();
+		}
+	}
+}
+
+.button() {
+	margin-left: @clearance;
+
+	min-width: 5rem;
+
+	border: 0;
+	border-radius: @border-radius-button;
+
+	background-color: @gray-lighter;
+
+	font-weight: @font-weight-medium;
+	text-transform: uppercase;
+
+	&:not(:disabled) {
+		&:hover, &:active, &:focus {
+			background-color: @gray-dark;
+		}
+	}
+}
+
+.modalPropertiesForm {
+	min-width: 250px;
+	max-width: 450px;
+}

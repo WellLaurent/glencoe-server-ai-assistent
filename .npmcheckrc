@@ -1,0 +1,11 @@
+{
+	"depcheck": {
+		"ignoreMatches": [
+			"buffer",
+			"less-plugin-autoprefix",
+			"less-plugin-clean-css",
+			"normalize.css",
+			"terser"
+		]
+	}
+}

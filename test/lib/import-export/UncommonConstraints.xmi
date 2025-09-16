@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmi:XMI xmi:version="2.0"
+  xmlns:xmi="http://www.omg.org/XMI"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:com.prostep.vcontrol.model.common="http://www.prostep.com/vcontrol/model/common.ecore"
+  xmlns:com.prostep.vcontrol.model.feature="http://www.prostep.com/vcontrol/model/feature.ecore"
+  xmlns:com.prostep.vcontrol.model.terms="http://www.prostep.com/vcontrol/model/terms.ecore">
+  <com.prostep.vcontrol.model.common:ImpProject id="39786c72-7293-46d4-a636-0b4df7b83ba5" name="Uncommon constraints">
+    <models xsi:type="com.prostep.vcontrol.model.feature:FeatureModel" id="39786c72-7293-46d4-a636-0b4df7b83ba5" name="Uncommon constraints">
+      <rootFeature xsi:type="com.prostep.vcontrol.model.feature:Feature" id="60b2a78d-f65e-4fd3-ac0c-59858b398e33" name="A" optional="false">
+        <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="AA" name="AA">
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="76f8748e-ba00-47f4-bdd3-3bdc0e7b2f4c" name="AAA">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="AAAA" name="AAAA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="4acc6591-0984-4946-8911-fdc980f2bddd" name="AAAB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="AAAC" name="AAAC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="bcb0c3df-9041-4eca-8324-2d8a9b4b6b6a" name="AAB">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="5a63dcb1-9df8-4e2c-96a2-ba83ce1dd649" name="AABA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="AABB" name="AABB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="50300fde-141e-428c-8227-b3262857d687" name="AABC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="97ce3c6f-2e9c-4357-9255-daf73f8b0164" name="AAC">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="0410c371-aaf9-445d-baf1-05c61690a340" name="AACA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="100524e1-8970-48a7-b723-981b36a1757e" name="AACB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="9b381e50-0823-4f8c-a4b2-5af07e75e5f3" name="AACC"/></children>
+        </children>
+        <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="AB" name="AB">
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABA" name="ABA">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABAA" name="ABAA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="266facad-b0d3-4a1d-8c26-6ddee57b5b72" name="ABAB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="7c86ebc2-48fc-4e98-b9c7-25141863a8a0" name="ABAC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABB" name="ABB">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABBA" name="ABBA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABBB" name="ABBB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABBC" name="ABBC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="6ab58bcf-fda7-4306-aca3-de2ee8d7bc55" name="ABC">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABCA" name="ABCA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="0372baa6-b2d9-468c-830f-b242b7115eeb" name="ABCB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ABCC" name="ABCC"/></children>
+        </children>
+        <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="a33b52b6-a9d4-4f5e-aec3-0ff0bc0fa4ad" name="AC">
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ee220975-3801-47c7-8414-d767251106db" name="ACA">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="a7c8380c-3884-48cb-80a2-15cf08d5b9d2" name="ACAA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="38c231f6-d39e-45cc-81d2-c2f9b47abc88" name="ACAB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="c80c44a1-e5a1-49a1-aedd-6b97f79edb64" name="ACAC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="fdb2164f-51eb-4507-b23e-2acf429433c4" name="ACB">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="215261c0-8d67-42c4-816e-a761db0a0c7b" name="ACBA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="2333d432-e020-45fb-9c1d-695ebb7e6dad" name="ACBB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="e08d54af-b1d5-475d-a738-203815019c0c" name="ACBC"/></children>
+          <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="ae78e2b6-b73d-409c-a75d-641a64f03492" name="ACC">
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="77db74bb-231d-4fe1-961c-ea1039669b3b" name="ACCA"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="bc343e5c-fbb4-432c-a1c4-e956df3cb06f" name="ACCB"/>
+            <children xsi:type="com.prostep.vcontrol.model.feature:Feature" id="2b413879-7ce8-470a-907e-919bf0ebaf7a" name="ACCC"/></children>
+        </children>
+      </rootFeature>
+      <constraints id="2d9c8d9d-926a-4c8c-bb8e-8028409daa4f">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ImpliesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AAAA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABAA"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="d2ffce3f-a1c2-4639-99e6-30a1a06cfdeb">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ImpliesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABAA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBB"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="34576adb-7f80-49af-97c8-ed1fd8db66e8">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ExcludesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AABB"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBC"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="7b6c8c55-e5ed-4740-b30f-0594c731aa30">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ExcludesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AAAA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBB"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="a777b4f9-7964-4942-a1cd-847c0150536f">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ExcludesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBC"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABCA"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="44d22751-8d3e-40c0-971d-3f217bbce703">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ExcludesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABA"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="adba6cdb-da7a-4218-80d4-1ac3545509a5">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ExcludesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABCC"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABB"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="6ef4c0d9-3993-40e1-8ad9-d4011655a882">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ImpliesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AAAC"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="57462d87-2046-4581-a36b-140ee69883f8">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ImpliesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AB"/>
+        </rootTerm>
+      </constraints>
+      <constraints id="uncommon1">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:ImpliesTerm">
+          <leftOperand xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABBA"/>
+          <rightOperand xsi:type="com.prostep.vcontrol.model.terms:OrTerm">
+            <operands xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AA"/>
+            <operands xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AB"/>
+          </rightOperand>
+        </rootTerm>
+      </constraints>
+      <constraints id="uncommon2">
+        <rootTerm xsi:type="com.prostep.vcontrol.model.terms:AndTerm">
+          <operands xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="AAAA"/>
+          <operands xsi:type="com.prostep.vcontrol.model.terms:AtomicTerm" element="ABCA"/>
+        </rootTerm>
+      </constraints>
+    </models>
+  </com.prostep.vcontrol.model.common:ImpProject>
+</xmi:XMI>

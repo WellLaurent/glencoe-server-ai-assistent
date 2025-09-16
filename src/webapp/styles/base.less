@@ -1,0 +1,335 @@
+// base elements
+html {
+	font-family: @font-family;
+	font-weight: @font-weight-light;
+	font-size: @font-size;
+	color: @font-color;
+
+	.smoothFonts();
+}
+
+body {
+	width: 100%;
+	height: 100%;
+
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+
+	.flex-vertical();
+	.flex-stretch();
+
+	overflow: hidden;
+
+	background-color: @gray-light;
+
+	cursor: default;
+
+	user-select: none;
+
+	&:-webkit-full-screen {
+		.fullscreen();
+	}
+
+	&:-moz-full-screen {
+		.fullscreen();
+	}
+
+	&:-ms-fullscreen {
+		.fullscreen();
+	}
+
+	&:fullscreen {
+		.fullscreen();
+	}
+
+	.fullscreen() {
+		header, .sideBar {
+			display: none;
+		}
+
+		#visualizationGroup .tabBar .buttons .browseButton {
+			display: inherit;
+		}
+	}
+
+	&.disabled {
+		header, main {
+			pointer-events: none;
+			filter: blur(2px);
+		}
+	}
+}
+
+main {
+	.flex-fill();
+
+	.flex-horizontal();
+	.flex-stretch();
+}
+
+footer {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 0;
+
+	margin: @clearance-small;
+	padding: @clearance-small;
+
+	border-radius: @border-radius-button;
+
+	background-color: @gray-light;
+	color: @gray-medium;
+
+	font-size: 0.75rem;
+	white-space: nowrap;
+
+	z-index: 100;
+}
+
+table {
+	margin: 0;
+	padding: 0;
+
+	border-collapse: collapse;
+
+	text-align: left;
+
+	th {
+		font-weight: @font-weight-light;
+	}
+
+	th, td {
+		padding: 0 @clearance;
+
+		line-height: @line-height;
+
+		border: @border-style;
+	}
+}
+
+ol, ul {
+	margin: 0;
+	padding: 0;
+
+	border: @border-style;
+	border-collapse: collapse;
+
+	overflow-y: auto;
+
+	list-style: none;
+
+	li {
+		padding: 0 @clearance;
+
+		border: @border-width @border-line-style transparent;
+
+		min-height: @line-height;
+
+		&.disabled {
+			pointer-events: none;
+			.opaque();
+		}
+	}
+}
+
+.opaque() {
+	opacity: @golden-ratio;
+}
+
+// flex layouts
+.flex() {
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+}
+
+.flex-horizontal() {
+	.flex();
+
+	flex-direction: row;
+}
+
+.flex-vertical() {
+	.flex();
+
+	flex-direction: column;
+}
+
+.flex-center() {
+	align-items: center;
+}
+
+.flex-stretch() {
+	align-items: stretch;
+}
+
+.flex-start() {
+	align-items: flex-start;
+}
+
+.flex-end() {
+	align-items: flex-end;
+}
+
+.flex-fill {
+	flex: 1;
+
+	min-width: 0; // fix scrolling behaviour in Firefox
+	min-height: 0;
+}
+
+.flex-wrap {
+	flex-wrap: wrap;
+}
+
+// text and fonts
+@font-face {
+	font-family: "Roboto";
+	font-weight: 300;
+	src: url("Roboto-Light.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Roboto";
+	font-weight: 500;
+	src: url("Roboto-Medium.ttf") format("truetype");
+}
+
+.smoothFonts() {
+	text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	.h();
+}
+
+.h() {
+	margin: 0;
+
+	font-size: 1rem;
+
+	letter-spacing: @letter-spacing-large;
+	white-space: nowrap;
+}
+
+h1, h2 {
+	text-transform: uppercase;
+}
+
+h1 {
+	font-weight: @font-weight-medium;
+}
+
+h2, h3, h4, h5, h6 {
+	font-weight: @font-weight-light;
+}
+
+a, a:link, a:visited, a:hover, a:active, a:focus {
+	color: @font-color;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+a:hover, a:active, a:focus {
+	color: @highlight-color;
+}
+
+.monospaced() {
+	font-family: @font-family-mono;
+	font-weight: @font-weight-mono;
+}
+
+// form elements
+.formElements();
+
+.formElements(@regular-background-color: @gray-dark, @hover-background-color: @gray-medium, @disabled-background-color: @gray-dark, @disabled-color: @gray-medium) {
+	textarea, button, select, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="file"] {
+		.formElement(@regular-background-color, @hover-background-color, @disabled-background-color, @disabled-color);
+	}
+
+	button, select, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="file"] {
+		height: @line-height;
+		max-height: @line-height;
+	}
+
+	fieldset {
+		border: none;
+	}
+
+	textarea {
+		resize: none;
+	}
+
+	select {
+		background: url("select.svg");
+		background-repeat: no-repeat;
+		background-position: right center;
+		background-size: contain;
+
+		padding-right: @line-height !important;
+
+		optgroup {
+			font-weight: @font-weight-light;
+			font-style: normal;
+		}
+	}
+
+	input[type="checkbox"], input[type="radio"] {
+		margin-right: @clearance;
+	}
+
+	input[type="number"] {
+		text-align: center;
+	}
+
+	input[type="email"]:invalid {
+		border-color: @red;
+	}
+
+	::placeholder {
+		color: @font-color;
+		opacity: @golden-ratio;
+	}
+}
+
+.formElement(@regular-background-color: @gray-dark, @hover-background-color: @gray-medium, @disabled-background-color: @gray-dark, @disabled-color: @gray-medium) {
+	appearance: none;
+
+	margin: 0;
+	padding: 0 @clearance-small;
+
+	border: @border-style;
+	border-radius: @border-radius;
+
+	background-color: @regular-background-color;
+
+	min-width: @line-height;
+	min-height: @line-height;
+
+	line-height: @line-height;
+
+	font-family: @font-family;
+	font-weight: @font-weight-light;
+	font-size: 1rem;
+	color: @font-color;
+
+	&:disabled {
+		background-color: @disabled-background-color;
+		border-color: @disabled-color;
+		color: @disabled-color;
+	}
+
+	&:not(:disabled) {
+		&:hover, &:active, &:focus {
+			background-color: @hover-background-color;
+		}
+	}
+}
+
+button.cta {
+	border-bottom: @border-width @border-line-style @highlight-color !important;
+}

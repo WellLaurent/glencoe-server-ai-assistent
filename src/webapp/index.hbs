@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{locale}}">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="description" content="Glencoe is an easy to use web application which enables you to visualize and analyze multivariant product lines. It is backed by well-known and industry approved concepts as well as state-of-the-art approaches based on current research." />
+	<meta name="keywords" content="Feature Model,Variants,Variability,Variant Management,Visualization,Analysis,Product Lines,Constraints,Consistency,Configuration,Dead Features,SAT,DIMACS,Hochschule Trier,Trier University of Applied Sciences" />
+	<meta name="author" content="C. Bettinger et al., Trier University of Applied Sciences" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Glencoe</title>
+	<base href="/webapp/" />
+	<script defer src="glencoe.js"></script>
+	<link rel="icon" type="image/vnd.microsoft.icon" href="glencoe.ico" />
+	<link rel="stylesheet" href="glencoe.css" />
+	<script>
+		window.GLENCOE = {
+			SUPPORTED_LOCALES: {{{supportedLocales}}},
+			PHRASES: {{{phrases}}}
+		};
+	</script>
+</head>
+<body>
+	<header></header>
+	<main>
+		<aside id="leftSideBar"></aside>
+		<div id="visualizationGroup"></div>
+		<aside id="rightSideBar"></aside>
+	</main>
+	<footer></footer>
+	<div id="overlays"></div>
+</body>
+</html>

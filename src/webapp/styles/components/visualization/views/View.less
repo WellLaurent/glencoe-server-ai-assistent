@@ -1,0 +1,321 @@
+.view {
+	width: fit-content;
+	height: fit-content;
+
+	padding: 10px;
+
+	.hidden {
+		display: none;
+	}
+
+	& > svg {
+		.view-svg();
+	}
+
+	&.config > svg {
+		.view-config-svg();
+	}
+
+	& > *:not(svg) {
+		.view-html();
+	}
+
+	&.config > *:not(svg) {
+		.view-config-html();
+	}
+}
+
+.view-svg() {
+	text {
+		fill: @font-color;
+	}
+
+	line {
+		stroke: @node-color;
+		stroke-width: @stroke-width;
+	}
+
+	.node {
+		&.default .background {
+			fill: @node-color;
+		}
+
+		&.hover .background {
+			fill: @node-color-hover;
+		}
+
+		&.userSelected .background {
+			fill: @user-selected-color;
+		}
+
+		&.userDeselected .background {
+			fill: @user-deselected-color;
+		}
+
+		&.systemSelected .background {
+			fill: @system-selected-color;
+		}
+
+		&.systemDeselected .background {
+			fill: @system-deselected-color;
+		}
+
+		&.highlight .background {
+			fill: @highlight-color;
+		}
+
+		&.excludes .background {
+			fill: @excludes-color;
+		}
+
+		&.implies .background {
+			fill: @implies-color;
+		}
+
+		&.closure .background {
+			fill: @closure-color;
+		}
+
+		.nameLabel {
+			text-anchor: middle;
+			dominant-baseline: central;
+		}
+
+		&:not(.optional) {
+			.optionalIndicator {
+				display: none;
+			}
+		}
+
+		.optionalIndicator {
+			.optionalIndicator();
+		}
+
+		&.falseOptional .optionalIndicator {
+			.falseOptionalIndicator();
+		}
+
+		&.common {
+			.nameLabel {
+				fill: @implies-color;
+			}
+
+			&.implies .nameLabel {
+				fill: @font-color;
+			}
+		}
+
+		&.unique {
+			.nameLabel {
+				fill: @unique-color;
+			}
+		}
+
+		&:not(.dead) {
+			.deadIndicator {
+				display: none;
+			}
+		}
+
+		.deadIndicator {
+			stroke: @dead-color;
+		}
+	}
+
+	.cardinalitiesLabel {
+		font-size: @icon-size-views;
+		letter-spacing: @letter-spacing-large;
+	}
+
+	.subtreeIndicator {
+		&.excludes {
+			fill: @excludes-color;
+		}
+
+		&.implies {
+			fill: @implies-color;
+		}
+
+		&.closure {
+			fill: @closure-color;
+		}
+	}
+
+	.constraint {
+		path {
+			stroke-width: @stroke-width;
+			fill: none;
+		}
+
+		polygon {
+			stroke-width: @stroke-width-thin;
+		}
+
+		&.implies {
+			stroke: @implies-color;
+
+			polygon {
+				fill: @implies-color;
+			}
+		}
+
+		&.excludes {
+			stroke: @excludes-color;
+
+			polygon {
+				fill: @excludes-color;
+			}
+		}
+
+		&.closure {
+			stroke: @closure-color;
+
+			polygon {
+				fill: @closure-color;
+			}
+		}
+	}
+}
+
+.view-config-svg() {
+	.node {
+		&.common, &.unique {
+			.nameLabel {
+				fill: @font-color;
+			}
+		}
+
+		&.falseOptional .optionalIndicator {
+			.optionalIndicator();
+		}
+
+		.deadIndicator {
+			display: none;
+		}
+	}
+}
+
+.view-html() {
+	.node {
+		&.default {
+			background-color: @node-color;
+		}
+
+		&.hover {
+			background-color: @node-color-hover;
+		}
+
+		&.common {
+			.nameLabel {
+				color: @common-color;
+			}
+
+			&.implies .nameLabel {
+				color: @font-color;
+			}
+		}
+
+		&.unique {
+			.nameLabel {
+				color: @unique-color;
+			}
+		}
+
+		&.falseOptional .optionalIndicator {
+			color: @false-optional-color;
+		}
+
+		&.dead {
+			.nameLabel {
+				.striked-out(@dead-color);
+			}
+
+			&.excludes .nameLabel {
+				.striked-out(@font-color);
+			}
+
+			.striked-out(@color) {
+				@line-width: 3%;
+				background-image: linear-gradient(to bottom right, transparent calc(50% - @line-width), @color, transparent calc(50% + @line-width));
+			}
+		}
+
+		&.userSelected {
+			background-color: @user-selected-color;
+		}
+
+		&.userDeselected {
+			background-color: @user-deselected-color;
+		}
+
+		&.systemSelected {
+			background-color: @system-selected-color;
+		}
+
+		&.systemDeselected {
+			background-color: @system-deselected-color;
+		}
+
+		&.highlight {
+			background-color: @highlight-color;
+		}
+
+		&.excludes {
+			background-color: @excludes-color;
+		}
+
+		&.implies {
+			background-color: @implies-color;
+		}
+
+		&.closure {
+			background-color: @closure-color;
+
+			.subtreeIndicator.closure {
+				color: @font-color;
+			}
+		}
+	}
+
+	.subtreeIndicator {
+		&.excludes {
+			color: @excludes-color;
+		}
+
+		&.implies {
+			color: @implies-color;
+		}
+
+		&.closure {
+			color: @closure-color;
+		}
+	}
+}
+
+.view-config-html() {
+	.node {
+		&.common .nameLabel, &.unique .nameLabel, &.falseOptional .optionalIndicator {
+			color: @font-color;
+		}
+
+		&.dead {
+			.nameLabel, &.excludes .nameLabel {
+				background-image: unset;
+			}
+		}
+	}
+}
+
+.optionalIndicator() {
+	stroke: @node-color;
+	stroke-width: @stroke-width-thin;
+	fill: @gray-light;
+	fill-opacity: 0;
+}
+
+.falseOptionalIndicator() {
+	stroke: @false-optional-color;
+	stroke-width: @stroke-width-thin;
+	fill: @false-optional-color;
+	fill-opacity: 1;
+}

@@ -1,0 +1,23 @@
+.sideBar .content table {
+	width: 100%;
+
+	background-color: @gray-medium;
+
+	th {
+		background-color: @gray-dark;
+	}
+
+	th + th, td + td, td.two-rows-bottom {
+		text-align: right;
+	}
+
+	td {
+		&.two-rows-top {
+			border-bottom: none;
+		}
+
+		&.two-rows-bottom {
+			border-top: none;
+		}
+	}
+}

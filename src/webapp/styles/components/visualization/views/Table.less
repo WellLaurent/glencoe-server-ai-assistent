@@ -1,0 +1,21 @@
+table.Table {
+	margin-bottom: 2 * @line-height;
+
+	th {
+		background-color: @gray-medium;
+	}
+
+	th, td {
+		&:not(.nameLabel) {
+			text-align: center;
+		}
+	}
+
+	td.nameLabel {
+		padding-left: 0;
+	}
+
+	.constraintIndicators > *:not(:first-child) {
+		margin-left: @clearance-small;
+	}
+}

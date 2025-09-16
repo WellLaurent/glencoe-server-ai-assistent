@@ -1,0 +1,58 @@
+.menu {
+	.menu-color(@gray-dark, @gray-medium);
+
+	ol {
+		max-height: @line-height * 16;
+
+		border: none;
+
+		li {
+			.flex-horizontal();
+			.flex-center();
+
+			&.disabled .label {
+				.h();
+			}
+
+			&.separator {
+				min-height: @golden-ratio-complement * @line-height;
+			}
+
+			.icon {
+				margin-right: @clearance;
+			}
+
+			img.icon {
+				width: @icon-size-small;
+				height: @icon-size-small;
+			}
+
+			span.icon {
+				font-size: @icon-size-small;
+			}
+
+			span.icon.subMenuIndicator {
+				margin-right: 0;
+			}
+
+			.label {
+				.flex-fill();
+
+				max-width: 16rem;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
+	}
+}
+
+.menu-color(@background-color, @hover-color) {
+	.overlay(@background-color);
+
+	& ol li {
+		&:hover, &:active {
+			background-color: @hover-color;
+		}
+	}
+}

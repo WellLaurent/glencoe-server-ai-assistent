@@ -3,7 +3,7 @@
 build/
 data.out
 node_modules/
-ONPREMISES*.pdf
 pkg/content/*.pdf
 pkg/content/glencoe-server
 pkg/glencoe.tgz
+src/webapp/styles/*.css

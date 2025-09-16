@@ -160,6 +160,16 @@ function setsAreEqual (set1, set2) {
   return true;
 }
 
+exports.assertEqualIdSet = function (actualSet, expectedIds) {
+  const actualIdSet = new Set(Array.from(actualSet).map(element => element.getId()));
+  const expectedIdSet = new Set(expectedIds);
+  assert.strictEqual(actualIdSet.size, expectedIdSet.size, `Expected size: ${expectedIdSet.size} - Actual size: ${actualIdSet.size}`);
+
+  const difference1 = new Set([...actualIdSet].filter(id => !expectedIdSet.has(id)));
+  const difference2 = new Set([...expectedIdSet].filter(id => !actualIdSet.has(id)));
+  assert.strictEqual(difference1.size + difference2.size, 0, `Expected: ${Array.from(expectedIdSet).join(', ')} - Actual: ${Array.from(actualIdSet).join(', ')}`);
+};
+
 exports.fama = {};
 
 exports.fama.testAnalysis = function (gfmFile, analysisId, expected) {
