@@ -4,12 +4,10 @@ In den folgenden Abschnitten wird die Einrichtung eines Entwicklungssystems für
 Glencoe setzt ein unixoides System (z.B. macOS, Linux oder FreeBSD) mit einer entsprechenden Shell voraus. Für die Entwicklung unter Microsoft Windows wird die Verwendung des [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) empfohlen.
 
 ## Repositories
-Die drei Git-Repositories *glencoe-lib*, *glencoe-webapp* und *glencoe-server* müssen jeweils in ein gleichlautendes Verzeichnis geklont werden. Diese drei Verzeichnisse müssen in einem beliebigen Verzeichnis (hier: *~/glencoe*) zusammengefasst werden:
+Zunächst muss das Git-Repository *glencoe-server* geklont werden:
 
 	mkdir ~/glencoe
 	cd ~/glencoe
-	git clone https://github.com/glnc/glencoe-lib.git
-	git clone https://github.com/glnc/glencoe-webapp.git
 	git clone https://github.com/glnc/glencoe-server.git
 
 Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe aber nicht benötigt werden:
