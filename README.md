@@ -18,16 +18,6 @@ Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe 
 * https://github.com/glnc/glencoe-solvers.git: Die von *glencoe-server* vorausgesetzten Kommandozeilenwerkzeuge für die Analyse von Feature-Modellen
 * https://github.com/glnc/glencoe-keygen.git: Ein Kommandozeilenwerkzeug zur Erstellung von Lizenzschlüsseldateien für *glencoe-server*
 
-### Studentische Projekte
-
-Studierende der Hochschule Trier arbeiten auf einem separaten Git-Server (https://gitlab.rlp.net). Die Pfade zu den Git-Repositories müssen beim initialen Klonen dementsprechend angepasst werden:
-
-	git clone https://gitlab.rlp.net/glencoe/glencoe-lib.git
-	git clone https://gitlab.rlp.net/glencoe/glencoe-webapp.git
-	git clone https://gitlab.rlp.net/glencoe/glencoe-server.git
-
-Bei jedem Release wird der master-Branch auf GitHub mit dem master-Branch auf gitlab.rlp.net synchronisiert. Neue Feature-Branches sollten daher stets vom master-Branch abzweigen.
-
 ## Voraussetzungen
 ### Laufzeitumgebung
 Die Laufzeitumgebung Node.js in der Version 22 LTS muss zunächst manuell installiert werden:
