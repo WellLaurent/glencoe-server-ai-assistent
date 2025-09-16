@@ -153,10 +153,13 @@ function setupSessionManagement (app, redisConfiguration) {
 function setupContext (app) {
   app.use(httpContext.middleware);
 
-  app.use((request, response, next) => {
-    httpContext.ns.bindEmitter(request);
-    httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));
-    next();
+  app.use(async (request, response, next) => {
+    try {
+      httpContext.set(I18N.CONTEXT, I18N.getMatchingLocale(request));
+      return next();
+    } catch (error) {
+      return next(error);
+    }
   });
 }
 
