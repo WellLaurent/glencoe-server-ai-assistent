@@ -2,12 +2,12 @@ const fs = require('fs');
 const path = require('path');
 
 const I18N = require('../../I18N');
-const md2html = require('../../md/convert').md2html;
+const md2html = require('../../../md/convert').md2html;
 const Router = require('./Router');
 
 const MARKDOWN_EXTENSION = '.md';
 
-const mdDirectory = path.join(path.dirname(require.main.filename), 'md');
+const mdDirectory = path.join(path.dirname(require.main.filename), '..', 'webapp');
 const mdFilenames = fs.readdirSync(mdDirectory).filter(fileName => path.extname(fileName) === MARKDOWN_EXTENSION);
 
 const mdFiles = new Map();
