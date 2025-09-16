@@ -75,7 +75,8 @@
 	},
 	"semistandard": {
 		"ignore": [
-			"src/lib/model/term/parser/grammar.js"
+			"src/lib/model/term/parser/grammar.js",
+			"src/webpage"
 		],
 		"globals": [
 			"suite",
