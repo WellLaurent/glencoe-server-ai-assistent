@@ -1,13 +1,11 @@
 const assert = require('assert');
 
-const glencoe = require('glencoe-lib');
-const Analysis = glencoe.Analysis;
-const FeatureType = glencoe.FeatureType;
-
-const Utils = require('../Utils');
-const SolverFarm = require('../src/solver/SolverFarm');
-
+const Analysis = require('../../src/lib/model/Analysis');
+const FeatureType = require('../../src/lib/model/FeatureType');
 const License = require('../src/License');
+const SolverFarm = require('../src/solver/SolverFarm');
+const Utils = require('../Utils');
+
 License.disable();
 
 suite('SolverFarm.executeAnalysis()', function () {

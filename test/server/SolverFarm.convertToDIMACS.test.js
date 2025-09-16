@@ -1,11 +1,10 @@
 const assert = require('assert');
 
-const FeatureType = require('glencoe-lib').FeatureType;
-
-const Utils = require('../Utils');
-const SolverFarm = require('../src/solver/SolverFarm');
-
+const FeatureType = require('../../src/lib/model/FeatureType');
 const License = require('../src/License');
+const SolverFarm = require('../src/solver/SolverFarm');
+const Utils = require('../Utils');
+
 License.disable();
 
 suite('SolverFarm.convertToDIMACS()', function () {
