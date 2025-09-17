@@ -2,7 +2,6 @@ const GFMExporter = require('../../../lib/glencoe-lib').GFMExporter;
 
 const EventEmitter = require('../common/EventEmitter');
 const FetchUtils = require('./FetchUtils');
-const Settings = require('../common/Settings');
 const Toast = require('../common/Toast');
 
 const ROUTE_WEBAPP = '/webapp';
@@ -87,10 +86,9 @@ AccountProxy.getSettings = function () {
   return signedInUser && signedInUser.settings ? signedInUser.settings : null;
 };
 
-AccountProxy.updateSettings = function () {
+AccountProxy.updateSettings = function (localSettings) {
   if (AccountProxy.isSignedIn()) {
     const accountSettings = AccountProxy.getSettings();
-    const localSettings = Settings.exportLocalSettings();
 
     if (!accountSettings) {
       AccountProxy.storeSettings(localSettings);

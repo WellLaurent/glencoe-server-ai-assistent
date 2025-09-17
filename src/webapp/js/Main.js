@@ -670,7 +670,7 @@ function setupModelStorage () {
 function setupAccountProxy () {
   AccountProxy.once(AccountProxy.SIGN_IN, isSignedIn => {
     if (isSignedIn) {
-      AccountProxy.updateSettings();
+      AccountProxy.updateSettings(Settings.exportLocalSettings());
 
       if (!AccountProxy.hasSettings() && AccountProxy.getAuthenticationProvider() !== glencoe.AuthenticationProvider.LOCAL) {
         PrivacyPolicyForm.show();
