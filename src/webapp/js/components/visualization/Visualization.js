@@ -77,9 +77,9 @@ class Visualization extends Component {
     this.originalViewSizes = new PositionStorage();
 
     if (Detector.isMobileDevice()) {
-      new GesturePinchHandler(this);
+      new GesturePinchHandler(this); // eslint-disable-line no-new
     } else {
-      new MouseWheelHandler(this);
+      new MouseWheelHandler(this); // eslint-disable-line no-new
     }
   }
 
@@ -179,9 +179,9 @@ class Visualization extends Component {
     this.resetDrag();
 
     if (Detector.isMobileDevice()) {
-      new GestureTapHandler(this);
+      new GestureTapHandler(this); // eslint-disable-line no-new
     } else {
-      new MouseClickHandler(this);
+      new MouseClickHandler(this); // eslint-disable-line no-new
     }
   }
 

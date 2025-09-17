@@ -80,7 +80,7 @@ class VisualizationGroup extends Component {
     this.visualization = new Visualization();
     this.element.appendChild(this.visualization.getElement());
 
-    new FeatureContextMenu(this);
+    new FeatureContextMenu(this); // eslint-disable-line no-new
 
     this.featureModelPropertiesForm = new FeatureModelPropertiesForm(this.element);
     this.featurePropertiesForm = new FeaturePropertiesForm(this.element);
