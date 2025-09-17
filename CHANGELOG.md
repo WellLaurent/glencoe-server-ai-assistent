@@ -1,5 +1,8 @@
 # Changelog
 
+## NEXT
+* Minor improvements and fixes
+
 ## 2022-12-12
 * Increased timeout for analyses from 30 seconds to 240 seconds
 

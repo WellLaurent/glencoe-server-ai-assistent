@@ -22,10 +22,6 @@ Die Laufzeitumgebung Node.js in der Version 22 LTS muss zunächst manuell instal
 
 [Node.js](https://nodejs.org/)
 
-Unter Linux und WSL kann Node.js über den jeweiligen Paketmanager installiert werden:
-
-[Installing Node.js via package manager](https://nodejs.org/en/download/package-manager)
-
 Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neueste Version aktualisiert werden:
 
 	sudo npm update -g npm
@@ -44,7 +40,7 @@ Zunächst muss PostgreSQL 17.x installiert werden:
 
 Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
 
-[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/4.18/role_dialog.html)
+[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
 
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
@@ -87,7 +83,7 @@ Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die 
 	sh test.sh
 	cd ..
 
-Der Kompilieren wurde nur unter Ubuntu 16.04 LTS (*xenial*) getestet. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
+Der Kompilieren wurde unter Ubuntu 18.04 LTS (*bionic*) getestet. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
 
 ## Build-Prozess
 Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um sie ausführen zu können, muss zunächst in das Verzeichnis gewechselt werden:
@@ -105,23 +101,23 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 ### Aktualisierung aller Entwicklungs- und Laufzeitabhängigkeiten
 	npm run update
 
-### Erstellung eines ESLint-Reports
+### Erstellung eines semistandard-Reports
 	npm run lint
 
-### Ausführung der Unit-Tests
+### Ausführung der Tests (Prüfung auf zyklische Abhängigkeiten, Unit-Tests)
 	npm run test
 
 ### Erstellung eines Debug-Builds
 	npm run debug
 
-* ESLint-Report
+* semistandard-Report
 * Keine Unit-Tests
 * JavaScript- und CSS-Dateien werden nicht minifiziert
 
 ### Erstellung eines Release-Builds
 	npm run build
 
-* ESLint-Report
+* semistandard-Report
 * Keine Unit-Tests
 * Minifizierte JavaScript- und CSS-Dateien
 
@@ -138,23 +134,23 @@ Das so erzeugte Installationsarchiv liegt anschließend im Verzeichnis *glencoe-
 ## Ausführung
 Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
 
-	node build/Glencoe.js --help
+	node build/server/Glencoe.js --help
 
 ### Lizenzdatei
 Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben werden:
 
-	node build/Glencoe.js --license config/glencoe.key [...]
+	node build/server/Glencoe.js --license config/glencoe.key [...]
 
 Eine gültige Lizendatei findet sich unter *glencoe-server/config/glencoe.key*.
 
 ### HTTP
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
 
-	node build/Glencoe.js [...] --http
+	node build/server/Glencoe.js [...] --http
 
 Optional kann eine abweichende Portnummer angegeben werden:
 
-	node build/Glencoe.js [...] --http 8080
+	node build/server/Glencoe.js [...] --http 8080
 
 Um die Ausführung im HTTP-Modus zu vereinfachen kann auch das Build-Skript *start* verwendet werden. Es startet Glencoe im HTTP-Modus an Port 8080:
 
@@ -165,14 +161,14 @@ Für den produktiven Einsatz wird aus Gründen des Datenschutzes eine verschlüs
 
 Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 
-	node build/Glencoe.js [...]
+	node build/server/Glencoe.js [...]
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
 Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql* oder *--couchdb* sowie *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
-	node build/Glencoe.js [...]
+	node build/server/Glencoe.js [...]
 		--postgresql config/postgresql.debug.json
 		--redis config/redis.debug.json
 		--smtp config/smtp.debug.json
@@ -180,7 +176,7 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Ko
 
 Oder mit Anbindung an CouchDB:
 
-	node build/Glencoe.js [...]
+	node build/server/Glencoe.js [...]
 		--couchdb config/couchdb.debug.json
 		--redis config/redis.debug.json
 		--smtp config/smtp.debug.json

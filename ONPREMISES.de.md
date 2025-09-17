@@ -17,13 +17,13 @@ Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
 #### PostgreSQL
-Zunächst muss PostgreSQL 12.x installiert werden:
+Zunächst muss PostgreSQL 17.x installiert werden:
 
 [PostgreSQL](https://www.postgresql.org)
 
 Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
 
-[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/4.18/role_dialog.html)
+[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
 
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
@@ -39,9 +39,9 @@ Anschließend sollte ein Datenbank-Nutzer mit Administrator-Rechten angelegt wer
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
 #### Redis
-Redis 5.x muss installiert und ggf. konfiguriert werden:
+Redis 8.x muss installiert und ggf. konfiguriert werden:
 
-[Redis: Quick Start](https://redis.io/topics/quickstart)
+[Redis](https://redis.io/)
 
 Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
 
@@ -114,7 +114,7 @@ Für den Betrieb von Glencoe wird eine gültige, individuelle Lizenzdatei voraus
 ### SSL-Schlüsselpaar
 Zudem wird für den Betrieb im HTTPS-Modus ein SSL-Schlüsselpaar im PEM-Format vorausgesetzt:
 
-[Ubuntu: Certificates](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html.en)
+[Ubuntu: Certificates](https://documentation.ubuntu.com/server/explanation/security/certificates/)
 
 Die zwei Zertifikatsdateien *public.pem* und *private.pem* sollten im Verzeichnis */etc/ssl* liegen.
 
@@ -234,10 +234,7 @@ Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth
 
 Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
 
-Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0 Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden:
-
-![Google OAuth 2.0 API-Anmeldedaten](./assets/images/google-oauth2-credentials.de.png)
-![Neue Google OAuth 2.0 Client-ID anlegen](./assets/images/google-oauth2-clientid.de.png)
+Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0 Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden.
 
 Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in der o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
 

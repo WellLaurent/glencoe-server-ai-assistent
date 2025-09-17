@@ -17,13 +17,13 @@ Users are authenticated via a local user management with email and password or v
 If no database connection is required, the following sections can be skipped.
 
 #### PostgreSQL
-First, PostgreSQL 12.x must be installed:
+First, PostgreSQL 17.x must be installed:
 
 [PostgreSQL](https://www.postgresql.org)
 
 Then a database user with the rights to log in (LOGIN) and create databases (CREATEDB) should be created, e.g. via the web interface pgAdmin. Instructions can be found here:
 
-[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/4.18/role_dialog.html)
+[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
 
 The user name and the chosen password will be needed later and should therefore be noted down.
 
@@ -39,9 +39,9 @@ Then a database user with administrator rights should be created, e.g. via the F
 The user name and the chosen password will be needed later and should therefore be noted down.
 
 #### Redis
-Redis 5.x must be installed and configured if necessary:
+Redis 8.x must be installed and configured if necessary:
 
-[Redis: Quick Start](https://redis.io/topics/quickstart)
+[Redis](https://redis.io/)
 
 If access to Redis has been protected with a password, it should also be noted.
 
@@ -114,7 +114,7 @@ A valid, individual license file is required to operate Glencoe. You will receiv
 ### SSL key pair
 In addition, an SSL key pair in PEM format is required for operation in HTTPS mode:
 
-[Ubuntu: Certificates](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html.en)
+[Ubuntu: Certificates](https://documentation.ubuntu.com/server/explanation/security/certificates/)
 
 The two certificate files *public.pem* and *private.pem* should be located in the directory */etc/ssl*.
 

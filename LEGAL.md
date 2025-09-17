@@ -28,7 +28,7 @@ c.bettinger@hochschule-trier.de
 www.hochschule-trier.de/go/bettinger
 
 ### Data protection officer
-Prof. Dr. Konstantin Knorr  
+Prof. Dr. Anna Donner de Ceiba 
 datenschutz@hochschule-trier.de
 
 ## Privacy policy
