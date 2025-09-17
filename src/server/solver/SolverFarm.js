@@ -1,3 +1,5 @@
+/* eslint prefer-promise-reject-errors: "off" */
+
 const httpContext = require('express-http-context'); // must be the first required module
 
 const glencoe = require('../../lib/glencoe-lib');
