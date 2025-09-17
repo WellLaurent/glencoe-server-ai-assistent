@@ -1,4 +1,5 @@
-const Event = require('../../../../../lib/Event');
+const Event = require('glencoe-lib').Event;
+
 const IconLabelButton = require('../../IconLabelButton');
 
 class BrowseButton extends IconLabelButton {

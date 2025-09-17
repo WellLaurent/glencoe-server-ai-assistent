@@ -1,6 +1,7 @@
+const Event = require('glencoe-lib').Event;
+
 const Component = require('../../Component');
 const Constants = require('../../Constants');
-const Event = require('../../../../../lib/Event');
 
 class SearchInput extends Component {
   constructor () {

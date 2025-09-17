@@ -1,4 +1,5 @@
-const FormulaField = require('../../lib/formula/FormulaField');
+const FormulaField = require('glencoe-lib').FormulaField;
+
 const SATSolver = require('./SATSolver');
 
 class SharpSATSolver extends SATSolver {

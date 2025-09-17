@@ -1,6 +1,7 @@
 const BigNumber = require('bignumber.js');
 
-const Analysis = require('../../../lib/model/Analysis');
+const Analysis = require('glencoe-lib').Analysis;
+
 const SATSolver = require('../SATSolver');
 
 const CMD = 'picosat';

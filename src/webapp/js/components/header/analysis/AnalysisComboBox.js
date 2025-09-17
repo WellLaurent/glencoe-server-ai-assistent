@@ -1,5 +1,6 @@
+const Event = require('glencoe-lib').Event;
+
 const ComboBox = require('../../ComboBox');
-const Event = require('../../../../../lib/Event');
 const SolverProxy = require('../../../communication/SolverProxy');
 
 class AnalysisComboBox extends ComboBox {

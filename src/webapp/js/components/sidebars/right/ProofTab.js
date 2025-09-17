@@ -1,4 +1,5 @@
-const FeatureModel = require('../../../../../lib/model/FeatureModel');
+const FeatureModel = require('glencoe-lib').FeatureModel;
+
 const ProofComboBox = require('./ProofComboBox');
 const ProofList = require('./ProofList');
 const SideBarTab = require('../SideBarTab');

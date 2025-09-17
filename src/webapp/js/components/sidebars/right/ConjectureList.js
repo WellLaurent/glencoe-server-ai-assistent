@@ -1,4 +1,5 @@
-const Event = require('../../../../../lib/Event');
+const Event = require('glencoe-lib').Event;
+
 const SideBarList = require('../SideBarList');
 
 class ConjectureList extends SideBarList {

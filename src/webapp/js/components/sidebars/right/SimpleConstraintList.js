@@ -1,4 +1,5 @@
-const Constraint = require('../../../../../lib/model/Constraint');
+const Constraint = require('glencoe-lib').Constraint;
+
 const ConstraintList = require('./ConstraintList');
 
 class SimpleConstraintList extends ConstraintList {

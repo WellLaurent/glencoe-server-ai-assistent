@@ -1,6 +1,7 @@
+const HTML = require('glencoe-lib').HTML;
+
 const AccountProxy = require('../../communication/AccountProxy');
 const Component = require('../Component');
-const HTML = require('../../../../lib/dom/HTML');
 const IconButton = require('../IconButton');
 const Settings = require('../../common/Settings');
 const SideBarPosition = require('./SideBarPosition');
