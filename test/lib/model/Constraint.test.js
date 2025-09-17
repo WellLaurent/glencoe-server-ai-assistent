@@ -1,3 +1,5 @@
+/* eslint no-new: "off" */
+
 const assert = require('assert');
 
 const Utils = require('../../Utils');
