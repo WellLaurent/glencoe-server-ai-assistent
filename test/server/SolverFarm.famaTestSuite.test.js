@@ -1,9 +1,11 @@
 const BigNumber = require('bignumber.js');
 
-const Analysis = require('../../src/lib/model/Analysis');
-const License = require('../src/License');
+const glencoe = require('glencoe-lib');
+const Analysis = glencoe.Analysis;
+
 const Utils = require('../Utils');
 
+const License = require('../src/License');
 License.disable();
 
 suite('FaMa Test Suite v1.2', function () {
