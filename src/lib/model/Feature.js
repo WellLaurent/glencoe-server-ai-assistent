@@ -325,7 +325,7 @@ class Feature extends Model {
       throw new TypeError("Argument 'feature' must be of type 'Feature'");
     }
 
-    return this.getChildren().hasOwnProperty(feature.getId());
+    return Object.prototype.hasOwnProperty.call(this.getChildren(), feature.getId());
   }
 
   addChild (child, childIndex = null) {
