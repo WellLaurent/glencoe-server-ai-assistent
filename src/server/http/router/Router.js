@@ -3,7 +3,7 @@ const express = require('express');
 exports.WEBAPP_ROUTE = '/webapp';
 
 exports.create = function () {
-  return express.Router(); // eslint-disable-line new-cap
+  return express.Router();
 };
 
 exports.createRedirect = function (location) {

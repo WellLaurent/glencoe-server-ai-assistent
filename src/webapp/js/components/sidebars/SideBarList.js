@@ -284,11 +284,11 @@ class SideBarList extends Component {
     return input.readOnly === false;
   }
 
-  onListItemLabelChanged (item, newListItemLabel) { // eslint-disable-line no-unused-vars
+  onListItemLabelChanged (item, newListItemLabel) {
     return true;
   }
 
-  getIndicatorClass (item) { // eslint-disable-line no-unused-vars
+  getIndicatorClass (item) {
     return SideBarList.INDICATOR_DEFAULT;
   }
 
@@ -327,15 +327,15 @@ class SideBarList extends Component {
     return item.toString();
   }
 
-  onHover (item) { // eslint-disable-line no-unused-vars
+  onHover (item) {
     // intentionally left blank
   }
 
-  onClick (item) { // eslint-disable-line no-unused-vars
+  onClick (item) {
     // intentionally left blank
   }
 
-  onOpen (item) { // eslint-disable-line no-unused-vars
+  onOpen (item) {
     // intentionally left blank
   }
 
@@ -343,7 +343,7 @@ class SideBarList extends Component {
     this.selectedItem = item;
   }
 
-  onDelete (item) { // eslint-disable-line no-unused-vars
+  onDelete (item) {
     if (this.indicators) {
       this.indicators.delete(item);
     }

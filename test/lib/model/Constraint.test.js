@@ -14,10 +14,10 @@ const ImpliesTerm = require('../../src/model/term/ImpliesTerm');
 suite('new Constraint()', () => {
   test('should not allow creation of constraint with invalid characters in ID', () => {
     assert.throws(() => {
-      new Constraint('te"st', new FeatureTerm(new Feature(generateUniqueId(), generateUniqueId()))); // eslint-disable-line no-new
+      new Constraint('te"st', new FeatureTerm(new Feature(generateUniqueId(), generateUniqueId())));
     });
     assert.throws(() => {
-      new Constraint('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new FeatureTerm(new Feature(generateUniqueId(), generateUniqueId()))); // eslint-disable-line no-new
+      new Constraint('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new FeatureTerm(new Feature(generateUniqueId(), generateUniqueId())));
     });
   });
 });

@@ -43,7 +43,7 @@ class ContextMenu extends Menu {
     }
   }
 
-  onShowContextMenu (x, y, event) { // eslint-disable-line no-unused-vars
+  onShowContextMenu (x, y, event) {
     return super.onShow(x, y);
   }
 }

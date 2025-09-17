@@ -19,7 +19,7 @@ class Term {
     return false;
   }
 
-  clone (featureModel) { // eslint-disable-line no-unused-vars
+  clone (featureModel) {
     throw new Error('Term.clone() is abstract');
   }
 
@@ -31,7 +31,7 @@ class Term {
     throw new Error('Term._toSPASS() is abstract');
   }
 
-  toString (options = null) { // eslint-disable-line no-unused-vars
+  toString (options = null) {
     throw new Error('Term.toString() is abstract');
   }
 }

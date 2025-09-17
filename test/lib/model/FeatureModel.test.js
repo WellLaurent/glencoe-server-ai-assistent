@@ -101,19 +101,19 @@ suite('FeatureModel.containsGENORGroup()', () => {
 suite('new FeatureModel()', () => {
   test('should not allow creation of feature model with invalid characters in ID', () => {
     assert.throws(() => {
-      new FeatureModel('te"st', 'Truck', new Feature(Common.generateUniqueID(), 'Truck')); // eslint-disable-line no-new
+      new FeatureModel('te"st', 'Truck', new Feature(Common.generateUniqueID(), 'Truck'));
     });
     assert.throws(() => {
-      new FeatureModel('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck', new Feature(Common.generateUniqueID(), 'Truck')); // eslint-disable-line no-new
+      new FeatureModel('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck', new Feature(Common.generateUniqueID(), 'Truck'));
     });
   });
 
   test('should not allow creation of feature model with invalid characters in name', () => {
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), 'te"st', new Feature(Common.generateUniqueID(), 'Truck')); // eslint-disable-line no-new
+      new FeatureModel(Common.generateUniqueID(), 'te"st', new Feature(Common.generateUniqueID(), 'Truck'));
     });
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new Feature(Common.generateUniqueID(), 'Truck')); // eslint-disable-line no-new
+      new FeatureModel(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new Feature(Common.generateUniqueID(), 'Truck'));
     });
   });
 
@@ -125,7 +125,7 @@ suite('new FeatureModel()', () => {
     truck.addChild(engine);
 
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), 'Truck', truck); // eslint-disable-line no-new
+      new FeatureModel(Common.generateUniqueID(), 'Truck', truck);
     });
   });
 
@@ -152,8 +152,8 @@ suite('new FeatureModel()', () => {
     const truck2 = new Feature(rootFeatureId, 'Truck', true, FeatureType.FEATURE);
 
     assert.doesNotThrow(() => {
-      new FeatureModel(Common.generateUniqueID(), 'Truck1', truck1); // eslint-disable-line no-new
-      new FeatureModel(Common.generateUniqueID(), 'Truck2', truck2); // eslint-disable-line no-new
+      new FeatureModel(Common.generateUniqueID(), 'Truck1', truck1);
+      new FeatureModel(Common.generateUniqueID(), 'Truck2', truck2);
     });
   });
 

@@ -325,7 +325,7 @@ class Feature extends Model {
       throw new TypeError("Argument 'feature' must be of type 'Feature'");
     }
 
-    return this.getChildren().hasOwnProperty(feature.getId()); // eslint-disable-line no-prototype-builtins
+    return this.getChildren().hasOwnProperty(feature.getId());
   }
 
   addChild (child, childIndex = null) {

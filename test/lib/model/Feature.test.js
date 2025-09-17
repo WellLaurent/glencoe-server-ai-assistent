@@ -8,19 +8,19 @@ const FeatureModel = require('../../src/model/FeatureModel');
 suite('new Feature()', () => {
   test('should not allow creation of feature with invalid characters in ID', () => {
     assert.throws(() => {
-      new Feature('te\\st', 'Truck'); // eslint-disable-line no-new
+      new Feature('te\\st', 'Truck');
     });
     assert.throws(() => {
-      new Feature('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck'); // eslint-disable-line no-new
+      new Feature('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck');
     });
   });
 
   test('should not allow creation of feature with invalid characters in name', () => {
     assert.throws(() => {
-      new Feature(Common.generateUniqueID(), 'te\\st'); // eslint-disable-line no-new
+      new Feature(Common.generateUniqueID(), 'te\\st');
     });
     assert.throws(() => {
-      new Feature(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">'); // eslint-disable-line no-new
+      new Feature(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">');
     });
   });
 });

@@ -131,7 +131,7 @@ function removeLeadingUnderscores (id) {
 }
 
 exports.restoreAllFeatureModels = function (userId, callback) {
-  getDatabase(userId).list({ include_docs: true }, (error, result) => { // eslint-disable-line camelcase
+  getDatabase(userId).list({ include_docs: true }, (error, result) => {
     if (error) {
       callback(error, null);
     } else {

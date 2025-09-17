@@ -308,7 +308,7 @@ module.exports = router;
 passport.use(new LocalStrategy({ usernameField: 'email' }, (email, password, done) => {
   const userLocale = httpContext.get(I18N.CONTEXT);
 
-  User.restore(getIdByEmail(email), (error, user) => { // eslint-disable-line consistent-return
+  User.restore(getIdByEmail(email), (error, user) => {
     if (error) {
       return done(new Error(I18N.t(userLocale, 'AccountDoesNotExistOrPasswordMismatch_email', { email })), null);
     } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
@@ -316,7 +316,7 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, (email, password, don
     } else if (!user.activated) {
       return done(new Error(I18N.t(userLocale, 'AccountNotActivated')), null);
     } else {
-      bcrypt.compare(password, user.password, (error, result) => { // eslint-disable-line consistent-return
+      bcrypt.compare(password, user.password, (error, result) => {
         if (error) {
           return done(error, null);
         } else if (!result) {

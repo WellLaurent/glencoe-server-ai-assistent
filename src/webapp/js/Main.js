@@ -293,7 +293,7 @@ function onAnalysisSuccess (data) {
       featureModel.setPossibleConfigurations(possibleConfigurations);
       toastMessages.push(t('PossibleConfigurationsFound_formattedNumber_sc', {
         formattedNumber: Common.formatBigInteger(possibleConfigurations),
-        smart_count: possibleConfigurations.isZero() ? 0 : (possibleConfigurations.isGreaterThan(1) ? 2 : 1) // eslint-disable-line camelcase
+        smart_count: possibleConfigurations.isZero() ? 0 : (possibleConfigurations.isGreaterThan(1) ? 2 : 1)
       }));
       break;
     }

@@ -121,7 +121,7 @@ class Overlay extends Component {
     }
   }
 
-  onShow (x, y) { // eslint-disable-line no-unused-vars
+  onShow (x, y) {
     return true;
   }
 

@@ -37,7 +37,7 @@ class Model {
     return INVALID_IDENTIFIER_CHARS;
   }
 
-  _onModification (modification) { // eslint-disable-line no-unused-vars
+  _onModification (modification) {
     // intentionally left blank
   }
 

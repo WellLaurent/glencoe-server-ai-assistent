@@ -15,7 +15,7 @@ router.get('/callback', passport.authenticate('google'), Router.createRedirect(R
 
 exports.setup = function (credentials) {
   passport.use(new GoogleStrategy(credentials, (token, refreshToken, profile, done) => {
-    User.restore(getUserId(profile), (error, restoredUser) => { // eslint-disable-line consistent-return
+    User.restore(getUserId(profile), (error, restoredUser) => {
       if (error) {
         const newUser = new User(AuthenticationProvider.GOOGLE, profile.id, profile.emails[0].value);
         newUser.activated = true;

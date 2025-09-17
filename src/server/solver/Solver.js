@@ -125,11 +125,11 @@ class Solver {
     return TempFile.write(fileContent);
   }
 
-  parseSAT (output) { // eslint-disable-line no-unused-vars
+  parseSAT (output) {
     throw new Error('Unable to determine satisfiability');
   }
 
-  parseSHARPSAT (output) { // eslint-disable-line no-unused-vars
+  parseSHARPSAT (output) {
     throw new Error('Unable to determine the number of satisfying assignments');
   }
 
@@ -147,7 +147,7 @@ class Solver {
     return result;
   }
 
-  getConjectureFileContent (formula, conjecture) { // eslint-disable-line no-unused-vars
+  getConjectureFileContent (formula, conjecture) {
     throw new Error('Unable to get file content');
   }
 
