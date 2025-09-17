@@ -1,6 +1,6 @@
 const hammer = require('hammerjs');
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../lib/glencoe-lib');
 const HTML = glencoe.HTML;
 
 const Component = require('../Component');

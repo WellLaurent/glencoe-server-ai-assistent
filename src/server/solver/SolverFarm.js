@@ -1,6 +1,6 @@
 const httpContext = require('express-http-context'); // must be the first required module
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const Common = glencoe.Common;
 const ConfigurationMode = glencoe.ConfigurationMode;

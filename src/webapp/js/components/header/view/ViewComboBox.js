@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../../lib/glencoe-lib');
 
 const ComboBox = require('../../ComboBox');
 const Detector = require('../../../common/Detector');

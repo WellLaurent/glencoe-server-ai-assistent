@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../../lib/glencoe-lib');
 const Common = glencoe.Common;
 const HTML = glencoe.HTML;
 const TermParser = glencoe.TermParser;

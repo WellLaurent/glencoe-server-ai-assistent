@@ -1,4 +1,4 @@
-const Event = require('glencoe-lib').Event;
+const Event = require('../../../lib/glencoe-lib').Event;
 
 const FileUtils = require('../common/FileUtils');
 const Settings = require('../common/Settings');

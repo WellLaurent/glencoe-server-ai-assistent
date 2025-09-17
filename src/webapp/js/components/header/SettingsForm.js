@@ -1,4 +1,4 @@
-const HTML = require('glencoe-lib').HTML;
+const HTML = require('../../../../lib/glencoe-lib').HTML;
 
 const I18N = require('../../I18N');
 const ModalPropertiesForm = require('../overlays/ModalPropertiesForm');

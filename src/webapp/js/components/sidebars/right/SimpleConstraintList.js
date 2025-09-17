@@ -1,4 +1,4 @@
-const Constraint = require('glencoe-lib').Constraint;
+const Constraint = require('../../../../../lib/glencoe-lib').Constraint;
 
 const ConstraintList = require('./ConstraintList');
 

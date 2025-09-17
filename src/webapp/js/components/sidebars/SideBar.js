@@ -1,4 +1,4 @@
-const HTML = require('glencoe-lib').HTML;
+const HTML = require('../../../../lib/glencoe-lib').HTML;
 
 const AccountProxy = require('../../communication/AccountProxy');
 const Component = require('../Component');

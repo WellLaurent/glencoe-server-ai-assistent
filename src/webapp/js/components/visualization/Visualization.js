@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../lib/glencoe-lib');
 const Configuration = glencoe.Configuration;
 const ConstraintDisplay = glencoe.ConstraintDisplay;
 const CSSClass = glencoe.CSSClass;

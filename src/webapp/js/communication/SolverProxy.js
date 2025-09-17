@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const FormulaField = glencoe.FormulaField;
 const SolverError = glencoe.SolverError;

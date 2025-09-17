@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const FeatureType = glencoe.FeatureType;
 

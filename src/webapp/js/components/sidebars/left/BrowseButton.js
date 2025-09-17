@@ -1,4 +1,4 @@
-const Event = require('glencoe-lib').Event;
+const Event = require('../../../../../lib/glencoe-lib').Event;
 
 const IconLabelButton = require('../../IconLabelButton');
 

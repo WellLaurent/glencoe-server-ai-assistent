@@ -1,4 +1,4 @@
-const FormulaField = require('glencoe-lib').FormulaField;
+const FormulaField = require('../../lib/glencoe-lib').FormulaField;
 
 const SATSolver = require('./SATSolver');
 

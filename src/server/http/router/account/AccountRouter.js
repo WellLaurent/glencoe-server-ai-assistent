@@ -1,4 +1,4 @@
-const AuthenticationProvider = require('glencoe-lib').AuthenticationProvider;
+const AuthenticationProvider = require('../../../../lib/glencoe-lib').AuthenticationProvider;
 
 const FeatureModel = require('../../../db/dao/FeatureModel');
 const GoogleOAuth2Router = require('./GoogleOAuth2Router');

@@ -1,4 +1,4 @@
-const AuthenticationProvider = require('glencoe-lib').AuthenticationProvider;
+const AuthenticationProvider = require('../../../../../lib/glencoe-lib').AuthenticationProvider;
 
 const AccountProxy = require('../../../communication/AccountProxy');
 const Menu = require('../../overlays/Menu');

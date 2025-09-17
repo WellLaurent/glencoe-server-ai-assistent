@@ -2,7 +2,7 @@ const assert = require('assert');
 const BigNumber = require('bignumber.js');
 const fs = require('fs');
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const AndTerm = glencoe.AndTerm;
 const Conjecture = glencoe.Conjecture;

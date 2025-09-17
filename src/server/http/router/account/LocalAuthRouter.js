@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const LocalStrategy = require('passport-local').Strategy;
 const passport = require('passport');
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../lib/glencoe-lib');
 const AuthenticationProvider = glencoe.AuthenticationProvider;
 const Common = glencoe.Common;
 

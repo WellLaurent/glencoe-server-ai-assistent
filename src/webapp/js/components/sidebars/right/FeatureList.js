@@ -1,6 +1,6 @@
 const hammer = require('hammerjs');
 
-const Event = require('glencoe-lib').Event;
+const Event = require('../../../../../lib/glencoe-lib').Event;
 
 const Detector = require('../../../common/Detector');
 const IconButton = require('../../IconButton');

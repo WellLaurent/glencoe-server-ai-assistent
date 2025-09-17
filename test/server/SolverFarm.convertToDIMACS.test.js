@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const FeatureType = require('glencoe-lib').FeatureType;
+const FeatureType = require('../../src/lib/glencoe-lib').FeatureType;
 
 const Utils = require('../Utils');
 const SolverFarm = require('../src/solver/SolverFarm');

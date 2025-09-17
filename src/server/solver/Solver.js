@@ -2,7 +2,7 @@ const httpContext = require('express-http-context'); // must be the first requir
 
 const proc = require('child_process');
 
-const Common = require('glencoe-lib').Common;
+const Common = require('../../lib/glencoe-lib').Common;
 
 const I18N = require('../I18N');
 const TempFile = require('./TempFile');

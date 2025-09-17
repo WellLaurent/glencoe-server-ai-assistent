@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../lib/glencoe-lib');
 const Event = glencoe.Event;
 const HTML = glencoe.HTML;
 

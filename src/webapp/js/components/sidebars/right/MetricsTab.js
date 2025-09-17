@@ -1,6 +1,6 @@
 const BigNumber = require('bignumber.js');
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../../lib/glencoe-lib');
 const Common = glencoe.Common;
 
 const I18N = require('../../../I18N');

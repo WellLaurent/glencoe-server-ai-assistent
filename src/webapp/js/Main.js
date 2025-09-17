@@ -4,7 +4,7 @@ const Mousetrap = require('mousetrap');
 const Polyglot = require('node-polyglot');
 const PrettyData = require('pretty-data').pd;
 
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const Common = glencoe.Common;
 const Configuration = glencoe.Configuration;

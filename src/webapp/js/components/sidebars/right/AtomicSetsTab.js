@@ -1,4 +1,4 @@
-const glencoe = require('glencoe-lib');
+const glencoe = require('../../../../../lib/glencoe-lib');
 const Feature = glencoe.Feature;
 const FeatureModel = glencoe.FeatureModel;
 

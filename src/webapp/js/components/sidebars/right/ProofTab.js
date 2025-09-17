@@ -1,4 +1,4 @@
-const FeatureModel = require('glencoe-lib').FeatureModel;
+const FeatureModel = require('../../../../../lib/glencoe-lib').FeatureModel;
 
 const ProofComboBox = require('./ProofComboBox');
 const ProofList = require('./ProofList');
