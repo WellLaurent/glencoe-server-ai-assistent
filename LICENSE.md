@@ -63,7 +63,7 @@ The following third-party software products and media assets are redistributed a
 * password-validator: Copyright © 2016 Tarun Batra
 * pg: Copyright © 2010-2020 Brian Carlson
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
-* pkg: Copyright © 2016 Zeit, Inc.
+* pkg: Copyright © 2021 Vercel, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
 * pretty: Copyright © 2013-2015, 2017 Jon Schlinkert
 * redis: Copyright © 2016 NodeRedis

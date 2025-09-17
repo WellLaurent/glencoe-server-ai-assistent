@@ -60,6 +60,7 @@
 		"xxhashjs": "^0.2.2"
 	},
 	"devDependencies": {
+		"@yao-pkg/pkg": "^6.6.0",
 		"browserify": "^17.0.1",
 		"less": "^4.4.1",
 		"less-plugin-autoprefix": "^2.0.0",
@@ -68,7 +69,6 @@
 		"mocha": "^11.7.2",
 		"nearley": "^2.20.1",
 		"npm-check": "^6.0.1",
-		"pkg": "^4.5.1",
 		"semistandard": "^17.0.0",
 		"snazzy": "^9.0.0",
 		"terser": "^5.44.0"
@@ -125,7 +125,7 @@
 		"start:postgresql": "echo 'IMPORTANT NOTE: Please start PostgreSQL and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"start:couchdb": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --couchdb config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
-		"pkg": "pkg --targets=node12-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
+		"pkg": "pkg --targets=node22-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "npx glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && npx glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && npx glencoe-md ONPREMISES.de.md --output pkg/content/README.de.pdf && npx glencoe-md ONPREMISES.en.md --output pkg/content/README.en.pdf && npx glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	}
