@@ -237,7 +237,7 @@ function getConfigurationFile (argument, mandatoryProperties) {
         }
 
         const expectedType = mandatoryProperties[property];
-        if (typeof configurationFile[property] !== expectedType) {
+        if (typeof configurationFile[property] !== expectedType) { // eslint-disable-line valid-typeof
           throw new TypeError(`Property '${property}' must be of type '${expectedType}'`);
         }
       }
