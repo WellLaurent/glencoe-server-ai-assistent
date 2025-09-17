@@ -1,16 +1,8 @@
 const Component = require('../Component');
 
 class MenuItem extends Component {
-  constructor (menu, labelText = null, icon = null, onSelectOrSubMenu = null, ...classList) {
+  constructor (menu, labelText = null, icon = null, ...classList) {
     super('li');
-
-    let onSelect = null;
-    let subMenu = null;
-    if (typeof onSelectOrSubMenu === 'function') {
-      onSelect = onSelectOrSubMenu;
-    } else if (onSelectOrSubMenu) {
-      subMenu = onSelectOrSubMenu;
-    }
 
     this.element.title = labelText;
     this.element.classList.add(...classList);
@@ -40,31 +32,41 @@ class MenuItem extends Component {
         label.textContent = labelText;
         this.element.appendChild(label);
       }
+    }
+  }
 
-      if (onSelect) {
-        this.element.addEventListener('mousedown', event => {
-          event.preventDefault();
-          event.stopPropagation();
+  static create (menu, labelText = null, icon = null, onSelectOrSubMenu = null, ...classList) {
+    const menuItem = new MenuItem(menu, labelText, icon, ...classList);
 
-          onSelect(event);
+    if (typeof onSelectOrSubMenu === 'function') {
+      menuItem.getElement().addEventListener('mousedown', event => {
+        event.preventDefault();
+        event.stopPropagation();
 
-          menu.hide();
-        });
-      } else if (subMenu) {
-        const subMenuIndicator = document.createElement('span');
-        subMenuIndicator.classList.add('icon', 'subMenuIndicator');
-        subMenuIndicator.textContent = 'chevron_right';
-        this.element.appendChild(subMenuIndicator);
+        onSelectOrSubMenu(event);
 
-        this.element.addEventListener('mouseover', () => {
-          const menuItemBox = this.element.getBoundingClientRect();
-          const menuPaddingTop = parseFloat(window.getComputedStyle(menu.getElement()).getPropertyValue('padding-top'));
-          subMenu.show(menuItemBox.right, menuItemBox.top - menuPaddingTop);
-        });
-      }
+        menu.hide();
+      });
+
+      menu.addItem(menuItem);
+    } else if (onSelectOrSubMenu) {
+      const subMenuIndicator = document.createElement('span');
+      subMenuIndicator.classList.add('icon', 'subMenuIndicator');
+      subMenuIndicator.textContent = 'chevron_right';
+      menuItem.getElement().appendChild(subMenuIndicator);
+
+      menuItem.getElement().addEventListener('mouseover', () => {
+        const menuItemBox = menuItem.getElement().getBoundingClientRect();
+        const menuPaddingTop = parseFloat(window.getComputedStyle(menu.getElement()).getPropertyValue('padding-top'));
+        onSelectOrSubMenu.show(menuItemBox.right, menuItemBox.top - menuPaddingTop);
+      });
+
+      menu.addItem(menuItem, onSelectOrSubMenu);
+    } else {
+      menu.addItem(menuItem);
     }
 
-    menu.addItem(this, subMenu);
+    return menuItem;
   }
 }
 

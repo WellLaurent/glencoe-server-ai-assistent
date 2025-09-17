@@ -12,7 +12,7 @@ class TabListMenu extends Menu {
     this.removeItems();
 
     for (let i = 0, n = this.tabBar.getCount(); i < n; i++) {
-      new MenuItem(this, this.tabBar.getItemAt(i).getName(), null, () => {
+      MenuItem.create(this, this.tabBar.getItemAt(i).getName(), null, () => {
         this.tabBar.setSelectedIndex(i);
       });
     }

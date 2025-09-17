@@ -32,7 +32,7 @@ class Menu extends Overlay {
   }
 
   addSeparator () {
-    new MenuItem(this, MenuItem.SEPARATOR);
+    MenuItem.create(this, MenuItem.SEPARATOR);
   }
 
   addItem (menuItem, subMenu = null) {

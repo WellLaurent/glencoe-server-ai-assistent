@@ -22,34 +22,34 @@ class FeatureContextMenu extends ContextMenu {
 
       this.removeItems();
 
-      new MenuItem(this, t('Edit_name', { name: clickedFeature.getName() }), 'edit', () => {
+      MenuItem.create(this, t('Edit_name', { name: clickedFeature.getName() }), 'edit', () => {
         this.visualizationGroup.showEditFeatureForm(clickedFeature, x, y);
       });
 
       if (clickedFeature !== featureModel.getRoot()) {
-        this.addItem(new MenuItem(this, t('Remove_name', { name: clickedFeature.getName() }), 'delete', () => {
+        this.addItem(MenuItem.create(this, t('Remove_name', { name: clickedFeature.getName() }), 'delete', () => {
           featureModel.removeFeature(clickedFeature);
         }));
       }
 
       this.addSeparator();
 
-      new MenuItem(this, t('AddChildFeature'), 'add', () => {
+      MenuItem.create(this, t('AddChildFeature'), 'add', () => {
         this.visualizationGroup.showCreateFeatureForm(clickedFeature, x, y);
       });
 
       if (featureModel.getFeatures().size > 1) {
         this.addSeparator();
 
-        new MenuItem(this, t('AddMutualExclusion'), 'add', () => {
+        MenuItem.create(this, t('AddMutualExclusion'), 'add', () => {
           this.visualizationGroup.showCreateConstraintForm(featureModel, ConstraintType.EXCLUSION, clickedFeature, null, x, y);
         });
 
-        new MenuItem(this, t('AddRequirement'), 'add', () => {
+        MenuItem.create(this, t('AddRequirement'), 'add', () => {
           this.visualizationGroup.showCreateConstraintForm(featureModel, ConstraintType.IMPLICATION, clickedFeature, null, x, y);
         });
 
-        new MenuItem(this, t('AddAdvancedConstraint'), 'add', () => {
+        MenuItem.create(this, t('AddAdvancedConstraint'), 'add', () => {
           this.visualizationGroup.showCreateConstraintForm(featureModel, ConstraintType.ADVANCED);
         });
       }
@@ -60,18 +60,18 @@ class FeatureContextMenu extends ContextMenu {
         const deleteConstraintSubMenu = new Menu(`deleteConstraint-${clickedFeature.getId()}`);
 
         for (const constraint of constraints) {
-          new MenuItem(editConstraintSubMenu, t('Edit_name', { name: constraint.toString() }), 'edit', () => {
+          MenuItem.create(editConstraintSubMenu, t('Edit_name', { name: constraint.toString() }), 'edit', () => {
             this.visualizationGroup.showEditConstraintForm(featureModel, constraint, x, y);
           });
 
-          new MenuItem(deleteConstraintSubMenu, t('Remove_name', { name: constraint.toString() }), 'delete', () => {
+          MenuItem.create(deleteConstraintSubMenu, t('Remove_name', { name: constraint.toString() }), 'delete', () => {
             featureModel.removeConstraint(constraint);
             this.hide();
           });
         }
 
-        new MenuItem(this, t('EditConstraint'), 'edit', editConstraintSubMenu);
-        new MenuItem(this, t('RemoveConstraint'), 'delete', deleteConstraintSubMenu);
+        MenuItem.create(this, t('EditConstraint'), 'edit', editConstraintSubMenu);
+        MenuItem.create(this, t('RemoveConstraint'), 'delete', deleteConstraintSubMenu);
       }
     }
 

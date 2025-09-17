@@ -16,11 +16,11 @@ class AccountMenu extends Menu {
     this.removeItems();
 
     if (AccountProxy.isSignedIn()) {
-      new MenuItem(this, t('SignOff'), 'exit_to_app', () => {
+      MenuItem.create(this, t('SignOff'), 'exit_to_app', () => {
         AccountProxy.signOff();
       });
 
-      new MenuItem(this, t('DeleteAccountData'), 'delete_forever', () => {
+      MenuItem.create(this, t('DeleteAccountData'), 'delete_forever', () => {
         Toast.showModalDialog(t('ConfirmDeletion.text'), t('ConfirmDeletion.title'), [
           [`<button>${t('Yes')}</button>`, function (instance, toast) {
             Toast.hide(toast);
@@ -33,18 +33,18 @@ class AccountMenu extends Menu {
         ], { error: true });
       });
     } else {
-      new MenuItem(this, t('SignInWithEMail'), 'alternate_email', () => {
+      MenuItem.create(this, t('SignInWithEMail'), 'alternate_email', () => {
         SignInForm.show();
       });
 
       if (AccountProxy.getAuthenticationProviders().includes(AuthenticationProvider.GOOGLE)) {
-        new MenuItem(this, t('SignInWithGoogle'), 'signin-google.svg', () => {
+        MenuItem.create(this, t('SignInWithGoogle'), 'signin-google.svg', () => {
           AccountProxy.google.signIn();
         }, 'google');
       }
     }
 
-    new MenuItem(this, t('Settings'), 'settings', () => {
+    MenuItem.create(this, t('Settings'), 'settings', () => {
       SettingsForm.show();
     });
 
