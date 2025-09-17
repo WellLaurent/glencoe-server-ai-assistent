@@ -8,7 +8,7 @@ exports.create = function () {
 
 exports.createRedirect = function (location) {
   return (request, response) => {
-    exports.redirect(location, response); // TODO: test
+    exports.redirect(response, location);
   };
 };
 
