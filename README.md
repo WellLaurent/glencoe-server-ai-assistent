@@ -104,6 +104,9 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 ### Erstellung eines semistandard-Reports
 	npm run lint
 
+### Anwendung der semistandard-Regeln und anschließe Erstellung eines semistandard-Reports
+	npm run format
+
 ### Ausführung der Tests (Prüfung auf zyklische Abhängigkeiten, Unit-Tests)
 	npm run test
 
