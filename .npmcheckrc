@@ -4,6 +4,7 @@
 			"buffer",
 			"less-plugin-autoprefix",
 			"less-plugin-clean-css",
+			"moo",
 			"normalize.css",
 			"terser"
 		]
