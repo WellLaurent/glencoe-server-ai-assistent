@@ -11,7 +11,7 @@ const License = require('../../src/server/License');
 License.disable();
 
 suite('SolverFarm.executeAnalysis()', function () {
-  this.timeout(35000);
+  this.timeout(SolverFarm.TIMEOUT * 1.1);
 
   suite('Invalid request parameters', () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
