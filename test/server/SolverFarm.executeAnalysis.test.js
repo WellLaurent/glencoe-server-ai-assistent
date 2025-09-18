@@ -25,13 +25,8 @@ suite('SolverFarm.executeAnalysis()', function () {
       });
     });
 
-    test('should reject request on unknown analysis', done => {
-      SolverFarm.executeAnalysis('CLASP', 'UNKNOWN_ANALYSIS', featureModel.getId(), featureModel.getFormulae()).then(data => {
-        done(Utils.createExpectedRejectedError(data));
-      }).catch(data => {
-        assert.ok(data.message);
-        done();
-      });
+    test('should reject request on unknown analysis', async () => {
+      await assert.rejects(SolverFarm.executeAnalysis('CLASP', 'UNKNOWN_ANALYSIS', featureModel.getId(), featureModel.getFormulae()));
     });
   });
 
@@ -231,13 +226,8 @@ suite('SolverFarm.executeAnalysis()', function () {
   suite('Complex GENOR root feature', () => {
     const featureModel = Utils.buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
-    test('should reject request after timeout', done => {
-      SolverFarm.executeAnalysis('CLASP', Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
-        done(Utils.createExpectedRejectedError(data));
-      }).catch(data => {
-        assert.ok(data.message);
-        done();
-      });
+    test('should reject request after timeout', async () => {
+      await assert.rejects(SolverFarm.executeAnalysis('CLASP', Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()));
     });
   });
 });

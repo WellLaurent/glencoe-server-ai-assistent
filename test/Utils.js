@@ -316,7 +316,3 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
 exports.createExpectedResolvedError = function (data) {
   return new Error(`Expected resolved promise, but promise rejected: ${data.message}`);
 };
-
-exports.createExpectedRejectedError = function (data) {
-  return new Error(`Expected rejected promise, but promise solved: ${data.result}`);
-};
