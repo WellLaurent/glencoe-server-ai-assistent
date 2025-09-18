@@ -90,7 +90,6 @@
 	],
 	"pkg": {
 		"assets": [
-			"TODO build/md?",
 			"build/webapp/*",
 			"build/webpage/**/*"
 		]
