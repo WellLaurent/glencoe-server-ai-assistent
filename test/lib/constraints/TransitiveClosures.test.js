@@ -1,15 +1,17 @@
 const Utils = require('../../Utils');
-const generateUniqueId = require('../../src/Common').generateUniqueID;
-const TransitiveClosures = require('../../src/constraints/TransitiveClosures');
-const Constraint = require('../../src/model/Constraint');
-const Feature = require('../../src/model/Feature');
-const FeatureModel = require('../../src/model/FeatureModel');
-const FeatureType = require('../../src/model/FeatureType');
-const AndTerm = require('../../src/model/term/AndTerm');
-const ExcludesTerm = require('../../src/model/term/ExcludesTerm');
-const FeatureTerm = require('../../src/model/term/FeatureTerm');
-const ImpliesTerm = require('../../src/model/term/ImpliesTerm');
-const OrTerm = require('../../src/model/term/OrTerm');
+
+const glencoe = require('../../../src/lib/glencoe-lib');
+const AndTerm = glencoe.AndTerm;
+const Constraint = glencoe.Constraint;
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const FeatureType = glencoe.FeatureType;
+const generateUniqueId = glencoe.Common.generateUniqueID;
+const ImpliesTerm = glencoe.ImpliesTerm;
+const OrTerm = glencoe.OrTerm;
+const TransitiveClosures = glencoe.TransitiveClosures;
 
 const root = new Feature(generateUniqueId(), generateUniqueId(), true, FeatureType.FEATURE);
 for (let i = 0; i <= 17; i++) {

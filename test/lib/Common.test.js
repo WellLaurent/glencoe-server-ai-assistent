@@ -1,7 +1,7 @@
 const assert = require('assert');
 const BigNumber = require('bignumber.js');
 
-const Common = require('../src/Common');
+const Common = require('../../src/lib/Common');
 
 suite('Common.isInteger()', () => {
   test('should return false if argument is null', () => {

@@ -3,13 +3,14 @@ const diff = require('diff');
 const assert = require('assert');
 const fs = require('fs');
 
-const VControlImporter = require('../../src/importer/VControlImporter');
-const VControlExporter = require('../../src/exporter/VControlExporter');
-const Importer = require('../../src/importer/Importer');
+const glencoe = require('../../../src/lib/glencoe-lib');
+const Importer = glencoe.Importer;
+const VControlExporter = glencoe.VControlExporter;
+const VControlImporter = glencoe.VControlImporter;
 
 suite('VControlImporter.import() - VControlExporter.export()', () => {
   test('roundtrip should produce identical file content except from timestamp ', function (done) {
-    const buffer = fs.readFileSync('./test/import-export/UncommonConstraints.xmi');
+    const buffer = fs.readFileSync('./test/models/UncommonConstraints.xmi');
 
     const importer = new VControlImporter();
     const exporter = new VControlExporter();

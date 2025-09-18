@@ -1,19 +1,20 @@
 const assert = require('assert');
 
-const Common = require('../../../../src/Common');
-const ExcludesTerm = require('../../../../src/model/term/ExcludesTerm');
-const Feature = require('../../../../src/model/Feature');
-const FeatureModel = require('../../../../src/model/FeatureModel');
-const FeatureTerm = require('../../../../src/model/term/FeatureTerm');
-const NotTerm = require('../../../../src/model/term/NotTerm');
-const TermParser = require('../../../../src/model/term/parser/TermParser');
-const XorTerm = require('../../../../src/model/term/XorTerm');
+const glencoe = require('../../../../../src/lib/glencoe-lib');
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const generateUniqueID = glencoe.Common.generateUniqueID;
+const NotTerm = glencoe.NotTerm;
+const TermParser = glencoe.TermParser;
+const XorTerm = glencoe.XorTerm;
 
 const root = new Feature('Truck', 'Truck');
 root.addChild(new Feature('Engine', 'Engine'));
 root.addChild(new Feature('Tires', 'Tires'));
 
-const model = new FeatureModel(Common.generateUniqueID(), root.getName(), root);
+const model = new FeatureModel(generateUniqueID(), root.getName(), root);
 
 const termParser = new TermParser(model);
 

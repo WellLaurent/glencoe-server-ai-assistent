@@ -1,6 +1,6 @@
 const assert = require('assert');
 
-const Event = require('../src/Event');
+const Event = require('../../src/lib/Event');
 
 const EVENT_TYPE = 'TEST';
 let counter = 0;

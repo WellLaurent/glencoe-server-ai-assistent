@@ -2,10 +2,11 @@
 
 const assert = require('assert');
 
-const Common = require('../../src/Common');
-const Feature = require('../../src/model/Feature');
-const FeatureType = require('../../src/model/FeatureType');
-const FeatureModel = require('../../src/model/FeatureModel');
+const glencoe = require('../../../src/lib/glencoe-lib');
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureType = glencoe.FeatureType;
+const generateUniqueID = glencoe.Common.generateUniqueID;
 
 suite('new Feature()', () => {
   test('should not allow creation of feature with invalid characters in ID', () => {
@@ -19,10 +20,10 @@ suite('new Feature()', () => {
 
   test('should not allow creation of feature with invalid characters in name', () => {
     assert.throws(() => {
-      new Feature(Common.generateUniqueID(), 'te\\st');
+      new Feature(generateUniqueID(), 'te\\st');
     });
     assert.throws(() => {
-      new Feature(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">');
+      new Feature(generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">');
     });
   });
 });
@@ -45,7 +46,7 @@ truck.addChild(tires);
 
 tires.addChild(knobs);
 
-const featureModel = new FeatureModel(Common.generateUniqueID(), 'TruckModel', truck);
+const featureModel = new FeatureModel(generateUniqueID(), 'TruckModel', truck);
 
 suite('Feature.getId()', () => {
   test('should return the id of the feature 1', () => {

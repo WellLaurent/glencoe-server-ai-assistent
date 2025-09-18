@@ -1,13 +1,14 @@
 const assert = require('assert');
 
-const generateUniqueId = require('../../src/Common').generateUniqueID;
-const SPASS = require('../../src/formula/SPASS');
-const Feature = require('../../src/model/Feature');
-const FeatureModel = require('../../src/model/FeatureModel');
-const FeatureType = require('../../src/model/FeatureType');
-const FeatureTerm = require('../../src/model/term/FeatureTerm');
-const ExcludesTerm = require('../../src/model/term/ExcludesTerm');
-const Constraint = require('../../src/model/Constraint');
+const glencoe = require('../../../src/lib/glencoe-lib');
+const Constraint = glencoe.Constraint;
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const FeatureType = glencoe.FeatureType;
+const generateUniqueId = glencoe.Common.generateUniqueID;
+const SPASS = glencoe.SPASS;
 
 suite('SPASS.toString()', () => {
   test('should return the SPASS problem of the feature model', () => {

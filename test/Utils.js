@@ -13,7 +13,7 @@ const FeatureType = glencoe.FeatureType;
 const NotTerm = glencoe.NotTerm;
 const generateUniqueID = glencoe.Common.generateUniqueID;
 
-const SolverFarm = require('../src/solver/SolverFarm');
+const SolverFarm = require('../src/server/solver/SolverFarm');
 
 const SOLVERS = ['CLASP', 'MICROSAT', 'MINIC2D', 'MINISAT', 'PICOSAT', 'SPASS', 'SPUR'];
 

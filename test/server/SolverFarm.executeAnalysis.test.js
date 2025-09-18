@@ -5,9 +5,9 @@ const Analysis = glencoe.Analysis;
 const FeatureType = glencoe.FeatureType;
 
 const Utils = require('../Utils');
-const SolverFarm = require('../src/solver/SolverFarm');
+const SolverFarm = require('../../src/server/solver/SolverFarm');
 
-const License = require('../src/License');
+const License = require('../../src/server/License');
 License.disable();
 
 suite('SolverFarm.executeAnalysis()', function () {
@@ -210,7 +210,7 @@ suite('SolverFarm.executeAnalysis()', function () {
   });
 
   suite("Demo feature model 'Truck'", () => {
-    Utils.importAndTestModel('./test/models/Truck.gfm.json', true, [
+    Utils.importAndTestModel('./src/webapp/assets/Truck.gfm.json', true, [
       'cjw2d0sif00023b5jywwuua58',
       'cjw2d3o2r00053b5j7g18cnsf',
       'cjw2dm5yv000c3b5js5g1p5av',

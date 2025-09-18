@@ -1,13 +1,15 @@
 const Utils = require('../../Utils');
-const generateUniqueId = require('../../src/Common').generateUniqueID;
-const SimpleConstraints = require('../../src/constraints/SimpleConstraints');
-const Constraint = require('../../src/model/Constraint');
-const Feature = require('../../src/model/Feature');
-const FeatureModel = require('../../src/model/FeatureModel');
-const FeatureType = require('../../src/model/FeatureType');
-const ExcludesTerm = require('../../src/model/term/ExcludesTerm');
-const FeatureTerm = require('../../src/model/term/FeatureTerm');
-const ImpliesTerm = require('../../src/model/term/ImpliesTerm');
+
+const glencoe = require('../../../src/lib/glencoe-lib');
+const Constraint = glencoe.Constraint;
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const FeatureType = glencoe.FeatureType;
+const generateUniqueId = glencoe.Common.generateUniqueID;
+const ImpliesTerm = glencoe.ImpliesTerm;
+const SimpleConstraints = glencoe.SimpleConstraints;
 
 const root = new Feature(generateUniqueId(), generateUniqueId(), true, FeatureType.FEATURE);
 for (let i = 0; i <= 14; i++) {

@@ -1,9 +1,10 @@
 const assert = require('assert');
 
-const ExcludesTerm = require('../../../src/model/term/ExcludesTerm');
-const Feature = require('../../../src/model/Feature');
-const FeatureTerm = require('../../../src/model/term/FeatureTerm');
-const NotTerm = require('../../../src/model/term/NotTerm');
+const glencoe = require('../../../../src/lib/glencoe-lib');
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureTerm = glencoe.FeatureTerm;
+const NotTerm = glencoe.NotTerm;
 
 const featureTermA = new FeatureTerm(new Feature('A', 'A'));
 const featureTermB = new FeatureTerm(new Feature('B', 'B'));

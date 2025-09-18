@@ -1,18 +1,18 @@
 const assert = require('assert');
 
-const generateUniqueId = require('../../src/Common').generateUniqueID;
-
-const AndTerm = require('../../src/model/term/AndTerm');
-const Constraint = require('../../src/model/Constraint');
-const ExcludesTerm = require('../../src/model/term/ExcludesTerm');
-const Feature = require('../../src/model/Feature');
-const FeatureModel = require('../../src/model/FeatureModel');
-const FeatureTerm = require('../../src/model/term/FeatureTerm');
-const FeatureType = require('../../src/model/FeatureType');
-const ImpliesTerm = require('../../src/model/term/ImpliesTerm');
-const OrTerm = require('../../src/model/term/OrTerm');
-const TermBuilder = require('../../src/formula/TermBuilder');
-const XorTerm = require('../../src/model/term/XorTerm');
+const glencoe = require('../../../src/lib/glencoe-lib');
+const AndTerm = glencoe.AndTerm;
+const Constraint = glencoe.Constraint;
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const FeatureType = glencoe.FeatureType;
+const generateUniqueId = glencoe.Common.generateUniqueID;
+const ImpliesTerm = glencoe.ImpliesTerm;
+const OrTerm = glencoe.OrTerm;
+const TermBuilder = glencoe.TermBuilder;
+const XorTerm = glencoe.XorTerm;
 
 suite('TermBuilder._createTerm()', () => {
   suite('root feature only', () => {

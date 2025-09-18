@@ -2,15 +2,16 @@
 
 const assert = require('assert');
 
-const Common = require('../../src/Common');
-const Constraint = require('../../src/model/Constraint');
-const Feature = require('../../src/model/Feature');
-const FeatureModel = require('../../src/model/FeatureModel');
-const FeatureType = require('../../src/model/FeatureType');
-const ExcludesTerm = require('../../src/model/term/ExcludesTerm');
-const FeatureTerm = require('../../src/model/term/FeatureTerm');
-const ImpliesTerm = require('../../src/model/term/ImpliesTerm');
-const FormulaField = require('../../src/formula/FormulaField');
+const glencoe = require('../../../src/lib/glencoe-lib');
+const Constraint = glencoe.Constraint;
+const ExcludesTerm = glencoe.ExcludesTerm;
+const Feature = glencoe.Feature;
+const FeatureModel = glencoe.FeatureModel;
+const FeatureTerm = glencoe.FeatureTerm;
+const FeatureType = glencoe.FeatureType;
+const FormulaField = glencoe.FormulaField;
+const generateUniqueID = glencoe.Common.generateUniqueID;
+const ImpliesTerm = glencoe.ImpliesTerm;
 
 const truck = new Feature('1', 'Truck', true, FeatureType.FEATURE);
 const engine = new Feature('2', 'Engine', true, FeatureType.FEATURE);
@@ -44,57 +45,57 @@ suite('FeatureModel.getRoot()', () => {
 
 suite('FeatureModel.containsGENORGroup()', () => {
   test('should return false if GENOR cardinalities are 1/1', () => {
-    const genor = new Feature(Common.generateUniqueID(), 'genor', true, FeatureType.GENOR);
+    const genor = new Feature(generateUniqueID(), 'genor', true, FeatureType.GENOR);
     genor.setCardinalities(1, 1);
-    const a = new Feature(Common.generateUniqueID(), 'a');
-    const b = new Feature(Common.generateUniqueID(), 'b');
-    const c = new Feature(Common.generateUniqueID(), 'c');
+    const a = new Feature(generateUniqueID(), 'a');
+    const b = new Feature(generateUniqueID(), 'b');
+    const c = new Feature(generateUniqueID(), 'c');
     genor.addChild(a);
     genor.addChild(b);
     genor.addChild(c);
 
-    const featureModel = new FeatureModel(Common.generateUniqueID(), 'genor', genor);
+    const featureModel = new FeatureModel(generateUniqueID(), 'genor', genor);
 
     assert.strictEqual(featureModel.containsGENORGroup(), false);
   });
 
   test('should return false if GENOR cardinalities are 1/#children', () => {
-    const genor = new Feature(Common.generateUniqueID(), 'genor', true, FeatureType.GENOR);
+    const genor = new Feature(generateUniqueID(), 'genor', true, FeatureType.GENOR);
     genor.setCardinalities(1, 3);
-    const a = new Feature(Common.generateUniqueID(), 'a');
-    const b = new Feature(Common.generateUniqueID(), 'b');
-    const c = new Feature(Common.generateUniqueID(), 'c');
+    const a = new Feature(generateUniqueID(), 'a');
+    const b = new Feature(generateUniqueID(), 'b');
+    const c = new Feature(generateUniqueID(), 'c');
     genor.addChild(a);
     genor.addChild(b);
     genor.addChild(c);
 
-    const featureModel = new FeatureModel(Common.generateUniqueID(), 'genor', genor);
+    const featureModel = new FeatureModel(generateUniqueID(), 'genor', genor);
 
     assert.strictEqual(featureModel.containsGENORGroup(), false);
   });
 
   test('should return false if GENOR cardinalities are 1/1=#children', () => {
-    const genor = new Feature(Common.generateUniqueID(), 'genor', true, FeatureType.GENOR);
+    const genor = new Feature(generateUniqueID(), 'genor', true, FeatureType.GENOR);
     genor.setCardinalities(1, 1);
-    const a = new Feature(Common.generateUniqueID(), 'a');
+    const a = new Feature(generateUniqueID(), 'a');
     genor.addChild(a);
 
-    const featureModel = new FeatureModel(Common.generateUniqueID(), 'genor', genor);
+    const featureModel = new FeatureModel(generateUniqueID(), 'genor', genor);
 
     assert.strictEqual(featureModel.containsGENORGroup(), false);
   });
 
   test('should return true if GENOR cardinalities are neither 1/1 nor 1/#children', () => {
-    const genor = new Feature(Common.generateUniqueID(), 'genor', true, FeatureType.GENOR);
+    const genor = new Feature(generateUniqueID(), 'genor', true, FeatureType.GENOR);
     genor.setCardinalities(1, 2);
-    const a = new Feature(Common.generateUniqueID(), 'a');
-    const b = new Feature(Common.generateUniqueID(), 'b');
-    const c = new Feature(Common.generateUniqueID(), 'c');
+    const a = new Feature(generateUniqueID(), 'a');
+    const b = new Feature(generateUniqueID(), 'b');
+    const c = new Feature(generateUniqueID(), 'c');
     genor.addChild(a);
     genor.addChild(b);
     genor.addChild(c);
 
-    const featureModel = new FeatureModel(Common.generateUniqueID(), 'genor', genor);
+    const featureModel = new FeatureModel(generateUniqueID(), 'genor', genor);
 
     assert.strictEqual(featureModel.containsGENORGroup(), true);
   });
@@ -103,19 +104,19 @@ suite('FeatureModel.containsGENORGroup()', () => {
 suite('new FeatureModel()', () => {
   test('should not allow creation of feature model with invalid characters in ID', () => {
     assert.throws(() => {
-      new FeatureModel('te"st', 'Truck', new Feature(Common.generateUniqueID(), 'Truck'));
+      new FeatureModel('te"st', 'Truck', new Feature(generateUniqueID(), 'Truck'));
     });
     assert.throws(() => {
-      new FeatureModel('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck', new Feature(Common.generateUniqueID(), 'Truck'));
+      new FeatureModel('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck', new Feature(generateUniqueID(), 'Truck'));
     });
   });
 
   test('should not allow creation of feature model with invalid characters in name', () => {
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), 'te"st', new Feature(Common.generateUniqueID(), 'Truck'));
+      new FeatureModel(generateUniqueID(), 'te"st', new Feature(generateUniqueID(), 'Truck'));
     });
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new Feature(Common.generateUniqueID(), 'Truck'));
+      new FeatureModel(generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', new Feature(generateUniqueID(), 'Truck'));
     });
   });
 
@@ -127,7 +128,7 @@ suite('new FeatureModel()', () => {
     truck.addChild(engine);
 
     assert.throws(() => {
-      new FeatureModel(Common.generateUniqueID(), 'Truck', truck);
+      new FeatureModel(generateUniqueID(), 'Truck', truck);
     });
   });
 
@@ -140,7 +141,7 @@ suite('new FeatureModel()', () => {
 
     const constraintId = 'C1';
 
-    const featureModel = new FeatureModel(Common.generateUniqueID(), 'Truck', truck);
+    const featureModel = new FeatureModel(generateUniqueID(), 'Truck', truck);
     featureModel.addConstraint(new Constraint(constraintId, new ExcludesTerm(new FeatureTerm(truck), new FeatureTerm(engine))));
 
     assert.throws(() => {
@@ -154,8 +155,8 @@ suite('new FeatureModel()', () => {
     const truck2 = new Feature(rootFeatureId, 'Truck', true, FeatureType.FEATURE);
 
     assert.doesNotThrow(() => {
-      new FeatureModel(Common.generateUniqueID(), 'Truck1', truck1);
-      new FeatureModel(Common.generateUniqueID(), 'Truck2', truck2);
+      new FeatureModel(generateUniqueID(), 'Truck1', truck1);
+      new FeatureModel(generateUniqueID(), 'Truck2', truck2);
     });
   });
 
@@ -255,7 +256,7 @@ suite('FeatureModel.getDistinctFeatureName()', () => {
   r1.addChild(a4);
   r1.addChild(c5);
 
-  const model = new FeatureModel(Common.generateUniqueID(), modelName, r1);
+  const model = new FeatureModel(generateUniqueID(), modelName, r1);
 
   test('should return the name for unique names', () => {
     assert.strictEqual(model.getDistinctFeatureName(r1), 'R');

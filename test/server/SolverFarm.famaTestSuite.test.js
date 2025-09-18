@@ -5,7 +5,7 @@ const Analysis = glencoe.Analysis;
 
 const Utils = require('../Utils');
 
-const License = require('../src/License');
+const License = require('../../src/server/License');
 License.disable();
 
 suite('FaMa Test Suite v1.2', function () {
