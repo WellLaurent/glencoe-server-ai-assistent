@@ -1,6 +1,7 @@
 const httpContext = require('express-http-context'); // must be the first required module
 
 const cluster = require('cluster');
+const crypto = require('crypto');
 const http = require('http');
 const https = require('https');
 const os = require('os');
@@ -26,6 +27,8 @@ const Router = require('./router/Router');
 const SolverRouter = require('./router/SolverRouter');
 
 const MINIMAL_NUMBER_OF_WORKERS = 2;
+
+const CSP_HEADER = 'Content-Security-Policy';
 
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
@@ -89,9 +92,19 @@ function setupWorker (httpPort, httpsConfiguration = null, redisConfiguration = 
 function setupExpressApp (redisConfiguration = null, oAuthConfiguration = null) {
   const app = express();
 
+  app.set('x-powered-by', false);
+
   app.use(compression());
   app.use(cookieParser());
   app.use(bodyParser.json({ limit: 1024 * 1024 }));
+
+  app.use((request, response, next) => {
+    response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';");
+    response.setHeader('Referrer-Policy', 'same-origin');
+    response.setHeader('X-Frame-Options', 'deny');
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    return next();
+  });
 
   if (redisConfiguration && oAuthConfiguration) {
     setupSessionManagement(app, redisConfiguration);
@@ -118,7 +131,13 @@ function setupExpressApp (redisConfiguration = null, oAuthConfiguration = null) 
   app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
 
   app.get(Router.WEBAPP_ROUTE, (request, response) => {
-    Router.send(response, I18N.getIndexFile(request));
+    const nonce = crypto.randomBytes(32).toString('base64');
+
+    let csp = response.getHeader(CSP_HEADER);
+    csp = csp.replace('script-src', `script-src 'nonce-${nonce}'`);
+    response.setHeader(CSP_HEADER, csp);
+
+    Router.send(response, I18N.getIndexFile(request, nonce));
   });
   app.use(Router.WEBAPP_ROUTE, express.static(path.join(path.dirname(require.main.filename), '..', 'webapp')));
 
