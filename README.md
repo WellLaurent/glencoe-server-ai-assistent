@@ -18,7 +18,7 @@ Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe 
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 22.17.1 muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 22 LTS muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
