@@ -11,9 +11,7 @@
 		"url": "https://github.com/glnc/glencoe-server.git"
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
-	"bin": {
-		"glencoe-md": "src/md/cli.js"
-	},
+	"bin": "src/server/Glencoe.js",
 	"type": "commonjs",
 	"dependencies": {
 		"@paralleldrive/cuid2": "^2.2.2",
@@ -89,10 +87,15 @@
 		"not IE > 0"
 	],
 	"pkg": {
+		"targets": [
+			"node22-linux-x64"
+		],
+		"outputPath": "pkg/content",
 		"assets": [
 			"build/webapp/*",
 			"build/webpage/**/*"
-		]
+		],
+		"ignore": []
 	},
 	"scripts": {
 		"clean": "npm run clean:pkg && npm run clean:build && npm run clean:modules",
@@ -124,8 +127,8 @@
 		"start:postgresql": "echo 'IMPORTANT NOTE: Please start PostgreSQL and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"start:couchdb": "echo 'IMPORTANT NOTE: Please start CouchDB and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --couchdb config/couchdb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
 		"prepkg": "npm run test && npm run build",
-		"pkg": "pkg --targets=node22-linux-x64 --out-path=pkg/content . && npm run pkg:pdf && npm run pkg:tar",
-		"pkg:pdf": "npx glencoe-md LEGAL.md --output pkg/content/LEGAL.pdf && npx glencoe-md LICENSE.md --output pkg/content/LICENSE.pdf && npx glencoe-md ONPREMISES.de.md --output pkg/content/README.de.pdf && npx glencoe-md ONPREMISES.en.md --output pkg/content/README.en.pdf && npx glencoe-md CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
+		"pkg": "pkg . && npm run pkg:pdf && npm run pkg:tar",
+		"pkg:pdf": "node src/md/md2pdf.js LEGAL.md --output pkg/content/LEGAL.pdf && node src/md/md2pdf.js LICENSE.md --output pkg/content/LICENSE.pdf && node src/md/md2pdf.js ONPREMISES.de.md --output pkg/content/README.de.pdf && node src/md/md2pdf.js ONPREMISES.en.md --output pkg/content/README.en.pdf && node src/md/md2pdf.js CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
 	}
 }

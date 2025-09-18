@@ -5,7 +5,7 @@ const parseArguments = require('minimist');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
-const md2html = require('./convert').md2html;
+const md2html = require('./md2html').md2html;
 
 try {
   const args = parseArguments(process.argv.slice(2));
@@ -41,7 +41,7 @@ try {
 }
 
 function printUsage () {
-  console.log('Usage: glencoe-md MDFILE [--output PDFFILE]\n');
+  console.log('Usage: node md2pdf.js MDFILE [--output PDFFILE]\n');
   console.log('   MDFILE     Absolute or relative path of input Markdown file to convert');
   console.log('   --output   Absolute or relative path of output PDF file to create');
   console.log('   --help     Prints this usage information');
