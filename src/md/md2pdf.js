@@ -3,7 +3,7 @@
 const fs = require('fs');
 const parseArguments = require('minimist');
 const path = require('path');
-const puppeteer = require('puppeteer');
+const pdf = require('html-pdf');
 
 const md2html = require('./md2html').md2html;
 
@@ -32,9 +32,17 @@ try {
 
   const mdFileContent = fs.readFileSync(mdFile).toString();
   const htmlFileContent = md2html(mdFileContent, { print: true });
+  const pdfOptions = getPDFOptions(mdFile);
   const outFile = getOutFile(mdFile, args.output);
 
-  createPDFFile(htmlFileContent, outFile);
+  pdf.create(htmlFileContent, pdfOptions).toFile(outFile, (error, result) => {
+    if (error) {
+      console.error(error);
+      process.exit(1);
+    } else {
+      console.log(result.filename);
+    }
+  });
 } catch (error) {
   console.error(error.message);
   process.exit(1);
@@ -45,6 +53,20 @@ function printUsage () {
   console.log('   MDFILE     Absolute or relative path of input Markdown file to convert');
   console.log('   --output   Absolute or relative path of output PDF file to create');
   console.log('   --help     Prints this usage information');
+}
+
+function getPDFOptions (mdFile) {
+  const PDF_OPTIONS = {
+    format: 'A4',
+    orientation: 'portrait',
+    border: '22.5mm',
+    type: 'pdf',
+    quality: '100'
+  };
+
+  const pdfOptions = JSON.parse(JSON.stringify(PDF_OPTIONS));
+  pdfOptions.base = 'file:///' + path.dirname(mdFile).split(path.sep).join('/') + '/';
+  return pdfOptions;
 }
 
 function getOutFile (mdFile, outputArg) {
@@ -61,12 +83,4 @@ function getOutFile (mdFile, outputArg) {
   }
 
   return outFile;
-}
-
-async function createPDFFile (htmlContent, outputPath) {
-  const browser = await puppeteer.launch();
-  const page = await browser.newPage();
-  await page.setContent(htmlContent);
-  await page.pdf({ path: outputPath, format: 'A4' });
-  await browser.close();
 }
