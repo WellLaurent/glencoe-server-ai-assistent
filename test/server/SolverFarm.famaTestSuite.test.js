@@ -11,7 +11,7 @@ const License = require('../../src/server/License');
 License.disable();
 
 suite('FaMa Test Suite v1.2', function () {
-  this.timeout(35000);
+  this.timeout(SolverFarm.TIMEOUT * 1.1);
 
   suite('Void Feature Model', () => {
     suite('VM-1', () => {
