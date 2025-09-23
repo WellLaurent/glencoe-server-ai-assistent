@@ -11,7 +11,7 @@ const Utils = require('../Utils');
 const License = require('../../src/server/License');
 License.disable();
 
-suite('SolverFarm.executeAnalysis()', { timeout: SolverFarm.TIMEOUT * 1.1 }, function () {
+suite('SolverFarm.executeAnalysis()', function () {
   suite('Invalid request parameters', () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
@@ -224,7 +224,7 @@ suite('SolverFarm.executeAnalysis()', { timeout: SolverFarm.TIMEOUT * 1.1 }, fun
   suite('Complex GENOR root feature', () => {
     const featureModel = Utils.buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
-    test('should reject request after timeout', async () => {
+    test('should reject request after timeout', { timeout: SolverFarm.TIMEOUT * 1.1 }, async () => {
       await assert.rejects(SolverFarm.executeAnalysis('CLASP', Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()));
     });
   });
