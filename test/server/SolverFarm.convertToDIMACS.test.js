@@ -3,15 +3,13 @@ const assert = require('node:assert');
 
 const FeatureType = require('../../src/lib/glencoe-lib').FeatureType;
 
-const Utils = require('../Utils');
 const SolverFarm = require('../../src/server/solver/SolverFarm');
+const Utils = require('../Utils');
 
 const License = require('../../src/server/License');
 License.disable();
 
-suite('SolverFarm.convertToDIMACS()', function () {
-  this.timeout(SolverFarm.TIMEOUT * 1.1);
-
+suite('SolverFarm.convertToDIMACS()', { timeout: SolverFarm.TIMEOUT * 1.1 }, function () {
   test('should convert a simple model', async () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
     SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae()).then(data => {

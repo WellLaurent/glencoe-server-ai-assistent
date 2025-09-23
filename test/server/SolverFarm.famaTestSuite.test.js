@@ -5,14 +5,13 @@ const BigNumber = require('bignumber.js');
 const glencoe = require('../../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 
+const SolverFarm = require('../../src/server/solver/SolverFarm');
 const Utils = require('../Utils');
 
 const License = require('../../src/server/License');
 License.disable();
 
-suite('FaMa Test Suite v1.2', function () {
-  this.timeout(SolverFarm.TIMEOUT * 1.1);
-
+suite('FaMa Test Suite v1.2', { timeout: SolverFarm.TIMEOUT * 1.1 }, function () {
   suite('Void Feature Model', () => {
     suite('VM-1', () => {
       Utils.fama.testAnalysis('./test/models/fama/VM-1.gfm.json', Analysis.CONSISTENCY, true);

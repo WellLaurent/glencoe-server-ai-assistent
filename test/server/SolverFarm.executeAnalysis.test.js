@@ -5,15 +5,13 @@ const glencoe = require('../../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
 const FeatureType = glencoe.FeatureType;
 
-const Utils = require('../Utils');
 const SolverFarm = require('../../src/server/solver/SolverFarm');
+const Utils = require('../Utils');
 
 const License = require('../../src/server/License');
 License.disable();
 
-suite('SolverFarm.executeAnalysis()', function () {
-  this.timeout(SolverFarm.TIMEOUT * 1.1);
-
+suite('SolverFarm.executeAnalysis()', { timeout: SolverFarm.TIMEOUT * 1.1 }, function () {
   suite('Invalid request parameters', () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
