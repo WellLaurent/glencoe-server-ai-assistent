@@ -1,6 +1,8 @@
-const assert = require('assert');
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+
 const BigNumber = require('bignumber.js');
-const fs = require('fs');
 
 const glencoe = require('../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
@@ -62,77 +64,70 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 };
 
 exports.assertAnalysisResults = function (solverId, featureModel, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
-  test(`Request to ${solverId} should return correct consistency`, done => {
+  test(`Request to ${solverId} should return correct consistency`, async () => {
     SolverFarm.executeAnalysis(solverId, Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
       assert.deepStrictEqual(data.result, consistency);
-      done();
     }).catch(data => {
-      done(exports.createExpectedResolvedError(data));
+      return Promise.reject(exports.createExpectedResolvedError(data));
     });
   });
 
   if (consistency && confirmedConjectures) {
-    test(`Request to ${solverId} should return correct confirmed conjecture set`, done => {
+    test(`Request to ${solverId} should return correct confirmed conjecture set`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.deepStrictEqual(new Set(data.result), new Set(confirmedConjectures));
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
   }
 
   if (consistency && commonFeatures) {
-    test(`Request to ${solverId} should return correct common feature set`, done => {
+    test(`Request to ${solverId} should return correct common feature set`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
 
-    test(`Request to ${solverId} should return an atomic set containing the common features`, done => {
+    test(`Request to ${solverId} should return an atomic set containing the common features`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.ATOMICSETS, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.ok(commonFeatures.length === 1 || data.result.some(atomicSet => {
           return setsAreEqual(new Set(atomicSet), new Set(commonFeatures.map(id => id.toString())));
         }));
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
   }
 
   if (!featureModel.containsGENORGroup() && consistency && uniqueFeatures) {
-    test(`Request to ${solverId} should return correct unique feature set`, done => {
+    test(`Request to ${solverId} should return correct unique feature set`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.deepStrictEqual(new Set(data.result), new Set(uniqueFeatures.map(id => id.toString())));
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
   }
 
   if (consistency && deadFeatures) {
-    test(`Request to ${solverId} should return correct dead feature set`, done => {
+    test(`Request to ${solverId} should return correct dead feature set`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.DEADFEATURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
   }
 
   if (!featureModel.containsGENORGroup() && possibleConfigurations) {
-    test(`Request to ${solverId} should return correct number of possible configurations`, done => {
+    test(`Request to ${solverId} should return correct number of possible configurations`, async () => {
       SolverFarm.executeAnalysis(solverId, Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.deepStrictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : '0');
-        done();
       }).catch(data => {
-        done(exports.createExpectedResolvedError(data));
+        return Promise.reject(exports.createExpectedResolvedError(data));
       });
     });
   }
@@ -179,12 +174,11 @@ exports.fama.testAnalysis = function (gfmFile, analysisId, expected) {
     const featureModel = importer.getModels().values().next().value;
 
     for (const solverId of SOLVERS) {
-      test(`Request to ${solverId} should return expected result for analysis ${analysisId}`, done => {
+      test(`Request to ${solverId} should return expected result for analysis ${analysisId}`, async () => {
         SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae()).then(data => {
           assert.deepStrictEqual(data.result, expected);
-          done();
         }).catch(data => {
-          done(exports.createExpectedResolvedError(data));
+          return Promise.reject(exports.createExpectedResolvedError(data));
         });
       });
     }
@@ -217,12 +211,11 @@ exports.fama.testProduct = function (gfmFile, selectedFeatures, expected) {
     featureModel.addConjecture(new Conjecture(conjectureId, conjectureTerm));
 
     for (const solverId of SOLVERS) {
-      test(`Request to ${solverId} should return expected result for a conjecture that checks the buildability of a product`, done => {
+      test(`Request to ${solverId} should return expected result for a conjecture that checks the buildability of a product`, async () => {
         SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae()).then(data => {
           assert.strictEqual(!data.result.includes(conjectureId), expected);
-          done();
         }).catch(data => {
-          done(exports.createExpectedResolvedError(data));
+          return Promise.reject(exports.createExpectedResolvedError(data));
         });
       });
     }
@@ -258,7 +251,7 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
     const featureModel = importer.getModels().values().next().value;
 
     for (const solverId of SOLVERS) {
-      test(`Metric ${metric.getName()} should return expected value`, done => {
+      test(`Metric ${metric.getName()} should return expected value`, async () => {
         SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae()).then(data => {
           metric.setModel(featureModel);
           if (featureId) {
@@ -297,14 +290,12 @@ exports.fama.testMetric = function (gfmFile, metric, ...args) {
           if (metric instanceof glencoe.Variability) {
             const delta = metric.getValue().minus(expected).abs();
             assert.ok(delta.isLessThanOrEqualTo(EPSILON), delta);
-            done();
           } else if (metric instanceof glencoe.Commonality) {
             const delta = Math.abs(metric.getValue() - expected);
             assert.ok(delta <= EPSILON, delta);
-            done();
           }
         }).catch(data => {
-          done(exports.createExpectedResolvedError(data));
+          return Promise.reject(exports.createExpectedResolvedError(data));
         });
       });
     }

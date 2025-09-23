@@ -1,6 +1,7 @@
 /* eslint no-new: "off" */
 
-const assert = require('assert');
+const { suite, test } = require('node:test');
+const assert = require('node:assert');
 
 const Utils = require('../../Utils');
 

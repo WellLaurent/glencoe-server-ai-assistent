@@ -20,7 +20,7 @@ const POLYGLOT = {
 
 const SUPPORTED_LOCALES = Object.keys(POLYGLOT);
 
-const WEBAPP_TEMPLATE_PATH = path.join(path.dirname(require.main.filename), '..', 'webapp', 'index.hbs'); // path is incorrect if this module gets required by mocha test files
+const WEBAPP_TEMPLATE_PATH = path.join(path.dirname(require.main.filename), '..', 'webapp', 'index.hbs');
 const renderIndexFile = fs.existsSync(WEBAPP_TEMPLATE_PATH) ? Handlebars.compile(fs.readFileSync(WEBAPP_TEMPLATE_PATH).toString()) : () => null;
 
 exports.getIndexFile = function (request, nonce) {

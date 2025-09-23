@@ -1,4 +1,5 @@
-const assert = require('assert');
+const { suite, test } = require('node:test');
+const assert = require('node:assert');
 
 const Event = require('../../src/lib/Event');
 

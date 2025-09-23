@@ -1,4 +1,5 @@
-const assert = require('assert');
+const { suite, test } = require('node:test');
+const assert = require('node:assert');
 
 const glencoe = require('../../src/lib/glencoe-lib');
 const Analysis = glencoe.Analysis;
@@ -16,12 +17,11 @@ suite('SolverFarm.executeAnalysis()', function () {
   suite('Invalid request parameters', () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
-    test('should resolve request even with unknown solver', done => {
+    test('should resolve request even with unknown solver', async () => {
       SolverFarm.executeAnalysis('UNKNOWN_SOLVER', Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
         assert.ok(typeof data.result === 'boolean');
-        done();
       }).catch(data => {
-        done(Utils.createExpectedResolvedError(data));
+        return Promise.reject(Utils.createExpectedResolvedError(data));
       });
     });
 

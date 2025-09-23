@@ -1,4 +1,6 @@
-const assert = require('assert');
+const { suite, test } = require('node:test');
+const assert = require('node:assert');
+
 const BigNumber = require('bignumber.js');
 
 const Common = require('../../src/lib/Common');
