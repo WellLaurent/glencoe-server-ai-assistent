@@ -123,7 +123,7 @@
 		"copy:webpage": "mkdir -p build/webpage && cp -r src/webpage/. build/webpage",
 		"start": "node build/server/Glencoe.js --license config/glencoe.key --http 8080",
 		"start:postgresql": "echo 'IMPORTANT NOTE: Please start PostgreSQL and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json --google config/google-oauth2.debug.json",
-		"prepkg": "npm run build",
+		"prepkg": "npm run test && npm run build",
 		"pkg": "pkg --compress GZip . && npm run pkg:pdf && npm run pkg:tar",
 		"pkg:pdf": "node src/md/md2pdf.js LEGAL.md --output pkg/content/LEGAL.pdf && node src/md/md2pdf.js LICENSE.md --output pkg/content/LICENSE.pdf && node src/md/md2pdf.js ONPREMISES.de.md --output pkg/content/README.de.pdf && node src/md/md2pdf.js ONPREMISES.en.md --output pkg/content/README.en.pdf && node src/md/md2pdf.js CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../.."
