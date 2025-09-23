@@ -43,21 +43,13 @@ let args = null;
     process.exit(1);
   }
 
-  if (args.postgresql || args.couchdb || args.redis || args.smtp || args.google) {
-    if (args.postgresql && args.couchdb) {
-      Logger.error('Arguments --postgresql and --couchdb are mutually exclusive', false);
-      process.exit(1);
-    }
-
+  if (args.postgresql || args.redis || args.smtp || args.google) {
     let dbBinding = null;
     let dbConnection = null;
 
     if (args.postgresql) {
       dbBinding = DatabaseBinding.POSTGRESQL;
       dbConnection = getDBConnection('postgresql');
-    } else if (args.couchdb) {
-      dbBinding = DatabaseBinding.COUCHDB;
-      dbConnection = getDBConnection('couchdb');
     }
 
     if (!(dbBinding && dbConnection)) {
@@ -98,7 +90,7 @@ let args = null;
 })();
 
 function printUsage () {
-  Logger.log('Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [(--postgresql PATH_TO_POSTGRESQL_JSON | --couchdb PATH_TO_COUCHDB_JSON) --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n', false);
+  Logger.log('Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [--postgresql PATH_TO_POSTGRESQL_JSON --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n', false);
   Logger.log('   --help         Prints this usage information.', false);
   Logger.log('', false);
   Logger.log('   --license      Path to license file.', false);
@@ -109,9 +101,8 @@ function printUsage () {
   Logger.log('   --key          Path to SSL private key file for HTTPS in PEM format. Mandatory if --http is not set.', false);
   Logger.log('', false);
   Logger.log('   --postgresql   Path to PostgreSQL connection file in JSON format. Mandatory JSON properties: protocol, host, port, username, password.', false);
-  Logger.log('   --couchdb      Path to CouchDB connection file in JSON format. Mandatory JSON properties: protocol, host, port, username, password.', false);
-  Logger.log('   --redis        Path to Redis connection file in JSON format. Mandatory if --postgresql or --couchdb is set. Mandatory JSON properties: host, port. Optional JSON properties: password.', false);
-  Logger.log('   --smtp         Path to SMTP connection file in JSON format. Mandatory if --postgresql or --couchdb is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.', false);
+  Logger.log('   --redis        Path to Redis connection file in JSON format. Mandatory if --postgresql is set. Mandatory JSON properties: host, port. Optional JSON properties: password.', false);
+  Logger.log('   --smtp         Path to SMTP connection file in JSON format. Mandatory if --postgresql is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.', false);
   Logger.log('   --google       Path to Google OAuth 2.0 client ID file in JSON format. Mandatory JSON properties: clientID, clientSecret, callbackURL.', false);
 }
 

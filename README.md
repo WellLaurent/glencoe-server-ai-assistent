@@ -27,7 +27,7 @@ Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neue
 	sudo npm update -g npm
 
 ### Datenbankanbindung
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt entweder das relationale DBMS PostgreSQL oder das dokumentenorientierte DBMS CouchDB in Frage.
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
 
 Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password oder über die Google OAuth 2.0-API. In beiden Fällen kommt zur Speicherung der Sessions der Key-Value-Store Redis zum Einsatz.
 
@@ -41,17 +41,6 @@ Zunächst muss PostgreSQL 17.x installiert werden:
 Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
 
 [pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
-
-Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
-
-#### CouchDB
-Zunächst muss CouchDB 2.x installiert werden:
-
-[CouchDB: Installation](http://docs.couchdb.org/en/stable/install)
-
-Anschließend sollte ein Datenbank-Nutzer mit Administrator-Rechten angelegt werden, z.B. über die Web-Oberfläche Fauxton. Eine Anleitung findet sich hier:
-
-[Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
 
 Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
 
@@ -169,7 +158,7 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql* oder *--couchdb* sowie *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node build/server/Glencoe.js [...]
 		--postgresql config/postgresql.debug.json
@@ -177,21 +166,9 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Ko
 		--smtp config/smtp.debug.json
 		--google config/google-oauth2.debug.json
 
-Oder mit Anbindung an CouchDB:
-
-	node build/server/Glencoe.js [...]
-		--couchdb config/couchdb.debug.json
-		--redis config/redis.debug.json
-		--smtp config/smtp.debug.json
-		--google config/google-oauth2.debug.json
-
-Alternativ kann auch eines der Build-Skripte *start:postgresql* bzw. *start:couchdb* verwendet werden. Es startet Glencoe mit der jeweiligen Datenbankanbindung im HTTP-Modus an Port 8080:
+Alternativ kann auch das Build-Skript *start:postgresql* verwendet werden. Es startet Glencoe mit der jeweiligen Datenbankanbindung im HTTP-Modus an Port 8080:
 
 	npm run start:postgresql
-
-bzw.
-
-	npm run start:couchdb
 
 #### PostgreSQL-Konfigurationsdatei
 Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/postgresql.debug.json*:
@@ -205,19 +182,6 @@ Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit
 	}
 
 Die Werte der Eigenschaften müssen an die eigene PostgreSQL-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername und das dazugehörige Passwort eingetragen werden.
-
-#### CouchDB-Konfigurationsdatei
-Die mit dem Argument *--couchdb* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/couchdb.debug.json*:
-
-	{
-		"protocol": "http",
-		"host": "localhost",
-		"port": 5984,
-		"username": "glencoe-server",
-		"password": "g4NuVX02eJRO37xI"
-	}
-
-Die Werte der Eigenschaften müssen an die eigene CouchDB-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername und das dazugehörige Passwort eingetragen werden.
 
 #### Redis-Konfigurationsdatei
 Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/redis.debug.json*:

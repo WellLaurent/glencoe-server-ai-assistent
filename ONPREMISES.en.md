@@ -10,7 +10,7 @@ Glencoe requires a Linux distribution for the x64 architecture. The setup and op
 For the installation root rights (here using *sudo*) are required.
 
 ### Database connection
-Glencoe can be started with or without a database connection. Users and their feature models can be stored in the database. The database can be either the relational DBMS PostgreSQL or the document-oriented DBMS CouchDB.
+Glencoe can be started with or without a database connection. Users and their feature models can be stored in the database. The database is the relational DBMS PostgreSQL.
 
 Users are authenticated via a local user management with email and password or via the Google OAuth 2.0 API. In both cases, the key-value store Redis is used to store the sessions.
 
@@ -24,17 +24,6 @@ First, PostgreSQL 17.x must be installed:
 Then a database user with the rights to log in (LOGIN) and create databases (CREATEDB) should be created, e.g. via the web interface pgAdmin. Instructions can be found here:
 
 [pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
-
-The user name and the chosen password will be needed later and should therefore be noted down.
-
-#### CouchDB
-You must first install CouchDB 2.x:
-
-[CouchDB: Installation](http://docs.couchdb.org/en/stable/install)
-
-Then a database user with administrator rights should be created, e.g. via the Fauxton web interface. Instructions can be found here:
-
-[Using Fauxton: Login/User Management](http://couchdb.apache.org/fauxton-visual-guide/#login)
 
 The user name and the chosen password will be needed later and should therefore be noted down.
 
@@ -94,7 +83,6 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Konfigurations
 
 	sudo mkdir -p /etc/glencoe
 	sudo cp config/postgresql.example.json /etc/glencoe/postgresql.json
-	sudo cp config/couchdb.example.json /etc/glencoe/couchdb.json
 	sudo cp config/redis.example.json /etc/glencoe/redis.json
 	sudo cp config/smtp.example.json /etc/glencoe/smtp.json
 	sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
@@ -104,7 +92,6 @@ If Glencoe is to be started with a database connection, the configuration file t
 	sudo mkdir -p /etc/supervisor/conf.d
 	sudo cp config/glencoe-server.conf /etc/supervisor/conf.d/glencoe-server.conf				# without database connection
 	sudo cp config/glencoe-server-postgresql.conf /etc/supervisor/conf.f/glencoe-server.conf	# with connection to PostgreSQL
-	sudo cp config/glencoe-server-couchdb.conf /etc/supervisor/conf.d/glencoe-server.conf		# with connection to CouchDB
 
 ### License file
 A valid, individual license file is required to operate Glencoe. You will receive this file *glencoe.key* independently from the installation archive. It must be copied to the */etc/glencoe* directory:
@@ -125,7 +112,7 @@ To test the installation, Glencoe can first be started manually (i.e. without a 
 		--license config/glencoe.key
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
-		--postgresql /etc/glencoe/postgresql.json # alternatively: --couchdb /etc/glencoe/couchdb.json
+		--postgresql /etc/glencoe/postgresql.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
 		--google /etc/glencoe/google-oauth2.json
@@ -154,21 +141,13 @@ An SSL key pair in PEM format is required (see above). The ports cannot be chang
 
 	sudo ./glencoe-server [...]
 		--cert /etc/ssl/public.pem
-		--key /etc/ssl/private.pem	
+		--key /etc/ssl/private.pem
 
 ### Database connection
-If you want to start Glencoe with a database connection, you must also set the command line arguments *--postgresql* or *--couchdb* as well as *--redis* and *--smtp*. You can also optionally set the command line argument *--google*. After each of these arguments the path to a configuration file must be specified:
+If you want to start Glencoe with a database connection, you must also set the command line arguments *--postgresql*, *--redis* and *--smtp*. You can also optionally set the command line argument *--google*. After each of these arguments the path to a configuration file must be specified:
 
 	sudo ./glencoe-server [...]
 		--postgresql /etc/glencoe/postgresql.json
-		--redis /etc/glencoe/redis.json
-		--smtp /etc/glencoe/smtp.json
-		--google /etc/glencoe/google-oauth2.json
-
-Or with a connection to CouchDB:
-
-	sudo ./glencoe-server [...]
-		--couchdb /etc/glencoe/couchdb.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
 		--google /etc/glencoe/google-oauth2.json
@@ -185,19 +164,6 @@ The file referenced with the *--postgresql* argument must be a JSON file with th
 	}
 
 The values of the properties must be adapted to your own PostgreSQL installation. In particular, the user name and password selected at the beginning must be entered here.
-
-#### CouchDB configuration file
-The file referenced with the *--couchdb* argument must be a JSON file with the following connection properties:
-
-	{
-		"protocol": "http",
-		"host": "localhost",
-		"port": 5984,
-		"username": "<YOUR_COUCHDB_ADMIN_ACCOUNT_NAME>",
-		"password": "<YOUR_COUCHDB_ADMIN_ACCOUNT_PASSWORD>"
-	}
-
-The values of the properties must be adjusted to fit your own CouchDB installation. In particular, the user name and password you selected at the beginning of the installation must be entered here.
 
 #### Redis configuration file
 The file referenced with the *--redis* argument must be a JSON file with the following connection properties:

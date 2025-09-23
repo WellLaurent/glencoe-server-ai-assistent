@@ -91,11 +91,9 @@ The following third-party software products and media assets are redistributed a
 * Redis: Copyright © 2006-2015 Salvatore Sanfilippo
 
 ### Apache License, Version 2.0
-* Apache CouchDB: Copyright © 2008 The Apache Software Foundation
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
 * mousetrap: Copyright © 2012 Craig Campbell
-* nano: Copyright © 2014 nuno job (http://nunojob.com)
 * Roboto font: Copyright © 2011 Google/Christian Robertson
 
 ### SIL Open Font License, Version 1.1
