@@ -11,7 +11,7 @@
 		"url": "https://github.com/glnc/glencoe-server.git"
 	},
 	"bugs": "https://github.com/glnc/glencoe/issues",
-	"bin": "src/server/Glencoe.js",
+	"bin": "build/server/Glencoe.js",
 	"type": "commonjs",
 	"dependencies": {
 		"@paralleldrive/cuid2": "^2.2.2",
