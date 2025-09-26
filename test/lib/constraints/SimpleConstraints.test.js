@@ -1,5 +1,3 @@
-const { suite, test } = require('node:test');
-
 const Utils = require('../../Utils');
 
 const glencoe = require('../../../src/lib/glencoe-lib');

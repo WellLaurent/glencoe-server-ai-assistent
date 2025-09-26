@@ -1,4 +1,3 @@
-const { suite, test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 
@@ -8,14 +7,14 @@ const GFMImporter = glencoe.GFMImporter;
 const Importer = glencoe.Importer;
 
 suite('GFMImporter.import() - GFMExporter.export()', () => {
-  test('roundtrip should produce identical file content except from timestamp ', async () => {
+  test('roundtrip should produce identical file content except from timestamp ', done => {
     const buffer = fs.readFileSync('./test/models/UncommonConstraints.gfm.json');
 
     const importer = new GFMImporter();
     const exporter = new GFMExporter();
 
     importer.on(Importer.ERROR, error => {
-      return Promise.reject(error);
+      done(error);
     });
 
     importer.on(Importer.COMPLETE, () => {
@@ -33,6 +32,7 @@ suite('GFMImporter.import() - GFMExporter.export()', () => {
       importedModel = JSON.stringify(importedModel);
 
       assert.strictEqual(exportedModel, importedModel);
+      done();
     });
 
     importer.import(buffer);

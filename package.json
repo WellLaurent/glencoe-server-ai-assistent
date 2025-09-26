@@ -63,6 +63,7 @@
 		"less-plugin-autoprefix": "^2.0.0",
 		"less-plugin-clean-css": "^1.6.0",
 		"madge": "^8.0.0",
+		"mocha": "^11.7.2",
 		"nearley": "^2.20.1",
 		"npm-check": "^6.0.1",
 		"semistandard": "^17.0.0",
@@ -75,7 +76,9 @@
 			"src/webpage"
 		],
 		"globals": [
-			"t"
+			"suite",
+			"t",
+			"test"
 		]
 	},
 	"browserslist": [
@@ -102,7 +105,7 @@
 		"format": "semistandard --fix src test | snazzy",
 		"test": "npm run test:circular && npm run test:unit",
 		"test:circular": "madge --circular src",
-		"test:unit": "node --test 'test/**/*.test.js'",
+		"test:unit": "mocha --ui tdd --recursive --exit",
 		"predebug": "npm run clean:build && npm run lint",
 		"prebuild": "npm run predebug",
 		"debug": "npm run grammar && npm run debug:webapp && npm run copy",

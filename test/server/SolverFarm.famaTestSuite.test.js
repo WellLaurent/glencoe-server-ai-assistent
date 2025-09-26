@@ -1,5 +1,3 @@
-const { suite } = require('node:test');
-
 const BigNumber = require('bignumber.js');
 
 const glencoe = require('../../src/lib/glencoe-lib');

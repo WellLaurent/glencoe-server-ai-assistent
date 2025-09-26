@@ -1,6 +1,5 @@
 /* eslint no-new: "off" */
 
-const { suite, test } = require('node:test');
 const assert = require('node:assert');
 
 const glencoe = require('../../../src/lib/glencoe-lib');
