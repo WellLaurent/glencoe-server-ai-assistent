@@ -1,7 +1,21 @@
 const markdown = require('markdown').markdown;
 const pretty = require('pretty');
 
-const CSS_STYLES_BROWSER = `
+const CSS_STYLES_FONT_FACES = `
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 300;
+  src: url("/webapp/FiraSans-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-weight: 500;
+  src: url("/webapp/FiraSans-Medium.ttf") format("truetype");
+}
+`;
+
+const CSS_STYLES = `
 html, body {
   margin: 0;
   padding: 0;
@@ -93,8 +107,9 @@ exports.md2html = function (markdownText, config = null) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1.0" />
         <title>Glencoe${config && config.title ? `: ${config.title}` : ''}</title>
-        <link href="https://fonts.googleapis.com/css?family=Fira+Sans:300,500" rel="stylesheet" />
-        <style>${CSS_STYLES_BROWSER}${config && config.print ? CSS_STYLES_PRINT : ''}</style>
+        ${config && config.print ? '<link href="https://fonts.googleapis.com/css?family=Fira+Sans:300,500" rel="stylesheet" />' : `<style>${CSS_STYLES_FONT_FACES}</style>`}
+        <style>${CSS_STYLES}</style>
+        ${config && config.print ? `<style>${CSS_STYLES_PRINT}</style>` : ''}
       </head>
       <body>${markdown.toHTML(markdownText)}</body>
     </html>`, { ocd: true });
