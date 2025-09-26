@@ -16,13 +16,17 @@ Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe 
 
 ## Voraussetzungen
 ### Laufzeitumgebung
-Die Laufzeitumgebung Node.js in der Version 22 LTS muss zunächst manuell installiert werden:
+Die Laufzeitumgebung Node.js in der Version 22.17.1 muss zunächst manuell installiert werden:
 
 [Node.js](https://nodejs.org/)
 
 Der automatisch mitinstallierte Paketmanager npm kann anschließend auf die neueste Version aktualisiert werden:
 
 	sudo npm update -g npm
+
+Falls ein unixoides System verwendet wird, empfiehlt sich stattdessen die Verwendung des Node Version Manager (nvm):
+
+[Node Version Manager (nvm)](https://github.com/nvm-sh/nvm)
 
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
