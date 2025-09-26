@@ -102,7 +102,7 @@
 		"format": "semistandard --fix src test | snazzy",
 		"test": "npm run test:circular && npm run test:unit",
 		"test:circular": "madge --circular src",
-		"test:unit": "node --test",
+		"test:unit": "node --test 'test/**/*.test.js'",
 		"predebug": "npm run clean:build && npm run lint",
 		"prebuild": "npm run predebug",
 		"debug": "npm run grammar && npm run debug:webapp && npm run copy",
