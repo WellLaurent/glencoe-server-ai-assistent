@@ -85,6 +85,11 @@
 		"defaults",
 		"not IE > 0"
 	],
+	"mocha": {
+		"ui": "tdd",
+		"recursive": true,
+		"exit": true
+	},
 	"pkg": {
 		"targets": [
 			"node22-linux-x64"
@@ -105,7 +110,7 @@
 		"format": "semistandard --fix src test | snazzy",
 		"test": "npm run test:circular && npm run test:unit",
 		"test:circular": "madge --circular src",
-		"test:unit": "mocha --ui tdd --recursive --exit",
+		"test:unit": "mocha",
 		"predebug": "npm run clean:build && npm run lint",
 		"prebuild": "npm run predebug",
 		"debug": "npm run grammar && npm run debug:webapp && npm run copy",
