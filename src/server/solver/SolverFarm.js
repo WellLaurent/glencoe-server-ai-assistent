@@ -20,7 +20,7 @@ const PicoSAT = require('./binding/PicoSAT');
 const SPASS = require('./binding/SPASS');
 const SPUR = require('./binding/SPUR');
 
-const TIMEOUT = 60000;
+exports.TIMEOUT = 60000;
 
 const NUMBER_OF_VARIABLES_OF_LARGE_MODEL = 15;
 
@@ -31,7 +31,7 @@ const SOLVERS_SUPPORTING_ANALYSIS = new Map();
 const SOLVER_INFO = new Map();
 
 const microsat = new Microsat();
-const spass = new SPASS(TIMEOUT);
+const spass = new SPASS(exports.TIMEOUT);
 
 addSolver(new MiniSat());
 addSolver(new PicoSAT());
@@ -292,6 +292,6 @@ function timeout () {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       reject(I18N.t(userLocale, 'TimeoutExceeded'));
-    }, TIMEOUT);
+    }, exports.TIMEOUT);
   });
 }

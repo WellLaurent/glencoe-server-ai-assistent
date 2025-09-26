@@ -202,7 +202,9 @@ suite('SolverFarm.executeAnalysis()', function () {
     ], ['A', 'B'], [], ['C1'], 4);
   });
 
-  suite("Demo feature model 'Truck'", () => {
+  suite("Demo feature model 'Truck'", function () {
+    this.timeout(SolverFarm.TIMEOUT * 2);
+
     Utils.importAndTestModel('./src/webapp/assets/Truck.gfm.json', true, [
       'cjw2d0sif00023b5jywwuua58',
       'cjw2d3o2r00053b5j7g18cnsf',
@@ -221,7 +223,9 @@ suite('SolverFarm.executeAnalysis()', function () {
     ], [], ['2beds'], 360);
   });
 
-  suite('Complex GENOR root feature', () => {
+  suite('Complex GENOR root feature', function () {
+    this.timeout(SolverFarm.TIMEOUT * 2);
+
     const featureModel = Utils.buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
     test('should reject request after timeout', async () => {
