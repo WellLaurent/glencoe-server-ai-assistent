@@ -6,8 +6,6 @@ Glencoe setzt ein unixoides System (z.B. macOS, Linux oder FreeBSD) mit einer en
 ## Repositories
 Zunächst muss das Git-Repository *glencoe-server* geklont werden:
 
-	mkdir ~/glencoe
-	cd ~/glencoe
 	git clone https://github.com/glnc/glencoe-server.git
 
 Darüber hinaus gibt es weitere Git-Repositories, die zum Erstellen von Glencoe aber nicht benötigt werden:
@@ -66,18 +64,14 @@ Je nach Betriebssystem bzw. Distribution können die Solver als Binärpakete üb
 
 Im Repository *glencoe-solvers* stehen Shell-Skripte zur Verfügung, welche die Solver aus den Quellen kompilieren, im Verzeichnis */usr/local/bin* installieren und die Installation testen:
 
-	cd glencoe-solvers
 	sudo sh build.sh
 	sudo sh install.sh
 	sh test.sh
-	cd ..
 
 Der Kompilieren wurde unter Ubuntu 18.04 LTS (*bionic*) getestet. Die kompilierten Anwendungen sind aber auch auf anderen 64 Bit-Linux-Betriebssystemen ausführbar.
 
 ## Build-Prozess
-Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enthalten. Um sie ausführen zu können, muss zunächst in das Verzeichnis gewechselt werden:
-
-	cd glencoe-server
+Die zentralen Build-Skripte sind in der Datei *package.json* enthalten:
 
 **Wichtiger Hinweis:** Die folgenden Build-Skripte sollen *ohne sudo-Rechte* ausgeführt werden. Sollte es bei der Ausführung zu `EACCES`-Fehlern kommen, muss zunächst die Anleitung [Resolving EACCES permissions errors when installing packages globally](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally#manually-change-npms-default-directory) angewendet werden.
 
@@ -113,7 +107,7 @@ Die zentralen Build-Skripte sind in der Datei *glencoe-server/package.json* enth
 * Keine Unit-Tests
 * Minifizierte JavaScript- und CSS-Dateien
 
-Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *glencoe-server/build*.
+Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *build*.
 
 ### Erstellung eines binären Installationsarchivs
 	npm run pkg
@@ -121,7 +115,7 @@ Der so erzeugte Debug- bzw. Release-Build liegt anschließend im Verzeichnis *gl
 * Unit-Tests
 * Release-Build
 
-Das so erzeugte Installationsarchiv liegt anschließend im Verzeichnis *glencoe-server/pkg*.
+Das so erzeugte Installationsarchiv liegt anschließend im Verzeichnis *pkg*.
 
 ## Ausführung
 Durch Angabe des Kommandozeilenarguments *--help* kann eine vollständige Liste der Kommandozeilenargumente angezeigt werden:
@@ -133,7 +127,7 @@ Beim Start von Glencoe muss in jedem Fall eine gültige Lizenzdatei angegeben we
 
 	node build/server/Glencoe.js --license config/glencoe.key [...]
 
-Eine gültige Lizendatei findet sich unter *glencoe-server/config/glencoe.key*.
+Eine gültige Lizendatei findet sich unter *config/glencoe.key*.
 
 ### HTTP
 Falls zu Debug-Zwecken die Kommunikation zwischen der Web-Anwendung und dem Server nicht verschlüsselt werden soll oder kein HTTPS-Server zur Verfügung steht, kann Glencoe über einen reinen HTTP-Server an Port 80 ausgeliefert werden:
@@ -171,7 +165,7 @@ Alternativ kann auch das Build-Skript *start:postgresql* verwendet werden. Es st
 	npm run start:postgresql
 
 #### PostgreSQL-Konfigurationsdatei
-Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/postgresql.debug.json*:
+Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *config/postgresql.debug.json*:
 
 	{
 		"protocol": "TCP",
@@ -184,7 +178,7 @@ Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit
 Die Werte der Eigenschaften müssen an die eigene PostgreSQL-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername und das dazugehörige Passwort eingetragen werden.
 
 #### Redis-Konfigurationsdatei
-Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *glencoe-server/config/redis.debug.json*:
+Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *config/redis.debug.json*:
 
 	{
 		"host": "localhost",
@@ -200,7 +194,7 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 	}
 
 #### STMP-Konfigurationsdatei
-Die mit dem Argument *--smtp* referenzierte Konfigurationsdatei für den STMP-Server findet sich unter *glencoe-server/config/smtp.debug.json*. Eine Anpassung ist nicht nötig.
+Die mit dem Argument *--smtp* referenzierte Konfigurationsdatei für den STMP-Server findet sich unter *config/smtp.debug.json*. Eine Anpassung ist nicht nötig.
 
 #### Google OAuth 2.0-Konfigurationsdatei
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *glencoe-server/config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
+Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
