@@ -1,44 +1,46 @@
+const NO_DATABASE_BINDING = 'No database binding';
+
 let db = null;
 
 /* Setup */
 
-exports.setup = function (binding, connection, callback) {
+exports.setup = function (binding, connection) {
   db = binding;
-  db.setup(connection, callback);
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.setup(connection);
 };
 
 /* User */
 
-exports.createUser = function (user, callback) {
-  db.createUser(user, callback);
+exports.createUser = function (user) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.createUser(user);
 };
 
-exports.storeUser = function (user, callback) {
-  db.storeUser(user, callback);
+exports.storeUser = function (user) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeUser(user);
 };
 
-exports.restoreUser = function (userId, callback) {
-  db.restoreUser(userId, callback);
+exports.restoreUser = function (userId) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreUser(userId);
 };
 
-exports.deleteUser = function (userId, callback) {
-  db.deleteUser(userId, callback);
+exports.deleteUser = function (userId) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.deleteUser(userId);
 };
 
 /* FeatureModel */
 
-exports.storeFeatureModel = function (featureModel, callback) {
-  db.storeFeatureModel(featureModel, callback);
+exports.storeFeatureModel = function (featureModel) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeFeatureModel(featureModel);
 };
 
-exports.restoreFeatureModel = function (userId, featureModelId, callback) {
-  db.restoreFeatureModel(userId, featureModelId, callback);
+exports.restoreFeatureModel = function (userId, featureModelId) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreFeatureModel(userId, featureModelId);
 };
 
-exports.deleteFeatureModel = function (userId, featureModelId, callback) {
-  db.deleteFeatureModel(userId, featureModelId, callback);
+exports.deleteFeatureModel = function (userId, featureModelId) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.deleteFeatureModel(userId, featureModelId);
 };
 
-exports.restoreAllFeatureModels = function (userId, callback) {
-  db.restoreAllFeatureModels(userId, callback);
+exports.restoreAllFeatureModels = function (userId) {
+  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreAllFeatureModels(userId);
 };

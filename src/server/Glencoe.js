@@ -16,7 +16,7 @@ const CHECK_LICENSE_INTERVAL = 3 * 60 * 60 * 1000;
 
 let args = null;
 
-(function main () {
+(async function main () {
   args = parseArguments(process.argv.slice(2));
 
   if (args.help) {
@@ -76,14 +76,13 @@ let args = null;
 
     Email.setup(smtpConnection);
 
-    Database.setup(dbBinding, dbConnection, error => {
-      if (error) {
-        Logger.error(`Unable to setup database: ${error.message}`, false);
-        process.exit(1);
-      } else {
-        HTTPServer.start(httpPort, httpsConfiguration, redisConnection, { google: googleOAuthClientConfiguration });
-      }
-    });
+    try {
+      await Database.setup(dbBinding, dbConnection);
+      HTTPServer.start(httpPort, httpsConfiguration, redisConnection, { google: googleOAuthClientConfiguration });
+    } catch (error) {
+      Logger.error(`Unable to setup database: ${error.message}`, false);
+      process.exit(1);
+    }
   } else {
     HTTPServer.start(httpPort, httpsConfiguration);
   }
