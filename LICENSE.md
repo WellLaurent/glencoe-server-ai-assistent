@@ -92,6 +92,9 @@ The following third-party software products and media assets are redistributed a
 ### Apache License, Version 2.0
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
+* mongodb:
+	* Copyright © 2009-2012 Christian Amor Kvalheim
+	* Copyright © 2012-present MongoDB Contributors
 * mousetrap: Copyright © 2012 Craig Campbell
 * Roboto font: Copyright © 2011 Google/Christian Robertson
 
