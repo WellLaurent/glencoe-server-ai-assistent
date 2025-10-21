@@ -33,7 +33,7 @@ const CSP_HEADER = 'Content-Security-Policy';
 exports.DEFAULT_HTTP_PORT = 80;
 exports.DEFAULT_HTTPS_PORT = 443;
 
-exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
+exports.start = function (httpPort, httpsConfiguration = null, redisConfiguration = null) {
   if (!Number.isInteger(httpPort)) {
     throw new TypeError("Argument 'httpPort' must be an integer");
   }
@@ -58,7 +58,7 @@ exports.start = function (httpPort, httpsConfiguration = null, redisConfiguratio
 
     forkWorkers(numberOfCPUCores);
   } else {
-    setupWorker(httpPort, httpsConfiguration, redisConfiguration, oAuthConfiguration);
+    setupWorker(httpPort, httpsConfiguration, redisConfiguration);
   }
 };
 
@@ -79,8 +79,8 @@ function onWorkerExit (worker, code) {
   cluster.fork();
 }
 
-function setupWorker (httpPort, httpsConfiguration = null, redisConfiguration = null, oAuthConfiguration = null) {
-  const app = setupExpressApp(redisConfiguration, oAuthConfiguration);
+function setupWorker (httpPort, httpsConfiguration = null, redisConfiguration = null) {
+  const app = setupExpressApp(redisConfiguration);
 
   startHTTPServer(app, httpPort, httpsConfiguration);
 
@@ -89,7 +89,7 @@ function setupWorker (httpPort, httpsConfiguration = null, redisConfiguration = 
   }
 }
 
-function setupExpressApp (redisConfiguration = null, oAuthConfiguration = null) {
+function setupExpressApp (redisConfiguration = null) {
   const app = express();
 
   app.set('x-powered-by', false);
@@ -106,7 +106,7 @@ function setupExpressApp (redisConfiguration = null, oAuthConfiguration = null) 
     return next();
   });
 
-  if (redisConfiguration && oAuthConfiguration) {
+  if (redisConfiguration) {
     setupSessionManagement(app, redisConfiguration);
   }
 
@@ -122,8 +122,8 @@ function setupExpressApp (redisConfiguration = null, oAuthConfiguration = null) 
   setupContext(app);
   // no middleware should be used after setupContext()
 
-  if (redisConfiguration && oAuthConfiguration) {
-    app.use('/account', AccountRouter.setup(oAuthConfiguration));
+  if (redisConfiguration) {
+    app.use('/account', AccountRouter);
   }
 
   app.use('/solver', SolverRouter);

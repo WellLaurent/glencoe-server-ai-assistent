@@ -1,7 +1,6 @@
 const AuthenticationProvider = require('../../../../lib/glencoe-lib').AuthenticationProvider;
 
 const FeatureModel = require('../../../db/dao/FeatureModel');
-const GoogleOAuth2Router = require('./GoogleOAuth2Router');
 const LocalAuthRouter = require('./LocalAuthRouter');
 const Logger = require('../../../Logger');
 const Router = require('../Router');
@@ -11,15 +10,6 @@ const providers = [AuthenticationProvider.LOCAL];
 
 const router = Router.create();
 router.use('/local', LocalAuthRouter);
-
-exports.setup = function (oAuthConfiguration) {
-  if (oAuthConfiguration.google) {
-    providers.push(AuthenticationProvider.GOOGLE);
-    router.use('/google', GoogleOAuth2Router.setup(oAuthConfiguration.google));
-  }
-
-  return router;
-};
 
 router.get('/', (request, response) => {
   Router.send(response, providers);
@@ -85,3 +75,5 @@ function onError (response, error) {
   Logger.error(error.message);
   Router.send(response, error, 500);
 }
+
+module.exports = router;

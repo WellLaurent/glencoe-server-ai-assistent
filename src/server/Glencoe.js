@@ -43,7 +43,7 @@ let args = null;
     process.exit(1);
   }
 
-  if (args.postgresql || args.redis || args.smtp || args.google) {
+  if (args.postgresql || args.redis || args.smtp) {
     let dbBinding = null;
     let dbConnection = null;
 
@@ -66,19 +66,11 @@ let args = null;
       process.exit(1);
     }
 
-    let googleOAuthClientConfiguration = null;
-    if (args.google) {
-      googleOAuthClientConfiguration = getGoogleOAuthClientConfiguration();
-      if (!googleOAuthClientConfiguration) {
-        process.exit(1);
-      }
-    }
-
     Email.setup(smtpConnection);
 
     try {
       await Database.setup(dbBinding, dbConnection);
-      HTTPServer.start(httpPort, httpsConfiguration, redisConnection, { google: googleOAuthClientConfiguration });
+      HTTPServer.start(httpPort, httpsConfiguration, redisConnection);
     } catch (error) {
       Logger.error(`Unable to setup database: ${error.message}`, false);
       process.exit(1);
@@ -89,7 +81,7 @@ let args = null;
 })();
 
 function printUsage () {
-  Logger.log('Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [--postgresql PATH_TO_POSTGRESQL_JSON --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON [--google PATH_TO_GOOGLE_OAUTH2_JSON]]\n', false);
+  Logger.log('Usage: glencoe-server --license PATH_TO_LICENSE (--http [PORT_NO] | --cert PATH_TO_CERT --key PATH_TO_KEY) [--postgresql PATH_TO_POSTGRESQL_JSON --redis PATH_TO_REDIS_JSON --smtp PATH_TO_SMTP_JSON]\n', false);
   Logger.log('   --help         Prints this usage information.', false);
   Logger.log('', false);
   Logger.log('   --license      Path to license file.', false);
@@ -102,7 +94,6 @@ function printUsage () {
   Logger.log('   --postgresql   Path to PostgreSQL connection file in JSON format. Mandatory JSON properties: protocol, host, port, username, password.', false);
   Logger.log('   --redis        Path to Redis connection file in JSON format. Mandatory if --postgresql is set. Mandatory JSON properties: host, port. Optional JSON properties: password.', false);
   Logger.log('   --smtp         Path to SMTP connection file in JSON format. Mandatory if --postgresql is set. Mandatory JSON properties: from, host, port. Optional JSON properties: username, password.', false);
-  Logger.log('   --google       Path to Google OAuth 2.0 client ID file in JSON format. Mandatory JSON properties: clientID, clientSecret, callbackURL.', false);
 }
 
 function checkLicense () {
@@ -198,14 +189,6 @@ function getSMTPConnection () {
     from: 'string',
     host: 'string',
     port: 'number'
-  });
-}
-
-function getGoogleOAuthClientConfiguration () {
-  return getConfigurationFile('google', {
-    clientID: 'string',
-    clientSecret: 'string',
-    callbackURL: 'string'
   });
 }
 

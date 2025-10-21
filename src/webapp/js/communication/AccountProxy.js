@@ -20,8 +20,6 @@ const ROUTE_SIGNIN = `${ROUTE_PREFIX_LOCAL}/signin`;
 const ROUTE_REQUEST_RESET_PASSWORD = `${ROUTE_PREFIX_LOCAL}/requestResetPassword`;
 const ROUTE_RESET_PASSWORD = `${ROUTE_PREFIX_LOCAL}/resetPassword`;
 
-const ROUTE_SIGNIN_WITH_GOOGLE = `${ROUTE_PREFIX}/google/signin`;
-
 const gfmExporter = new GFMExporter();
 
 let authenticationProviders = null;
@@ -212,12 +210,6 @@ AccountProxy.local.requestResetPassword = async function (email) {
 AccountProxy.local.resetPassword = async function (email, password, resetCode) {
   const response = await fetch(ROUTE_RESET_PASSWORD, FetchUtils.getConfig('POST', JSON.stringify({ email, password, resetCode })));
   await check(response);
-};
-
-AccountProxy.google = {};
-
-AccountProxy.google.signIn = function () {
-  window.location.href = ROUTE_SIGNIN_WITH_GOOGLE;
 };
 
 AccountProxy.signOff = function () {

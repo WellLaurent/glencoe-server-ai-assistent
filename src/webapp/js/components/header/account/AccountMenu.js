@@ -1,5 +1,3 @@
-const AuthenticationProvider = require('../../../../../lib/glencoe-lib').AuthenticationProvider;
-
 const AccountProxy = require('../../../communication/AccountProxy');
 const Menu = require('../../overlays/Menu');
 const MenuItem = require('../../overlays/MenuItem');
@@ -36,12 +34,6 @@ class AccountMenu extends Menu {
       MenuItem.create(this, t('SignInWithEMail'), 'alternate_email', () => {
         SignInForm.show();
       });
-
-      if (AccountProxy.getAuthenticationProviders().includes(AuthenticationProvider.GOOGLE)) {
-        MenuItem.create(this, t('SignInWithGoogle'), 'signin-google.svg', () => {
-          AccountProxy.google.signIn();
-        }, 'google');
-      }
     }
 
     MenuItem.create(this, t('Settings'), 'settings', () => {

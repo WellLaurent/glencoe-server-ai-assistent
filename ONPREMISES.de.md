@@ -12,7 +12,7 @@ Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
 
-Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password oder über die Google OAuth 2.0-API. In beiden Fällen kommt zur Speicherung der Sessions der Key-Value-Store Redis zum Einsatz.
+Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
 
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
@@ -36,9 +36,6 @@ Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenf
 
 #### STMP-Server
 Zum Versenden von E-Mails an Nutzer im Rahmen der lokalen Nutzerverwaltung wird ein SMTP-Server benötigt, z.B. [Postfix](http://www.postfix.org/). Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *STMP-Konfigurationsdatei* erläutert.
-
-#### Google OAuth 2.0 API
-Glencoe kann optional und zusätzlich zur lokalen Nutzerverwaltung mit E-Mail und Passwort auch die Google OAuth 2.0-API zur Authentifizierung von Nutzern einsetzen. Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *Google OAuth 2.0-Konfigurationsdatei* erläutert.
 
 ### Prozesskontrollsystem
 Das Prozesskontrollsystem [supervisor](http://supervisord.org) kann eingesetzt werden, um sicher zu stellen, dass Glencoe automatisch mit dem Betriebsysstem gestartet und im Falle einer Beendigung aufgrund eines Fehlers automatisch neu gestartet wird. Dieser Dienst muss zunächst installiert werden:
@@ -85,7 +82,6 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Konfigurations
 	sudo cp config/postgresql.example.json /etc/glencoe/postgresql.json
 	sudo cp config/redis.example.json /etc/glencoe/redis.json
 	sudo cp config/smtp.example.json /etc/glencoe/smtp.json
-	sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
 
 Wird das Prozesskontrollsystem eingesetzt, muss die je nach Datenbankanbindung passende Konfigurationsdateivorlage in das Verzeichnis */etc/supervisor/conf.d* kopiert werden:
 
@@ -115,7 +111,6 @@ Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozess
 		--postgresql /etc/glencoe/postgresql.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
-		--google /etc/glencoe/google-oauth2.json
 
 Die folgenden Abschnitte erläutern die dargestellten Kommandozeilenargumente.
 
@@ -144,13 +139,12 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.). In diesem Modus 
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	sudo ./glencoe-server [...]
 		--postgresql /etc/glencoe/postgresql.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
-		--google /etc/glencoe/google-oauth2.json
 
 #### PostgreSQL-Konfigurationsdatei
 Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
@@ -189,26 +183,7 @@ Die mit dem Argument *--smtp* referenzierte Datei muss eine JSON-Datei mit den f
 
 Die Werte der Eigenschaften müssen an den eigenen STMP-Server angepasst werden. Falls der STMP-Server eine Authentifizierung voraussetzt, müssen die Authentifizierungsdaten als Werte der Eigenschaften *username* und *password* eingetragen werden. Anderenfalls müssen die beiden Zeilen aus der Datei gelöscht werden.
 
-#### Google OAuth 2.0-Konfigurationsdatei
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google muss eine JSON-Datei mit den folgenden Eigenschaften sein:
-
-	{
-		"clientID": "<YOUR_GOOGLE_CLIENT_ID>",
-		"clientSecret": "<YOUR_GOOGLE_CLIENT_SECRET>",
-		"callbackURL": "https://<YOUR-GLENCOE-HOST>/account/google/callback"
-	}
-
-Die Werte der Eigenschaften müssen an die eigenen Google OAuth 2.0 API-Anmeldedaten angepasst werden. Achten Sie darauf, nur die Platzhalter (inklusive der spitzen Klammern) zu ersetzen.
-
-Um neue Anmeldedaten für die Google OAuth 2.0 API zu erstellen, benötigt man zunächst ein [Google-Konto](accounts.google.com/signup/v2/webcreateaccount). Nach Anmeldung in der [Google Developers Console](https://console.developers.google.com) muss dort zunächst ein [neues Projekt](https://console.developers.google.com/projectcreate) angelegt werden. Nach Auswahl des erstellen Projekts können die Anmeldedaten für eine [neue Google OAuth 2.0 Client-ID](https://console.developers.google.com/apis/credentials) erstellt werden.
-
-Die Werte der Felder *clientID* (```<YOUR_GOOGLE_CLIENT_ID>```) und *clientSecret* (```<YOUR_GOOGLE_CLIENT_SECRET>```) in der o.g. Konfigurationsdatei werden zu Beginn des Erstell-Dialogs angezeigt (*Client-ID*, *Clientschlüssel*). Der Name der Client-ID (im Bild: *Release*) kann frei gewählt werden.
-
-Der Host, auf dem Glencoe betrieben werden soll, muss in diesem Dialog zweimal eingetragen werden - einmal als *Autorisierte JavaScript-Quelle* nach dem Schema ```https://<YOUR_GLENCOE_HOST>``` und zudem als *Autorisierte Weiterleitungs-URI* nach dem Schema ```https://<YOUR_GLENCOE_HOST>/account/google/callback```.
-
-Diese Weiterleitungs-URI muss zudem als Wert des Feldes *callbackURL* in die o.g. Konfigurationsdatei eingetragen werden.
-
-## Ausführung mit Prozesskontrollsystem
+# Ausführung mit Prozesskontrollsystem
 Wurde die Anwendung in ein von der Empfehlung abweichendes Verzeichnis installiert oder eine der Konfigurations-, Lizenz- oder Zertifikatsdateien in einem abweichenden Verzeichnis abgelegt bzw. umbenannt, müssen diese Dateipfade in der Supervisor-Konfigurationsdatei */etc/supervisor/conf.d/glencoe-server.conf* zunächst angepasst werden.
 
 Anschließend kann Glencoe auch mithilfe des Prozesskontrolsystems gestartet werden:

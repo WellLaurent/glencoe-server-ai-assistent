@@ -12,7 +12,7 @@ For the installation root rights (here using *sudo*) are required.
 ### Database connection
 Glencoe can be started with or without a database connection. Users and their feature models can be stored in the database. The database is the relational DBMS PostgreSQL.
 
-Users are authenticated via a local user management with email and password or via the Google OAuth 2.0 API. In both cases, the key-value store Redis is used to store the sessions.
+Users are authenticated via a local user management with email and password. The key-value store Redis is used to store the sessions.
 
 If no database connection is required, the following sections can be skipped.
 
@@ -36,9 +36,6 @@ If access to Redis has been protected with a password, it should also be noted.
 
 #### STMP server
 An SMTP server is required to send e-mails to users within the local user management, e.g. [Postfix](http://www.postfix.org/). How to set up the required credentials is explained in the *STMP configuration file* section.
-
-#### Google OAuth 2.0 API
-Glencoe can optionally use the Google OAuth 2.0 API for user authentication in addition to local user management with email and password. How to set up the credentials required for this is explained in the *Google OAuth 2.0 configuration file* section.
 
 ### Process control system
 The process control system [supervisor](http://supervisord.org) can be used to ensure that Glencoe is automatically started with the operating system and automatically restarted in the event of termination due to an error. This service must first be installed:
@@ -85,7 +82,6 @@ Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Konfigurations
 	sudo cp config/postgresql.example.json /etc/glencoe/postgresql.json
 	sudo cp config/redis.example.json /etc/glencoe/redis.json
 	sudo cp config/smtp.example.json /etc/glencoe/smtp.json
-	sudo cp config/google-oauth2.example.json /etc/glencoe/google-oauth2.json
 
 If Glencoe is to be started with a database connection, the configuration file templates must be copied to the */etc/glencoe* directory:
 
@@ -115,7 +111,6 @@ To test the installation, Glencoe can first be started manually (i.e. without a 
 		--postgresql /etc/glencoe/postgresql.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
-		--google /etc/glencoe/google-oauth2.json
 
 The following sections explain the command line arguments shown.
 
@@ -144,13 +139,12 @@ An SSL key pair in PEM format is required (see above). The ports cannot be chang
 		--key /etc/ssl/private.pem
 
 ### Database connection
-If you want to start Glencoe with a database connection, you must also set the command line arguments *--postgresql*, *--redis* and *--smtp*. You can also optionally set the command line argument *--google*. After each of these arguments the path to a configuration file must be specified:
+If you want to start Glencoe with a database connection, you must also set the command line arguments *--postgresql*, *--redis* and *--smtp*. After each of these arguments the path to a configuration file must be specified:
 
 	sudo ./glencoe-server [...]
 		--postgresql /etc/glencoe/postgresql.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
-		--google /etc/glencoe/google-oauth2.json
 
 #### PostgreSQL configuration file
 The file referenced with the *--postgresql* argument must be a JSON file with the following connection properties:
@@ -188,25 +182,6 @@ The file referenced with the *--smtp* argument must be a JSON file with the foll
 	}
 
 The values of the properties must be adapted to your own STMP server. If the STMP server requires authentication, the authentication data must be entered as values of the properties *username* and *password*. Otherwise, the two lines must be deleted from the file.
-
-#### Google OAuth 2.0 configuration file
-The configuration file for Google's OAuth 2.0 API referenced with the *--google* argument must be a JSON file with the following properties:
-
-	{
-		"clientID": "<YOUR_GOOGLE_CLIENT_ID>",
-		"clientSecret": "<YOUR_GOOGLE_CLIENT_SECRET>",
-		"callbackURL": "https://<YOUR-GLENCOE-HOST>/account/google/callback"
-	}
-
-The values of the properties must be adjusted to match your Google OAuth 2.0 API credentials. Be sure to replace only the placeholders (including the angle brackets).
-
-To create new Google OAuth 2.0 API credentials, you will first need a [Google Account](accounts.google.com/signup/v2/webcreateaccount). After logging in to the [Google Developers Console](https://console.developers.google.com), you must first create a [new project](https://console.developers.google.com/projectcreate) there. After selecting the created project, the credentials for a [new Google OAuth 2.0 Client ID](https://console.developers.google.com/apis/credentials) can be created.
-
-The values of the fields *clientID* (``<YOUR_GOOGLE_CLIENT_ID>``) and *clientSecret* (``<YOUR_GOOGLE_CLIENT_SECRET>``) in the above configuration file are displayed at the beginning of the creation dialog (*Client ID*, *Client secret*). The name of the client ID (*Release* in the screenshot) can be chosen freely.
-
-The host on which Glencoe is to run must be entered twice in this dialog - once as *Authorized JavaScript origin* according to the schema ``https://<YOUR_GLENCOE_HOST>`` and also as *Authorized redirect URI* according to the schema ``https://<YOUR_GLENCOE_HOST>/account/google/callback``.
-
-This redirect URI must also be entered as the value of the *callbackURL* field in the above configuration file.
 
 ## Execution with process control system
 If the application has been installed in a directory other than the recommended one, or if one of the configuration, license or certificate files has been stored or renamed in a different directory, these file paths must first be adapted in the supervisor configuration file */etc/supervisor/conf.d/glencoe-server.conf*.

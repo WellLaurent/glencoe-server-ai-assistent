@@ -58,7 +58,6 @@ The following third-party software products and media assets are redistributed a
 * nodemailer: Copyright © 2011-2019 Andris Reinman
 * normalize.css: Copyright © 2012 Nicolas Gallagher
 * passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
-* passport-google-oauth20: Copyright © 2012-2016 Jared Hanson (http://jaredhanson.net)
 * passport-local: Copyright © 2011-2014 Jared Hanson (http://jaredhanson.net)
 * password-validator: Copyright © 2016 Tarun Batra
 * pg: Copyright © 2010-2020 Brian Carlson

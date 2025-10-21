@@ -31,7 +31,7 @@ Falls ein unixoides System verwendet wird, empfiehlt sich stattdessen die Verwen
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
 
-Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password oder über die Google OAuth 2.0-API. In beiden Fällen kommt zur Speicherung der Sessions der Key-Value-Store Redis zum Einsatz.
+Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
 
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
@@ -156,13 +156,12 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Zudem kann optional das Kommandozeilenargument *--google* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node build/server/Glencoe.js [...]
 		--postgresql config/postgresql.debug.json
 		--redis config/redis.debug.json
 		--smtp config/smtp.debug.json
-		--google config/google-oauth2.debug.json
 
 Alternativ kann auch das Build-Skript *start:postgresql* verwendet werden. Es startet Glencoe mit der jeweiligen Datenbankanbindung im HTTP-Modus an Port 8080:
 
@@ -199,6 +198,3 @@ Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst w
 
 #### STMP-Konfigurationsdatei
 Die mit dem Argument *--smtp* referenzierte Konfigurationsdatei für den STMP-Server findet sich unter *config/smtp.debug.json*. Eine Anpassung ist nicht nötig.
-
-#### Google OAuth 2.0-Konfigurationsdatei
-Die mit dem Argument *--google* referenzierte Konfigurationsdatei für die OAuth 2.0-API von Google findet sich unter *config/google-oauth2.debug.json*. Eine Anpassung ist nicht nötig.
