@@ -1,4 +1,4 @@
-const { MongoClient } = require('mongodb');
+const { MongoClient, ObjectId } = require('mongodb');
 
 const USER_DOCUMENT_ID = '__user__';
 
@@ -22,7 +22,7 @@ exports.createUser = function (user) {
 };
 
 exports.storeUser = function (user) {
-  return db.collection(userId).findOneAndReplace(ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
+  return db.collection(user.id).findOneAndReplace(ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreUser = function (userId) {
@@ -38,7 +38,7 @@ exports.deleteUser = function (userId) {
 /* #region FeatureModel */
 
 exports.storeFeatureModel = function (featureModel) {
-  return db.collection(userId).findOneAndReplace(ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
+  return db.collection(featureModel.userId).findOneAndReplace(ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId) {
