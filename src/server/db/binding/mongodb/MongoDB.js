@@ -1,60 +1,56 @@
-const mongodb = require("mongodb");
+const { MongoClient } = require('mongodb');
+
+const USER_DOCUMENT_ID = '__user__';
 
 let db = null;
 
-/* Setup */
+/* #region Setup */
 
 exports.setup = async function (connection) {
-  const credentials = connection.username && connection.password ? `${connection.username}:${connection.password}@` : "";
-  const connectionString = `mongodb://${credentials}${connection.host}:${connection.port}/${connection.database}`;
-  const client = new mongodb.MongoClient(connectionString);
+  const client = new MongoClient(`mongodb://${connection.username && connection.password ? `${connection.username}:${connection.password}@` : ''}${connection.host}:${connection.port}`);
   await client.connect();
 
   db = client.db(connection.database);
 };
 
-function createUsersDatabase (callback) {
-  testDatabase(USERS_DATABASE_NAME, error => {
-    if (error) {
-      createDatabase(USERS_DATABASE_NAME, callback);
-    } else {
-      callback(null, null);
-    }
-  });
-}
+/* #endregion */
 
-/* User */
+/* #region User */
 
 exports.createUser = function (user) {
-  return db.createCollection(user.id);
+  return exports.storeUser(user);
 };
 
 exports.storeUser = function (user) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeUser(user);
+  return db.collection(userId).findOneAndReplace(ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreUser = function (userId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreUser(userId);
+  return db.collection(userId).findOne(ObjectId(USER_DOCUMENT_ID));
 };
 
 exports.deleteUser = function (userId) {
-  return db.drop(user.id);
+  return db.drop(userId);
 };
 
-/* FeatureModel */
+/* #endregion */
+
+/* #region FeatureModel */
 
 exports.storeFeatureModel = function (featureModel) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeFeatureModel(featureModel);
+  return db.collection(userId).findOneAndReplace(ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreFeatureModel(userId, featureModelId);
+  return db.collection(userId).findOne(ObjectId(featureModelId));
 };
 
 exports.deleteFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.deleteFeatureModel(userId, featureModelId);
+  return db.collection(userId).deleteOne(ObjectId(featureModelId));
 };
 
 exports.restoreAllFeatureModels = function (userId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreAllFeatureModels(userId);
+  return db.collection(userId).find({ _id: { $nin: [ObjectId(USER_DOCUMENT_ID)] } });
 };
+
+/* #endregion */
