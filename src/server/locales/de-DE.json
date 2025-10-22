@@ -294,7 +294,7 @@
 	"ResetMailSent": "Eine E-Mail zum Zurücksetzen der E-Mail-Adresse wurde versendet.",
 	"ResetPassword": "Passwort zurücksetzen",
 	"ResetPasswordNotRequested": "Zurücksetzen des Passworts wurde nicht angefordert",
-	"ResetRequestTooOld_maxAge": "Anforderung zum Zurücksetzen des Passwords darf nicht älter als %{maxAge} Stunden sein",
+	"ResetRequestTooOld_maxAge": "Anforderung zum Zurücksetzen des Passworts darf nicht älter als %{maxAge} Stunden sein",
 	"ResetViewPosition": "Position der Ansicht zurücksetzen",
 	"RightClick": "Rechtsklick",
 	"Save": "Speichern",

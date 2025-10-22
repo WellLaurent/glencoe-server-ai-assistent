@@ -31,7 +31,7 @@ Falls ein unixoides System verwendet wird, empfiehlt sich stattdessen die Verwen
 ### Datenbankanbindung
 Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
 
-Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
+Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Passwort. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
 
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
