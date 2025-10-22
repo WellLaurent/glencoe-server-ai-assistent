@@ -15,33 +15,34 @@ router.get('/', (request, response) => {
   Router.send(response, providers);
 });
 
-router.get('/user', Router.checkAuthentication, (request, response) => {
-  User.restore(request.user, (error, user) => {
-    if (error) {
-      onError(response, error);
-    } else {
-      FeatureModel.restoreAll(request.user, (error, featureModels) => {
-        if (error) {
-          onError(response, error);
-        } else {
-          user.featureModels = featureModels;
-          Router.send(response, user);
-        }
-      });
-    }
-  });
+router.get('/user', Router.checkAuthentication, async (request, response) => {
+  try {
+    const user = await User.restore(request.user);
+
+    FeatureModel.restoreAll(request.user, (error, featureModels) => {
+      if (error) {
+        onError(response, error);
+      } else {
+        user.featureModels = featureModels;
+        Router.send(response, user);
+      }
+    });
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.delete('/user', Router.checkAuthentication, (request, response) => {
-  User.delete(request.user, error => {
-    if (error) {
-      onError(response, error);
-    } else {
-      Logger.success(`Deleted account: ${request.user}`);
-      Router.signOff(request);
-      Router.send(response);
-    }
-  });
+router.delete('/user', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.delete(request.user);
+
+    Logger.success(`Deleted account: ${request.user}`);
+
+    Router.signOff(request);
+    Router.send(response);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
 router.post('/settings', Router.checkAuthentication, (request, response) => {
