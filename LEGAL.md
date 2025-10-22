@@ -39,18 +39,12 @@ The general privacy policy of Trier University of Applied Sciences (https://www.
 ### Stored data
 While not signed in our web application does not collect, log or store any personal data. The content of an feature model file is only stored temporarily on analysis requests and gets deleted immediately after executing the analysis.
 
-Only if you choose to sign in (either with your e-mail address or using the offered third-party authentication providers) personal data are collected and stored to the extent to which they are technically required. 
+Only if you choose to sign in with your e-mail address personal data are collected and stored to the extent to which they are technically required.
 
 If you choose to sign in with your e-mail address the following personal data are permanently stored by our web application:
 
 * e-mail address
 * hashed password
-
-If you choose to sign in using the offered third-party authentication providers the following personal data are passed to us by the authentication providers and are permanently stored by our web application:
-
-* provider-specific ID of your user account
-* e-mail address
-* display name (usually your full name)
 
 Additionally the following data linked to your user account are permanently stored:
 
