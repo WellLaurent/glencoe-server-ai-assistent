@@ -17,19 +17,19 @@ exports.setup = async function (connection) {
 
 /* #region User */
 
-exports.createUser = function (user) {
-  return exports.storeUser(user);
+exports.createUser = async function (user) {
+  return exports.storeUser(user); // TODO: should not upsert?
 };
 
-exports.storeUser = function (user) {
+exports.storeUser = async function (user) {
   return db.collection(user.id).findOneAndReplace(ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
 };
 
-exports.restoreUser = function (userId) {
+exports.restoreUser = async function (userId) {
   return db.collection(userId).findOne(ObjectId(USER_DOCUMENT_ID));
 };
 
-exports.deleteUser = function (userId) {
+exports.deleteUser = async function (userId) {
   return db.drop(userId);
 };
 
@@ -37,19 +37,19 @@ exports.deleteUser = function (userId) {
 
 /* #region FeatureModel */
 
-exports.storeFeatureModel = function (featureModel) {
+exports.storeFeatureModel = async function (featureModel) {
   return db.collection(featureModel.userId).findOneAndReplace(ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
 };
 
-exports.restoreFeatureModel = function (userId, featureModelId) {
+exports.restoreFeatureModel = async function (userId, featureModelId) {
   return db.collection(userId).findOne(ObjectId(featureModelId));
 };
 
-exports.deleteFeatureModel = function (userId, featureModelId) {
+exports.deleteFeatureModel = async function (userId, featureModelId) {
   return db.collection(userId).deleteOne(ObjectId(featureModelId));
 };
 
-exports.restoreAllFeatureModels = function (userId) {
+exports.restoreAllFeatureModels = async function (userId) {
   return db.collection(userId).find({ _id: { $nin: [ObjectId(USER_DOCUMENT_ID)] } });
 };
 

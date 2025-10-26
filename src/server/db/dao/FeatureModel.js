@@ -10,52 +10,36 @@ class FeatureModel {
     this.gfm = gfm;
   }
 
-  static store (featureModel, callback) {
-    const userLocale = httpContext.get(I18N.CONTEXT);
-
-    Database.storeFeatureModel(featureModel, (error, storedFeatureModel) => {
-      if (error) {
-        callback(new Error(`${I18N.t(userLocale, 'UnableStoreFeatureModel_featureModelId', { featureModelId: featureModel.id })}: ${error.message}`), null);
-      } else {
-        callback(null, storedFeatureModel);
-      }
-    });
+  static async store (featureModel) {
+    try {
+      return await Database.storeFeatureModel(featureModel);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreFeatureModel_featureModelId', { featureModelId: featureModel.id })}: ${error.message}`);
+    }
   }
 
-  static restore (userId, featureModelId, callback) {
-    const userLocale = httpContext.get(I18N.CONTEXT);
-
-    Database.restoreFeatureModel(userId, featureModelId, (error, restoredFeatureModel) => {
-      if (error) {
-        callback(new Error(`${I18N.t(userLocale, 'UnableRestoreFeatureModel_featureModelId', { featureModelId })}: ${error.message}`), null);
-      } else {
-        callback(null, restoredFeatureModel);
-      }
-    });
+  static async restore (userId, featureModelId) {
+    try {
+      return await Database.restoreFeatureModel(userId, featureModelId);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRestoreFeatureModel_featureModelId', { featureModelId })}: ${error.message}`);
+    }
   }
 
-  static delete (userId, featureModelId, callback) {
-    const userLocale = httpContext.get(I18N.CONTEXT);
-
-    Database.deleteFeatureModel(userId, featureModelId, error => {
-      if (error) {
-        callback(new Error(`${I18N.t(userLocale, 'UnableDeleteFeatureModel_featureModelId', { featureModelId })}: ${error.message}`), null);
-      } else {
-        callback(null, null);
-      }
-    });
+  static async delete (userId, featureModelId) {
+    try {
+      await Database.deleteFeatureModel(userId, featureModelId);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableDeleteFeatureModel_featureModelId', { featureModelId })}: ${error.message}`);
+    }
   }
 
-  static restoreAll (userId, callback) {
-    const userLocale = httpContext.get(I18N.CONTEXT);
-
-    Database.restoreAllFeatureModels(userId, (error, featureModels) => {
-      if (error) {
-        callback(new Error(`${I18N.t(userLocale, 'UnableRestoreAllFeatureModels_userId', { userId })}: ${error.message}`), null);
-      } else {
-        callback(null, featureModels);
-      }
-    });
+  static async restoreAll (userId, callback) {
+    try {
+      return await Database.restoreAllFeatureModels(userId);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRestoreAllFeatureModels_userId', { userId })}: ${error.message}`);
+    }
   }
 }
 

@@ -122,14 +122,13 @@ class User {
     });
   }
 
-  static store (user, callback) {
-    Database.storeUser(user, error => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreUser_userId', { userId: user.id })}: ${error.message}`), null);
-      } else {
-        callback(null, user);
-      }
-    });
+  static async store (user) {
+    try {
+      return await Database.storeUser(user);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreUser_userId', { userId: user.id })}: ${error.message}`);
+    }
+
   }
 
   static async restore (userId) {

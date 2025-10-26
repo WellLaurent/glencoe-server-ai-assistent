@@ -1,52 +1,90 @@
 const BINDING_MISSING = 'Database binding missing';
 const SETUP_MISSING = 'Database setup missing';
 
-let db = null;
+let binding = null;
 
-/* Setup */
+/* #region Setup */
 
-exports.setup = async function (binding, connection) {
-  if (binding == null) {
-    throw new Error(BINDING_MISSING); // TODO: test
+exports.setup = async function (dbBinding, dbConnection) {
+  if (dbBinding == null) {
+    throw new Error(BINDING_MISSING);
   }
 
-  await binding.setup(connection);
+  await dbBinding.setup(dbConnection);
 
-  db = binding;
+  binding = dbBinding;
 };
 
-/* User */
+/* #endregion */
 
-exports.createUser = function (user) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.createUser(user);
+/* #region User */
+
+exports.createUser = async function (user) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.createUser(user);
 };
 
-exports.storeUser = function (user) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.storeUser(user);
+exports.storeUser = async function (user) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.storeUser(user);
 };
 
-exports.restoreUser = function (userId) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.restoreUser(userId);
+exports.restoreUser = async function (userId) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.restoreUser(userId);
 };
 
-exports.deleteUser = function (userId) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.deleteUser(userId);
+exports.deleteUser = async function (userId) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.deleteUser(userId);
 };
 
-/* FeatureModel */
+/* #endregion */
 
-exports.storeFeatureModel = function (featureModel) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.storeFeatureModel(featureModel);
+/* #region FeatureModel */
+
+exports.storeFeatureModel = async function (featureModel) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.storeFeatureModel(featureModel);
 };
 
-exports.restoreFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.restoreFeatureModel(userId, featureModelId);
+exports.restoreFeatureModel = async function (userId, featureModelId) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.restoreFeatureModel(userId, featureModelId);
 };
 
-exports.deleteFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.deleteFeatureModel(userId, featureModelId);
+exports.deleteFeatureModel = async function (userId, featureModelId) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.deleteFeatureModel(userId, featureModelId);
 };
 
-exports.restoreAllFeatureModels = function (userId) {
-  return db == null ? Promise.reject(SETUP_MISSING) : db.restoreAllFeatureModels(userId);
+exports.restoreAllFeatureModels = async function (userId) {
+  if (binding == null) {
+    throw new Error(SETUP_MISSING);
+  }
+
+  return binding.restoreAllFeatureModels(userId);
 };
+
+/* #endregion */
