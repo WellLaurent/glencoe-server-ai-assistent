@@ -34,7 +34,7 @@ class FeatureModel {
     }
   }
 
-  static async restoreAll (userId, callback) {
+  static async restoreAll (userId) {
     try {
       return await Database.restoreAllFeatureModels(userId);
     } catch (error) {

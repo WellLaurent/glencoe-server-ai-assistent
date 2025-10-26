@@ -18,7 +18,7 @@ exports.setup = async function (connection) {
 /* #region User */
 
 exports.createUser = async function (user) {
-  return exports.storeUser(user); // TODO: should not upsert?
+  return db.collection(user.id).insertOne({ _id: ObjectId(USER_DOCUMENT_ID), ...user }); // TODO: test with existing user
 };
 
 exports.storeUser = async function (user) {

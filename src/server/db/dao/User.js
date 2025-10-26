@@ -38,88 +38,80 @@ class User {
     this.settings = null;
   }
 
-  static create (user, callback) {
-    User.restore(user.id, (error, restoredUser) => {
-      if (!error) {
-        callback(new Error(I18N.t(httpContext.get(I18N.CONTEXT), 'UserAlreadyExists_userId', { userId: restoredUser.id })), null);
-      } else {
-        Database.createUser(user, error => {
-          if (error) {
-            callback(error, null);
-          } else {
-            callback(null, user);
-          }
-        });
-      }
-    });
+  static async create (user) {
+    try {
+      return await Database.createUser(user);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UserAlreadyExists_userId', { userId: user.id })}: ${error.message}`);
+    }
   }
 
-  static signin (userId, callback) {
-    User.restore(userId, (error, restoredUser) => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableSignInUser_userId', { userId })}: ${error.message}`), null);
-      } else {
-        const now = new Date().toUTCString();
-        if (!restoredUser.firstSignIn) {
-          restoredUser.firstSignIn = now;
-        }
-        restoredUser.lastSignIn = now;
+  static async signin (userId) {
+    try {
+      const restoredUser = await User.restore(userId);
 
-        User.store(restoredUser, callback);
+      const now = new Date().toUTCString();
+      if (!restoredUser.firstSignIn) {
+        restoredUser.firstSignIn = now;
       }
-    });
+      restoredUser.lastSignIn = now;
+
+      return await User.store(restoredUser);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableSignInUser_userId', { userId })}: ${error.message}`);
+    }
   }
 
-  static activate (userId, callback) {
-    User.restore(userId, (error, restoredUser) => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableActivateUser_userId', { userId })}: ${error.message}`), null);
-      } else {
-        restoredUser.activated = true;
-        restoredUser.activationCode = null;
+  static async activate (userId) {
+    try {
+      const restoredUser = await User.restore(userId);
 
-        User.store(restoredUser, callback);
-      }
-    });
+      restoredUser.activated = true;
+      restoredUser.activationCode = null;
+
+      return await User.store(restoredUser);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableActivateUser_userId', { userId })}: ${error.message}`);
+    }
   }
 
-  static storeSettings (userId, settings, callback) {
-    User.restore(userId, (error, restoredUser) => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreUserSettings_userId', { userId })}: ${error.message}`), null);
-      } else {
-        restoredUser.settings = settings;
+  static async storeSettings (userId, settings) {
+    try {
+      const restoredUser = await User.restore(userId);
 
-        User.store(restoredUser, callback);
-      }
-    });
+      restoredUser.settings = settings;
+
+      return await User.store(restoredUser);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreUserSettings_userId', { userId })}: ${error.message}`);
+    }
   }
 
-  static requestResetPassword (userId, callback) {
-    User.restore(userId, (error, restoredUser) => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRequestPasswordReset_userId', { userId })}: ${error.message}`), null);
-      } else {
-        restoredUser.lastResetRequest = Date.now();
-        restoredUser.resetCode = generateCode();
+  static async requestResetPassword (userId) {
+    try {
+      const restoredUser = await User.restore(userId);
 
-        User.store(restoredUser, callback);
-      }
-    });
+      restoredUser.lastResetRequest = Date.now();
+      restoredUser.resetCode = generateCode();
+
+      return await User.store(restoredUser);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRequestPasswordReset_userId', { userId })}: ${error.message}`);
+    }
   }
 
-  static resetPassword (userId, password, callback) {
-    User.restore(userId, (error, restoredUser) => {
-      if (error) {
-        callback(new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableResetPassword_userId', { userId })}: ${error.message}`), null);
-      } else {
-        restoredUser.password = password;
-        restoredUser.lastResetRequest = null;
-        restoredUser.resetCode = null;
+  static async resetPassword (userId, password) {
+    try {
+      const restoredUser = await User.restore(userId);
 
-        User.store(restoredUser, callback);
-      }
-    });
+      restoredUser.password = password;
+      restoredUser.lastResetRequest = null;
+      restoredUser.resetCode = null;
+
+      return await User.store(restoredUser);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableResetPassword_userId', { userId })}: ${error.message}`);
+    }
   }
 
   static async store (user) {
