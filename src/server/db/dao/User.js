@@ -128,7 +128,6 @@ class User {
     } catch (error) {
       throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableStoreUser_userId', { userId: user.id })}: ${error.message}`);
     }
-
   }
 
   static async restore (userId) {
