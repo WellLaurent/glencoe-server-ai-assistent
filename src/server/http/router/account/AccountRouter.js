@@ -19,14 +19,11 @@ router.get('/user', Router.checkAuthentication, async (request, response) => {
   try {
     const user = await User.restore(request.user);
 
-    FeatureModel.restoreAll(request.user, (error, featureModels) => {
-      if (error) {
-        onError(response, error);
-      } else {
-        user.featureModels = featureModels;
-        Router.send(response, user);
-      }
-    });
+    const featureModels = await FeatureModel.restoreAll(request.user);
+
+    user.featureModels = featureModels;
+
+    Router.send(response, user);
   } catch (error) {
     onError(response, error);
   }
@@ -45,32 +42,34 @@ router.delete('/user', Router.checkAuthentication, async (request, response) => 
   }
 });
 
-router.post('/settings', Router.checkAuthentication, (request, response) => {
-  User.storeSettings(request.user, request.body, createDefaultHandler(response));
+router.post('/settings', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.storeSettings(request.user, request.body);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.post('/featuremodel', Router.checkAuthentication, (request, response) => {
-  FeatureModel.store(new FeatureModel(request.user, request.body), createDefaultHandler(response));
+router.post('/featuremodel', Router.checkAuthentication, async (request, response) => {
+  try {
+    await FeatureModel.store(new FeatureModel(request.user, request.body));
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.delete('/featuremodel/:id', Router.checkAuthentication, (request, response) => {
-  FeatureModel.delete(request.user, request.params.id, createDefaultHandler(response));
+router.delete('/featuremodel/:id', Router.checkAuthentication, async (request, response) => {
+  try {
+    await FeatureModel.delete(request.user, request.params.id);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
 router.get('/signoff', (request, response) => {
   Router.signOff(request);
   Router.redirect(response, Router.WEBAPP_ROUTE);
 });
-
-function createDefaultHandler (response) {
-  return error => {
-    if (error) {
-      onError(response, error);
-    } else {
-      Router.send(response);
-    }
-  };
-}
 
 function onError (response, error) {
   Logger.error(error.message);
