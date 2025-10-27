@@ -28,7 +28,7 @@ class SideBarList extends Component {
     this.config.editable = config ? !!config.editable : false;
     this.config.deletable = config ? !!config.deletable : false;
     this.config.indicators = config ? !!config.indicators : false;
-    this.config.sorted = config ? (typeof config.sorted === 'undefined' ? true : !!config.sorted) : true;
+    this.config.sorted = config ? (config.sorted === undefined ? true : !!config.sorted) : true;
 
     this.items = [];
     this.selectedItem = null;
@@ -208,9 +208,9 @@ class SideBarList extends Component {
       label.addEventListener('focusout', onChangeLabel);
 
       label.addEventListener('keyup', event => {
-        if (event.keyCode === Constants.KEY_CODE_ENTER) {
+        if (event.key === Constants.KEY_ENTER) {
           onChangeLabel();
-        } else if (event.keyCode === Constants.KEY_CODE_ESCAPE) {
+        } else if (event.key === Constants.KEY_ESCAPE) {
           label.value = labelText;
           this.disableInput(label);
           this.updateItems();

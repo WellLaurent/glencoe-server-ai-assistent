@@ -1,5 +1,5 @@
-const assert = require('node:assert');
-const fs = require('node:fs');
+const assert = require('assert');
+const fs = require('fs');
 
 const BigNumber = require('bignumber.js');
 

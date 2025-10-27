@@ -8,7 +8,7 @@ class SimpleConstraintList extends ConstraintList {
 
     this.element.classList.add('simpleConstraintList');
 
-    this.setItems(featureModel && featureModel.getSimpleConstraints());
+    this.setItems(featureModel?.getSimpleConstraints());
   }
 
   getListItemLabel (simpleConstraint) {

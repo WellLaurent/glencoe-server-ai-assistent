@@ -22,11 +22,11 @@ class ConstraintsTab extends SideBarTab {
 
     this.appendCreateButtons();
 
-    if (this.model && this.model.getSimpleConstraints().length) {
+    if (this.model?.getSimpleConstraints().length) {
       this.addSimpleConstraintList();
     }
 
-    if (this.model && this.model.getAdvancedConstraints().length) {
+    if (this.model?.getAdvancedConstraints().length) {
       this.addAdvancedConstraintList();
     }
   }

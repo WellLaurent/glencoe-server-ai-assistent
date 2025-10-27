@@ -34,7 +34,7 @@ class Constraint extends TermContainer {
 
   _hasTwoFeatureTermOperands () {
     if (!(this.term instanceof BinaryTerm)) {
-      throw new Error("Term must be of type 'BinaryTerm'");
+      throw new TypeError("Term must be of type 'BinaryTerm'");
     }
 
     const leftTerm = this.term.getLeftOperand();

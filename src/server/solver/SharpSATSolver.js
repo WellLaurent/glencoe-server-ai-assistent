@@ -12,7 +12,7 @@ class SharpSATSolver extends SATSolver {
     // VARIABLE_PLACEHOLDER is unique iff and(cnf,VARIABLE_PLACEHOLDER) -> #SAT === 1,
     // i.e. there is one single satisfying assignment in which VARIABLE_PLACEHOLDER is true
     return this.checkPossibleConfigurationsForEachVariable(formulae, SATSolver.VARIABLE_PLACEHOLDER, args).then(results => {
-      return Promise.resolve(this.getVariablesWithSingleConfiguration(results, variables));
+      return this.getVariablesWithSingleConfiguration(results, variables);
     });
   }
 
@@ -34,7 +34,7 @@ class SharpSATSolver extends SATSolver {
 
     return this.checkPossibleConfigurations(formulae, args).then(possibleConfigurations => {
       return this.checkPossibleConfigurationsForEachVariable(formulae, SATSolver.VARIABLE_PLACEHOLDER, args).then(possibleConfigurationsForEachVariable => {
-        return Promise.resolve(this.getCommonalities(possibleConfigurations, possibleConfigurationsForEachVariable, variables));
+        return this.getCommonalities(possibleConfigurations, possibleConfigurationsForEachVariable, variables);
       });
     });
   }
@@ -70,7 +70,7 @@ class SharpSATSolver extends SATSolver {
   parseSAT (output) {
     try {
       return this.parseSHARPSAT(output).isGreaterThan(0);
-    } catch (error) {
+    } catch {
       return super.parseSAT(output);
     }
   }

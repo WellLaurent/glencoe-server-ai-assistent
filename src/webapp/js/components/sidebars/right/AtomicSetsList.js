@@ -10,7 +10,7 @@ class AtomicSetsList extends SideBarList {
 
     this.featureModel = featureModel;
 
-    this.setItems(featureModel && featureModel.getAtomicSets());
+    this.setItems(featureModel?.getAtomicSets());
   }
 
   getListItemLabel (atomicSet) {

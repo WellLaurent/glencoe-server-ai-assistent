@@ -24,10 +24,10 @@ class Menu extends Overlay {
   }
 
   onShow (x, y) {
-    if (!this.list.hasChildNodes()) {
-      return false;
-    } else {
+    if (this.list.hasChildNodes()) {
       return super.onShow(x, y);
+    } else {
+      return false;
     }
   }
 

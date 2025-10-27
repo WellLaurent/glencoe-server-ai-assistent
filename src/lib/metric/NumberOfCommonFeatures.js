@@ -10,7 +10,7 @@ class NumberOfCommonFeatures extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getCommonFeatures() ? this.getModel().getCommonFeatures().length : super.getValue();
+    return this.getModel()?.getCommonFeatures() ? this.getModel().getCommonFeatures().length : super.getValue();
   }
 }
 

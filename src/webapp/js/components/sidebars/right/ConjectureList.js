@@ -12,7 +12,7 @@ class ConjectureList extends SideBarList {
 
     this.featureModel = featureModel;
 
-    this.setItems(featureModel && featureModel.getConjectures());
+    this.setItems(featureModel?.getConjectures());
   }
 
   getIndicatorClass (conjecture) {

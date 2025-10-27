@@ -20,7 +20,7 @@ class SearchInput extends Component {
     this.input.addEventListener('click', this.focus.bind(this));
 
     this.input.addEventListener('keyup', event => {
-      if (event.keyCode === Constants.KEY_CODE_ENTER) {
+      if (event.key === Constants.KEY_ENTER) {
         this.emit(SearchInput.SEARCH, this.input.value);
       }
     });

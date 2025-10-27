@@ -54,7 +54,7 @@ class TermContainer extends Model {
       }
       return features;
     } else {
-      throw new Error(`Invalid term type ${term.constructor.name}`);
+      throw new TypeError(`Invalid term type ${term.constructor.name}`);
     }
   }
 }

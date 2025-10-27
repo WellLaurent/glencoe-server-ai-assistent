@@ -25,7 +25,7 @@ class PureVariantsExporter extends Exporter {
     const usedNames = new Set();
 
     for (const [featureId, feature] of featureModel.getFeatures()) {
-      const name = `_${feature.getName().replace(/[^\w]/g, '_')}`;
+      const name = `_${feature.getName().replaceAll(/[^\w]/g, '_')}`;
 
       let uniqueName = name;
       let counter = 2;

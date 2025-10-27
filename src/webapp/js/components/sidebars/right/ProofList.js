@@ -36,7 +36,7 @@ class ProofList extends SideBarList {
   }
 
   processProofSteps (proofSteps) {
-    proofSteps = JSON.parse(JSON.stringify(proofSteps));
+    proofSteps = structuredClone(proofSteps);
 
     if (this.model) {
       proofSteps.filter(proofStep => proofStep.type === ProofStepType.COMPLETION_SELECTED || proofStep.type === ProofStepType.COMPLETION_DESELECTED).forEach(proofStep => {
@@ -90,11 +90,11 @@ class ProofList extends SideBarList {
   }
 
   highlightInvolvedProofSteps (proofStep) {
-    this.highlight(proofStep && proofStep.steps && (otherProofStep => proofStep.steps.includes(otherProofStep.id)));
+    this.highlight(proofStep?.steps && (otherProofStep => proofStep.steps.includes(otherProofStep.id)));
   }
 
   highlightInvolvedFeatures (proofStep) {
-    Event.emit('features.selected', proofStep && proofStep.features);
+    Event.emit('features.selected', proofStep?.features);
   }
 }
 

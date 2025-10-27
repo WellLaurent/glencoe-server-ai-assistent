@@ -10,7 +10,7 @@ class NumberOfRejectedConjectures extends Metric {
   }
 
   getValue () {
-    if (this.getModel() && this.getModel().getConjectures().length > 0 && this.getModel().getConjectures().every(conjecture => conjecture.getStatus() !== null)) {
+    if (this.getModel()?.getConjectures().length > 0 && this.getModel().getConjectures().every(conjecture => conjecture.getStatus() !== null)) {
       return this.getModel().getConjectures().filter(conjecture => conjecture.getStatus() === false).length;
     } else {
       return super.getValue();

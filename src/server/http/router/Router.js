@@ -17,7 +17,7 @@ exports.redirect = function (response, location) {
 };
 
 exports.send = function (response, body = undefined, statusCode = 200) {
-  if (typeof body === 'undefined') {
+  if (body === undefined) {
     response.sendStatus(statusCode);
   } else {
     response.status(statusCode).send(body);

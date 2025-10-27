@@ -10,7 +10,7 @@ class Homogeneity extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getCommonalities() ? Object.values(this.getModel().getCommonalities()).reduce((a, b) => a + b) / this.getModel().getFeatures().size : super.getValue();
+    return this.getModel()?.getCommonalities() ? Object.values(this.getModel().getCommonalities()).reduce((a, b) => a + b) / this.getModel().getFeatures().size : super.getValue();
   }
 }
 

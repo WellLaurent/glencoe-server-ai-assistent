@@ -20,7 +20,7 @@ class PropertiesForm extends Overlay {
   }
 
   onKeyUp (event) {
-    if (event.keyCode === Constants.KEY_CODE_ESCAPE) {
+    if (event.key === Constants.KEY_ESCAPE) {
       this.hide();
     }
   }

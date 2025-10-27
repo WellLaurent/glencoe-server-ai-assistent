@@ -35,7 +35,7 @@ exports.truncateTextToLength = function (text, length, omitInfix = false) {
   let result = text;
   if (text.length > length) {
     if (omitInfix) {
-      const fragmentLength = (length - ELLIPSIS.length) / 2.0;
+      const fragmentLength = (length - ELLIPSIS.length) / 2;
       result = text.substring(0, Math.floor(fragmentLength)) + ELLIPSIS + text.substring(text.length - Math.ceil(fragmentLength));
     } else {
       result = text.substring(0, length - (ELLIPSIS.length)) + ELLIPSIS;
@@ -53,7 +53,7 @@ exports.ensureFirstCharIsUpperCase = function (str) {
 };
 
 exports.removeLineBreaks = function (str) {
-  return str.trim().replace(/[\n\r]/g, '');
+  return str.trim().replaceAll(/[\n\r]/g, '');
 };
 
 exports.reverse = function (str) {
@@ -65,12 +65,12 @@ exports.reverse = function (str) {
 };
 
 exports.escape = function (text) {
-  return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return text.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 };
 
 exports.getFileExtension = function (file) {
   const SEPARATOR = '.';
-  return file && file.includes(SEPARATOR) ? file.substring(file.lastIndexOf(SEPARATOR) + 1).toUpperCase() : '';
+  return file?.includes(SEPARATOR) ? file.substring(file.lastIndexOf(SEPARATOR) + 1).toUpperCase() : '';
 };
 
 exports.generateUniqueID = require('@paralleldrive/cuid2').createId;
@@ -111,7 +111,7 @@ exports.objectToMap = function (obj, keyMapFunction = null) {
 };
 
 exports.cloneJSON = function (json, propertiesToAdd = {}) {
-  const clone = JSON.parse(JSON.stringify(json));
+  const clone = structuredClone(json);
 
   return Object.assign(clone, propertiesToAdd);
 };
@@ -163,15 +163,14 @@ exports.createChunkedArray = function (array, chunkSize) {
 exports.debounce = function (fn, wait = 2000) {
   let timeout;
 
-  return function () {
-    const context = this;
+  return () => {
     const args = arguments;
 
     clearTimeout(timeout);
 
     timeout = setTimeout(() => {
       timeout = null;
-      fn.apply(context, args);
+      fn.apply(this, args);
     }, wait);
   };
 };

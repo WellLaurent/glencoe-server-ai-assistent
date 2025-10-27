@@ -11,7 +11,7 @@ const FormulaField = require('../formula/FormulaField');
 const Model = require('./Model');
 const ModificationType = require('./ModificationType');
 
-const ALLOWED_MODIFICATIONS_WHILE_LOCKED = [
+const ALLOWED_MODIFICATIONS_WHILE_LOCKED = new Set([
   ModificationType.ADDED_CONFIGURATION,
   ModificationType.ADDED_CONJECTURE,
   ModificationType.CHANGED_CONFIGURATION_DECISION,
@@ -20,7 +20,7 @@ const ALLOWED_MODIFICATIONS_WHILE_LOCKED = [
   ModificationType.REMOVED_CONFIGURATIONS,
   ModificationType.REMOVED_CONJECTURE,
   ModificationType.UPDATED_CONJECTURE
-];
+]);
 
 class FeatureModel extends Model {
   constructor (id, name, root) {
@@ -70,7 +70,7 @@ class FeatureModel extends Model {
       throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('MustBeNonEmptyString_identifier', { identifier: window.t('Name') }) : 'Name must be a non-empty string');
     }
 
-    if (value.match(Model.WHITESPACE_ONLY)) {
+    if (new RegExp(Model.WHITESPACE_ONLY).exec(value)) {
       throw new Error('Name may not consist of whitespace characters only');
     }
 
@@ -175,8 +175,6 @@ class FeatureModel extends Model {
   }
 
   _removeSubTree (feature) {
-    const parentFeature = feature.getParent();
-
     this.mute(true);
 
     const featuresInSubTree = feature.getDescendants();
@@ -192,7 +190,7 @@ class FeatureModel extends Model {
       }
     }
 
-    parentFeature.removeChild(feature);
+    feature.remove();
 
     this._invalidateFeatures();
     this._invalidateFormulae();
@@ -577,7 +575,7 @@ class FeatureModel extends Model {
       throw new Error(`Feature '${feature.getId()}' must be a part of the feature model`);
     }
 
-    return this.getCommonalities() && this.getCommonalities()[feature.getId()];
+    return this.getCommonalities()?.[feature.getId()];
   }
 
   getCommonalities () {
@@ -630,10 +628,10 @@ class FeatureModel extends Model {
           currentFeature.model = this;
 
           const currentFeatureName = currentFeature.getName();
-          if (!featuresByName.has(currentFeatureName)) {
-            featuresByName.set(currentFeatureName, [currentFeature]);
-          } else {
+          if (featuresByName.has(currentFeatureName)) {
             featuresByName.get(currentFeatureName).push(currentFeature);
+          } else {
+            featuresByName.set(currentFeatureName, [currentFeature]);
           }
 
           if (currentFeature.getType() === FeatureType.GENOR && !(currentFeature.getMinimal() === 1 && currentFeature.getMaximal() === 1) && !(currentFeature.getMinimal() === 1 && currentFeature.getMaximal() === currentFeature.getChildCount())) {
@@ -652,10 +650,10 @@ class FeatureModel extends Model {
         if (features.length > 1) {
           features.forEach(feature => {
             const path = feature.getPath();
-            if (!featuresByPath.has(path)) {
-              featuresByPath.set(path, [feature]);
-            } else {
+            if (featuresByPath.has(path)) {
               featuresByPath.get(path).push(feature);
+            } else {
+              featuresByPath.set(path, [feature]);
             }
           });
         } else {
@@ -763,7 +761,7 @@ class FeatureModel extends Model {
 
   /* #region  LOCKING */
   _checkLock (modification = null) {
-    const isException = modification && ALLOWED_MODIFICATIONS_WHILE_LOCKED.includes(modification.type);
+    const isException = modification && ALLOWED_MODIFICATIONS_WHILE_LOCKED.has(modification.type);
 
     if (this.isLocked() && !isException) {
       throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('FeatureModelLocked') : 'Feature model is locked');
@@ -835,7 +833,7 @@ class FeatureModel extends Model {
 
     switch (modification.type) {
       case ModificationType.ADDED_CHILD_FEATURE:
-        modification.feature.removeChild(modification.childFeature);
+        modification.childFeature.remove();
         break;
       case ModificationType.ADDED_CONFIGURATION:
         this.removeConfiguration(modification.configuration);
@@ -959,7 +957,7 @@ class FeatureModel extends Model {
         modification.feature.setType(modification.typeAfter);
         break;
       case ModificationType.REMOVED_CHILD_FEATURE:
-        modification.feature.removeChild(modification.childFeature);
+        modification.childFeature.remove();
         break;
       case ModificationType.REMOVED_CONFIGURATIONS:
         for (const configuration of modification.configurations) {

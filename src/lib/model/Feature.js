@@ -37,7 +37,7 @@ class Feature extends Model {
       throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('MustBeNonEmptyString_identifier', { identifier: window.t('Name') }) : 'Name must be a non-empty string');
     }
 
-    if (value.match(Model.WHITESPACE_ONLY)) {
+    if (new RegExp(Model.WHITESPACE_ONLY).exec(value)) {
       throw new Error('Name may not consist of whitespace characters only');
     }
 
@@ -132,23 +132,19 @@ class Feature extends Model {
   }
 
   isFalseOptional () {
-    const falseOptionalFeatures = this.getModel() && this.getModel().getFalseOptionalFeatures();
-    return falseOptionalFeatures && falseOptionalFeatures.includes(this);
+    return this.getModel()?.getFalseOptionalFeatures()?.includes(this);
   }
 
   isCommon () {
-    const commonFeatures = this.getModel() && this.getModel().getCommonFeatures();
-    return commonFeatures && commonFeatures.includes(this);
+    return this.getModel()?.getCommonFeatures()?.includes(this);
   }
 
   isUnique () {
-    const uniqueFeatures = this.getModel() && this.getModel().getUniqueFeatures();
-    return uniqueFeatures && uniqueFeatures.includes(this);
+    return this.getModel()?.getUniqueFeatures()?.includes(this);
   }
 
   isDead () {
-    const deadFeatures = this.getModel() && this.getModel().getDeadFeatures();
-    return deadFeatures && deadFeatures.includes(this);
+    return this.getModel()?.getDeadFeatures()?.includes(this);
   }
 
   getType () {
@@ -325,7 +321,7 @@ class Feature extends Model {
       throw new TypeError("Argument 'feature' must be of type 'Feature'");
     }
 
-    return Object.prototype.hasOwnProperty.call(this.getChildren(), feature.getId());
+    return Object.hasOwn(this.getChildren(), feature.getId());
   }
 
   addChild (child, childIndex = null) {
@@ -354,10 +350,10 @@ class Feature extends Model {
     child.depth = this.depth + 1;
     child.parent = this;
 
-    if (childIndex !== null) {
-      this.children.splice(childIndex, 0, child);
-    } else {
+    if (childIndex === null) {
       this.children.push(child);
+    } else {
+      this.children.splice(childIndex, 0, child);
     }
 
     this._onModification(modification);
@@ -440,7 +436,7 @@ class Feature extends Model {
   }
 
   _checkLock () {
-    if (this.model && this.model.isLocked()) {
+    if (this.model?.isLocked()) {
       throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('FeatureModelLocked') : 'Feature model is locked');
     }
   }

@@ -3,7 +3,7 @@ exports.removeChildNodes = function (node) {
     while (node.hasChildNodes()) {
       try {
         node.removeChild(node.firstChild);
-      } catch (error) {
+      } catch {
         // intentionally left blank
       }
     }
@@ -42,11 +42,11 @@ exports.setPosition = function (element, x, y) {
 };
 
 exports.getX = function (element) {
-  return parseInt(element.style.left);
+  return Number.parseInt(element.style.left);
 };
 
 exports.getY = function (element) {
-  return parseInt(element.style.top);
+  return Number.parseInt(element.style.top);
 };
 
 exports.setCursor = function (element, cursor = 'default') {

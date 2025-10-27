@@ -1,5 +1,5 @@
-exports.KEY_CODE_ENTER = 13;
-exports.KEY_CODE_ESCAPE = 27;
+exports.KEY_ENTER = 'Enter';
+exports.KEY_ESCAPE = 'Escape';
 
 exports.PRIMARY_MOUSE_BUTTON_ID = 0;
 

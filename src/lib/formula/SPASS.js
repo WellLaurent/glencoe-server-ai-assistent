@@ -52,7 +52,7 @@ class SPASS {
 
   _replaceFeatureIds (formula) {
     for (let i = 1, n = this.variables.length; i < n; i++) {
-      formula = formula.replace(new RegExp(`"${this.variables[i]}"`, 'g'), i.toString()); // use RegExp in order replace all occurences of feature ID with 1-based predicate index
+      formula = formula.replaceAll(new RegExp(`"${this.variables[i]}"`, 'g'), i.toString()); // use RegExp in order replace all occurences of feature ID with 1-based predicate index
     }
     return formula;
   }
@@ -91,7 +91,7 @@ class SPASS {
     const indices = SPASS.getIndices(formula);
     indices.forEach(index => {
       const name = featureModel.getFeatureByIndex(index).getDistinctName();
-      formula = formula.replace(new RegExp(`\\b${index.toString()}\\b`, 'g'), simplify && !formula.includes(',') ? name : `"${name}"`);
+      formula = formula.replaceAll(new RegExp(`\\b${index.toString()}\\b`, 'g'), simplify && !formula.includes(',') ? name : `"${name}"`);
     });
 
     return formula;

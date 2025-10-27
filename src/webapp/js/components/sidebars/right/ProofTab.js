@@ -46,7 +46,7 @@ class ProofTab extends SideBarTab {
   }
 
   onProofSuccess (data) {
-    if (!(this.model && this.model.getId() === data.modelId)) {
+    if (this.model?.getId() !== data.modelId) {
       return;
     }
 

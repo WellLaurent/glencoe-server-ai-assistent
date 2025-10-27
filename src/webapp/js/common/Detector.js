@@ -2,10 +2,10 @@ const Bowser = require('bowser');
 
 const browser = Bowser.getParser(window.navigator.userAgent);
 
-const MOBILE_PLATFORM_TYPES = ['mobile', 'tablet'];
+const MOBILE_PLATFORM_TYPES = new Set(['mobile', 'tablet']);
 
 exports.isMobileDevice = function () {
-  return MOBILE_PLATFORM_TYPES.includes(browser.getPlatformType()) || isSafariOnIPadOS();
+  return MOBILE_PLATFORM_TYPES.has(browser.getPlatformType()) || isSafariOnIPadOS();
 };
 
 function isSafariOnIPadOS () {

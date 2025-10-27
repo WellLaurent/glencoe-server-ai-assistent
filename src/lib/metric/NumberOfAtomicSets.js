@@ -10,7 +10,7 @@ class NumberOfAtomicSets extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getAtomicSets() ? this.getModel().getAtomicSets().length : super.getValue();
+    return this.getModel()?.getAtomicSets() ? this.getModel().getAtomicSets().length : super.getValue();
   }
 }
 

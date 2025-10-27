@@ -10,7 +10,7 @@ class NumberOfDeadFeatures extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getDeadFeatures() ? this.getModel().getDeadFeatures().length : super.getValue();
+    return this.getModel()?.getDeadFeatures() ? this.getModel().getDeadFeatures().length : super.getValue();
   }
 }
 

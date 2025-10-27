@@ -43,7 +43,7 @@ AccountProxy.enable = async function () {
     if (AccountProxy.isEnabled()) {
       AccountProxy.emit(AccountProxy.ENABLED, authenticationProviders);
     }
-  } catch (error) {
+  } catch {
     authenticationProviders = null;
   }
 };
@@ -69,7 +69,7 @@ AccountProxy.fetchUser = async function () {
     const response = await fetch(ROUTE_USER, FetchUtils.getConfig());
     const result = await check(response);
     signedInUser = result;
-  } catch (error) {
+  } catch {
     signedInUser = null;
   } finally {
     AccountProxy.emit(AccountProxy.SIGN_IN, AccountProxy.isSignedIn());
@@ -77,20 +77,18 @@ AccountProxy.fetchUser = async function () {
 };
 
 AccountProxy.hasSettings = function () {
-  return signedInUser && signedInUser.settings;
+  return signedInUser?.settings;
 };
 
 AccountProxy.getSettings = function () {
-  return signedInUser && signedInUser.settings ? signedInUser.settings : null;
+  return signedInUser?.settings ? signedInUser.settings : null;
 };
 
 AccountProxy.updateSettings = function (localSettings) {
   if (AccountProxy.isSignedIn()) {
     const accountSettings = AccountProxy.getSettings();
 
-    if (!accountSettings) {
-      AccountProxy.storeSettings(localSettings);
-    } else {
+    if (accountSettings) {
       let updated = false;
 
       for (const key in localSettings) {
@@ -103,6 +101,8 @@ AccountProxy.updateSettings = function (localSettings) {
       if (updated) {
         AccountProxy.storeSettings(accountSettings);
       }
+    } else {
+      AccountProxy.storeSettings(localSettings);
     }
   }
 };
@@ -122,7 +122,7 @@ AccountProxy.storeSettings = async function (settings) {
 AccountProxy.restoreFeatureModels = function () {
   const result = {};
 
-  if (signedInUser && signedInUser.featureModels) {
+  if (signedInUser?.featureModels) {
     signedInUser.featureModels.forEach(document => {
       result[getFeatureModelId(document)] = JSON.stringify(document.gfm);
     });
@@ -227,7 +227,7 @@ async function check (response) {
   try {
     body = JSON.parse(body);
     bodyIsJSON = true;
-  } catch (error) {
+  } catch {
     // intentionally left blank
   }
 

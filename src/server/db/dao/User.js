@@ -1,6 +1,6 @@
 const httpContext = require('express-http-context'); // must be the first required module
 
-const crypto = require('node:crypto');
+const crypto = require('crypto');
 
 const AuthenticationProvider = require('../../../lib/glencoe-lib').AuthenticationProvider;
 

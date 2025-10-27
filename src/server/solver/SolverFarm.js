@@ -103,7 +103,7 @@ exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
       return;
     }
 
-    (solverId !== spass.id ? addDIMACS(formulae, Analysis.requiresEquivalencePreservation(analysisId)) : Promise.resolve(formulae)).then(formulae => {
+    (solverId === spass.id ? Promise.resolve(formulae) : addDIMACS(formulae, Analysis.requiresEquivalencePreservation(analysisId))).then(formulae => {
       return getSolver(solverId).executeAnalysis(analysisId, formulae);
     }).then(result => {
       resolve(result);
@@ -112,10 +112,10 @@ exports.executeAnalysis = function (solverId, analysisId, modelId, formulae) {
     });
   })).then(result => {
     data.result = result;
-    return Promise.resolve(data);
+    return data;
   }).catch(reason => {
     data.message = reason;
-    return Promise.reject(data);
+    throw data;
   });
 };
 
@@ -161,7 +161,7 @@ function getSolverSupportingAnalysis (analysisId) {
 function addDIMACS (formulae, preserveEquivalence = false) {
   return spass.toDIMACS(formulae, !preserveEquivalence).then(dimacs => {
     formulae[FormulaField.DIMACS] = dimacs;
-    return Promise.resolve(formulae);
+    return formulae;
   });
 }
 
@@ -174,10 +174,10 @@ exports.getProof = function (modelId, analysisId, conjecture, formulae) {
 
   return executePromiseWithTimeout(spass.getProof(formulae, conjecture).then(result => {
     data.result = result;
-    return Promise.resolve(data);
+    return data;
   }).catch(reason => {
     data.message = reason;
-    return Promise.reject(data);
+    throw data;
   }));
 };
 
@@ -261,10 +261,10 @@ exports.executeConfiguration = function (mode, modelId, configurationId, formula
     });
   })).then(result => {
     data.result = result;
-    return Promise.resolve(data);
+    return data;
   }).catch(reason => {
     data.message = reason;
-    return Promise.reject(data);
+    throw data;
   });
 };
 
@@ -275,10 +275,10 @@ exports.convertToDIMACS = function (modelId, formulae) {
 
   return executePromiseWithTimeout(spass.toDIMACS(formulae).then(result => {
     data.result = result;
-    return Promise.resolve(data);
+    return data;
   }).catch(reason => {
     data.message = reason;
-    return Promise.reject(data);
+    throw data;
   }));
 };
 

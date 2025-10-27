@@ -10,7 +10,7 @@ class NumberOfPossibleConfigurations extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getPossibleConfigurations() !== null ? this.getModel().getPossibleConfigurations() : super.getValue();
+    return this.getModel()?.getPossibleConfigurations() === null ? super.getValue() : this.getModel().getPossibleConfigurations();
   }
 }
 
