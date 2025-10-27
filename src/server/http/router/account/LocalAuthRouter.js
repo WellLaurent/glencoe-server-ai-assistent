@@ -89,17 +89,16 @@ router.post('/requestActivation', async (request, response) => {
   }
 });
 
-function sendActivateAccountLink (request, response, body, activationCode) {
-  Email.sendActivateAccountLink(request, body.email, activationCode, error => {
-    if (error) {
-      Logger.error(`Unable to send activation link: ${error.message}`);
-      body.message = error.message;
-      Router.send(response, body, 500);
-    } else {
-      Logger.log(`Sent activation link to '${body.email}'`);
-      Router.send(response);
-    }
-  });
+async function sendActivateAccountLink (request, response, body, activationCode) {
+  try {
+    await Email.sendActivateAccountLink(request, body.email, activationCode);
+    Logger.log(`Sent activation link to '${body.email}'`);
+    Router.send(response);
+  } catch (error) {
+    Logger.error(`Unable to send activation link: ${error.message}`);
+    body.message = error.message;
+    Router.send(response, body, 500);
+  }
 }
 
 router.post('/activate', async (request, response) => {
@@ -184,7 +183,11 @@ router.post('/requestResetPassword', async (request, response) => {
   try {
     const user = await User.restore(userId);
 
-    if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+    if (user == null) {
+      Logger.error(`Unable to send reset link: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
+      body.message = I18N.t(request, 'AccountDoesNotExist_email', { email: body.email });
+      Router.send(response, body, 404);
+    } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
       Logger.error(`Unable to send reset link: ${I18N.td('AccountNotLocal')}`);
       body.message = I18N.t(request, 'AccountNotLocal');
       Router.send(response, body, 409);
@@ -193,29 +196,17 @@ router.post('/requestResetPassword', async (request, response) => {
       body.message = I18N.t(request, 'AccountNotActivated');
       Router.send(response, body, 409);
     } else {
-      try {
-        const user = await User.requestResetPassword(userId);
+      const user = await User.requestResetPassword(userId);
 
-        Email.sendResetPasswordLink(request, body.email, user.resetCode, error => {
-          if (error) {
-            Logger.error(`Unable to send reset link: ${error.message}`);
-            body.message = error.message;
-            Router.send(response, body, 500);
-          } else {
-            Logger.log(`Sent reset link to '${body.email}'`);
-            Router.send(response);
-          }
-        });
-      } catch (error) {
-        Logger.error(`Unable to send reset link: ${error.message}`);
-        body.message = error.message;
-        Router.send(response, body, 500);
-      }
+      await Email.sendResetPasswordLink(request, body.email, user.resetCode);
+
+      Logger.log(`Sent reset link to '${body.email}'`);
+      Router.send(response);
     }
-  } catch {
-    Logger.error(`Unable to send reset link: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
-    body.message = I18N.t(request, 'AccountDoesNotExist_email', { email: body.email });
-    Router.send(response, body, 404);
+  } catch (error) {
+    Logger.error(`Unable to send reset link: ${error.message}`);
+    body.message = error.message;
+    Router.send(response, body, 500);
   }
 });
 
@@ -288,7 +279,7 @@ router.post('/resetPassword', async (request, response) => {
   } catch {
     Logger.error(`Unable ro reset password: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
     body.message = I18N.t(request, 'AccountDoesNotExist_email', { email: body.email });
-    Router.send(response, body, 404);
+    Router.send(response, body, 404); // TODO: move up, null check
   }
 });
 
