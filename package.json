@@ -48,7 +48,6 @@
 		"passport": "^0.7.0",
 		"passport-local": "^1.0.0",
 		"password-validator": "^5.3.0",
-		"pg": "^8.16.3",
 		"pretty": "^2.0.0",
 		"pretty-data": "^0.40.0",
 		"redis": "=3.1.2",
@@ -131,7 +130,7 @@
 		"pkg:pdf": "node src/md/md2pdf.js LEGAL.md --output pkg/content/LEGAL.pdf && node src/md/md2pdf.js LICENSE.md --output pkg/content/LICENSE.pdf && node src/md/md2pdf.js ONPREMISES.de.md --output pkg/content/README.de.pdf && node src/md/md2pdf.js ONPREMISES.en.md --output pkg/content/README.en.pdf && node src/md/md2pdf.js CHANGELOG.md --output pkg/content/CHANGELOG.pdf",
 		"pkg:tar": "cd pkg/content && tar -czf ../glencoe.tgz . && cd ../..",
 		"start": "node build/server/Glencoe.js --license config/glencoe.key --http 8080",
-		"start:postgresql": "echo 'IMPORTANT NOTE: Please start PostgreSQL and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --postgresql config/postgresql.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json",
+		"start:mongodb": "echo 'IMPORTANT NOTE: Please start MongoDB and Redis first.\n' && node build/server/Glencoe.js --license config/glencoe.key --http 8080 --mongodb config/mongodb.debug.json --redis config/redis.debug.json --smtp config/smtp.debug.json",
 		"start:pkg": "sudo pkg/content/glencoe-server --license config/glencoe.key --http 8080"
 	}
 }

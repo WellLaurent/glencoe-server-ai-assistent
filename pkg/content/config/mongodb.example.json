@@ -1,0 +1,7 @@
+{
+	"host": "localhost",
+	"port": 27017,
+	"username": "<YOUR_MONGODB_USERNAME>",
+	"password": "<YOUR_MONGODB_PASSWORD>",
+	"database": "<YOUR_MONGODB_DATABASE>"
+}

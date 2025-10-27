@@ -1,7 +1,0 @@
-{
-	"protocol": "TCP",
-	"host": "localhost",
-	"port": 5432,
-	"username": "glencoe-server",
-	"password": "XWoqwZziqS5E"
-}

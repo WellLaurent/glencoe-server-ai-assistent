@@ -10,29 +10,25 @@ Glencoe setzt eine Linux-Distribution für die x64-Architektur voraus. Die Einri
 Für die Installation werden root-Rechte (hier mithilfe von *sudo*) benötigt.
 
 ### Datenbankanbindung
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das DBMS MongoDB zum Einsatz.
 
 Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Passwort. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
 
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
-#### PostgreSQL
-Zunächst muss PostgreSQL 17.x installiert werden:
+#### MongoDB
+MongoDB 8.x muss installiert und ggf. werden:
 
-[PostgreSQL](https://www.postgresql.org)
+[MongoDB](https://www.mongodb.com/try/download/community)
 
-Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
-
-[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
-
-Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
+Falls für den Zugriff auf MongoDB ein Benutzer angelegt wurde, sollte der Benutzername und das gewählte Passwort notiert werden.
 
 #### Redis
 Redis 8.x muss installiert und ggf. konfiguriert werden:
 
 [Redis](https://redis.io/)
 
-Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es ebenfalls notiert werden.
+Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, sollte es notiert werden.
 
 #### STMP-Server
 Zum Versenden von E-Mails an Nutzer im Rahmen der lokalen Nutzerverwaltung wird ein SMTP-Server benötigt, z.B. [Postfix](http://www.postfix.org/). Die Einrichtung der hierfür benötigten Anmeldedaten wird im Abschnitt *STMP-Konfigurationsdatei* erläutert.
@@ -79,7 +75,7 @@ Als Installationsverzeichnis für Glencoe wird das Verzeichnis */opt/glencoe* em
 Soll Glencoe mit Datenbankanbindung gestartet werden, müssen die Konfigurationsdateivorlagen in das Verzeichnis */etc/glencoe* kopiert werden:
 
 	sudo mkdir -p /etc/glencoe
-	sudo cp config/postgresql.example.json /etc/glencoe/postgresql.json
+	sudo cp config/mongodb.example.json /etc/glencoe/mongodb.json
 	sudo cp config/redis.example.json /etc/glencoe/redis.json
 	sudo cp config/smtp.example.json /etc/glencoe/smtp.json
 
@@ -87,7 +83,7 @@ Wird das Prozesskontrollsystem eingesetzt, muss die je nach Datenbankanbindung p
 
 	sudo mkdir -p /etc/supervisor/conf.d
 	sudo cp config/glencoe-server.conf /etc/supervisor/conf.d/glencoe-server.conf				# ohne Datenbank-Anbindung
-	sudo cp config/glencoe-server-postgresql.conf /etc/supervisor/conf.f/glencoe-server.conf	# mit Anbindung an PostgreSQL
+	sudo cp config/glencoe-server-mongodb.conf /etc/supervisor/conf.f/glencoe-server.conf		# mit Anbindung an MongoDB
 
 ### Lizenzdatei
 Für den Betrieb von Glencoe wird eine gültige, individuelle Lizenzdatei vorausgesetzt. Diese Datei *glencoe.key* erhalten Sie unabhängig vom Installationsarchiv. Sie muss in das Verzeichnis */etc/glencoe* kopiert werden:
@@ -108,7 +104,7 @@ Um die Installation zu testen, kann Glencoe zunächst manuell (d.h. ohne Prozess
 		--license config/glencoe.key
 		--cert /etc/ssl/public.pem
 		--key /etc/ssl/private.pem
-		--postgresql /etc/glencoe/postgresql.json
+		--mongodb /etc/glencoe/mongodb.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
 
@@ -139,25 +135,25 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt (s.o.). In diesem Modus 
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--mongodb*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	sudo ./glencoe-server [...]
-		--postgresql /etc/glencoe/postgresql.json
+		--mongodb /etc/glencoe/mongodb.json
 		--redis /etc/glencoe/redis.json
 		--smtp /etc/glencoe/smtp.json
 
-#### PostgreSQL-Konfigurationsdatei
-Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
+#### MongoDB-Konfigurationsdatei
+Die mit dem Argument *--mongodb* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
 
 	{
-		"protocol": "TCP",
 		"host": "localhost",
-		"port": 5432,
-		"username": "<YOUR_POSTGRESQL_ACCOUNT_NAME>",
-		"password": "<YOUR_POSTGRESQL_ACCOUNT_PASSWORD>"
+		"port": 27017,
+		"username": "<YOUR_MONGODB_USERNAME>",
+		"password": "<YOUR_MONGODB_PASSWORD>",
+		"database": "<YOUR_MONGODB_DATABASE>"
 	}
 
-Die Werte der Eigenschaften müssen an die eigene PostgreSQL-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername und das dazugehörige Passwort eingetragen werden.
+Die Werte der Eigenschaften müssen an die eigene MongoDB-Konfiguration angepasst werden. Als Wert der Eigenschaft *database* sollte ein Datenbankname eingetragen werden. Falls für den Zugriff auf MongoDB ein Benutzer angelegt wurde, muss der Benutzername als Wert der Eigenschaft *username* und das gewählte Passwort als Wert der Eigenschaft *password* eingetragen werden. Anderenfalls müssen die entsprechenden Zeilen aus der Datei gelöscht werden.
 
 #### Redis-Konfigurationsdatei
 Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
@@ -168,7 +164,7 @@ Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den 
 		"password": "<YOUR_REDIS_PASSWORD>"
 	}
 
-Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *password* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.
+Die Werte der Eigenschaften müssen an die eigene Redis-Konfiguration angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der Eigenschaft *password* eingetragen werden. Anderenfalls muss die entsprechende Zeile aus der Datei gelöscht werden.
 
 #### STMP-Konfigurationsdatei
 Die mit dem Argument *--smtp* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein:
