@@ -36,27 +36,21 @@ router.post('/create', async (request, response) => {
   const providerSpecificUserId = getProviderSpecificUserId(body.email);
   const userId = getIdByEmail(body.email, providerSpecificUserId);
 
-  bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH, async (error, hash) => {
-    if (error) {
-      Logger.error(`Unable to create local account: ${error.message}`);
-      body.message = error.message;
-      Router.send(response, body, 500);
-    } else {
-      const user = new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email);
-      user.password = hash;
-      user.activated = false;
+  const user = new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email);
+  user.activated = false;
 
-      try {
-        await User.create(user);
-        Logger.success(`Created local account: ${userId}`);
-        sendActivateAccountLink(request, response, body, user.activationCode);
-      } catch (error) {
-        Logger.error(`Unable to create local account: ${error.message}`);
-        body.message = error.message;
-        Router.send(response, body, 500);
-      }
-    }
-  });
+  try {
+    user.password = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
+
+    await User.create(user);
+
+    Logger.success(`Created local account: ${userId}`);
+    sendActivateAccountLink(request, response, body, user.activationCode);
+  } catch (error) {
+    Logger.error(`Unable to create local account: ${error.message}`);
+    body.message = error.message;
+    Router.send(response, body, 500);
+  }
 });
 
 router.post('/requestActivation', async (request, response) => {
@@ -71,7 +65,11 @@ router.post('/requestActivation', async (request, response) => {
   try {
     const user = await User.restore(getIdByEmail(body.email));
 
-    if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
+    if (!user) {
+      Logger.error(`Unable to send activation link: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
+      body.message = I18N.t(request, 'AccountDoesNotExist_email', { email: body.email });
+      Router.send(response, body, 404); // TODO: check status codes
+    } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
       Logger.error(`Unable to send activation link: ${I18N.td('AccountNotLocal')}`);
       body.message = I18N.t(request, 'AccountNotLocal');
       Router.send(response, body, 409);
@@ -82,10 +80,8 @@ router.post('/requestActivation', async (request, response) => {
     } else {
       sendActivateAccountLink(request, response, body, user.activationCode);
     }
-  } catch {
-    Logger.error(`Unable to send activation link: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
-    body.message = I18N.t(request, 'AccountDoesNotExist_email', { email: body.email });
-    Router.send(response, body, 404);
+  } catch (error) {
+
   }
 });
 

@@ -42,7 +42,7 @@ class User {
     try {
       return await Database.createUser(user);
     } catch (error) {
-      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UserAlreadyExists_userId', { userId: user.id })}: ${error.message}`);
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UserAlreadyExists_userId', { userId: user.id })}: ${error.message}`); // TODO: improve message
     }
   }
 
