@@ -33,18 +33,14 @@ router.post('/create', async (request, response) => {
     return;
   }
 
-  const providerSpecificUserId = getProviderSpecificUserId(body.email);
-  const userId = getIdByEmail(body.email, providerSpecificUserId);
-
-  const user = new User(AuthenticationProvider.LOCAL, providerSpecificUserId, body.email);
-  user.activated = false;
+  const user = new User(AuthenticationProvider.LOCAL, body.email);
 
   try {
     user.password = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
 
     await User.create(user);
 
-    Logger.success(`Created local account: ${userId}`);
+    Logger.success(`Created local account: ${user.id}`);
     sendActivateAccountLink(request, response, body, user.activationCode);
   } catch (error) {
     Logger.error(`Unable to create local account: ${error.message}`);
@@ -63,7 +59,7 @@ router.post('/requestActivation', async (request, response) => {
   }
 
   try {
-    const user = await User.restore(getIdByEmail(body.email));
+    const user = await User.restore(User.getId(AuthenticationProvider.LOCAL, body.email));
 
     if (!user) {
       Logger.error(`Unable to send activation link: ${I18N.td('AccountDoesNotExist_email', { email: body.email })}`);
@@ -111,7 +107,7 @@ router.post('/activate', async (request, response) => {
     return;
   }
 
-  const userId = getIdByEmail(body.email);
+  const userId = User.getId(AuthenticationProvider.LOCAL, body.email);
 
   try {
     const user = await User.restore(userId);
@@ -174,7 +170,7 @@ router.post('/requestResetPassword', async (request, response) => {
     return;
   }
 
-  const userId = getIdByEmail(body.email);
+  const userId = User.getId(AuthenticationProvider.LOCAL, body.email);
 
   try {
     const user = await User.restore(userId);
@@ -225,7 +221,7 @@ router.post('/resetPassword', async (request, response) => {
     return;
   }
 
-  const userId = getIdByEmail(body.email);
+  const userId = User.getId(AuthenticationProvider.LOCAL, body.email);
 
   try {
     const user = await User.restore(userId);
@@ -285,7 +281,7 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
   const userLocale = httpContext.get(I18N.CONTEXT);
 
   try {
-    const user = await User.restore(getIdByEmail(email));
+    const user = await User.restore(User.getId(AuthenticationProvider.LOCAL, email));
 
     if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
       return done(new Error(I18N.t(userLocale, 'AccountNotLocal'), null));
@@ -312,10 +308,6 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
   }
 }));
 
-function getIdByEmail (email, providerSpecificUserId = getProviderSpecificUserId(email)) {
-  return `${AuthenticationProvider.LOCAL}-${providerSpecificUserId}`;
-}
 
-function getProviderSpecificUserId (email) {
-  return Common.hash(email, true); // use hashed email as provider-specific user id to get rid of chars that couchdb does not like
-}
+
+

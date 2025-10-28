@@ -335,6 +335,7 @@
 	"UlimitExceeded": "Die Obergrenze für systemweite Ressourcen wurde überschritten",
 	"UnableActivateUser_userId": "Aktivierung des Kontos '%{userId}' fehlgeschlagen",
 	"UnableConvertDIMACS": "Konvertierung nach DIMACS fehlgeschlagen",
+	"UnableCreateUser_userId": "Erstellung des Kontos '%{userId}' fehlgeschlagen",
 	"UnableDeleteFeatureModel_featureModelId": "Löschen des Feature-Modells '%{featureModelId}' fehlgeschlagen",
 	"UnableDeleteUser_userId": "Löschen des Kontos '%{userId}' fehlgeschlagen",
 	"UnableExecuteAnalysis": "Analyse fehlgeschlagen",

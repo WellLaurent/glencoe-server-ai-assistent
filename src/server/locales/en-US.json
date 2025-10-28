@@ -335,6 +335,7 @@
 	"UlimitExceeded": "Exceeded the limit for system-wide resources",
 	"UnableActivateUser_userId": "Unable to activate account '%{userId}'",
 	"UnableConvertDIMACS": "Unable to convert to DIMACS",
+	"UnableCreateUser_userId": "Unable to create account '%{userId}'",
 	"UnableDeleteFeatureModel_featureModelId": "Unable to delete feature model '%{featureModelId}'",
 	"UnableDeleteUser_userId": "Unable to delete account '%{userId}'",
 	"UnableExecuteAnalysis": "Unable to execute analysis",

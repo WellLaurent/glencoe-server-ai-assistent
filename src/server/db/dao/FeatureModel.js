@@ -26,19 +26,19 @@ class FeatureModel {
     }
   }
 
-  static async delete (userId, featureModelId) {
-    try {
-      await Database.deleteFeatureModel(userId, featureModelId);
-    } catch (error) {
-      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableDeleteFeatureModel_featureModelId', { featureModelId })}: ${error.message}`);
-    }
-  }
-
   static async restoreAll (userId) {
     try {
       return await Database.restoreAllFeatureModels(userId);
     } catch (error) {
       throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRestoreAllFeatureModels_userId', { userId })}: ${error.message}`);
+    }
+  }
+
+  static async delete (userId, featureModelId) {
+    try {
+      await Database.deleteFeatureModel(userId, featureModelId);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableDeleteFeatureModel_featureModelId', { featureModelId })}: ${error.message}`);
     }
   }
 }

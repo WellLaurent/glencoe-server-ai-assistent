@@ -6,25 +6,29 @@ const Logger = require('../../../Logger');
 const Router = require('../Router');
 const User = require('../../../db/dao/User');
 
-const providers = [AuthenticationProvider.LOCAL];
-
 const router = Router.create();
 
 router.use('/local', LocalAuthRouter);
 
-router.get('/', (request, response) => {
-  Router.send(response, providers);
+router.get('/', (_, response) => {
+  Router.send(response, [AuthenticationProvider.LOCAL]);
 });
 
 router.get('/user', Router.checkAuthentication, async (request, response) => {
   try {
     const user = await User.restore(request.user);
-
     const featureModels = await FeatureModel.restoreAll(request.user);
-
     user.featureModels = featureModels;
 
     Router.send(response, user);
+  } catch (error) {
+    onError(response, error);
+  }
+});
+
+router.post('/settings', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.storeSettings(request.user, request.body);
   } catch (error) {
     onError(response, error);
   }
@@ -38,14 +42,6 @@ router.delete('/user', Router.checkAuthentication, async (request, response) => 
 
     Router.signOff(request);
     Router.send(response);
-  } catch (error) {
-    onError(response, error);
-  }
-});
-
-router.post('/settings', Router.checkAuthentication, async (request, response) => {
-  try {
-    await User.storeSettings(request.user, request.body);
   } catch (error) {
     onError(response, error);
   }

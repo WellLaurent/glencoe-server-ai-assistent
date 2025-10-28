@@ -8,21 +8,18 @@ const Database = require('../Database');
 const I18N = require('../../I18N');
 
 class User {
-  constructor (authenticationProvider, id, email) {
+  constructor (authenticationProvider, email) {
     if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
       throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
     }
     this.authenticationProvider = authenticationProvider;
 
-    if (typeof id !== 'string' || id.length === 0) {
-      throw new TypeError("Argument 'id' must be a non-empty string");
-    }
-    this.id = `${authenticationProvider}-${id}`;
-
     if (typeof email !== 'string' || email.length === 0) {
       throw new TypeError("Argument 'email' must be a non-empty string");
     }
     this.email = email;
+
+    this.id = User.getId(authenticationProvider, email);
 
     this.password = null;
 
@@ -38,11 +35,36 @@ class User {
     this.settings = null;
   }
 
+  static getId (authenticationProvider, email) {
+    if (!Object.values(AuthenticationProvider).includes(authenticationProvider)) {
+      throw new TypeError(`Unknown authentication provider '${authenticationProvider}'`);
+    }
+
+    if (typeof email !== 'string' || email.length === 0) {
+      throw new TypeError("Argument 'email' must be a non-empty string");
+    }
+
+    return `${authenticationProvider}-${Common.hash(email, true)}`;
+  }
+
   static async create (user) {
     try {
       return await Database.createUser(user);
     } catch (error) {
-      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UserAlreadyExists_userId', { userId: user.id })}: ${error.message}`); // TODO: improve message
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableCreateUser_userId', { userId: user.id })}: ${error.message}`);
+    }
+  }
+
+  static async activate (userId) {
+    try {
+      const user = await User.restore(userId);
+
+      user.activated = true;
+      user.activationCode = null;
+
+      return await User.store(user);
+    } catch (error) {
+      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableActivateUser_userId', { userId })}: ${error.message}`);
     }
   }
 
@@ -59,19 +81,6 @@ class User {
       return await User.store(user);
     } catch (error) {
       throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableSignInUser_userId', { userId })}: ${error.message}`);
-    }
-  }
-
-  static async activate (userId) {
-    try {
-      const user = await User.restore(userId);
-
-      user.activated = true;
-      user.activationCode = null;
-
-      return await User.store(user);
-    } catch (error) {
-      throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableActivateUser_userId', { userId })}: ${error.message}`);
     }
   }
 
