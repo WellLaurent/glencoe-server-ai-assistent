@@ -278,7 +278,7 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
     const user = await User.restoreByMail(AuthenticationProvider.LOCAL, email);
 
     if (!user) {
-      return done(new Error('AccountDoesNotExist_email', { email }, null));
+      return done(new Error('AccountDoesNotExist_email', { email }), null);
     } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
       return done(new Error('AccountNotLocal'), null);
     } else if (!user.activated) {
