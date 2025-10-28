@@ -145,8 +145,8 @@ router.post('/activate', async (request, response) => {
 router.post('/signin', (request, response) => {
   passport.authenticate('local', (error, userId) => {
     if (error) {
-      Logger.error(`Unable to sign in with local account: ${I18N.td(error.message, error.options)}`);
-      Router.send(response, { message: I18N.t(request, error.message) }, 500);
+      Logger.error(`Unable to sign in with local account: ${I18N.td(error.message, error.values)}`);
+      Router.send(response, { message: I18N.t(request, error.message, error.values) }, 500);
     } else {
       request.logIn(userId, error => {
         if (error) {
@@ -278,25 +278,33 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
     const user = await User.restoreByMail(AuthenticationProvider.LOCAL, email);
 
     if (!user) {
-      return done(new Error('AccountDoesNotExist_email', { email }), null);
+      return done(new AuthError('AccountDoesNotExist_email', { email }), null);
     } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-      return done(new Error('AccountNotLocal'), null);
+      return done(new AuthError('AccountNotLocal'), null);
     } else if (!user.activated) {
-      return done(new Error('AccountNotActivated'), null);
+      return done(new AuthError('AccountNotActivated'), null);
     } else {
       try {
         const result = await bcrypt.compare(user.password, password);
         if (!result) {
-          return done(new Error('AccountDoesNotExistOrPasswordMismatch_email', { email }), null);
+          return done(new AuthError('AccountDoesNotExistOrPasswordMismatch_email', { email }), null);
         } else {
           await User.signin(user.id);
           return done(null, user.id);
         }
       } catch (error) {
-        return done(new Error(`Unable to authenticate: ${error.message}`), null);
+        return done(new AuthError(`Unable to authenticate: ${error.message}`), null);
       }
     }
   } catch (error) {
-    return done(new Error(`Unable to authenticate: ${error.message}`), null);
+    return done(new AuthError(`Unable to authenticate: ${error.message}`), null);
   }
 }));
+
+class AuthError extends Error {
+  constructor (i18nArg, values) {
+    super(i18nArg);
+
+    this.values = values;
+  }
+}
