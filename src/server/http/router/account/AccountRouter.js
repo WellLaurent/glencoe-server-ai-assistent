@@ -65,7 +65,7 @@ router.delete('/featuremodel/:id', Router.checkAuthentication, async (request, r
 
 function onError (response, error) {
   Logger.error(error.message);
-  Router.send(response, error, 500);
+  Router.send(response, { error: error.message }, 500);
 }
 
 router.get('/signoff', (request, response) => {
