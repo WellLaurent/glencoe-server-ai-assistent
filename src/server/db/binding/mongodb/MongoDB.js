@@ -9,8 +9,7 @@ let db = null;
 
 exports.setup = async function (connection) {
   const authentication = connection.username && connection.password ? `${connection.username}:${connection.password}@` : '';
-  console.log(`mongodb://${authentication}${connection.host}:${connection.port}/${connection.database}`);
-  const client = new MongoClient(`mongodb://${authentication}${connection.host}:${connection.port}/${connection.database}`);
+  const client = new MongoClient(`mongodb://${authentication}${connection.host}:${connection.port}`);
   await client.connect();
 
   db = client.db(connection.database);
