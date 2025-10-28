@@ -1,7 +1,6 @@
 const { MongoClient, ObjectId } = require('mongodb');
 
-const { INVALID_SETUP } = require('../../Database');
-
+const INVALID_SETUP = 'Invalid database setup';
 const USER_DOCUMENT_ID = '__user__';
 
 let db = null;

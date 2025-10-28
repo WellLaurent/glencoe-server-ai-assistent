@@ -1,5 +1,7 @@
 const DatabaseBinding = require('./DatabaseBinding');
 
+const INVALID_SETUP = 'Invalid database setup';
+
 let binding = null;
 
 /* #region Setup */
@@ -18,11 +20,9 @@ exports.setup = async function (dbBinding, dbConnection) {
 
 /* #region User */
 
-exports.INVALID_SETUP = 'Invalid database setup';
-
 exports.createUser = async function (user) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.createUser(user);
@@ -30,7 +30,7 @@ exports.createUser = async function (user) {
 
 exports.storeUser = async function (user) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.storeUser(user);
@@ -38,7 +38,7 @@ exports.storeUser = async function (user) {
 
 exports.restoreUser = async function (userId) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.restoreUser(userId);
@@ -46,7 +46,7 @@ exports.restoreUser = async function (userId) {
 
 exports.deleteUser = async function (userId) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.deleteUser(userId);
@@ -58,7 +58,7 @@ exports.deleteUser = async function (userId) {
 
 exports.storeFeatureModel = async function (featureModel) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.storeFeatureModel(featureModel);
@@ -66,7 +66,7 @@ exports.storeFeatureModel = async function (featureModel) {
 
 exports.restoreFeatureModel = async function (userId, featureModelId) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.restoreFeatureModel(userId, featureModelId);
@@ -74,7 +74,7 @@ exports.restoreFeatureModel = async function (userId, featureModelId) {
 
 exports.deleteFeatureModel = async function (userId, featureModelId) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.deleteFeatureModel(userId, featureModelId);
@@ -82,7 +82,7 @@ exports.deleteFeatureModel = async function (userId, featureModelId) {
 
 exports.restoreAllFeatureModels = async function (userId) {
   if (!binding) {
-    throw new Error(exports.INVALID_SETUP);
+    throw new Error(INVALID_SETUP);
   }
 
   return binding.restoreAllFeatureModels(userId);
