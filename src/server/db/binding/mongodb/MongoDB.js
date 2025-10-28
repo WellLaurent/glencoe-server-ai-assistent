@@ -24,7 +24,7 @@ exports.createUser = async function (user) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(user.id).insertOne({ _id: ObjectId(USER_DOCUMENT_ID), ...user });
+  return db.collection(user.id).insertOne({ _id: new ObjectId(USER_DOCUMENT_ID), ...user });
 };
 
 exports.storeUser = async function (user) {
@@ -32,7 +32,7 @@ exports.storeUser = async function (user) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(user.id).findOneAndReplace(ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
+  return db.collection(user.id).findOneAndReplace(new ObjectId(USER_DOCUMENT_ID), user, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreUser = async function (userId) {
@@ -40,7 +40,7 @@ exports.restoreUser = async function (userId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(userId).findOne(ObjectId(USER_DOCUMENT_ID));
+  return db.collection(userId).findOne(new ObjectId(USER_DOCUMENT_ID));
 };
 
 exports.deleteUser = async function (userId) {
@@ -60,7 +60,7 @@ exports.storeFeatureModel = async function (featureModel) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(featureModel.userId).findOneAndReplace(ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
+  return db.collection(featureModel.userId).findOneAndReplace(new ObjectId(featureModel.id), featureModel.gfm, { upsert: true, returnDocument: 'after' });
 };
 
 exports.restoreFeatureModel = async function (userId, featureModelId) {
@@ -68,7 +68,7 @@ exports.restoreFeatureModel = async function (userId, featureModelId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(userId).findOne(ObjectId(featureModelId));
+  return db.collection(userId).findOne(new ObjectId(featureModelId));
 };
 
 exports.restoreAllFeatureModels = async function (userId) {
@@ -76,7 +76,7 @@ exports.restoreAllFeatureModels = async function (userId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(userId).find({ _id: { $nin: [ObjectId(USER_DOCUMENT_ID)] } });
+  return db.collection(userId).find({ _id: { $nin: [new ObjectId(USER_DOCUMENT_ID)] } });
 };
 
 exports.deleteFeatureModel = async function (userId, featureModelId) {
@@ -84,7 +84,7 @@ exports.deleteFeatureModel = async function (userId, featureModelId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(userId).deleteOne(ObjectId(featureModelId));
+  return db.collection(userId).deleteOne(new ObjectId(featureModelId));
 };
 
 /* #endregion */
