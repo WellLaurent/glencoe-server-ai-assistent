@@ -123,7 +123,7 @@ class User {
     const userId = User.getId(authenticationProvider, email);
 
     try {
-      return await Database.restoreUser();
+      return await Database.restoreUser(userId);
     } catch (error) {
       throw new Error(`${I18N.t(httpContext.get(I18N.CONTEXT), 'UnableRestoreUser_userId', { userId })}: ${error.message}`);
     }
