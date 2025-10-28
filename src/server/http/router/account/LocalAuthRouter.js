@@ -4,9 +4,7 @@ const bcrypt = require('bcryptjs');
 const LocalStrategy = require('passport-local').Strategy;
 const passport = require('passport');
 
-const glencoe = require('../../../../lib/glencoe-lib');
-const AuthenticationProvider = glencoe.AuthenticationProvider;
-const Common = glencoe.Common;
+const { AuthenticationProvider } = require('../../../../lib/glencoe-lib');
 
 const I18N = require('../../../I18N');
 const Email = require('../../../Email');
@@ -39,9 +37,11 @@ router.post('/create', async (request, response) => {
     user.password = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
 
     await User.create(user);
-
     Logger.success(`Created local account: ${user.id}`);
-    sendActivateAccountLink(request, response, body, user.activationCode);
+
+    await sendActivateAccountLink(request, body.email, user.activationCode);
+
+    Router.send(response);
   } catch (error) {
     Logger.error(`Unable to create local account: ${error.message}`);
     body.message = error.message;
@@ -81,15 +81,12 @@ router.post('/requestActivation', async (request, response) => {
   }
 });
 
-async function sendActivateAccountLink (request, response, body, activationCode) {
+async function sendActivateAccountLink (request, email, activationCode) {
   try {
-    await Email.sendActivateAccountLink(request, body.email, activationCode);
-    Logger.log(`Sent activation link to '${body.email}'`);
-    Router.send(response);
+    await Email.sendActivateAccountLink(request, email, activationCode);
+    Logger.log(`Sent activation link to '${email}'`);
   } catch (error) {
-    Logger.error(`Unable to send activation link: ${error.message}`);
-    body.message = error.message;
-    Router.send(response, body, 500);
+    throw new Error(`Unable to send activation link: ${error.message}`);
   }
 }
 

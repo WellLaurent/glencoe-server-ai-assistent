@@ -27,7 +27,7 @@ class User {
     this.resetCode = null;
 
     this.activated = false;
-    this.activationCode = generateCode();
+    this.activationCode = generateRandomCode();
 
     this.firstSignIn = null;
     this.lastSignIn = null;
@@ -101,7 +101,7 @@ class User {
       const user = await User.restore(userId);
 
       user.lastResetRequest = Date.now();
-      user.resetCode = generateCode();
+      user.resetCode = generateRandomCode();
 
       return await User.store(user);
     } catch (error) {
@@ -148,7 +148,7 @@ class User {
   }
 }
 
-function generateCode () {
+function generateRandomCode () {
   return crypto.randomBytes(6).readUIntBE(0, 6).toString().slice(0, 6);
 }
 
