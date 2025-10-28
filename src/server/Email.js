@@ -1,6 +1,7 @@
-const nodemailer = require('nodemailer');
+// const nodemailer = require('nodemailer');
 
-const I18N = require('./I18N');
+const Logger = require('./Logger');
+/* const I18N = require('./I18N');
 
 const MAX_MAILS_PER_ADDRESS = 10;
 const RESET_TIME_MINUTES = 60;
@@ -8,10 +9,10 @@ const RESET_TIME_MINUTES = 60;
 const counter = new Map();
 
 let smtp = null;
-let from = null;
+let from = null; */
 
 exports.setup = function (configuration) {
-  const options = {
+  /* const options = {
     host: configuration.host,
     port: configuration.port
   };
@@ -25,18 +26,20 @@ exports.setup = function (configuration) {
 
   smtp = nodemailer.createTransport(options);
 
-  from = configuration.from;
+  from = configuration.from; */
 };
 
 exports.sendActivateAccountLink = async function (request, to, activationCode) {
-  return send(request, to, I18N.t(request, 'ActivationMail.subject'), I18N.t(request, 'ActivationMail.text_link', { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }));
+  Logger.log(`${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}`);
+  // return send(request, to, I18N.t(request, 'ActivationMail.subject'), I18N.t(request, 'ActivationMail.text_link', { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }));
 };
 
 exports.sendResetPasswordLink = async function (request, to, securityCode) {
-  return send(request, to, I18N.t(request, 'ResetMail.subject'), I18N.t(request, 'ResetMail.text_link', { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }));
+  Logger.log(`${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}`);
+  // return send(request, to, I18N.t(request, 'ResetMail.subject'), I18N.t(request, 'ResetMail.text_link', { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }));
 };
 
-async function send (request, to, subject, text) {
+/* async function send (request, to, subject, text) {
   if (!(smtp && from)) {
     throw new Error(I18N.t(request, 'MailSetupFailed'));
   } else if (!checkCounter(to)) {
@@ -74,4 +77,4 @@ function updateCounter (to) {
 
 function buildSignature (request) {
   return I18N.t(request, 'Mail.signature_link', { link: `${request.headers.origin}/webapp/md/LEGAL}` });
-}
+} */
