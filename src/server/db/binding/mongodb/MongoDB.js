@@ -9,7 +9,7 @@ let db = null;
 
 exports.setup = async function (connection) {
   const authentication = connection.username && connection.password ? `${connection.username}:${connection.password}@` : '';
-  const client = new MongoClient(`mongodb://${authentication}${connection.host}:${connection.port}`); // TODO: test without existing db
+  const client = new MongoClient(`mongodb://${authentication}${connection.host}:${connection.port}`);
   await client.connect();
 
   db = client.db(connection.database);
