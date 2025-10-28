@@ -293,7 +293,7 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
         return done(error, null);
       }
     }
-  } catch {
-    return done(new Error(I18N.t(userLocale, 'AccountDoesNotExistOrPasswordMismatch_email', { email })), null);
+  } catch (error) {
+    return done(new Error(`Unable to authenticate: ${error.message}`), null);
   }
 }));
