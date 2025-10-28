@@ -1,5 +1,3 @@
-const httpContext = require('express-http-context'); // must be the first required module
-
 const bcrypt = require('bcryptjs');
 const LocalStrategy = require('passport-local').Strategy;
 const passport = require('passport');
@@ -31,9 +29,16 @@ router.post('/create', async (request, response) => {
     return;
   }
 
-  const user = new User(AuthenticationProvider.LOCAL, body.email);
-
   try {
+    const restoredUser = await User.restoreByMail(AuthenticationProvider.LOCAL, body.email);
+    if (restoredUser) {
+      Logger.error(`Unable to create local account: ${I18N.td('AccountAlreadyExists_email', { email: body.email })}`);
+      body.message = I18N.t(request, 'AccountAlreadyExists_email', { email: body.email });
+      Router.send(response, body, 400);
+      return;
+    }
+
+    const user = new User(AuthenticationProvider.LOCAL, body.email);
     user.password = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
 
     await User.create(user);
@@ -140,8 +145,8 @@ router.post('/activate', async (request, response) => {
 router.post('/signin', (request, response) => {
   passport.authenticate('local', (error, userId) => {
     if (error) {
-      Logger.error(`Unable to sign in with local account: ${error.message}`);
-      Router.send(response, { message: error.message }, 500);
+      Logger.error(`Unable to sign in with local account: ${I18N.td(error.message, error.options)}`);
+      Router.send(response, { message: I18N.t(request, error.message) }, 500);
     } else {
       request.logIn(userId, error => {
         if (error) {
@@ -269,28 +274,26 @@ router.post('/resetPassword', async (request, response) => {
 module.exports = router;
 
 passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, password, done) => {
-  const userLocale = httpContext.get(I18N.CONTEXT);
-
   try {
     const user = await User.restoreByMail(AuthenticationProvider.LOCAL, email);
 
     if (!user) {
-      return done(new Error(I18N.t(userLocale, 'AccountDoesNotExist_email', { email }), null));
+      return done(new Error('AccountDoesNotExist_email', { email }, null));
     } else if (user.authenticationProvider !== AuthenticationProvider.LOCAL) {
-      return done(new Error(I18N.t(userLocale, 'AccountNotLocal'), null));
+      return done(new Error('AccountNotLocal'), null);
     } else if (!user.activated) {
-      return done(new Error(I18N.t(userLocale, 'AccountNotActivated')), null);
+      return done(new Error('AccountNotActivated'), null);
     } else {
       try {
         const result = await bcrypt.compare(user.password, password);
         if (!result) {
-          return done(new Error(I18N.t(userLocale, 'AccountDoesNotExistOrPasswordMismatch_email', { email })), null);
+          return done(new Error('AccountDoesNotExistOrPasswordMismatch_email', { email }), null);
         } else {
           await User.signin(user.id);
           return done(null, user.id);
         }
       } catch (error) {
-        return done(error, null);
+        return done(new Error(`Unable to authenticate: ${error.message}`), null);
       }
     }
   } catch (error) {
