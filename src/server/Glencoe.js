@@ -171,8 +171,6 @@ function getDBConnection (argument) {
   return getConfigurationFile(argument, {
     host: 'string',
     port: 'number',
-    username: 'string',
-    password: 'string',
     database: 'string'
   });
 }
