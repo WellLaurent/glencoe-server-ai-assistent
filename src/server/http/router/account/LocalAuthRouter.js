@@ -141,12 +141,12 @@ router.post('/signin', (request, response) => {
   passport.authenticate('local', (error, userId) => {
     if (error) {
       Logger.error(`Unable to sign in with local account: ${error.message}`);
-      Router.send(response, { error: error.message }, 500);
+      Router.send(response, { message: error.message }, 500);
     } else {
       request.logIn(userId, error => {
         if (error) {
           Logger.error(`Unable to sign in with local account: ${error.message}`);
-          Router.send(response, { error: error.message }, 500);
+          Router.send(response, { message: error.message }, 500);
         } else {
           Logger.success(`Signed in with local account: ${userId}`);
           Router.send(response);
