@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const I18N = require('../../I18N');
 const md2html = require('../../../md/md2html').md2html;

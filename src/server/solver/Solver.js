@@ -1,6 +1,6 @@
 const httpContext = require('express-http-context'); // must be the first required module
 
-const proc = require('child_process');
+const proc = require('node:child_process');
 
 const Common = require('../../lib/glencoe-lib').Common;
 
