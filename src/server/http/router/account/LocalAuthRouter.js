@@ -39,7 +39,8 @@ router.post('/create', async (request, response) => {
     }
 
     const user = new User(AuthenticationProvider.LOCAL, body.email);
-    user.password = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
+    const salt = await bcrypt.genSalt(PASSWORD_HASH_SALT_LENGTH);
+    user.password = await bcrypt.hash(body.password, salt);
 
     await User.create(user);
     Logger.success(`Created local account: ${user.id}`);
@@ -257,9 +258,10 @@ router.post('/resetPassword', async (request, response) => {
         body.message = I18N.t(request, 'ResetRequestTooOld_maxAge', { maxAge: MAXIMUM_RESET_PASSWORD_REQUEST_AGE });
         Router.send(response, body, 400);
       } else {
-        const hash = await bcrypt.hash(body.password, PASSWORD_HASH_SALT_LENGTH);
+        const salt = await bcrypt.genSalt(PASSWORD_HASH_SALT_LENGTH);
+        const password = await bcrypt.hash(body.password, salt);
 
-        await User.resetPassword(user.id, hash);
+        await User.resetPassword(user.id, password);
         Logger.success(`Resetted password for account '${user.id}'`);
         Router.send(response);
       }
@@ -285,12 +287,12 @@ passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, passwor
       return done(new AuthError('AccountNotActivated'), null);
     } else {
       try {
-        const result = await bcrypt.compare(user.password, password);
-        if (!result) {
-          return done(new AuthError('AccountDoesNotExistOrPasswordMismatch_email', { email }), null);
-        } else {
+        const result = await bcrypt.compare(password, user.password);
+        if (result) {
           await User.signin(user.id);
           return done(null, user.id);
+        } else {
+          return done(new AuthError('AccountDoesNotExistOrPasswordMismatch_email', { email }), null);
         }
       } catch (error) {
         return done(new AuthError(`Unable to authenticate: ${error.message}`), null);
