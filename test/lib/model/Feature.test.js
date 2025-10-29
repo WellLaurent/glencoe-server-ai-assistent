@@ -11,7 +11,7 @@ const generateUniqueID = glencoe.Common.generateUniqueID;
 suite('new Feature()', () => {
   test('should not allow creation of feature with invalid characters in ID', () => {
     assert.throws(() => {
-      new Feature('te\\st', 'Truck');
+      new Feature(String.raw`te\st`, 'Truck');
     });
     assert.throws(() => {
       new Feature('<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">', 'Truck');
@@ -20,7 +20,7 @@ suite('new Feature()', () => {
 
   test('should not allow creation of feature with invalid characters in name', () => {
     assert.throws(() => {
-      new Feature(generateUniqueID(), 'te\\st');
+      new Feature(generateUniqueID(), String.raw`te\st`);
     });
     assert.throws(() => {
       new Feature(generateUniqueID(), '<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/718smiley.svg" alt="Smiley face" onload="alert("This might be vulnerable somehow");">');
