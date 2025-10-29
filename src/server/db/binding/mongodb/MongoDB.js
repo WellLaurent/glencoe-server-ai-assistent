@@ -76,7 +76,7 @@ exports.restoreAllFeatureModels = async function (userId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.collection(userId).find({ _id: { $nin: [USER_DOCUMENT_ID] } });
+  return db.collection(userId).find({ _id: { $nin: [USER_DOCUMENT_ID] } }).toArray();
 };
 
 exports.deleteFeatureModel = async function (userId, featureModelId) {
