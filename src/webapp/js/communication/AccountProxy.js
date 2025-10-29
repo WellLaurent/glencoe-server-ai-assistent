@@ -81,7 +81,7 @@ AccountProxy.hasSettings = function () {
 };
 
 AccountProxy.getSettings = function () {
-  return signedInUser?.settings ? signedInUser.settings : null;
+  return signedInUser?.settings ?? null;
 };
 
 AccountProxy.updateSettings = function (localSettings) {
@@ -123,9 +123,9 @@ AccountProxy.restoreFeatureModels = function () {
   const result = {};
 
   if (signedInUser?.featureModels) {
-    signedInUser.featureModels.forEach(document => {
-      result[getFeatureModelId(document)] = JSON.stringify(document.gfm);
-    });
+    for (const gfm of signedInUser.featureModels) {
+      result[gfm.id] = JSON.stringify(gfm);
+    }
   }
 
   return result;
@@ -157,15 +157,11 @@ AccountProxy.deleteFeatureModel = async function (id) {
 
 AccountProxy.hasFeatureModel = function (id) {
   if (signedInUser) {
-    return signedInUser.featureModels.some(document => getFeatureModelId(document) === id);
+    return signedInUser.featureModels.some(gfm => gfm.id === id);
   }
 
   return false;
 };
-
-function getFeatureModelId (document) {
-  return document.gfm.id;
-}
 
 AccountProxy.deleteAccount = async function () {
   if (AccountProxy.isSignedIn()) {
