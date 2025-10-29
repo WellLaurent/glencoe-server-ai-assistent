@@ -107,32 +107,30 @@ class GFMImporter extends Importer {
       throw new Error("Property 'type' not found");
     }
 
-    let operands;
-
     switch (type) {
       case 'FeatureTerm':
-        operands = this._checkOperands(termElement.operands, 1, 1);
-        return new FeatureTerm(this._checkFeature(operands[0]));
+        this._checkOperands(termElement.operands, 1, 1);
+        return new FeatureTerm(this._checkFeature(termElement.operands[0]));
       case 'NotTerm':
-        operands = this._checkOperands(termElement.operands, 1, 1);
+        this._checkOperands(termElement.operands, 1, 1);
         return new NotTerm(this._createTerm(termElement.operands[0]));
       case 'EquivalentTerm':
-        operands = this._checkOperands(termElement.operands, 2, 2);
+        this._checkOperands(termElement.operands, 2, 2);
         return new EquivalentTerm(this._createTerm(termElement.operands[0]), this._createTerm(termElement.operands[1]));
       case 'ExcludesTerm':
-        operands = this._checkOperands(termElement.operands, 2, 2);
+        this._checkOperands(termElement.operands, 2, 2);
         return new ExcludesTerm(this._createTerm(termElement.operands[0]), this._createTerm(termElement.operands[1]));
       case 'ImpliesTerm':
-        operands = this._checkOperands(termElement.operands, 2, 2);
+        this._checkOperands(termElement.operands, 2, 2);
         return new ImpliesTerm(this._createTerm(termElement.operands[0]), this._createTerm(termElement.operands[1]));
       case 'AndTerm':
-        operands = this._checkOperands(termElement.operands, 1);
+        this._checkOperands(termElement.operands, 1);
         return new AndTerm(this._checkOperands(termElement.operands, 1).map(operand => this._createTerm(operand)));
       case 'OrTerm':
-        operands = this._checkOperands(termElement.operands, 1);
+        this._checkOperands(termElement.operands, 1);
         return new OrTerm(this._checkOperands(termElement.operands, 1).map(operand => this._createTerm(operand)));
       case 'XorTerm':
-        operands = this._checkOperands(termElement.operands, 1);
+        this._checkOperands(termElement.operands, 1);
         return new XorTerm(this._checkOperands(termElement.operands, 1).map(operand => this._createTerm(operand)));
       default:
         throw new Error(`Invalid term type '${type}'`);
