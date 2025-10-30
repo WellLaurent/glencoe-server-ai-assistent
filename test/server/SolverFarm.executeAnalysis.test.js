@@ -7,20 +7,15 @@ const FeatureType = glencoe.FeatureType;
 const SolverFarm = require('../../src/server/solver/SolverFarm');
 const Utils = require('../Utils');
 
-const License = require('../../src/server/License');
-License.disable();
+Utils.disableLicense();
 
 suite('SolverFarm.executeAnalysis()', function () {
   suite('Invalid request parameters', () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
-    test('should resolve request even with unknown solver', done => {
-      SolverFarm.executeAnalysis('UNKNOWN_SOLVER', Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae()).then(data => {
-        assert.ok(typeof data.result === 'boolean');
-        done();
-      }).catch(data => {
-        done(Utils.createExpectedResolvedError(data));
-      });
+    test('should resolve request even with unknown solver', async () => {
+      const data = await SolverFarm.executeAnalysis('UNKNOWN_SOLVER', Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae());
+      assert.ok(typeof data.result === 'boolean');
     });
 
     test('should reject request on unknown analysis', async () => {

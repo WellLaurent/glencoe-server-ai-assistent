@@ -133,10 +133,10 @@ suite('Constraint.getFeatures()', () => {
   const featureTerm3 = new FeatureTerm(new Feature(generateUniqueID(), generateUniqueID(), false, FeatureType.FEATURE));
 
   test('should return correct feature sets', () => {
-    Utils.assertEqualIdSet(new Constraint(generateUniqueID(), new ExcludesTerm(featureTerm1, featureTerm2)).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
-    Utils.assertEqualIdSet(new Constraint(generateUniqueID(), new ImpliesTerm(featureTerm1, featureTerm2)).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
-    Utils.assertEqualIdSet(new Constraint(generateUniqueID(), new AndTerm([featureTerm1, featureTerm2])).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
-    Utils.assertEqualIdSet(new Constraint(generateUniqueID(), new ExcludesTerm(featureTerm1, new ExcludesTerm(featureTerm2, featureTerm3))).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId(), featureTerm3.getFeature().getId()]);
-    Utils.assertEqualIdSet(new Constraint(generateUniqueID(), new ImpliesTerm(featureTerm1, new ImpliesTerm(featureTerm2, featureTerm3))).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId(), featureTerm3.getFeature().getId()]);
+    Utils.assertFeatureSet(new Constraint(generateUniqueID(), new ExcludesTerm(featureTerm1, featureTerm2)).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
+    Utils.assertFeatureSet(new Constraint(generateUniqueID(), new ImpliesTerm(featureTerm1, featureTerm2)).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
+    Utils.assertFeatureSet(new Constraint(generateUniqueID(), new AndTerm([featureTerm1, featureTerm2])).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId()]);
+    Utils.assertFeatureSet(new Constraint(generateUniqueID(), new ExcludesTerm(featureTerm1, new ExcludesTerm(featureTerm2, featureTerm3))).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId(), featureTerm3.getFeature().getId()]);
+    Utils.assertFeatureSet(new Constraint(generateUniqueID(), new ImpliesTerm(featureTerm1, new ImpliesTerm(featureTerm2, featureTerm3))).getFeatures(), [featureTerm1.getFeature().getId(), featureTerm2.getFeature().getId(), featureTerm3.getFeature().getId()]);
   });
 });

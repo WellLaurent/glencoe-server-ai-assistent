@@ -108,7 +108,7 @@
 		"lint": "semistandard src test | snazzy",
 		"format": "semistandard --fix src test | snazzy",
 		"test": "npm run test:circular && npm run test:unit",
-		"test:circular": "madge --circular src",
+		"test:circular": "madge --circular src test",
 		"test:unit": "mocha",
 		"predebug": "npm run clean:build && npm run lint",
 		"prebuild": "npm run predebug",

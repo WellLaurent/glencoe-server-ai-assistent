@@ -158,8 +158,8 @@ exports.createChunkedArray = function (array, chunkSize) {
 // Function
 
 // Returns a function, that, as long as it continues to be invoked, will
-// not execute the callback 'fn'. The callback 'fn' will be executed after
-// the function stops being invoked for 'wait' milliseconds.
+// not execute the function 'fn'. The function 'fn' will be executed
+// after the function stops being invoked for 'wait' milliseconds.
 exports.debounce = function (fn, wait = 2000) {
   let timeout;
 
