@@ -39,7 +39,7 @@ exports.checkAuthentication = function (request, response, next) {
 exports.signOff = function (request) {
   request.logout(error => {
     if (error) {
-      throw new Error(error.message)
+      throw new Error(error.message);
     } else  {
       request.session.destroy();
     }
