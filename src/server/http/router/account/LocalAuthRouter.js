@@ -149,7 +149,7 @@ router.post('/signin', (request, response) => {
       Logger.error(`Unable to sign in with local account: ${I18N.td(error.message, error.values)}`);
       Router.send(response, { message: I18N.t(request, error.message, error.values) }, 500);
     } else {
-      request.logIn(userId, error => {
+      request.login(userId, error => {
         if (error) {
           Logger.error(`Unable to sign in with local account: ${error.message}`);
           Router.send(response, { message: error.message }, 500);
