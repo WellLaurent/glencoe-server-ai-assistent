@@ -48,7 +48,7 @@ exports.deleteUser = async function (userId) {
     throw new Error(INVALID_SETUP);
   }
 
-  return db.drop(userId);
+  return db.dropCollection(userId);
 };
 
 /* #endregion */
