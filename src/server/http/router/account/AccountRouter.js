@@ -1,4 +1,4 @@
-const AuthenticationProvider = require('../../../../lib/glencoe-lib').AuthenticationProvider;
+const { AuthenticationProvider, Common } = require('../../../../lib/glencoe-lib');
 
 const FeatureModel = require('../../../db/dao/FeatureModel');
 const LocalAuthRouter = require('./LocalAuthRouter');
@@ -16,8 +16,10 @@ router.get('/', (_, response) => {
 
 router.get('/user', Router.checkAuthentication, async (request, response) => {
   try {
-    const user = await User.restore(request.user);
+    const restoredUser = await User.restore(request.user);
     const featureModels = await FeatureModel.restoreAll(request.user);
+
+    const user = Common.pick(restoredUser, 'authenticationProvider', 'id', 'email', 'settings');
     user.featureModels = featureModels;
 
     Router.send(response, user);

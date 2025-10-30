@@ -110,6 +110,13 @@ exports.objectToMap = function (obj, keyMapFunction = null) {
   return result;
 };
 
+exports.pick = function (obj, ...properties) {
+  return properties.reduce((result, property) => {
+    result[property] = obj[property];
+    return result;
+  }, {});
+};
+
 exports.cloneJSON = function (json, propertiesToAdd = {}) {
   const clone = structuredClone(json);
 
