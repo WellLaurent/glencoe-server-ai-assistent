@@ -67,26 +67,26 @@ exports.testModel = function (featureModel, consistency, confirmedConjectures = 
 
 exports.assertAnalysisResults = async function (solverId, featureModel, consistency, confirmedConjectures = null, commonFeatures = null, uniqueFeatures = null, deadFeatures = null, possibleConfigurations = null) {
   test(`Request to ${solverId} should return correct consistency`, async () => {
-    const data = await SolverFarm.executeAnalysis(solverId, Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae());
-    assert.deepStrictEqual(data.result, consistency);
+    const output = await SolverFarm.executeAnalysis(solverId, Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae());
+    assert.deepStrictEqual(output.result, consistency);
   });
 
   if (consistency && confirmedConjectures) {
     test(`Request to ${solverId} should return correct confirmed conjecture set`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae());
-      assert.deepStrictEqual(new Set(data.result), new Set(confirmedConjectures));
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae());
+      assert.deepStrictEqual(new Set(output.result), new Set(confirmedConjectures));
     });
   }
 
   if (consistency && commonFeatures) {
     test(`Request to ${solverId} should return correct common feature set`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae());
-      assert.deepStrictEqual(new Set(data.result), new Set(commonFeatures.map(id => id.toString())));
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.COMMONFEATURES, featureModel.getId(), featureModel.getFormulae());
+      assert.deepStrictEqual(new Set(output.result), new Set(commonFeatures.map(id => id.toString())));
     });
 
     test(`Request to ${solverId} should return an atomic set containing the common features`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.ATOMICSETS, featureModel.getId(), featureModel.getFormulae());
-      assert.ok(commonFeatures.length === 1 || data.result.some(atomicSet => {
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.ATOMICSETS, featureModel.getId(), featureModel.getFormulae());
+      assert.ok(commonFeatures.length === 1 || output.result.some(atomicSet => {
         return setsAreEqual(new Set(atomicSet), new Set(commonFeatures.map(id => id.toString())));
       }));
     });
@@ -94,22 +94,22 @@ exports.assertAnalysisResults = async function (solverId, featureModel, consiste
 
   if (!featureModel.containsGENORGroup() && consistency && uniqueFeatures) {
     test(`Request to ${solverId} should return correct unique feature set`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae());
-      assert.deepStrictEqual(new Set(data.result), new Set(uniqueFeatures.map(id => id.toString())));
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.UNIQUEFEATURES, featureModel.getId(), featureModel.getFormulae());
+      assert.deepStrictEqual(new Set(output.result), new Set(uniqueFeatures.map(id => id.toString())));
     });
   }
 
   if (consistency && deadFeatures) {
     test(`Request to ${solverId} should return correct dead feature set`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.DEADFEATURES, featureModel.getId(), featureModel.getFormulae());
-      assert.deepStrictEqual(new Set(data.result), new Set(deadFeatures.map(id => id.toString())));
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.DEADFEATURES, featureModel.getId(), featureModel.getFormulae());
+      assert.deepStrictEqual(new Set(output.result), new Set(deadFeatures.map(id => id.toString())));
     });
   }
 
   if (!featureModel.containsGENORGroup() && possibleConfigurations) {
     test(`Request to ${solverId} should return correct number of possible configurations`, async () => {
-      const data = await SolverFarm.executeAnalysis(solverId, Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae());
-      assert.deepStrictEqual(new BigNumber(data.result.toString()).toString(), consistency ? possibleConfigurations.toString() : '0');
+      const output = await SolverFarm.executeAnalysis(solverId, Analysis.POSSIBLECONFIGURATIONS, featureModel.getId(), featureModel.getFormulae());
+      assert.deepStrictEqual(new BigNumber(output.result.toString()).toString(), consistency ? possibleConfigurations.toString() : '0');
     });
   }
 };

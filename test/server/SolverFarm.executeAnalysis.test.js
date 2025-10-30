@@ -14,8 +14,8 @@ suite('SolverFarm.executeAnalysis()', function () {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
     test('should resolve request even with unknown solver', async () => {
-      const data = await SolverFarm.executeAnalysis('UNKNOWN_SOLVER', Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae());
-      assert.ok(typeof data.result === 'boolean');
+      const output = await SolverFarm.executeAnalysis('UNKNOWN_SOLVER', Analysis.CONSISTENCY, featureModel.getId(), featureModel.getFormulae());
+      assert.ok(typeof output.result === 'boolean');
     });
 
     test('should reject request on unknown analysis', async () => {

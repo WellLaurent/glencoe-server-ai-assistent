@@ -11,14 +11,14 @@ suite('SolverFarm.convertToDIMACS()', function () {
   test('should convert a simple model', async () => {
     const featureModel = Utils.buildModel(3, 0, FeatureType.FEATURE);
 
-    const data = await SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae());
-    assert.ok(typeof data.result === 'string');
+    const output = await SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae());
+    assert.ok(typeof output.result === 'string');
   });
 
   test('should convert a complex GENOR feature (with renaming)', async () => {
     const featureModel = Utils.buildModel(5, 5, FeatureType.GENOR, 2, 4);
 
-    const data = await SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae());
-    assert.ok(typeof data.result === 'string');
+    const output = await SolverFarm.convertToDIMACS(featureModel.getId(), featureModel.getFormulae());
+    assert.ok(typeof output.result === 'string');
   });
 });

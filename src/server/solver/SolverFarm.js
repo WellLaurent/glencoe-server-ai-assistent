@@ -289,7 +289,7 @@ function executePromiseWithTimeout (promise) {
 function timeout () {
   const userLocale = httpContext.get(I18N.CONTEXT);
 
-  return new Promise((resolve, reject) => {
+  return new Promise((_resolve, reject) => {
     setTimeout(() => {
       reject(I18N.t(userLocale, 'TimeoutExceeded'));
     }, exports.TIMEOUT);

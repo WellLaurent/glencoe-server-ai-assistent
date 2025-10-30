@@ -2,7 +2,7 @@ const httpContext = require('express-http-context'); // must be the first requir
 
 const proc = require('node:child_process');
 
-const Common = require('../../lib/glencoe-lib').Common;
+const { Common } = require('../../lib/glencoe-lib');
 
 const I18N = require('../I18N');
 const TempFile = require('./TempFile');
@@ -72,7 +72,7 @@ class Solver {
       proc.execFile(this.cmd, args.concat([file]), (error, stdout) => {
         TempFile.delete(file);
 
-        if (error && error.code === 'EAGAIN') {
+        if (error?.code === 'EAGAIN') {
           reject(I18N.t(userLocale, 'UlimitExceeded'));
         }
 

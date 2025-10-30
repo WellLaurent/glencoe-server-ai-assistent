@@ -752,8 +752,8 @@ function testAnalysis (gfmFile, analysisId, expected) {
 
     for (const solverId of Utils.SOLVERS) {
       test(`Request to ${solverId} should return expected result for analysis ${analysisId}`, async () => {
-        const data = await SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae());
-        assert.deepStrictEqual(data.result, expected);
+        const output = await SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae());
+        assert.deepStrictEqual(output.result, expected);
       });
     }
   });
@@ -786,8 +786,8 @@ function testProduct (gfmFile, selectedFeatures, expected) {
 
     for (const solverId of Utils.SOLVERS) {
       test(`Request to ${solverId} should return expected result for a conjecture that checks the buildability of a product`, async () => {
-        const data = await SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae());
-        assert.strictEqual(!data.result.includes(conjectureId), expected);
+        const output = await SolverFarm.executeAnalysis(solverId, Analysis.CONJECTURES, featureModel.getId(), featureModel.getFormulae());
+        assert.strictEqual(!output.result.includes(conjectureId), expected);
       });
     }
   });
@@ -823,7 +823,7 @@ function testMetric (gfmFile, metric, ...args) {
 
     for (const solverId of Utils.SOLVERS) {
       test(`Metric ${metric.getName()} should return expected value`, async () => {
-        const data = await SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae());
+        const output = await SolverFarm.executeAnalysis(solverId, analysisId, featureModel.getId(), featureModel.getFormulae());
 
         metric.setModel(featureModel);
         if (featureId) {
@@ -832,30 +832,30 @@ function testMetric (gfmFile, metric, ...args) {
 
         switch (analysisId) {
           case Analysis.CONSISTENCY:
-            featureModel.setIsConsistent(data.result);
+            featureModel.setIsConsistent(output.result);
             break;
           case Analysis.COMMONFEATURES:
-            featureModel.setCommonFeatures(data.result);
+            featureModel.setCommonFeatures(output.result);
             break;
           case Analysis.UNIQUEFEATURES:
-            featureModel.setUniqueFeatures(data.result);
+            featureModel.setUniqueFeatures(output.result);
             break;
           case Analysis.DEADFEATURES:
-            featureModel.setDeadFeatures(data.result);
+            featureModel.setDeadFeatures(output.result);
             break;
           case Analysis.COMMONALITIES:
-            featureModel.setCommonalities(data.result);
+            featureModel.setCommonalities(output.result);
             break;
           case Analysis.CONJECTURES:
             for (const conjecture of featureModel.getConjectures()) {
-              conjecture.setStatus(data.result.includes(conjecture.getId()));
+              conjecture.setStatus(output.result.includes(conjecture.getId()));
             }
             break;
           case Analysis.POSSIBLECONFIGURATIONS:
-            featureModel.setPossibleConfigurations(new BigNumber(data.result));
+            featureModel.setPossibleConfigurations(new BigNumber(output.result));
             break;
           case Analysis.ATOMICSETS:
-            featureModel.setAtomicSets(data.result);
+            featureModel.setAtomicSets(output.result);
             break;
         }
 
