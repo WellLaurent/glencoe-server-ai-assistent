@@ -1,11 +1,11 @@
 const httpContext = require('express-http-context'); // must be the first required module
 
-const cluster = require('cluster');
-const crypto = require('crypto');
-const http = require('http');
-const https = require('https');
-const os = require('os');
-const path = require('path');
+const cluster = require('node:cluster');
+const crypto = require('node:crypto');
+const http = require('node:http');
+const https = require('node:https');
+const os = require('node:os');
+const path = require('node:path');
 
 const bodyParser = require('body-parser');
 const compression = require('compression');

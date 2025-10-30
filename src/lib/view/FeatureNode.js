@@ -187,7 +187,7 @@ class FeatureNode {
   }
 
   getNameText () {
-    return (!this.feature.hasChildren() ? '' : (this.view.getState().isFolded(this.feature) ? '►  ' : '▼  ')) + this.feature.getName();
+    return (this.feature.hasChildren() ? (this.view.getState().isFolded(this.feature) ? '►  ' : '▼  ') : '') + this.feature.getName();
   }
 
   getCardinalitiesText () {

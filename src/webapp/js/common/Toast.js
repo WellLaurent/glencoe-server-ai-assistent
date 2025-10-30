@@ -106,11 +106,9 @@ function parseEscape (options) {
 }
 
 function setTimeout (options, configuration) {
-  const timeout = options && options.timeout;
-
-  if (Common.isPositiveInteger(timeout)) {
-    configuration.timeout = timeout;
-  } else if (timeout === false) {
+  if (Common.isPositiveInteger(options?.timeout)) {
+    configuration.timeout = options?.timeout;
+  } else if (options?.timeout === false) {
     configuration.timeout = false;
     configuration.progressBar = false;
   }

@@ -20,7 +20,7 @@ class TermParser {
     try {
       this.parse(formula);
       return true;
-    } catch (error) {
+    } catch {
       return false;
     }
   }

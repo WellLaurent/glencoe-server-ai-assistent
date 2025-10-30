@@ -1,46 +1,91 @@
-const NO_DATABASE_BINDING = 'No database binding';
+const DatabaseBinding = require('./DatabaseBinding');
 
-let db = null;
+const INVALID_SETUP = 'Invalid database setup';
 
-/* Setup */
+let binding = null;
 
-exports.setup = function (binding, connection) {
-  db = binding;
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.setup(connection);
+/* #region Setup */
+
+exports.setup = async function (dbBinding, dbConnection) {
+  if (!Object.values(DatabaseBinding).includes(dbBinding)) {
+    throw new TypeError(`Invalid database binding '${dbBinding}'`);
+  }
+
+  await dbBinding.setup(dbConnection);
+
+  binding = dbBinding;
 };
 
-/* User */
+/* #endregion */
 
-exports.createUser = function (user) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.createUser(user);
+/* #region User */
+
+exports.createUser = async function (user) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.createUser(user);
 };
 
-exports.storeUser = function (user) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeUser(user);
+exports.storeUser = async function (user) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.storeUser(user);
 };
 
-exports.restoreUser = function (userId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreUser(userId);
+exports.restoreUser = async function (userId) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.restoreUser(userId);
 };
 
-exports.deleteUser = function (userId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.deleteUser(userId);
+exports.deleteUser = async function (userId) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.deleteUser(userId);
 };
 
-/* FeatureModel */
+/* #endregion */
 
-exports.storeFeatureModel = function (featureModel) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.storeFeatureModel(featureModel);
+/* #region FeatureModel */
+
+exports.storeFeatureModel = async function (featureModel) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.storeFeatureModel(featureModel);
 };
 
-exports.restoreFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreFeatureModel(userId, featureModelId);
+exports.restoreFeatureModel = async function (userId, featureModelId) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.restoreFeatureModel(userId, featureModelId);
 };
 
-exports.deleteFeatureModel = function (userId, featureModelId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.deleteFeatureModel(userId, featureModelId);
+exports.deleteFeatureModel = async function (userId, featureModelId) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.deleteFeatureModel(userId, featureModelId);
 };
 
-exports.restoreAllFeatureModels = function (userId) {
-  return db == null ? Promise.reject(NO_DATABASE_BINDING) : db.restoreAllFeatureModels(userId);
+exports.restoreAllFeatureModels = async function (userId) {
+  if (!binding) {
+    throw new Error(INVALID_SETUP);
+  }
+
+  return binding.restoreAllFeatureModels(userId);
 };
+
+/* #endregion */

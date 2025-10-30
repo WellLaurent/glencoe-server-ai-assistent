@@ -28,33 +28,28 @@ exports.setup = function (configuration) {
   from = configuration.from;
 };
 
-exports.sendActivateAccountLink = function (request, to, activationCode, callback) {
-  send(request, to, I18N.t(request, 'ActivationMail.subject'), I18N.t(request, 'ActivationMail.text_link', { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }), callback);
+exports.sendActivateAccountLink = async function (request, to, activationCode) {
+  return send(request, to, I18N.t(request, 'ActivationMail.subject'), I18N.t(request, 'ActivationMail.text_link', { link: `${request.headers.origin}/webapp/#!activateAccount/${encodeURI(to)}/${activationCode}` }));
 };
 
-exports.sendResetPasswordLink = function (request, to, securityCode, callback) {
-  send(request, to, I18N.t(request, 'ResetMail.subject'), I18N.t(request, 'ResetMail.text_link', { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }), callback);
+exports.sendResetPasswordLink = async function (request, to, securityCode) {
+  return send(request, to, I18N.t(request, 'ResetMail.subject'), I18N.t(request, 'ResetMail.text_link', { link: `${request.headers.origin}/webapp/#!resetPassword/${encodeURI(to)}/${securityCode}` }));
 };
 
-function send (request, to, subject, text, callback) {
+async function send (request, to, subject, text) {
   if (!(smtp && from)) {
-    callback(new Error(I18N.t(request, 'MailSetupFailed')), null);
+    throw new Error(I18N.t(request, 'MailSetupFailed'));
   } else if (!checkCounter(to)) {
-    callback(new Error(I18N.t(request, 'MaxNumberRequestsReached')), null);
+    throw new Error(I18N.t(request, 'MaxNumberRequestsReached'));
   } else {
-    smtp.sendMail({
+    await smtp.sendMail({
       from,
       to,
       subject: `Glencoe: ${subject}`,
       text: `${text}${buildSignature(request)}`
-    }, error => {
-      if (error) {
-        callback(error, null);
-      } else {
-        updateCounter(to);
-        callback(null, null);
-      }
     });
+
+    updateCounter(to);
   }
 }
 

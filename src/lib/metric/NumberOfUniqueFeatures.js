@@ -10,7 +10,7 @@ class NumberOfUniqueFeatures extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getUniqueFeatures() ? this.getModel().getUniqueFeatures().length : super.getValue();
+    return this.getModel()?.getUniqueFeatures()?.length ?? super.getValue();
   }
 }
 

@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const I18N = require('../../I18N');
 const md2html = require('../../../md/md2html').md2html;
@@ -24,10 +24,10 @@ router.get('/', (request, response) => {
 router.get('/:id', (request, response) => {
   const id = request.params.id;
 
-  if (!mdFiles.has(id)) {
-    Router.sendText(response, I18N.t(request, 'InvalidParameter_id', { id }), 404);
-  } else {
+  if (mdFiles.has(id)) {
     Router.send(response, md2html(mdFiles.get(id), { title: id }));
+  } else {
+    Router.sendText(response, I18N.t(request, 'InvalidParameter_id', { id }), 404);
   }
 });
 

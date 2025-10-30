@@ -45,7 +45,7 @@ class VControlExporter extends Exporter {
   }
 
   _createFeatureElement (feature) {
-    const featureElement = !feature.getParent() ? this.xmlDocument.createElement('rootFeature') : this.xmlDocument.createElement('children');
+    const featureElement = feature.getParent() ? this.xmlDocument.createElement('children') : this.xmlDocument.createElement('rootFeature');
     featureElement.setAttribute('xsi:type', feature.getType() === FeatureType.FEATURE ? 'com.prostep.vcontrol.model.feature:Feature' : 'com.prostep.vcontrol.model.feature:FeatureGroup');
     featureElement.setAttribute('id', this.pseudonymize ? feature.getPseudonym() : feature.getId());
     featureElement.setAttribute('name', this.pseudonymize ? feature.getPseudonym() : feature.getName());

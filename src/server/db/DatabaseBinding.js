@@ -1,3 +1,3 @@
 module.exports = Object.freeze({
-  POSTGRESQL: require('./binding/postgresql/PostgreSQL')
+  MONGODB: require('./binding/mongodb/MongoDB')
 });

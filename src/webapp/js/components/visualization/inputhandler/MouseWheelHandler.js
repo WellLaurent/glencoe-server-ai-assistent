@@ -15,12 +15,10 @@ class MouseWheelHandler extends InputHandler {
         } else {
           this.getVisualization().zoomOutDepth();
         }
+      } else if (event.deltaY < 0) {
+        this.getVisualization().zoomInScale();
       } else {
-        if (event.deltaY < 0) {
-          this.getVisualization().zoomInScale();
-        } else {
-          this.getVisualization().zoomOutScale();
-        }
+        this.getVisualization().zoomOutScale();
       }
     }
   }

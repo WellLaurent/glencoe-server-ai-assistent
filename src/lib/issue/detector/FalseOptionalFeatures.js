@@ -19,7 +19,7 @@ class FalseOptionalFeatures extends IssueDetector {
   }
 
   _getAffectedFeatures () {
-    return super._getAffectedFeatures().concat(this.getModel() && this.getModel().getFalseOptionalFeatures() ? this.getModel().getFalseOptionalFeatures() : []);
+    return super._getAffectedFeatures().concat(this.getModel()?.getFalseOptionalFeatures() ?? []);
   }
 }
 

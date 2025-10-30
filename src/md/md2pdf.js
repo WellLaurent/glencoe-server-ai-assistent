@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 const fs = require('fs');
-const parseArguments = require('minimist');
 const path = require('path');
+
+const parseArguments = require('minimist');
 const pdf = require('html-pdf');
 
 const md2html = require('./md2html').md2html;
@@ -64,7 +65,7 @@ function getPDFOptions (mdFile) {
     quality: '100'
   };
 
-  const pdfOptions = JSON.parse(JSON.stringify(PDF_OPTIONS));
+  const pdfOptions = structuredClone(PDF_OPTIONS);
   pdfOptions.base = 'file:///' + path.dirname(mdFile).split(path.sep).join('/') + '/';
   return pdfOptions;
 }

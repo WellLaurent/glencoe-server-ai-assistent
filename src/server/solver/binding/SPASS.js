@@ -162,7 +162,7 @@ class SPASS extends Solver {
     const numberOfPredicates = predicates.length;
 
     const replaceRenamingPredicate = predicate => {
-      return predicate.startsWith(RENAMING_PREDICATE_PREFIX) ? parseInt(predicate.substring(RENAMING_PREDICATE_PREFIX.length)) + numberOfFeaturePredicates + 1 : predicate;
+      return predicate.startsWith(RENAMING_PREDICATE_PREFIX) ? Number.parseInt(predicate.substring(RENAMING_PREDICATE_PREFIX.length)) + numberOfFeaturePredicates + 1 : predicate;
     };
 
     const startOfClauseList = output.indexOf(CLAUSE_LIST_START) + CLAUSE_LIST_START.length;
@@ -226,7 +226,7 @@ class SPASS extends Solver {
         }
 
         const clauses = step[0];
-        let term = step[1].replace(/\*/g, '').replace(/\./g, '');
+        let term = step[1].replaceAll('*', '').replaceAll('.', '');
         let [leftTerm, rightTerm] = term.split(' -> ');
 
         const hasLeftTerm = leftTerm.trim().length > 0;

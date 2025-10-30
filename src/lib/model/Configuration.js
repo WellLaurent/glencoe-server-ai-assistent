@@ -47,7 +47,7 @@ class Configuration extends Model {
       throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('MustBeNonEmptyString_identifier', { identifier: window.t('Name') }) : 'Name must be a non-empty string');
     }
 
-    if (value.match(Model.WHITESPACE_ONLY)) {
+    if (new RegExp(Model.WHITESPACE_ONLY).exec(value)) {
       throw new Error('Name may not consist of whitespace characters only');
     }
 
@@ -164,16 +164,16 @@ class Configuration extends Model {
     const variables = this.model.getFormula(FormulaField.VARIABLES);
 
     const systemSelectedVariables = systemDecisions.selected;
-    for (let i = 0; i < systemSelectedVariables.length; i++) {
-      const feature = this.model.getFeature(variables[systemSelectedVariables[i]]);
+    for (const v of systemSelectedVariables) {
+      const feature = this.model.getFeature(variables[v]);
       if (feature) {
         this.decisions.set(feature, FeatureDecision.SYSTEM_SELECTED);
       }
     }
 
     const systemDeselectedVariables = systemDecisions.deselected;
-    for (let i = 0; i < systemDeselectedVariables.length; i++) {
-      const feature = this.model.getFeature(variables[systemDeselectedVariables[i]]);
+    for (const v of systemDeselectedVariables) {
+      const feature = this.model.getFeature(variables[v]);
       if (feature) {
         this.decisions.set(feature, FeatureDecision.SYSTEM_DESELECTED);
       }

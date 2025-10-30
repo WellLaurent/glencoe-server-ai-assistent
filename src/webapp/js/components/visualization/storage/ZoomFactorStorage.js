@@ -24,7 +24,7 @@ class ZoomFactorStorage {
     this.zoomFactors.get(featureModel.getId()).set(view.getId(), zoomFactor);
   }
 
-  restore (featureModel, view, defaultZoomFactor = 1.0) {
+  restore (featureModel, view, defaultZoomFactor = 1) {
     if (typeof defaultZoomFactor !== 'number') {
       throw new TypeError("Argument 'defaultZoomFactor' must be of type 'number'");
     }

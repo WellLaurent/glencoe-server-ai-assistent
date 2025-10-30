@@ -26,9 +26,9 @@ class VControlImporter extends Importer {
         try {
           xmlDocument = new xmldom.DOMParser().parseFromString(buffer.toString(), 'text/xml');
           if (!xmlDocument) {
-            throw new Error();
+            throw new Error('Unable to parse XML');
           }
-        } catch (error) {
+        } catch {
           throw new Error(typeof window === 'object' && typeof window.t === 'function' ? window.t('InvalidFileContent') : 'Invalid file content');
         }
 
@@ -159,10 +159,10 @@ class VControlImporter extends Importer {
   _getIsOptional (featureElement, parentFeature) {
     let isOptional; // features are optional by default except for the root feature
 
-    if (!parentFeature) {
-      isOptional = false;
-    } else {
+    if (parentFeature) {
       isOptional = !featureElement.hasAttribute('optional') || featureElement.getAttribute('optional') === 'true';
+    } else {
+      isOptional = false;
     }
 
     return isOptional;
@@ -179,14 +179,14 @@ class VControlImporter extends Importer {
 
         let min = 1;
         if (featureElement.hasAttribute('min')) {
-          min = parseInt(featureElement.getAttribute('min'));
+          min = Number.parseInt(featureElement.getAttribute('min'));
         }
 
         const numberOfChildFeatures = this._getFeatureChildren(featureElement).length;
 
         let max = numberOfChildFeatures;
         if (featureElement.hasAttribute('max')) {
-          max = parseInt(featureElement.getAttribute('max'));
+          max = Number.parseInt(featureElement.getAttribute('max'));
         }
 
         if (min === 1 && max === 1) {
@@ -206,13 +206,13 @@ class VControlImporter extends Importer {
 
   _getMinimal (featureElement) {
     const minAttribute = featureElement.getAttribute('min');
-    return minAttribute ? parseInt(minAttribute) : 1;
+    return minAttribute ? Number.parseInt(minAttribute) : 1;
   }
 
   _getMaximal (featureElement) {
     const maxAttribute = featureElement.getAttribute('max');
     const numberOfChildFeatures = this._getFeatureChildren(featureElement).length || 1;
-    return maxAttribute ? parseInt(maxAttribute) : numberOfChildFeatures;
+    return maxAttribute ? Number.parseInt(maxAttribute) : numberOfChildFeatures;
   }
 
   _getFeatureChildren (featureElement) {
@@ -233,7 +233,7 @@ class VControlImporter extends Importer {
     }
 
     const type = termElement.getAttribute('xsi:type');
-    if (typeof type === 'undefined') {
+    if (!type) {
       throw new Error("Attribute 'type' not found");
     }
 
@@ -261,7 +261,7 @@ class VControlImporter extends Importer {
 
   _checkAtomicTermOperands (termElement, featureModel) {
     const elementAttribute = termElement.getAttribute('element');
-    if (typeof elementAttribute === 'undefined') {
+    if (!elementAttribute) {
       throw new Error("Attribute 'element' not found");
     }
 

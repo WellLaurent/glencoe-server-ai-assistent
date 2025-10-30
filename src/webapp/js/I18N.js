@@ -24,11 +24,11 @@ I18N.getLocale = function () {
 };
 
 I18N.getSupportedLocales = function () {
-  return (window.GLENCOE && window.GLENCOE.SUPPORTED_LOCALES) || [];
+  return (window.GLENCOE?.SUPPORTED_LOCALES) || [];
 };
 
 I18N.getPhrases = function () {
-  return (window.GLENCOE && window.GLENCOE.PHRASES) || {};
+  return (window.GLENCOE?.PHRASES) || {};
 };
 
 I18N.getPluralRules = function () {

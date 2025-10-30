@@ -1,4 +1,4 @@
-const AuthenticationProvider = require('../../../../lib/glencoe-lib').AuthenticationProvider;
+const { AuthenticationProvider, Common } = require('../../../../lib/glencoe-lib');
 
 const FeatureModel = require('../../../db/dao/FeatureModel');
 const LocalAuthRouter = require('./LocalAuthRouter');
@@ -6,74 +6,83 @@ const Logger = require('../../../Logger');
 const Router = require('../Router');
 const User = require('../../../db/dao/User');
 
-const providers = [AuthenticationProvider.LOCAL];
-
 const router = Router.create();
+
 router.use('/local', LocalAuthRouter);
 
-router.get('/', (request, response) => {
-  Router.send(response, providers);
+router.get('/', (_, response) => {
+  Router.send(response, [AuthenticationProvider.LOCAL]);
 });
 
-router.get('/user', Router.checkAuthentication, (request, response) => {
-  User.restore(request.user, (error, user) => {
-    if (error) {
-      onError(response, error);
-    } else {
-      FeatureModel.restoreAll(request.user, (error, featureModels) => {
-        if (error) {
-          onError(response, error);
-        } else {
-          user.featureModels = featureModels;
-          Router.send(response, user);
-        }
-      });
-    }
-  });
+router.get('/user', Router.checkAuthentication, async (request, response) => {
+  try {
+    const restoredUser = await User.restore(request.user);
+    const featureModels = await FeatureModel.restoreAll(request.user);
+
+    const user = Common.pick(restoredUser, 'authenticationProvider', 'id', 'email', 'settings');
+    user.featureModels = featureModels;
+
+    Router.send(response, user);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.delete('/user', Router.checkAuthentication, (request, response) => {
-  User.delete(request.user, error => {
-    if (error) {
-      onError(response, error);
-    } else {
-      Logger.success(`Deleted account: ${request.user}`);
-      Router.signOff(request);
-      Router.send(response);
-    }
-  });
+router.delete('/user', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.delete(request.user);
+
+    Logger.success(`Deleted account: ${request.user}`);
+
+    Router.signOff(request);
+    Router.sendStatus(response, 204);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.post('/settings', Router.checkAuthentication, (request, response) => {
-  User.storeSettings(request.user, request.body, createDefaultHandler(response));
+router.post('/settings', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.storeSettings(request.user, request.body);
+
+    Router.send(response, request.body);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.post('/featuremodel', Router.checkAuthentication, (request, response) => {
-  FeatureModel.store(new FeatureModel(request.user, request.body), createDefaultHandler(response));
+router.post('/featuremodel', Router.checkAuthentication, async (request, response) => {
+  try {
+    await FeatureModel.store(new FeatureModel(request.user, request.body));
+
+    Router.send(response, request.body);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
-router.delete('/featuremodel/:id', Router.checkAuthentication, (request, response) => {
-  FeatureModel.delete(request.user, request.params.id, createDefaultHandler(response));
+router.delete('/featuremodel/:id', Router.checkAuthentication, async (request, response) => {
+  try {
+    await FeatureModel.delete(request.user, request.params.id);
+
+    Router.sendStatus(response, 204);
+  } catch (error) {
+    onError(response, error);
+  }
 });
 
 router.get('/signoff', (request, response) => {
-  Router.signOff(request);
-  Router.redirect(response, Router.WEBAPP_ROUTE);
+  try {
+    Router.signOff(request);
+    Router.redirect(response, Router.WEBAPP_ROUTE);
+  } catch (error) {
+    onError(response, error);
+  }
 });
-
-function createDefaultHandler (response) {
-  return error => {
-    if (error) {
-      onError(response, error);
-    } else {
-      Router.send(response);
-    }
-  };
-}
 
 function onError (response, error) {
   Logger.error(error.message);
-  Router.send(response, error, 500);
+  Router.send(response, { message: error.message }, 500);
 }
 
 module.exports = router;

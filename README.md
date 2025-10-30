@@ -29,22 +29,18 @@ Falls ein unixoides System verwendet wird, empfiehlt sich stattdessen die Verwen
 [Node Version Manager (nvm)](https://github.com/nvm-sh/nvm)
 
 ### Datenbankanbindung
-Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das relationale DBMS PostgreSQL zum Einsatz.
+Glencoe kann mit oder ohne Datenbankanbindung gestartet werden. In der Datenbank können Nutzer und deren Feature-Modelle gespeichert werden. Als Datenbank kommt das DBMS MongoDB zum Einsatz.
 
-Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Password. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
+Die Authentifizierung von Nutzern erfolgt über eine lokale Nutzerverwaltung mit E-Mail und Passwort. Zur Speicherung der Sessions kommt der Key-Value-Store Redis zum Einsatz.
 
 Falls keine Datenbankanbindung benötigt wird, können die folgenden Abschnitte übersprungen werden.
 
-#### PostgreSQL
-Zunächst muss PostgreSQL 17.x installiert werden:
+#### MongoDB
+MongoDB 8.x muss installiert und ggf. werden:
 
-[PostgreSQL](https://www.postgresql.org)
+[MongoDB](https://www.mongodb.com/try/download/community)
 
-Anschließend sollte ein Datenbank-Nutzer mit den Rechten zum Einloggen (LOGIN) und Anlegen von Datenbanken (CREATEDB) angelegt werden, z.B. über die Web-Oberfläche pgAdmin. Eine Anleitung findet sich hier:
-
-[pgAdmin: Login/Group Role Dialog](https://www.pgadmin.org/docs/pgadmin4/latest/role_dialog.html)
-
-Der Benutzername und das gewählte Passwort werden später benötigt und sollten daher notiert werden.
+Falls für den Zugriff auf MongoDB ein Benutzer angelegt wurde, sollte der Benutzername und das gewählte Passwort notiert werden.
 
 #### Redis
 Redis 8.x muss installiert und ggf. konfiguriert werden:
@@ -156,29 +152,35 @@ Ein SSL-Schlüsselpaar im PEM-Format wird vorausgesetzt:
 		--key /etc/ssl/private.pem
 
 ### Datenbankanbindung
-Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--postgresql*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
+Soll Glencoe mit Datenbankanbindung gestartet werden, müssen zusätzlich die Kommandozeilenargumente *--mongodb*, *--redis* und *--smtp* gesetzt werden. Nach diesen Argumenten muss jeweils der Pfad zu einer Konfigurationsdatei angegeben werden:
 
 	node build/server/Glencoe.js [...]
-		--postgresql config/postgresql.debug.json
+		--mongodb config/mongodb.debug.json
 		--redis config/redis.debug.json
 		--smtp config/smtp.debug.json
 
-Alternativ kann auch das Build-Skript *start:postgresql* verwendet werden. Es startet Glencoe mit der jeweiligen Datenbankanbindung im HTTP-Modus an Port 8080:
+Alternativ kann auch das Build-Skript *start:mongodb* verwendet werden. Es startet Glencoe mit der jeweiligen Datenbankanbindung im HTTP-Modus an Port 8080:
 
-	npm run start:postgresql
+	npm run start:mongodb
 
-#### PostgreSQL-Konfigurationsdatei
-Die mit dem Argument *--postgresql* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *config/postgresql.debug.json*:
+#### MongoDB-Konfigurationsdatei
+Die mit dem Argument *--mongodb* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *config/mongodb.debug.json*:
 
 	{
-		"protocol": "TCP",
 		"host": "localhost",
-		"port": 5432,
+		"port": 27017,
+		"database": "glencoe"
+	}
+
+Die Werte der Eigenschaften müssen an die eigene MongoDB-Konfiguration angepasst werden. Falls für den Zugriff auf MongoDB ein Benutzer angelegt wurde, muss der Benutzername als Wert der zusätzlichen Eigenschaft *username* und das gewählte Passwort als Wert der zusäztlichen Eigenschaft *password* eingetragen werden. Anderenfalls müssen die entsprechenden Zeilen aus der Datei gelöscht werden.
+
+	{
+		"host": "localhost",
+		"port": 27017,
+		"database": "glencoe"
 		"username": "glencoe-server",
 		"password": "XWoqwZziqS5E"
 	}
-
-Die Werte der Eigenschaften müssen an die eigene PostgreSQL-Installation angepasst werden. Insbesondere müssen hier der zu Beginn gewählte Benutzername und das dazugehörige Passwort eingetragen werden.
 
 #### Redis-Konfigurationsdatei
 Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den folgenden Verbindungseigenschaften sein. Eine Beispieldatei findet sich unter *config/redis.debug.json*:
@@ -188,12 +190,12 @@ Die mit dem Argument *--redis* referenzierte Datei muss eine JSON-Datei mit den 
 		"port": 6379
 	}
 
-Die Werte der Eigenschaften müssen an die eigene Redis-Installation angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der zusätzlichen Eigenschaft *password* eingetragen werden:
+Die Werte der Eigenschaften müssen an die eigene Redis-Konfiguration angepasst werden. Falls der Zugriff auf Redis mit einem Passwort geschützt wurde, muss es als Wert der zusätzlichen Eigenschaft *password* eingetragen werden:
 
 	{
 		"host": "localhost",
 		"port": 6379,
-		"password": "<YOUR_REDIS_PASSWORD>"
+		"password": "XnDS345xp4Ra"
 	}
 
 #### STMP-Konfigurationsdatei

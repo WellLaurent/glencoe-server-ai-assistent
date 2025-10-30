@@ -60,7 +60,6 @@ The following third-party software products and media assets are redistributed a
 * passport: Copyright © 2011-2015 Jared Hanson (http://jaredhanson.net)
 * passport-local: Copyright © 2011-2014 Jared Hanson (http://jaredhanson.net)
 * password-validator: Copyright © 2016 Tarun Batra
-* pg: Copyright © 2010-2020 Brian Carlson
 * PicoSAT: Copyright © 2006-2014 Armin Biere, Johannes Kepler University
 * pkg: Copyright © 2021 Vercel, Inc.
 * pretty-data: Copyright © 2012 Vadim Kiryukhin (vkiryukhin@gmail.com)
@@ -92,6 +91,9 @@ The following third-party software products and media assets are redistributed a
 ### Apache License, Version 2.0
 * Google Material Design icons: Copyright © 2014 Google
 * izitoast: Copyright © 2016 Marcelo Dolce
+* mongodb:
+	* Copyright © 2009-2012 Christian Amor Kvalheim
+	* Copyright © 2012-present MongoDB Contributors
 * mousetrap: Copyright © 2012 Craig Campbell
 * Roboto font: Copyright © 2011 Google/Christian Robertson
 

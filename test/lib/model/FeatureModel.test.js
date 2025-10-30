@@ -266,14 +266,14 @@ suite('FeatureModel.getDistinctFeatureName()', () => {
   });
 
   test('should return the path if name is not unique but path is', () => {
-    assert.strictEqual(model.getDistinctFeatureName(x7), 'R\\B\\X');
-    assert.strictEqual(model.getDistinctFeatureName(x10), 'R\\C\\X');
+    assert.strictEqual(model.getDistinctFeatureName(x7), String.raw`R\B\X`);
+    assert.strictEqual(model.getDistinctFeatureName(x10), String.raw`R\C\X`);
   });
 
   test('should return the path with an added sequential number if even the path is not unique', () => {
-    assert.strictEqual(model.getDistinctFeatureName(a2), 'R\\A (1)');
-    assert.strictEqual(model.getDistinctFeatureName(a4), 'R\\A (2)');
-    assert.strictEqual(model.getDistinctFeatureName(x6), 'R\\A\\X (1)');
-    assert.strictEqual(model.getDistinctFeatureName(x8), 'R\\A\\X (2)');
+    assert.strictEqual(model.getDistinctFeatureName(a2), String.raw`R\A (1)`);
+    assert.strictEqual(model.getDistinctFeatureName(a4), String.raw`R\A (2)`);
+    assert.strictEqual(model.getDistinctFeatureName(x6), String.raw`R\A\X (1)`);
+    assert.strictEqual(model.getDistinctFeatureName(x8), String.raw`R\A\X (2)`);
   });
 });

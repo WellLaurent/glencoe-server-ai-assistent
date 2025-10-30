@@ -69,7 +69,7 @@ class View {
   }
 
   getFeatureNode (feature) {
-    return this.featureNodes && this.featureNodes.get(feature.getId());
+    return this.featureNodes?.get(feature.getId());
   }
 
   _addFeatureNode (featureNode) {

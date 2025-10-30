@@ -106,10 +106,10 @@ exports.md2html = function (markdownText, config = null) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-        <title>Glencoe${config && config.title ? `: ${config.title}` : ''}</title>
-        ${config && config.print ? '<link href="https://fonts.googleapis.com/css?family=Fira+Sans:300,500" rel="stylesheet" />' : `<style>${CSS_STYLES_FONT_FACES}</style>`}
+        <title>Glencoe${config?.title ? `: ${config.title}` : ''}</title>
+        ${config?.print ? '<link href="https://fonts.googleapis.com/css?family=Fira+Sans:300,500" rel="stylesheet" />' : `<style>${CSS_STYLES_FONT_FACES}</style>`}
         <style>${CSS_STYLES}</style>
-        ${config && config.print ? `<style>${CSS_STYLES_PRINT}</style>` : ''}
+        ${config?.print ? `<style>${CSS_STYLES_PRINT}</style>` : ''}
       </head>
       <body>${markdown.toHTML(markdownText)}</body>
     </html>`, { ocd: true });

@@ -10,7 +10,7 @@ class NumberOfFalseOptionalFeatures extends Metric {
   }
 
   getValue () {
-    return this.getModel() && this.getModel().getFalseOptionalFeatures() ? this.getModel().getFalseOptionalFeatures().length : super.getValue();
+    return this.getModel()?.getFalseOptionalFeatures() ? this.getModel().getFalseOptionalFeatures().length : super.getValue();
   }
 }
 

@@ -19,7 +19,7 @@ class DeadFeatures extends IssueDetector {
   }
 
   _getAffectedFeatures () {
-    return super._getAffectedFeatures().concat(this.getModel() && this.getModel().getDeadFeatures() ? this.getModel().getDeadFeatures() : []);
+    return super._getAffectedFeatures().concat(this.getModel()?.getDeadFeatures() ?? []);
   }
 }
 

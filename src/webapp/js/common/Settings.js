@@ -83,7 +83,7 @@ function getLocalSetting (key) {
 
   try {
     value = JSON.parse(value);
-  } catch (error) {
+  } catch {
     // intentionally left blank
   }
 

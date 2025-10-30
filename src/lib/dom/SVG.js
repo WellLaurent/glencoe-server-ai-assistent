@@ -278,7 +278,7 @@ function getRenderedWidth (svgElement) {
 
   try {
     width = svgElement.getBBox().width;
-  } catch (error) {
+  } catch {
     // intentionally left blank
   }
 
@@ -290,7 +290,7 @@ function getRenderedHeight (svgElement) {
 
   try {
     height = svgElement.getBBox().height;
-  } catch (error) {
+  } catch {
     // intentionally left blank
   }
 

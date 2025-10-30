@@ -35,35 +35,35 @@ const simpleConstraints = new SimpleConstraints(model);
 
 suite('SimpleConstraints.getExcludedFeatures()', () => {
   test('should return right excluded feature', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getExcludedFeatures(model.getFeature('0')), ['1']);
+    Utils.assertFeatureSet(simpleConstraints.getExcludedFeatures(model.getFeature('0')), ['1']);
   });
 
   test('should return left excluded feature', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getExcludedFeatures(model.getFeature('3')), ['2']);
+    Utils.assertFeatureSet(simpleConstraints.getExcludedFeatures(model.getFeature('3')), ['2']);
   });
 
   test('should return all excluded features', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getExcludedFeatures(model.getFeature('4')), ['5', '6']);
+    Utils.assertFeatureSet(simpleConstraints.getExcludedFeatures(model.getFeature('4')), ['5', '6']);
   });
 });
 
 suite('SimpleConstraints.getImpliedFeatures()', () => {
   test('should return implied feature', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getImpliedFeatures(model.getFeature('7')), ['8']);
+    Utils.assertFeatureSet(simpleConstraints.getImpliedFeatures(model.getFeature('7')), ['8']);
   });
 
   test('should return all implied features', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getImpliedFeatures(model.getFeature('9')), ['10', '11']);
+    Utils.assertFeatureSet(simpleConstraints.getImpliedFeatures(model.getFeature('9')), ['10', '11']);
   });
 });
 
 suite('SimpleConstraints.getImplyingFeatures()', () => {
   test('should return implying feature', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getImplyingFeatures(model.getFeature('8')), ['7']);
+    Utils.assertFeatureSet(simpleConstraints.getImplyingFeatures(model.getFeature('8')), ['7']);
   });
 
   test('should return all implying features', () => {
-    Utils.assertEqualIdSet(simpleConstraints.getImplyingFeatures(model.getFeature('14')), ['12', '13']);
+    Utils.assertFeatureSet(simpleConstraints.getImplyingFeatures(model.getFeature('14')), ['12', '13']);
   });
 });
 
@@ -71,6 +71,6 @@ suite('SimpleConstraints._processFeatureModel()', () => {
   test('should be updated on feature model changes', () => {
     model.addConstraint(new Constraint(generateUniqueId(), new ExcludesTerm(new FeatureTerm(root.getChild(0)), new FeatureTerm(root.getChild(14)))));
 
-    Utils.assertEqualIdSet(simpleConstraints.getExcludedFeatures(model.getFeature('0')), ['1', '14']);
+    Utils.assertFeatureSet(simpleConstraints.getExcludedFeatures(model.getFeature('0')), ['1', '14']);
   });
 });

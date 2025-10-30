@@ -1,6 +1,10 @@
 # Changelog
 
 ## NEXT
+* Added database binding for MongoDB
+* Removed database binding for PostgreSQL and CouchDB
+* Removed authentication with Google
+* Updated privacy policy
 * Minor improvements and fixes
 
 ## 2022-12-12

@@ -231,8 +231,8 @@ class FeaturePropertiesForm extends PropertiesForm {
     const name = this.nameInput.value;
     const isOptional = this.optionalCheckBox.checked;
     const type = this.typeFieldset.querySelector("input[name='type']:checked").value;
-    const mininmal = parseInt(this.minInput.value);
-    const maximal = parseInt(this.maxInput.value);
+    const mininmal = Number.parseInt(this.minInput.value);
+    const maximal = Number.parseInt(this.maxInput.value);
     const note = this.noteInput.value;
 
     const error = this.testUpdate(name, isOptional, type, mininmal, maximal, note);

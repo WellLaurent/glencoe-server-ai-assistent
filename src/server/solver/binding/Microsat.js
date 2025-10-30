@@ -98,7 +98,7 @@ class Microsat extends SATSolver {
       throw new Error('Unable to determine configuration decisions');
     }
 
-    decisions = decisions[1].split(SEPARATOR).map(variableIndex => parseInt(variableIndex));
+    decisions = decisions[1].split(SEPARATOR).map(variableIndex => Number.parseInt(variableIndex));
 
     return {
       selected: decisions.filter(decision => decision > 0),

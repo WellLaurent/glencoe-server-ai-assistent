@@ -114,8 +114,7 @@ class GFMExporter extends Exporter {
       case 'EquivalentTerm':
       case 'ExcludesTerm':
       case 'ImpliesTerm':
-        operands.push(this._createTermElement(term.getLeftOperand()));
-        operands.push(this._createTermElement(term.getRightOperand()));
+        operands.push(this._createTermElement(term.getLeftOperand()), this._createTermElement(term.getRightOperand()));
         break;
       case 'AndTerm':
       case 'OrTerm':

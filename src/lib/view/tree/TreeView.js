@@ -107,13 +107,7 @@ class TreeView extends View {
   }
 
   _firstWalk (featureNode) {
-    if (!featureNode.hasChildren()) {
-      if (featureNode.getChildIndex() > 0) {
-        featureNode.setPrelim(featureNode.getParentNode().getChildNode(featureNode.getChildIndex() - 1).getPrelim() + this._getDistance(featureNode, featureNode.getParentNode().getChildNode(featureNode.getChildIndex() - 1)));
-      } else {
-        featureNode.setPrelim(0);
-      }
-    } else {
+    if (featureNode.hasChildren()) {
       let defaultAncestor = featureNode.getChildNode(0);
       for (const childNode of featureNode.getChildNodes()) {
         this._firstWalk(childNode);
@@ -129,6 +123,10 @@ class TreeView extends View {
       } else {
         featureNode.setPrelim(midpoint);
       }
+    } else if (featureNode.getChildIndex() > 0) {
+      featureNode.setPrelim(featureNode.getParentNode().getChildNode(featureNode.getChildIndex() - 1).getPrelim() + this._getDistance(featureNode, featureNode.getParentNode().getChildNode(featureNode.getChildIndex() - 1)));
+    } else {
+      featureNode.setPrelim(0);
     }
   }
 
@@ -579,16 +577,15 @@ class TreeView extends View {
         controlStartY = endY + DIFFERENT_DEPTH_LINK_DELTA_Y_2;
         controlEndY = startY + DIFFERENT_DEPTH_LINK_DELTA_Y_1;
       }
-    } else {
+    } else if (leftDepth < rightDepth) {
       // s-curve between two distant levels with middle part tending towards the upper level
-      if (leftDepth < rightDepth) {
-        controlStartY = endY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_1);
-        controlEndY = startY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_2);
-      } else {
-        controlStartY = endY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_2);
-        controlEndY = startY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_1);
-      }
+      controlStartY = endY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_1);
+      controlEndY = startY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_2);
+    } else {
+      controlStartY = endY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_2);
+      controlEndY = startY - (deltaDepth * DIFFERENT_DEPTH_LINK_DELTA_Y_1);
     }
+
     if (startX === endX) {
       controlStartX = startX;
       controlEndX = endX;

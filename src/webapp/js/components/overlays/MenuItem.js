@@ -57,7 +57,7 @@ class MenuItem extends Component {
 
       menuItem.getElement().addEventListener('mouseover', () => {
         const menuItemBox = menuItem.getElement().getBoundingClientRect();
-        const menuPaddingTop = parseFloat(window.getComputedStyle(menu.getElement()).getPropertyValue('padding-top'));
+        const menuPaddingTop = Number.parseFloat(window.getComputedStyle(menu.getElement()).getPropertyValue('padding-top'));
         onSelectOrSubMenu.show(menuItemBox.right, menuItemBox.top - menuPaddingTop);
       });
 

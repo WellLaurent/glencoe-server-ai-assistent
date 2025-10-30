@@ -19,7 +19,7 @@ class Inconsistent extends IssueDetector {
   }
 
   _getAffectedFeatures () {
-    return super._getAffectedFeatures().concat(this.getModel() && this.getModel().isConsistent() === false ? [this.getModel().getRoot()] : []);
+    return super._getAffectedFeatures().concat(this.getModel()?.isConsistent() === false ? [this.getModel().getRoot()] : []);
   }
 }
 

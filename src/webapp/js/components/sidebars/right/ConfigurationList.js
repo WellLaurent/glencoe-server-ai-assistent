@@ -24,7 +24,7 @@ class ConfigurationList extends SideBarList {
   setModel (featureModel) {
     this.featureModel = featureModel;
 
-    this.setItems(featureModel && featureModel.getConfigurations());
+    this.setItems(featureModel?.getConfigurations());
   }
 
   createListItem (configuration) {

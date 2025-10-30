@@ -10,7 +10,7 @@ class Commonality extends Metric {
   }
 
   getValue () {
-    return this.getFeature() && this.getFeature().getModel() ? this.getFeature().getModel().getCommonality(this.getFeature()) : super.getValue();
+    return this.getFeature()?.getModel()?.getCommonality(this.getFeature()) ?? super.getValue();
   }
 }
 

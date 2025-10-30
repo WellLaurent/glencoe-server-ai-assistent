@@ -126,15 +126,15 @@ class VisualizationGroup extends Component {
 
   updateUndoRedoButtons () {
     const currentModel = this.getVisualization().getModel();
-    this.undoButton.setDisabled(!(currentModel && currentModel.canUndo()));
-    this.redoButton.setDisabled(!(currentModel && currentModel.canRedo()));
+    this.undoButton.setDisabled(!(currentModel?.canUndo()));
+    this.redoButton.setDisabled(!(currentModel?.canRedo()));
   }
 
   toggleFullscreen () {
-    if (!this.isFullscreen()) {
-      this.enterFullscreen();
-    } else {
+    if (this.isFullscreen()) {
       this.exitFullscreen();
+    } else {
+      this.enterFullscreen();
     }
   }
 

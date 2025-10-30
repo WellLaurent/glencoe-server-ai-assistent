@@ -20,8 +20,8 @@ const PositionStorage = require('./storage/PositionStorage');
 const SolverProxy = require('../../communication/SolverProxy');
 const ZoomFactorStorage = require('./storage/ZoomFactorStorage');
 
-const ZOOM_FACTOR_DEFAULT = 1.0;
-const ZOOM_FACTOR_MINIMUM = 0.10;
+const ZOOM_FACTOR_DEFAULT = 1;
+const ZOOM_FACTOR_MINIMUM = 0.1;
 const ZOOM_STEP = 0.05;
 
 class Visualization extends Component {
@@ -223,7 +223,7 @@ class Visualization extends Component {
 
   getFeature (element) {
     const featureElement = element.closest(`.${CSSClass.NODE}`);
-    const featureId = featureElement && featureElement.id;
+    const featureId = featureElement?.id;
     return featureId && this.model.getFeature(featureId);
   }
 
@@ -355,7 +355,7 @@ class Visualization extends Component {
     if (this.getConfiguration() && !this.waitingForConfig) {
       try {
         this.getConfiguration().setUserDecision(feature, decision);
-      } catch (error) {
+      } catch {
         // intentionally left blank
       }
     }

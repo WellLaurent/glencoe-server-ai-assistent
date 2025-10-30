@@ -1,4 +1,5 @@
-const eventListeners = new Map();
+const EVENT_LISTENERS = new Map();
+
 let locked = false;
 
 exports.lock = function () {
@@ -14,15 +15,15 @@ exports.once = function (event, callback) {
 };
 
 function addEventListener (event, callback, callOnce) {
-  if (!eventListeners.has(event)) {
-    eventListeners.set(event, new Set());
+  if (!EVENT_LISTENERS.has(event)) {
+    EVENT_LISTENERS.set(event, new Set());
   }
-  eventListeners.get(event).add(new EventListener(event, callback, callOnce));
+  EVENT_LISTENERS.get(event).add(new EventListener(event, callback, callOnce));
 }
 
 function removeEventListener (event, eventListener) {
-  if (eventListeners.has(event)) {
-    eventListeners.get(event).delete(eventListener);
+  if (EVENT_LISTENERS.has(event)) {
+    EVENT_LISTENERS.get(event).delete(eventListener);
   }
 }
 
@@ -31,11 +32,11 @@ exports.emit = function (event, ...args) {
     return;
   }
 
-  if (eventListeners.has(event)) {
-    for (const eventListener of eventListeners.get(event)) {
+  if (EVENT_LISTENERS.has(event)) {
+    for (const eventListener of EVENT_LISTENERS.get(event)) {
       eventListener.call(args);
     }
-    for (const eventListener of eventListeners.get(event)) {
+    for (const eventListener of EVENT_LISTENERS.get(event)) {
       if (eventListener.isDone()) {
         removeEventListener(event, eventListener);
       }
