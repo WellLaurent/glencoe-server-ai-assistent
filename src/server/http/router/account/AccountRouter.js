@@ -63,14 +63,18 @@ router.delete('/featuremodel/:id', Router.checkAuthentication, async (request, r
   }
 });
 
+router.get('/signoff', (request, response) => {
+  try {
+    Router.signOff(request);
+    Router.redirect(response, Router.WEBAPP_ROUTE);
+  } catch (error) {
+    onError(response, error);
+  }
+});
+
 function onError (response, error) {
   Logger.error(error.message);
   Router.send(response, { message: error.message }, 500);
 }
-
-router.get('/signoff', (request, response) => {
-  Router.signOff(request);
-  Router.redirect(response, Router.WEBAPP_ROUTE);
-});
 
 module.exports = router;
