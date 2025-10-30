@@ -10,7 +10,7 @@ exports.checkAuthentication = function (request, response, next) {
   if (request.isAuthenticated()) {
     next();
   } else {
-    exports.sendStatus(401);
+    exports.sendStatus(response, 401);
   }
 };
 
