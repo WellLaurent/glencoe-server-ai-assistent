@@ -61,7 +61,7 @@
 	"ConfigurationList": "Liste der Konfigurationen",
 	"Configurations": "Konfigurationen",
 	"ConfigurationsNotSupportedWithGENOR": "Interaktive Konfigurationen werden bei Feature-Modellen, die<br>Selektionen mit Kardinalitäten enthalten, nicht unterstützt.",
-	"ConfirmDeletion.text": "Diese Aktion löscht alle Daten, die mit Ihrem Konto verbunden sind, unwiderruflich",
+	"ConfirmDeletion.text": "Diese Aktion löscht alle Daten, die mit Ihrem Konto verbunden sind, unwiderruflich.",
 	"ConfirmDeletion.title": "Löschung bestätigen",
 	"ConfirmPassword": "Passwort bestätigen",
 	"Conjecture": "Vermutung",
