@@ -26,14 +26,6 @@ router.get('/user', Router.checkAuthentication, async (request, response) => {
   }
 });
 
-router.post('/settings', Router.checkAuthentication, async (request, response) => {
-  try {
-    await User.storeSettings(request.user, request.body);
-  } catch (error) {
-    onError(response, error);
-  }
-});
-
 router.delete('/user', Router.checkAuthentication, async (request, response) => {
   try {
     await User.delete(request.user);
@@ -41,7 +33,17 @@ router.delete('/user', Router.checkAuthentication, async (request, response) => 
     Logger.success(`Deleted account: ${request.user}`);
 
     Router.signOff(request);
-    Router.send(response);
+    Router.sendStatus(response, 204);
+  } catch (error) {
+    onError(response, error);
+  }
+});
+
+router.post('/settings', Router.checkAuthentication, async (request, response) => {
+  try {
+    await User.storeSettings(request.user, request.body);
+
+    Router.send(response, request.body);
   } catch (error) {
     onError(response, error);
   }
@@ -50,6 +52,8 @@ router.delete('/user', Router.checkAuthentication, async (request, response) => 
 router.post('/featuremodel', Router.checkAuthentication, async (request, response) => {
   try {
     await FeatureModel.store(new FeatureModel(request.user, request.body));
+
+    Router.send(response, request.body);
   } catch (error) {
     onError(response, error);
   }
@@ -58,6 +62,8 @@ router.post('/featuremodel', Router.checkAuthentication, async (request, respons
 router.delete('/featuremodel/:id', Router.checkAuthentication, async (request, response) => {
   try {
     await FeatureModel.delete(request.user, request.params.id);
+
+    Router.sendStatus(response, 204);
   } catch (error) {
     onError(response, error);
   }
