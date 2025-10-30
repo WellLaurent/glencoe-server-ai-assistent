@@ -44,7 +44,7 @@ exports.signOff = function (request) {
   request.logout(error => {
     if (error) {
       throw new Error(error.message);
-    } else  {
+    } else {
       request.session.destroy();
     }
   });
