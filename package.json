@@ -1,7 +1,7 @@
 {
 	"name": "glencoe-server",
-	"version": "2.0.0-pre",
-	"description": "Standalone Node.js Server",
+	"version": "2.0.0",
+	"description": "Standalone Node.js Server for Glencoe",
 	"homepage": "https://glencoe.hochschule-trier.de",
 	"author": "Christian Bettinger <c.bettinger@hochschule-trier.de>",
 	"license": "UNLICENSED",

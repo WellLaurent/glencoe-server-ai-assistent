@@ -56,6 +56,6 @@ Additionally the following data linked to your user account are permanently stor
 If you choose to delete your account data the aforementioned data are permanently deleted.
 
 ### Timeliness and Validity
-This privacy policy is currently valid and dated April 15th, 2020.
+This privacy policy is currently valid and dated November 3rd, 2025.
 
 It might become necessary due to further development of our web application or due to the implementation of new technologies to change this policy. We reserve the right to change this policy for the future at any time. We recommend to read the policy from time to time anew.

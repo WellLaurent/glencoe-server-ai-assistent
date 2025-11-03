@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT
+## 2025-11-03
 * Added database binding for MongoDB
 * Removed database binding for PostgreSQL and CouchDB
 * Removed authentication with Google
