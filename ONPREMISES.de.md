@@ -83,7 +83,7 @@ Wird das Prozesskontrollsystem eingesetzt, muss die je nach Datenbankanbindung p
 
 	sudo mkdir -p /etc/supervisor/conf.d
 	sudo cp config/glencoe-server.conf /etc/supervisor/conf.d/glencoe-server.conf				# ohne Datenbank-Anbindung
-	sudo cp config/glencoe-server-mongodb.conf /etc/supervisor/conf.f/glencoe-server.conf		# mit Anbindung an MongoDB
+	sudo cp config/glencoe-server-mongodb.conf /etc/supervisor/conf.d/glencoe-server.conf		# mit Anbindung an MongoDB
 
 ### Lizenzdatei
 Für den Betrieb von Glencoe wird eine gültige, individuelle Lizenzdatei vorausgesetzt. Diese Datei *glencoe.key* erhalten Sie unabhängig vom Installationsarchiv. Sie muss in das Verzeichnis */etc/glencoe* kopiert werden:
