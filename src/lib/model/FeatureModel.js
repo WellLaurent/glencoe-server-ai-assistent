@@ -175,6 +175,8 @@ class FeatureModel extends Model {
   }
 
   _removeSubTree (feature) {
+    const parentFeature = feature.getParent();
+
     this.mute(true);
 
     const featuresInSubTree = feature.getDescendants();
@@ -190,7 +192,7 @@ class FeatureModel extends Model {
       }
     }
 
-    feature.remove();
+    parentFeature.removeChild(feature);
 
     this._invalidateFeatures();
     this._invalidateFormulae();
@@ -833,7 +835,7 @@ class FeatureModel extends Model {
 
     switch (modification.type) {
       case ModificationType.ADDED_CHILD_FEATURE:
-        modification.childFeature.remove();
+        modification.feature.removeChild(modification.childFeature);
         break;
       case ModificationType.ADDED_CONFIGURATION:
         this.removeConfiguration(modification.configuration);
@@ -957,7 +959,7 @@ class FeatureModel extends Model {
         modification.feature.setType(modification.typeAfter);
         break;
       case ModificationType.REMOVED_CHILD_FEATURE:
-        modification.childFeature.remove();
+        modification.feature.removeChild(modification.childFeature);
         break;
       case ModificationType.REMOVED_CONFIGURATIONS:
         for (const configuration of modification.configurations) {
