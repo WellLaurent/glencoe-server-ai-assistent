@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-05-08
+* Fixed a bug that prevented rendering of views in Firefox
+
 ## 2025-11-26
 * Fixed a bug that preveted to delete features
 

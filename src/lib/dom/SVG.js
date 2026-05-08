@@ -1,4 +1,4 @@
-exports.createSVG = function (width = 0, height = 0) {
+exports.createSVG = function (width = 1, height = 1) {
   const svgElement = createSVGGraphicsElement('svg');
   svgElement.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
 
