@@ -54,6 +54,8 @@ const SolverProxy = require('./communication/SolverProxy');
 const Toast = require('./common/Toast');
 const ViewComboBox = require('./components/header/view/ViewComboBox');
 const VisualizationGroup = require('./components/visualization/VisualizationGroup');
+const ChatLauncher = require('./components/chat/ChatLauncher');
+const ChatWindow = require('./components/chat/ChatWindow');
 
 let viewComboBox = null;
 let constraintDisplayComboBox = null;
@@ -80,6 +82,7 @@ let visualization = null;
 
   setupOverlays();
   setupHeader();
+  setupChat();
   setupFooter();
   setupSideBars();
   setupVisualizationGroup();
@@ -732,4 +735,44 @@ function getCurrentConfiguration () {
 
 function getModel (id) {
   return importTab.getFeatureModel(id);
+}
+
+function setupChat () {
+  let chatLauncher = null;
+  let chatWindow = null;
+
+  try {
+    // ChatWindow gets callbacks into Main so modes can access the current model and import GFMs.
+    chatLauncher = new ChatLauncher();
+    chatWindow = new ChatWindow({
+      getCurrentModel,
+      importGFMModel
+    });
+  } catch (error) {
+    Toast.showError(error.message, 'Chat');
+    return;
+  }
+
+  chatLauncher.on(ChatLauncher.CLICK, () => {
+    chatWindow.toggle();
+  });
+  chatWindow.on(ChatWindow.SHOW, () => {
+    chatLauncher.hide();
+  });
+  chatWindow.on(ChatWindow.HIDE, () => {
+    chatLauncher.show();
+  });
+
+  document.body.appendChild(chatWindow.getElement());
+  document.body.appendChild(chatLauncher.getElement());
+}
+
+function importGFMModel (featureModel, options = {}) {
+  // AI adjustments replace the current model directly; newly generated models keep the normal import dialog.
+  const existingFeatureModel = importTab.getFeatureModel(featureModel.getId());
+  if (existingFeatureModel && options.target === 'current') {
+    importTab.removeFeatureModel(existingFeatureModel, false);
+  }
+
+  importTab.addFeatureModel(featureModel, true);
 }

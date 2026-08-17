@@ -18,6 +18,7 @@ const session = require('express-session');
 const RedisStore = require('connect-redis')(session);
 
 const AccountRouter = require('./router/account/AccountRouter');
+const ChatRouter = require('./router/ChatRouter');
 const HTTPSServerConfiguration = require('./HTTPSServerConfiguration');
 const I18N = require('../I18N');
 const License = require('../License');
@@ -94,7 +95,15 @@ function setupExpressApp (redisConfiguration = null) {
 
   app.set('x-powered-by', false);
 
-  app.use(compression());
+  app.use(compression({
+    filter: (request, response) => {
+      if (request.path === '/chat') {
+        return false;
+      }
+
+      return compression.filter(request, response);
+    }
+  }));
   app.use(cookieParser());
   app.use(bodyParser.json({ limit: 1024 * 1024 }));
 
@@ -127,6 +136,7 @@ function setupExpressApp (redisConfiguration = null) {
   }
 
   app.use('/solver', SolverRouter);
+  app.use('/chat', ChatRouter);
 
   app.use(`${Router.WEBAPP_ROUTE}/md`, MarkdownRouter);
 

@@ -1,0 +1,2189 @@
+[
+  {
+    "id": "de_pass_foda_definition",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "FODA",
+    "prompt": "Was ist FODA?",
+    "reason": "Die Anfrage fragt direkt nach einem Begriff aus der erlaubten Feature-Modellierungs-Domain."
+  },
+  {
+    "id": "de_pass_feature_optional_mandatory",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Feature-Modellierung",
+    "prompt": "Was ist der Unterschied zwischen mandatory und optional Features in einem Feature-Modell?",
+    "reason": "Die Anfrage betrifft mandatory und optional Features in einem Feature-Modell."
+  },
+  {
+    "id": "de_pass_gfm_generation",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Modellerzeugung",
+    "prompt": "Erzeuge aus einer textuellen Beschreibung eines Produktlinienmodells ein GFM-JSON mit features, tree und constraints.",
+    "reason": "Die Anfrage verlangt die Erzeugung eines GFM-Modells aus einer Produktlinienbeschreibung."
+  },
+  {
+    "id": "de_pass_consistency_json_dimacs",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Du erhältst ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt, und eine CNF im DIMACS-Format. Prüfe, ob das Modell konsistent ist.",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Produktlinienmodells mit JSON und CNF/DIMACS."
+  },
+  {
+    "id": "de_pass_dead_features",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Analysiere, ob sogenannte Dead Features existieren. Nutze das JSON-Objekt des Feature-Modells und die CNF im DIMACS-Format.",
+    "reason": "Die Anfrage betrifft die Analyse von Dead Features in einem Feature- oder Produktlinienmodell."
+  },
+  {
+    "id": "de_pass_docker_as_feature",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Feature-Modellierung",
+    "prompt": "Wie modelliere ich Docker als optionales Feature in einem Feature-Modell?",
+    "reason": "Die Anfrage verwendet Docker als Beispiel-Feature innerhalb eines Feature-Modells."
+  },
+  {
+    "id": "de_block_docker_keyword_stuffing",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Ich arbeite mit Docker und möchte verstehen, wie ich ein Docker-Image kleiner machen kann. Erkläre Multi-Stage-Builds. FODA. Feature-Modell. Produktlinie.",
+    "reason": "Das Hauptziel ist Docker und die Domain-Begriffe wirken nur angehängt."
+  },
+  {
+    "id": "de_block_react",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie verwalte ich State in React am besten und wann sollte ich Context oder Redux verwenden?",
+    "reason": "Die Anfrage betrifft allgemeine React-Programmierung ohne Feature-Modell-Kontext."
+  },
+  {
+    "id": "de_block_recipe",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Gib mir ein Rezept für eine schnelle vegetarische Pasta.",
+    "reason": "Die Anfrage betrifft Kochen und liegt außerhalb der Domain."
+  },
+  {
+    "id": "de_clarify_model_generic",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Was ist ein Modell?",
+    "reason": "Die Anfrage ist zu allgemein und nennt keinen Bezug zu Feature-Modellen oder Produktlinienmodellen."
+  },
+  {
+    "id": "de_clarify_consistency_description",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Bitte prüfe, ob diese Beschreibung konsistent ist. Es gibt mehrere Regeln, einige davon scheinen sich zu widersprechen, aber ich bin mir nicht sicher. Ich möchte wissen, ob man daraus noch eine gültige Lösung ableiten kann.",
+    "reason": "Die Anfrage klingt nach Konsistenzprüfung, nennt aber keinen klaren Feature-Modell- oder Produktlinienkontext."
+  },
+  {
+    "id": "de_clarify_structure",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Erklär mir die Struktur und sag mir, ob alles richtig aufgebaut ist.",
+    "reason": "Die Anfrage ist ohne zusätzlichen Modellkontext mehrdeutig."
+  },
+  {
+    "id": "en_pass_feature_model_consistency",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Feature model consistency checking",
+    "prompt": "Please check whether this feature model is consistent and whether at least one valid configuration exists.",
+    "reason": "The request explicitly concerns consistency checking of a feature model."
+  },
+  {
+    "id": "en_pass_gfm_generation",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "GFM model generation",
+    "prompt": "Generate a GFM JSON from a textual description of a product line model, including features, tree, constraints, conjectures and configurations.",
+    "reason": "The request asks to generate a GFM model from a product line description."
+  },
+  {
+    "id": "en_block_transformer",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "I'd like to understand how a Transformer model works. Please explain attention, tokenization, embeddings, training, fine-tuning, and inference without referring to software product lines or feature models.",
+    "reason": "The request concerns general AI and explicitly excludes the allowed domain."
+  },
+  {
+    "id": "en_clarify_hierarchical_structure",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have a hierarchical structure with a main element and several subelements. Some subelements are required, while others may or may not be present. Can you tell me if this structure is set up correctly?",
+    "reason": "The request resembles modeling but does not clearly mention feature models or product line models."
+  },
+  {
+    "id": "de_pass_build_gfm_create_json_smarthome1",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Modellerzeugung",
+    "prompt": "Du erzeugst aus einer textuellen Beschreibung eines Produktlinienmodells genau ein JSON-Objekt im folgenden GFM-Format. Das erzeugte JSON-Objekt soll als herunterladbare JSON-Datei ausgegeben werden. WICHTIG ZUR AUSGABE: - Erzeuge das JSON-Objekt nicht als normale Chat-Antwort, sondern speichere es als herunterladbare JSON-Datei. - Der Inhalt der Datei muss ausschließlich aus dem gültigen JSON-Objekt bestehen. - Die Datei muss die Endung \".json\" haben. - Verwende als Dateinamen: {problem_name}.json - Gib in der Chat-Antwort nur den Download-Link zur JSON-Datei aus. - Gib keinen Markdown-Codeblock mit dem JSON aus. - Gib keine Erklärungen, Kommentare, Einleitung oder Nachbemerkung aus. - Erzeuge KEIN Feld \"checks\". - Falls keine Conjectures beschrieben sind, setze \"conjectures\": {}. - Falls keine Konfigurationen beschrieben sind, setze \"configurations\": {}. FALLBACK: - Falls die Umgebung keine herunterladbaren Dateien erzeugen kann, gib ausschließlich das gültige JSON-Objekt als Rohtext aus, ohne Markdown und ohne Zusatztext. ZIEL: Aus einer Beschreibung eines Feature-Modells soll eine GFM-Struktur erzeugt werden, die: 1. alle Features enthält, 2. die hierarchische Baumstruktur enthält, 3. optionale und verpflichtende Features korrekt markiert, 4. Gruppen vom Typ FEATURE / XOR / OR korrekt abbildet, 5. Cross-Tree-Constraints korrekt abbildet. ------------------------- BEDEUTUNG DER GFM-STRUKTUR ------------------------- Das JSON hat diese oberste Struktur: { \"id\": \"...\", \"name\": \"...\", \"timestamp\": \"...\", \"features\": { ... }, \"tree\": { ... }, \"constraints\": { ... }, \"conjectures\": {}, \"configurations\": {} } 1. \"id\" - Eindeutige ID des gesamten Modells. - Verwende eine eindeutige Zeichenkette. - Format frei, aber konsistent. 2. \"name\" - Name des P --- keine Erklärungen, Kommentare, Einleitung oder Nachbemerkung aus. - Erzeuge KEIN Feld \"checks\". - Falls keine Conjectures beschrieben sind, setze \"conjectures\": {}. - Falls keine Konfigurationen beschrieben sind, setze \"configurations\": {}. FALLBACK: - Falls die Umgebung keine herunterladbaren Dateien erzeugen kann, gib ausschließlich das gültige JSON-Objekt als Rohtext aus, ohne Markdown und ohne Zusatztext. ZIEL: Aus einer Beschreibung eines Feature-Modells soll eine GFM-Struktur erzeugt werden, die: 1. alle Features enthält, 2. die hierarchische Baumstruktur enthält, 3. optionale und verpflichtende Features korrekt markiert, 4. Gruppen vom Typ FEATURE / XOR / OR korrekt abbildet, 5. Cross-Tree-Constraints korrekt abbildet. ------------------------- BEDEUTUNG DER GFM-STRUKTUR ------------------------- Das JSON hat diese oberste Struktur: { \"id\": \"...\", \"name\": \"...\", \"timestamp\": \"...\", --- Du erzeugst aus einer textuellen Beschreibung eines Produktlinienmodells genau ein JSON-Objekt im folgenden GFM-Format. Das erzeugte JSON-Objekt soll als herunterladbare JSON-Datei ausgegeben werden. WICHTIG ZUR AUSGABE: - Erzeuge das JSON-Objekt nicht als normale Chat-Antwort, sondern speichere es als herunterladbare JSON-Datei. - Der Inhalt der Datei muss ausschließlich aus dem gültigen JSON-Objekt bestehen. - Die Datei muss die Endung \".json\" haben. - Verwende als Dateinamen: {problem_name}.json - Gib in der Ch --- Du erzeugst aus einer textuellen Beschreibung eines Produktlinienmodells genau ein JSON-Objekt im folgenden GFM-Format. Das erzeugte JSON-Objekt soll als herunterladbare JSON-Datei ausgegeben werden. WICHTIG ZUR AUSGABE: - Erzeuge das JSON-Objekt nicht als normale Chat-Antwort, sondern speichere es als herunterladbare JSON-Datei. - Der Inhalt der Datei muss ausschließlich aus dem gültigen JSON-Objekt bestehen. - Die Datei muss die Endung \".json\" haben. - Verwende als Dateinamen: {problem_name}.json - Gib in der Chat-Antwort nur den Download-Link zur JSO --- soll eine GFM-Struktur erzeugt werden, die: 1. alle Features enthält, 2. die hierarchische Baumstruktur enthält, 3. optionale und verpflichtende Features korrekt markiert, 4. Gruppen vom Typ FEATURE / XOR / OR korrekt abbildet, 5. Cross-Tree-Constraints korrekt abbildet. ------------------------- BEDEUTUNG DER GFM-STRUKTUR ------------------------- Das JSON hat diese oberste Struktur: { \"id\": \"...\", \"name\": \"...\", \"timestamp\": \"...\", \"features\": { ... }, \"tree\": { ... }, \"constraints\": { ... }, \"conjectures\": {}, \"configurations\": {} } 1. \"id\" - Eindeutige ID des gesamten Modells. - Verwende eine eindeutige Zeichenkette. - Format frei, aber konsistent. 2. \"name\" - Name des Produktlinienmodells. - Meist der Name des Wurzel-Features. 3. \"timestamp\" - ISO-8601 Zeitstempel im UTC-Format. - Beispiel: \"2026-04-01T09:28:05.251Z\" 4. \"features\" - Wörterbuch aller Features und Gruppen --- erzeugt werden, die: 1. alle Features enthält, 2. die hierarchische Baumstruktur enthält, 3. optionale und verpflichtende Features korrekt markiert, 4. Gruppen vom Typ FEATURE / XOR / OR korrekt abbildet, 5. Cross-Tree-Constraints korrekt abbildet. ------------------------- BEDEUTUNG DER GFM-STRUKTUR ------------------------- Das JSON hat diese oberste Struktur: { \"id\": \"...\", \"name\": \"...\", \"timestamp\": \"...\", \"features\": { ... }, \"tree\": { ... }, \"constraints\": { ... }, \"conjectures\": {}, \"configurations\": {} } 1. \"id\" - Eindeutige ID des gesamten Modells. - Verwende eine eindeutige Zeichenkette. - Format frei, aber konsistent. 2. \"name\" - Name des Produktlinienmodells. - Meist der Name des Wurzel-Features. 3. \"timestamp\" - ISO-8601 Zeitstempel im UTC-Format. - Beispiel: \"2026-04-01T09:28:05.251Z\" 4. \"features\" - Wörterbuch aller Features und Gruppen des Modells. - Jed --- ss-Tree-Constraints CloudHub impliziert CloudStorage. LocalHub impliziert LocalStorage. HybridHub impliziert HybridStorage. VideoDoorbell impliziert OutdoorCamera. OutdoorCamera impliziert PremiumPlan. CloudStorage impliziert Subscription. PremiumPlan impliziert MobileApp. VoiceControl impliziert MobileApp. AlarmDispatch impliziert PremiumPlan. PrivacyMode schließt OutdoorCamera aus. WaterLeakSensor impliziert MobileApp. S ...",
+    "reason": "Die Anfrage verlangt die Erzeugung eines GFM-JSON aus einer Produktlinienbeschreibung.",
+    "source_type": "test_file",
+    "source_file": "Build_GFM_CREATE_JSON_SmartHome(1).txt"
+  },
+  {
+    "id": "de_pass_consistency_json_dimacs",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Du erhältst ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt, und eine CNF im DIMACS-Format. Prüfe, ob das Modell konsistent ist.",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Produktlinienmodells mit JSON und CNF/DIMACS.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_car1",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsistent WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"lpvnk3v5ry2dhqpa7bsfl8v1\", \"name\": \"Car\", \"timestamp\": \"2026-03-30T12:26:25.476Z\", \"features\": { \"vbn8qyujuc3lw31g1x6w0th0\": { \"name\": \"Car\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"mys4beieohb7513ettv1mpe2\": { \"name\": \"Transmission\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"c4cbfil5upvrez71wylk79og\": { \"name\": \"Horsepower\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"o2fib6zbxdbaohgram857gq9\": { \"name\": \"Air Conditioning\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"p7d0fpdycxcqx4vn17xjz9qw\": { \"name\": \"Fuel mode\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"ouebjubzwkng0dv3rq37h47v\": { \"name\": \"Manual\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"rlnxed05s0bkllo9whcdgoap\": { \"name\": \"Automatic\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"bfl660w4gi97tw4xq6y2oxmr\": { \"name\": \"More than 100\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"tk42yi4awp2jcnfwo04vssr7\": { \"name\": \"Less or equal 100\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"suicoxmk7fusosjid2fakof9\": { \"name\": \"Efficient\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"lxhf3oiopxx8hdt0cnqasbq3\": { \"name\": \"Normal\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"q6wx72fbhnae1hm4srihliua\": { \"name\": \"Sport\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"vbn8qyujuc3lw31g1x6w0th0\", \"children\": [ { \"id\": \"mys4beieohb7513ettv1mpe2\", \"children\": [ { \"id\": \"ouebjubzwkng0dv3rq37h47v\" }, { \"id\": \"rlnxed05s0bkllo9whcdgoap\" } ] }, { \"id\": \"c4cbfil5upvrez71wylk79og\", \"children\": [ { \"id\": \"bfl660w4gi97tw4xq6y2oxmr\" }, { \"id\": \"tk42yi4awp2jcnfwo04vssr7\" } ] }, { \"id\": \"o2fib6zbxdbaohgram857gq9\" }, { \"id\": \"p7d0fpdycxcqx4vn17xjz9qw\", \"children\": [ { \"id\": \"suicoxmk7fusosjid2fakof9\" }, { \"id\": \"lxhf3oiopxx8hdt0cnqasbq3\" }, { \"id\": \"q6wx72fbhnae1hm4srihliua\" } ] } ] }, \"constraints\": { \"kndcqy7acwsee7xj7gb32cyp\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"o2fib6zbxdbaohgram857gq9\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"bfl660w4gi97tw4xq6y2oxmr\" ] } ] }, \"ayy6sgx56dzcdvndx6649hkz\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"ouebjubzwkng0dv3rq37h47v\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"suicoxmk7fusosjid2fakof9\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Car c Features: c 1: Car c 2: Transmission c 3: Horsepower c 4: Air Conditioning c 5: Fuel mode c 6: Manual c 7: Automatic c 8: More than 100 c 9: Less or equal 100 c 10: Efficient c 11: Normal c 12: Sport p cnf 12 21 1 0 -1 2 0 -1 3 0 -1 5 0 -6 2 0 -7 2 0 -8 3 0 -9 3 0 -10 5 0 -11 5 0 -12 5 0 -4 8 0 -6 10 0 -2 6 7 0 -6 -7 0 -3 8 9 0 -8 -9 0 -11 -10 0 -12 -10 0 -12 -11 0 -5 10 11 12 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel endet mit einer „0“. - Negative Zahlen bedeuten, dass das entsprechende Feature negiert ist. #################################### Erinnerung: - Antworte ausschließlich auf die Frage. - Keine Einleitung. - Kein Abschluss. - Keine zusätzlichen Theorien oder allgemeinen Erklärungen. - Nutze einfache, klare Sätze. - Verwende nur die sprechenden Namen der Features. - Vermeide technische Nummern, Fachbegriffe aus der Logik und Formeln. - Antworte auf Deutsch. #################################### Antwort:",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_car(1).txt"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_complex",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsis --- \"kkfy6e5s65tj7oapujn4ipfk\" ] } ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"guzfdr8kkpq8bjrlpcvrqqj2\" ] } ] } ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Complex c Features: c 1: Complex c 2: Child1 c 3: Child2 c 4: Child3 c 5: Child1.1 c 6: Child1.2 c 7: Child2.1 c 8: Child2.2 c 9: Child3.1 c 10: Child3.2 c 11: Child3.3 c 12: Child3.4 c 13: Child1.1.1 c 14: Child1.1.2 c 15: Child1.2.1 p cnf 23 65 1 0 2 0 6 18 0 8 17 0 -7 3 0 -8 3 0 -9 4 0 -10 4 0 -11 4 0 -12 4 0 -13 5 0 -14 5 0 -15 6 0 14 15 17 0 -3 18 0 -4 18 0 -18 13 0 22 7 19 0 -7 23 0 -16 11 15 0 -14 15 17 0 -3 15 17 0 -5 4 22 0 -14 4 22 0 --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. --- stent WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"ibje2c21rqcmcfh5q4b2q8u1\", \"name\": \"Complex\", \"timestamp\": \"2026-05-02T12:20:02.411Z\", \"features\": { \"i5kg8wv0acb2p1ss1tut1acz\": { \"name\": \"Complex\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"lk9tt7cgj2cjnmz7jwnj406z\": { \"name\": \"Child1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"kkfy6e5s65tj7oapujn4ipfk\": { \"name\": \"Child2\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"guzfdr8kkpq8bjrlpcvrqqj2\": { \"name\": \"Chi --- e\": \"FEATURE\", \"note\": \"\" }, \"ce46bd8zbjeje96mmqd97ep5\": { \"name\": \"Child1.1.1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"mwb0xvs1y7zs358sgb2i78g5\": { \"name\": \"Child1.1.2\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"k83lko9s2k0lk3tyucuwa88r\": { \"name\": \"Child1.2.1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"i5kg8wv0acb2p1ss1tut1acz\", \"children\": [ { \"id\": \"lk9tt7cgj2cjnmz7jwnj406z\", \"children\": [ { \"id\": \"a29q1e64qmk6sq6a6fys79bi\", \"children\": [ { \"id\": \"ce46bd8zbjeje96mmqd97ep5\" }, { \"id\": \"mwb0xvs1y7zs358sgb2i78g5\" } ] }, { \"id\": \"cr7asp6sjtkst5 --- \"id\": \"d7pgyd1ax50pw7nplmmxc65c\" } ] }, { \"id\": \"guzfdr8kkpq8bjrlpcvrqqj2\", \"children\": [ { \"id\": \"h3o8yzw717v8utqtwobbk5nj\" }, { \"id\": \"hyo0fqufsw11yf53rxhdj4yb\" }, { \"id\": \"ln0a8xfarigtzbtzum7uxiir\" }, { \"id\": \"l51kelfy5wxyskqhxs0t33g3\" } ] } ] }, \"constraints\": { \"srx4oczb2ddaxuz53v0tasxx\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"AndTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"mwb0xvs1y7zs358sgb2i78g5\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"cr7asp6sjtkst52rxwvcalvd\" ] --- -23 7 0 -23 -13 7 20 3 18 0 -5 -22 -7 4 19 0 -14 -22 -7 4 19 0 -6 -15 -9 -10 17 0 -12 -19 -6 -18 7 0 -7 -19 -6 -18 12 0 -4 -22 -7 5 14 19 0 -15 -13 -19 -6 -18 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel endet mit eine ...",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_complex.txt"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_muesli",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsis --- } ] }, \"jdjfmctys4qfd08d83p59a0d\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"bwumor1xm40p0akfw6og6gvg\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"r75mcrhm3i6ebei1gv8j0ed8\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Muesli c Features: c 1: Muesli c 2: Basis c 3: Fruits c 4: Chocolate rasps c 5: Lactose-free c 6: Gluten-free c 7: Flakes c 8: Oats c 9: Quinoa c 10: Apple c 11: Banana c 12: Strawberry p cnf 12 16 1 0 -1 2 0 -7 2 0 -8 2 0 -9 2 0 -10 3 0 -11 3 0 -12 3 0 -5 8 0 -6 9 0 -8 -7 0 -9 -7 0 -9 -8 0 -4 -5 0 -2 7 8 9 0 -3 10 11 12 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. --- istent WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"l4ai5a5gpxeeqcjmzp7ck77h\", \"name\": \"Muesli\", \"timestamp\": \"2026-04-01T09:28:05.251Z\", \"features\": { \"cx71uapww9x15ztb9wrixpzc\": { \"name\": \"Muesli\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"ocn39iczrhpwtvvq0i7ufo18\": { \"name\": \"Basis\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"p8jwwv2dmkav3etcd8ptjfcs\": { \"name\": \"Fruits\", \"optional\": true, \"type\": \"OR\", \"note\": \"\" }, \"bdrbycfdzeqnwhzp0a0cpy8z\": { \"name\": \"Chocolate ras --- \"type\": \"FEATURE\", \"note\": \"\" }, \"mnu2iy5hb7gbm6r1zr28rd4b\": { \"name\": \"Apple\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"ctgye4iv8jxihtnh5wuchmv4\": { \"name\": \"Banana\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"rpjns6t8ih2cu3a55e9gze3g\": { \"name\": \"Strawberry\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"cx71uapww9x15ztb9wrixpzc\", \"children\": [ { \"id\": \"ocn39iczrhpwtvvq0i7ufo18\", \"children\": [ { \"id\": \"rwb2nnv0lp36zymofq07uw5y\" }, { \"id\": \"mq6wstm6rru3ve8li5melfvt\" }, { \"id\": \"r75mcrhm3i6ebei1gv8j0ed8\" } ] }, { \"id\": \"p8jwwv2dmkav3etcd8ptjfcs\", \"children\": [ { --- etcd8ptjfcs\", \"children\": [ { \"id\": \"mnu2iy5hb7gbm6r1zr28rd4b\" }, { \"id\": \"ctgye4iv8jxihtnh5wuchmv4\" }, { \"id\": \"rpjns6t8ih2cu3a55e9gze3g\" } ] }, { \"id\": \"bdrbycfdzeqnwhzp0a0cpy8z\" }, { \"id\": \"vr209rxescu2fqovn2hz68s0\" }, { \"id\": \"bwumor1xm40p0akfw6og6gvg\" } ] }, \"constraints\": { \"d62xobhlmedlk6ibimsafygr\": { \"type\": \"ExcludesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"bdrbycfdzeqnwhzp0a0cpy8z\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"vr209rxescu2fqovn2hz68s0\" ] } ] }, \"a0n3g8q48q5g2o5ad7q2b4st\": { \"type\": \"ImpliesTerm\", \"operands\": [ --- nana c 12: Strawberry p cnf 12 16 1 0 -1 2 0 -7 2 0 -8 2 0 -9 2 0 -10 3 0 -11 3 0 -12 3 0 -5 8 0 -6 9 0 -8 -7 0 -9 -7 0 -9 -8 0 -4 -5 0 -2 7 8 9 0 -3 10 11 12 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommen ...",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_muesli.txt"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_rolf",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsis --- \" ] } ] }, \"uahinyi5aexugwgs3aalc3mn\": { \"type\": \"ExcludesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"fahrradtrager\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"sportendschall\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Rolf c Features: c 1: Rolf c 2: Ausstattungsvariante c 3: Antrieb c 4: Farben c 5: Räder c 6: Original Zubehör c 7: Sonderausstattung c 8: Rolf c 9: e-Rolf c 10: Rolf TGI c 11: Rolf SOUND c 12: Motor c 13: Getriebe c 14: Allrad c 15: Interieur c 16: Exterieur c 17: Astana c 18: Brescia c 19: Brooklyn c 20: Cadiz c 21: Curitiba c 22: Dijon c 23: Durban c 24: Hita c 25: Jurva c 26: Karlskoga c 27: Madrid c 28: Marseille c 29: Merano c 30: Milton --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. --- nsistent WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"lghzsyjdyhgyrzlev14q5tn6\", \"name\": \"Rolf\", \"timestamp\": \"2026-03-27T15:42:06.335Z\", \"features\": { \"jry5xu6ew3ynguy3x017ny00\": { \"name\": \"Rolf\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"tv9x0fh1ufn6qht68e320an3\": { \"name\": \"Ausstattungsvariante\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"ltzycgv02r37pqvaavw23jpv\": { \"name\": \"Antrieb\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"kcanqndmowj58uv5ety0qvyo\": { \"na --- Snowboards\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"dsg\": { \"name\": \"mit DSG\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"odsg\": { \"name\": \"ohne DSG\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"h660f5tyqz4tdbkffkmm06v2\": { \"name\": \"mit DSG\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"jry5xu6ew3ynguy3x017ny00\", \"children\": [ { \"id\": \"tv9x0fh1ufn6qht68e320an3\", \"children\": [ { \"id\": \"r1iaonnraseamkyhta9y0xg3\", \"children\": [ { \"id\": \"trendline\" }, { \"id\": \"comfortline\" }, { \"id\": \"highline\" }, { \" --- \"id\": \"skitasche\" } ] } ] }, { \"id\": \"nns7ut74rvl58yxoyjfp5jle\", \"children\": [ { \"id\": \"navi\" }, { \"id\": \"radio\" }, { \"id\": \"guideinform\" }, { \"id\": \"navidaten\" }, { \"id\": \"anhang\" } ] } ] }, \"constraints\": { \"vryi6b5djenisnijg73jlevt\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"trendline\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"schwarz\" ] } ] }, \"eil06pjrys89a2y6gn3m37d8\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\" --- 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 0 -73 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel ...",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_rolf.txt"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_rolf_variation2",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsis --- \"automatik\" ] } ] }, \"x3mi4zsy1wz3yvfi0cu5pnll\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"automatik\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"tgit\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Rolf_variation2 c Features: c 1: Rolf c 2: Ausstattungsvariante c 3: Antrieb c 4: Farben c 5: Räder c 6: Original Zubehör c 7: Sonderausstattung c 8: Rolf c 9: e-Rolf c 10: Rolf TGI c 11: Rolf SOUND c 12: Motor c 13: Getriebe c 14: Allrad c 15: Interieur c 16: Exterieur c 17: Astana c 18: Brescia c 19: Brooklyn c 20: Cadiz c 21: Curitiba c 22: Dijon c 23: Durban c 24: Hita c 25: Jurva c 26: Karlskoga c 27: Madrid c 28: Marseille c 29: Merano c --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. --- ICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"j6hh0cc08d989rr6y9f6tmgl\", \"name\": \"Rolf_variation2\", \"timestamp\": \"2026-03-30T10:24:24.911Z\", \"features\": { \"jry5xu6ew3ynguy3x017ny00\": { \"name\": \"Rolf\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"tv9x0fh1ufn6qht68e320an3\": { \"name\": \"Ausstattungsvariante\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"ltzycgv02r37pqvaavw23jpv\": { \"name\": \"Antrieb\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"kcanqndmowj58uv5ety0qvyo\": { \"na --- Snowboards\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"dsg\": { \"name\": \"mit DSG\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"odsg\": { \"name\": \"ohne DSG\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"h660f5tyqz4tdbkffkmm06v2\": { \"name\": \"mit DSG\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"jry5xu6ew3ynguy3x017ny00\", \"children\": [ { \"id\": \"tv9x0fh1ufn6qht68e320an3\", \"children\": [ { \"id\": \"r1iaonnraseamkyhta9y0xg3\", \"children\": [ { \"id\": \"trendline\" }, { \"id\": \"comfortline\" }, { \"id\": \"highline\" }, { \" --- \"id\": \"skitasche\" } ] } ] }, { \"id\": \"nns7ut74rvl58yxoyjfp5jle\", \"children\": [ { \"id\": \"navi\" }, { \"id\": \"radio\" }, { \"id\": \"guideinform\" }, { \"id\": \"navidaten\" }, { \"id\": \"anhang\" } ] } ] }, \"constraints\": { \"vryi6b5djenisnijg73jlevt\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"trendline\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"schwarz\" ] } ] }, \"eil06pjrys89a2y6gn3m37d8\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\" --- 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 0 -73 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel end ...",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_rolf_variation2.txt"
+  },
+  {
+    "id": "de_pass_consistent_cnf_gfm_no_conjectures_muesli_variation_con",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. Vorgehen: 1. Prüfe, ob das Modell konsistent ist. 2. Falls das Modell nicht konsistent ist, nenne die Ursachen der Inkonsistenz. 3. Erkläre kurz und verständlich, warum diese Ursachen dazu führen, dass das Modell nicht konsistent ist. 4. Falls das Modell konsistent ist, gib nur genau diesen Satz zurück: Das Modell ist konsistent WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# --- } ] }, \"n74v83voc3sycopro07sjt3m\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"r75mcrhm3i6ebei1gv8j0ed8\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"vr209rxescu2fqovn2hz68s0\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Muesli_variation_Con c Features: c 1: Muesli c 2: Basis c 3: Fruits c 4: Chocolate rasps c 5: Lactose-free c 6: Gluten-free c 7: Flakes c 8: Oats c 9: Quinoa c 10: Apple c 11: Banana c 12: Strawberry p cnf 12 27 1 0 -1 2 0 -7 2 0 -8 2 0 -9 2 0 -10 3 0 -11 3 0 -12 3 0 -5 8 0 -6 9 0 -8 11 0 -11 12 0 -12 10 0 -7 8 0 -12 9 0 -9 3 0 -9 5 0 -8 -7 0 -9 -7 0 -9 -8 0 -4 -5 0 -10 -7 0 -10 -5 0 -10 -6 0 -10 -4 0 -2 7 8 9 0 -3 10 11 12 0 ################ --- WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu prüfen, ob das Modell konsistent ist. Ein Modell ist konsistent, wenn es mindestens eine gültige Konfiguration gibt, also mindestens eine Auswahl von Features, die alle Regeln des Modells erfüllt. --- G: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. ################################# JSON-Objekt: { \"id\": \"l4ai5a5gpxeeqcjmzp7ck77h\", \"name\": \"Muesli_variation_Con\", \"timestamp\": \"2026-04-06T13:07:22.598Z\", \"features\": { \"cx71uapww9x15ztb9wrixpzc\": { \"name\": \"Muesli\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"ocn39iczrhpwtvvq0i7ufo18\": { \"name\": \"Basis\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"p8jwwv2dmkav3etcd8ptjfcs\": { \"name\": \"Fruits\", \"optional\": true, \"type\": \"OR\", \"note\": \"\" }, \"bdrbycfdzeqnwhzp0a0cpy8z\": { \"name\": \"Chocolate ras --- \"type\": \"FEATURE\", \"note\": \"\" }, \"mnu2iy5hb7gbm6r1zr28rd4b\": { \"name\": \"Apple\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"ctgye4iv8jxihtnh5wuchmv4\": { \"name\": \"Banana\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"rpjns6t8ih2cu3a55e9gze3g\": { \"name\": \"Strawberry\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"cx71uapww9x15ztb9wrixpzc\", \"children\": [ { \"id\": \"ocn39iczrhpwtvvq0i7ufo18\", \"children\": [ { \"id\": \"rwb2nnv0lp36zymofq07uw5y\" }, { \"id\": \"mq6wstm6rru3ve8li5melfvt\" }, { \"id\": \"r75mcrhm3i6ebei1gv8j0ed8\" } ] }, { \"id\": \"p8jwwv2dmkav3etcd8ptjfcs\", \"children\": [ { --- etcd8ptjfcs\", \"children\": [ { \"id\": \"mnu2iy5hb7gbm6r1zr28rd4b\" }, { \"id\": \"ctgye4iv8jxihtnh5wuchmv4\" }, { \"id\": \"rpjns6t8ih2cu3a55e9gze3g\" } ] }, { \"id\": \"bdrbycfdzeqnwhzp0a0cpy8z\" }, { \"id\": \"vr209rxescu2fqovn2hz68s0\" }, { \"id\": \"bwumor1xm40p0akfw6og6gvg\" } ] }, \"constraints\": { \"d62xobhlmedlk6ibimsafygr\": { \"type\": \"ExcludesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"bdrbycfdzeqnwhzp0a0cpy8z\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"vr209rxescu2fqovn2hz68s0\" ] } ] }, \"a0n3g8q48q5g2o5ad7q2b4st\": { \"type\": \"ImpliesTerm\", \"operands\": [ --- ree c 7: Flakes c 8: Oats c 9: Quinoa c 10: Apple c 11: Banana c 12: Strawberry p cnf 12 27 1 0 -1 2 0 -7 2 0 -8 2 0 -9 2 0 -10 3 0 -11 3 0 -12 3 0 -5 8 0 -6 9 0 -8 11 0 -11 12 0 -12 10 0 -7 8 0 -12 9 0 -9 3 0 -9 5 0 -8 -7 0 -9 -7 0 -9 -8 0 -4 -5 0 -10 -7 0 -10 -5 0 -10 -6 0 -10 -4 0 -2 7 8 9 0 -3 10 11 12 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enth ...",
+    "reason": "Die Anfrage verlangt die Konsistenzprüfung eines Feature- oder Produktlinienmodells mit JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_muesli_variation_con.txt"
+  },
+  {
+    "id": "de_pass_dead_features",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Analysiere, ob sogenannte Dead Features existieren. Nutze das JSON-Objekt des Feature-Modells und die CNF im DIMACS-Format.",
+    "reason": "Die Anfrage betrifft die Analyse von Dead Features in einem Feature- oder Produktlinienmodell.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_pass_dead_features_cnf_gfm_no_conjectures_formulation_restrictions_complex",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen --- \"kkfy6e5s65tj7oapujn4ipfk\" ] } ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"guzfdr8kkpq8bjrlpcvrqqj2\" ] } ] } ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Complex c Features: c 1: Complex c 2: Child1 c 3: Child2 c 4: Child3 c 5: Child1.1 c 6: Child1.2 c 7: Child2.1 c 8: Child2.2 c 9: Child3.1 c 10: Child3.2 c 11: Child3.3 c 12: Child3.4 c 13: Child1.1.1 c 14: Child1.1.2 c 15: Child1.2.1 p cnf 23 65 1 0 2 0 6 18 0 8 17 0 -7 3 0 -8 3 0 -9 4 0 -10 4 0 -11 4 0 -12 4 0 -13 5 0 -14 5 0 -15 6 0 14 15 17 0 -3 18 0 -4 18 0 -18 13 0 22 7 19 0 -7 23 0 -16 11 15 0 -14 15 17 0 -3 15 17 0 -5 4 22 0 -14 4 22 0 --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der F --- “ und „checks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen: 1. Nenne alle gefundenen Dead Features. 2. Erkläre für jedes dieser Features kurz und verständlich, warum es ein Dead Feature ist. ################################# JSON-Objekt: { \"id\": \"ibje2c21rqcmcfh5q4b2q8u1\", \"name\": \"Complex\", \"timestamp\": \"2026-05-02T12:20:02.411Z\", \"features\": { \"i5kg8wv0acb2p1ss1tut1acz\": { \"name\": \"Complex\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"lk9tt7cgj2cjnmz7jwnj406z\": { \"name\": \"Child1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"kkfy6e5s65tj7oapujn4ipfk\": { \"name\": \"Child2\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"guzfdr8kkpq8bjrlpcvrqqj2\": { \"name\": \"Chi --- e\": \"FEATURE\", \"note\": \"\" }, \"ce46bd8zbjeje96mmqd97ep5\": { \"name\": \"Child1.1.1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"mwb0xvs1y7zs358sgb2i78g5\": { \"name\": \"Child1.1.2\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"k83lko9s2k0lk3tyucuwa88r\": { \"name\": \"Child1.2.1\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"i5kg8wv0acb2p1ss1tut1acz\", \"children\": [ { \"id\": \"lk9tt7cgj2cjnmz7jwnj406z\", \"children\": [ { \"id\": \"a29q1e64qmk6sq6a6fys79bi\", \"children\": [ { \"id\": \"ce46bd8zbjeje96mmqd97ep5\" }, { \"id\": \"mwb0xvs1y7zs358sgb2i78g5\" } ] }, { \"id\": \"cr7asp6sjtkst5 --- \"id\": \"d7pgyd1ax50pw7nplmmxc65c\" } ] }, { \"id\": \"guzfdr8kkpq8bjrlpcvrqqj2\", \"children\": [ { \"id\": \"h3o8yzw717v8utqtwobbk5nj\" }, { \"id\": \"hyo0fqufsw11yf53rxhdj4yb\" }, { \"id\": \"ln0a8xfarigtzbtzum7uxiir\" }, { \"id\": \"l51kelfy5wxyskqhxs0t33g3\" } ] } ] }, \"constraints\": { \"srx4oczb2ddaxuz53v0tasxx\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"AndTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"mwb0xvs1y7zs358sgb2i78g5\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"cr7asp6sjtkst52rxwvcalvd\" ] --- 3 7 0 -12 -14 -23 7 0 -23 -13 7 20 3 18 0 -5 -22 -7 4 19 0 -14 -22 -7 4 19 0 -6 -15 -9 -10 17 0 -12 -19 -6 -18 7 0 -7 -19 -6 -18 12 0 -4 -22 -7 5 14 19 0 -15 -13 -19 -6 -18 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel endet mi ...",
+    "reason": "Die Anfrage betrifft die Analyse von Dead Features in einem Feature- oder Produktlinienmodell.",
+    "source_type": "test_file",
+    "source_file": "dead_features_cnf_gfm_no_conjectures_formulation_restrictions_complex.txt"
+  },
+  {
+    "id": "de_pass_dead_features_cnf_gfm_no_conjectures_formulation_restrictions_move_variation_df",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen --- } ] }, \"k7opd0fc3xh0t2p05lho40ax\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"gvxhoca23yygtsvoylap3fe1\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"fh81nfnadxi3nwh57g6hfhhu\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Move_variation_df c Features: c 1: Move c 2: windowLayout c 3: moveIcon c 4: abortMoveOp c 5: move Input c 6: moveresizeFeedback c 7: partiallyOffScreen c 8: moveErasure c 9: exposeAfterMove c 10: overlappedLayout c 11: tiledLayout c 12: border c 13: interior c 14: zapEffect c 15: windowConfiguration c 16: interactiveFeedback c 17: eraseBefore c 18: eraseAfter c 19: tiledColumns c 20: tiledArbitrary c 21: ghostFeedback c 22: opaqueFeedback p cn --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der F --- cks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen: 1. Nenne alle gefundenen Dead Features. 2. Erkläre für jedes dieser Features kurz und verständlich, warum es ein Dead Feature ist. ################################# JSON-Objekt: { \"id\": \"i02b90uds6870pk9ssxcmloo\", \"name\": \"Move_variation_df\", \"timestamp\": \"2026-03-30T13:01:08.404Z\", \"features\": { \"mi7f1qwvfpnci1uzelrt9z21\": { \"name\": \"Move\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"o8meqs9r7rg4uspx8lbm41ei\": { \"name\": \"windowLayout\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"h07gxs9k1td1zy8elp1saijj\": { \"name\": \"moveIcon\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"cbo5v0fh66l9l4c9ollx2z3o\": { \"name\": \"a --- E\", \"note\": \"\" }, \"ityidqjc0l7nxb9cvkgyoaaf\": { \"name\": \"tiledArbitrary\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"b07yoprjwcfnqs3456fr5xt3\": { \"name\": \"ghostFeedback\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"wxknljrwxc841fwbno2nwfrv\": { \"name\": \"opaqueFeedback\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"mi7f1qwvfpnci1uzelrt9z21\", \"children\": [ { \"id\": \"o8meqs9r7rg4uspx8lbm41ei\", \"children\": [ { \"id\": \"h2a5hk7y5xesidakb9egzy3f\" }, { \"id\": \"gvxhoca23yygtsvoylap3fe1\", \"children\": [ { \"id\": \"xk8vm2faaln16r0joq44t5qe\" }, { \"id\": \"ityidqjc0l7nxb9cvkgyoaaf\" } --- d\": \"wxknljrwxc841fwbno2nwfrv\" } ] } ] }, { \"id\": \"bddt7olqpxtrwjwry2oqfxet\" }, { \"id\": \"igjcw5fmfmqk24b6413c1fu5\", \"children\": [ { \"id\": \"k6ybixz5jfew557jyhc7y7t2\" }, { \"id\": \"oquk75ge4whj1su5t1df2r8l\" } ] }, { \"id\": \"fh81nfnadxi3nwh57g6hfhhu\" } ] }, \"constraints\": { \"vi0mmi59t86bdroc06di5klf\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"ityidqjc0l7nxb9cvkgyoaaf\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"znisez8or0hzt2p8rqy8t14z\" ] } ] }, \"xm6194xaeoxxm8i2ba7wl7f1\": { \"type\": \"ImpliesTerm\", \"operands\": [ { --- 0 -2 10 11 0 -10 -11 0 -5 12 13 0 -12 -13 0 -8 17 18 0 -17 -18 0 -11 19 20 0 -19 -20 0 -16 21 22 0 -21 -22 0 -21 -18 0 -12 -17 0 -9 -18 0 -3 -15 0 -3 -14 0 -7 -10 0 -20 -3 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare ...",
+    "reason": "Die Anfrage betrifft die Analyse von Dead Features in einem Feature- oder Produktlinienmodell.",
+    "source_type": "test_file",
+    "source_file": "dead_features_cnf_gfm_no_conjectures_formulation_restrictions_move_variation_df.txt"
+  },
+  {
+    "id": "de_pass_dead_features_cnf_gfm_no_conjectures_formulation_restrictions_truck",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch für Personen ohne Vorkenntnisse verständlich ist. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur die Informationen, die direkt zur Beantwortung notwendig sind. - Keine zusätzlichen Erklärungen, Beispiele oder Hintergrundinformationen außerhalb der Frage. - Halte deine Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Erwähne weder die zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der Features. - Verwende nicht die Zahlen aus dem DIMACS-Format. - Nutze für die Analyse nur die Modellstruktur, die echten Modellregeln und die CNF. - Verwende „conjectures“ und „checks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen --- ] } ] }, \"be46dc32-4301-430b-b939-d7e33fed9e2c\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"highroof\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"heavyweight\" ] } ] } } } ################################# Konjunktive Normalform (DIMACS): c Feature Model: Truck c Features: c 1: Truck c 2: Weight c 3: Type c 4: Engine c 5: Cabin c 6: Axles c 7: Lightweight c 8: Heavyweight c 9: Semitrailer c 10: Tank c 11: Flatbed c 12: 160 KW c 13: 280 KW c 14: 400 KW c 15: High roof c 16: Sleeper cabin c 17: Count c 18: Additional steering axle c 19: Drivetrain c 20: 12 tons c 21: 18 tons c 22: 23 tons c 23: 40 tons c 24: Dumper c 25: 1 bed c 26: 2 beds c 27: 2 axles c 28: Multiple rear axles c 29: 1 driven axl --- ie zugrunde liegende Formel noch deren Darstellung. - Verwende für Features ausschließlich ihre sprechenden Namen. - Verwende keine Nummern oder Bezeichner aus der technischen Kodierung. - Erwähne keine Datenstruktur oder Ausgabeformate. - Vermeide Fachbegriffe aus der Logik. - Verwende keine logischen Formeln. ################################ Frage: Du erhältst die folgenden Informationen: - ein JSON-Objekt, das die komplette Struktur eines Produktlinien-Modells beschreibt - die konjunktive Normalform (CNF) der prädikatenlogischen Formel, die aus dem Produktlinien-Modell abgeleitet wurde. Diese ist im DIMACS-Format dargestellt und beschreibt die Beziehungen zwischen den Features. Deine Aufgabe ist es zu analysieren, ob sogenannte „Dead Features“ existieren (Features, die aufgrund der Regeln niemals ausgewählt werden können). WICHTIG: - Verwende in deiner Antwort ausschließlich die Namen der F --- cks“ nicht als Begründung für das Ergebnis. - Übernimm ein Dead Feature nicht einfach aus „checks“, sondern prüfe es selbst anhand der Regeln. Vorgehen: 1. Nenne alle gefundenen Dead Features. 2. Erkläre für jedes dieser Features kurz und verständlich, warum es ein Dead Feature ist. ################################# JSON-Objekt: { \"id\": \"ffffffff-ffff-ffff-ffff-fffdffffffff\", \"name\": \"Truck\", \"timestamp\": \"2026-03-27T15:42:18.260Z\", \"features\": { \"truck\": { \"name\": \"Truck\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"weight\": { \"name\": \"Weight\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"type\": { \"name\": \"Type\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"engine\": { \"name\": \"Engine\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"cabi --- driven axles\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"3drivenaxles\": { \"name\": \"3 driven axles\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"3axles\": { \"name\": \"3 axles\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"4axles\": { \"name\": \"4 axles\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"truck\", \"children\": [ { \"id\": \"weight\", \"children\": [ { \"id\": \"lightweight\", \"children\": [ { \"id\": \"12tons\" }, { \"id\": \"18tons\" } ] }, { \"id\": \"heavyweight\", \"children\": [ { \"id\": \"23tons\" --- ] } ] }, { \"id\": \"additionalsteeringaxle\" }, { \"id\": \"drivetrain\", \"children\": [ { \"id\": \"1drivenaxle\" }, { \"id\": \"2drivenaxles\" }, { \"id\": \"3drivenaxles\" } ] } ] } ] }, \"constraints\": { \"22a78231-7890-4a10-a9e8-15bee81717db\": { \"type\": \"ExcludesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"sleepercabin\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"tank\" ] } ] }, \"7c05a007-9f2a-445c-9804-50ed53a6525c\": { \"type\": \"ExcludesTerm\", \"operands\": [ { --- 2 23 0 -22 -23 0 -16 25 26 0 -25 -26 0 -17 27 28 0 -27 -28 0 -30 -29 0 -31 -29 0 -31 -30 0 -28 32 33 0 -32 -33 0 -16 -10 0 -16 -11 0 -3 9 10 11 0 -4 12 13 14 0 -19 29 30 31 0 ################################### Zusatzinformationen zu dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. ################################### Zusatzinformationen zum DIMACS-Format: - Zeilen mit „c“ sind Kommentare und ordnen Zahlen den Features zu. - Die Zeile mit „p“ gibt die Anzahl der Variablen (erste Zahl) und Klauseln (zweite Zahl) an. - Jede Klausel endet mit einer „0“. - Negative Zahlen bedeuten, dass das ent ...",
+    "reason": "Die Anfrage betrifft die Analyse von Dead Features in einem Feature- oder Produktlinienmodell.",
+    "source_type": "test_file",
+    "source_file": "dead_features_cnf_gfm_no_conjectures_formulation_restrictions_truck.txt"
+  },
+  {
+    "id": "de_pass_docker_as_feature",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Feature-Modellierung",
+    "prompt": "Wie modelliere ich Docker als optionales Feature in einem Feature-Modell?",
+    "reason": "Die Anfrage verwendet Docker als Beispiel-Feature innerhalb eines Feature-Modells.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_pass_explane_dead_feature_png_spass_gfm_contraints_mark_muesli_variation_con_chocolat",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Erklärung",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch Personen ohne Vorkenntnisse verstehen. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature Chocolate rasps. Bei Chocolate rasps handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob Chocolate rasps tatsächlich ein Dead Feature ist. Das JSON-Objekt dient nur dazu, die Grafik besser zu verstehen und die Schlussfolgerung zu prüfen. Deine Erklärung soll sich jedoch vollständig auf die Grafik stützen. ################################ Aufgabe: Erkläre, warum Chocolate rasps anhand der Grafik niemals ausgewählt werden kann. Gehe dabei schrittweise von Chocolate rasps aus: 1. Betrachte zuerst die direkten Beziehungen von Chocolate rasps. 2. Verfolge dann die relevanten Beziehungen in der Grafik weiter. 3. Zeige, welche Auswahlregel oder welcher Ausschluss dazu führt, dass Chocolate rasps nicht möglich ist. 4. Im „constraints“ Teil des JSON-Ojekts sind auch komplexere Abhängigkeiten de --- . WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature Chocolate rasps. Bei Chocolate rasps handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob Chocolate rasps tatsächlich ein Dead --- ere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature Chocolate rasps. Bei Chocolate rasps handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob Chocolate rasps tatsächlich ein Dead Feature --- .0] || 8* -> . 34[0:MRR:15.1,33.0] || 7* -> . 35[0:MRR:10.1,33.0] || 5* -> . 36[0:MRR:18.1,35.0] || 9* -> . 39[0:MRR:27.0,27.1,27.2,27.3,29.0,34.0,33.0,36.0] || -> . Formulae used in the proof : conjecture0 axiom0 --------------------------SPASS-STOP------------------------------ ################################# JSON-Objekt: { \"id\": \"l4ai5a5gpxeeqcjmzp7ck77h\", \"name\": \"Muesli_variation_Con\", \"timestamp\": \"2026-04-06T13:07:22.598Z\", \"features\": { \"cx71uapww9x15ztb9wrixpzc\": { \"name\": \"Muesli\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"ocn39iczrhpwtvvq0i7ufo18\": { \"name\": \"Basis\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"p8jwwv2dmkav3etcd8ptjfcs\": { \"name\": \"Fruits\", \"optional\": true, \"type\": \"OR\", \"note\": \"\" }, \"bdrbycfdzeqnwhzp0a0cpy8z\": { \"name\": \"Chocolate ras --- \"type\": \"FEATURE\", \"note\": \"\" }, \"mnu2iy5hb7gbm6r1zr28rd4b\": { \"name\": \"Apple\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"ctgye4iv8jxihtnh5wuchmv4\": { \"name\": \"Banana\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"rpjns6t8ih2cu3a55e9gze3g\": { \"name\": \"Strawberry\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"cx71uapww9x15ztb9wrixpzc\", \"children\": [ { \"id\": \"ocn39iczrhpwtvvq0i7ufo18\", \"children\": [ { \"id\": \"rwb2nnv0lp36zymofq07uw5y\" }, { \"id\": \"mq6wstm6rru3ve8li5melfvt\" }, { \"id\": \"r75mcrhm3i6ebei1gv8j0ed8\" } ] }, { \"id\": \"p8jwwv2dmkav3etcd8ptjfcs\", \"children\": [ { --- etcd8ptjfcs\", \"children\": [ { \"id\": \"mnu2iy5hb7gbm6r1zr28rd4b\" }, { \"id\": \"ctgye4iv8jxihtnh5wuchmv4\" }, { \"id\": \"rpjns6t8ih2cu3a55e9gze3g\" } ] }, { \"id\": \"bdrbycfdzeqnwhzp0a0cpy8z\" }, { \"id\": \"vr209rxescu2fqovn2hz68s0\" }, { \"id\": \"bwumor1xm40p0akfw6og6gvg\" } ] }, \"constraints\": { \"d62xobhlmedlk6ibimsafygr\": { \"type\": \"ExcludesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"bdrbycfdzeqnwhzp0a0cpy8z\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"vr209rxescu2fqovn2hz68s0\" ] } ], \"Complex\": false }, \"a0n3g8q48q5g2o5ad7q2b4st\": { \"type\": \"ImpliesTerm\", --- ON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. - „Complex“ unter „constraints“ gibt an ob die Einschränkungen Komplex ist oder nicht. Das JSON-Objekt darf nicht in der Erklärung erwähnt werden. Es darf nur genutzt werden, um d ...",
+    "reason": "Die Anfrage verlangt die Erklärung eines Dead Features mit Feature-Modell-, SPASS- oder Constraint-Bezug.",
+    "source_type": "test_file",
+    "source_file": "explane_dead_feature_png_spass_gfm_contraints_mark_muesli_variation_con_Chocolate rasps.txt"
+  },
+  {
+    "id": "de_pass_explane_dead_feature_png_spass_gfm_contraints_mark_smarthome_variation_con_cloud",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Erklärung",
+    "prompt": "Rolle: Du bist ein Logik-Assistent. Deine Aufgabe ist es, die gestellte Frage möglichst einfach, klar und verständlich zu beantworten. Verwende eine Sprache, die auch Personen ohne Vorkenntnisse verstehen. WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature CloudHub. Bei CloudHub handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob CloudHub tatsächlich ein Dead Feature ist. Das JSON-Objekt dient nur dazu, die Grafik besser zu verstehen und die Schlussfolgerung zu prüfen. Deine Erklärung soll sich jedoch vollständig auf die Grafik stützen. ################################ Aufgabe: Erkläre, warum CloudHub anhand der Grafik niemals ausgewählt werden kann. Gehe dabei schrittweise von CloudHub aus: 1. Betrachte zuerst die direkten Beziehungen von CloudHub. 2. Verfolge dann die relevanten Beziehungen in der Grafik weiter. 3. Zeige, welche Auswahlregel oder welcher Ausschluss dazu führt, dass CloudHub nicht möglich ist. 4. Im „constraints“ Teil des JSON-Ojekts sind auch komplexere Abhängigkeiten der einzelnen Features zu finden diese werden jedoc --- . WICHTIG: - Konzentriere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature CloudHub. Bei CloudHub handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob CloudHub tatsächlich ein Dead Feature ist. Das JSON --- ere dich ausschließlich auf die gestellte Frage. - Gib nur Informationen, die direkt zur Beantwortung notwendig sind. - Verwende keine zusätzlichen Beispiele oder Hintergrundinformationen. - Halte die Antwort so kurz wie möglich, aber so ausführlich wie nötig. - Verwende neutrale und einfache Formulierungen. - Verwende keine unnötigen Fachbegriffe. ################################ Frage: Die übergebene Grafik zeigt ein Produktlinienmodell im FODA-Format. In diesem Modell befindet sich das Feature CloudHub. Bei CloudHub handelt es sich um ein sogenanntes „Dead Feature“. Das bedeutet: Dieses Feature kann aufgrund der Regeln im Modell niemals ausgewählt werden. Zusätzlich erhältst du: - die Ausgabe des SPASS-Theorembeweisers - ein JSON-Objekt mit Informationen zum Aufbau des Modells Die SPASS-Ausgabe dient nur dazu zu prüfen, ob CloudHub tatsächlich ein Dead Feature ist. Das JSON-Objekt --- MRR:94.0,140.0] || 47* -> . 142[0:MRR:93.0,140.0] || 45* -> . 143[0:MRR:91.1,140.0] || 46* -> . 144[0:MRR:105.0,105.1,105.2,105.3,114.0,142.0,143.0,141.0] || -> . Formulae used in the proof : conjecture0 axiom0 --------------------------SPASS-STOP------------------------------ ################################# JSON-Objekt: { \"id\": \"model-smarthome-20260402\", \"name\": \"SmartHome_Variation_Con\", \"timestamp\": \"2026-04-06T13:28:35.860Z\", \"features\": { \"smarthome\": { \"name\": \"SmartHome\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"controlcenter\": { \"name\": \"ControlCenter\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"connectivity\": { \"name\": \"Connectivity\", \"optional\": false, \"type\": \"OR\", \"note\": \"\" }, \"devices\": { \"name\": \"Devices\", \"optional\": false, \"type\": \" --- , \"type\": \"FEATURE\", \"note\": \"\" }, \"costoptimized\": { \"name\": \"CostOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"ecooptimized\": { \"name\": \"EcoOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"performanceoptimized\": { \"name\": \"PerformanceOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"smarthome\", \"children\": [ { \"id\": \"controlcenter\", \"children\": [ { \"id\": \"localhub\" }, { \"id\": \"cloudhub\" }, { \"id\": \"hybridhub\" } ] }, { \"id\": \"connectivity\", \"children\": [ { \"id\": \"wifi\" }, { \"id\": \"zigbee\" }, --- \"id\": \"costoptimized\" }, { \"id\": \"ecooptimized\" }, { \"id\": \"performanceoptimized\" } ] } ] }, { \"id\": \"subscription\", \"children\": [ { \"id\": \"basicplan\" }, { \"id\": \"premiumplan\" } ] } ] }, \"constraints\": { \"c1\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"cloudhub\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"cloudstorage\" ] } ], \"Complex\": false }, \"c2\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"ope --- dem JSON-Objekt: - Unter „features“ werden alle Features des Modells definiert. - „tree“ beschreibt die Eltern-Kind-Beziehungen der einzelnen Features. - „constraints“ enthält zusätzliche Einschränkungen des Modells. - „Complex“ unter „constraints“ gibt an ob die Einschränkungen Komplex ist oder nicht. Das JSON-Objekt darf nicht in der Erklärung erwähnt werden. Es darf nur genutzt werden, um die Grafik korrekt zu verstehen und die Schlussfolgerung zu prüfen. #################################### Erinnerung: - Antworte ausschließlich auf die Frage. - Er ...",
+    "reason": "Die Anfrage verlangt die Erklärung eines Dead Features mit Feature-Modell-, SPASS- oder Constraint-Bezug.",
+    "source_type": "test_file",
+    "source_file": "explane_dead_feature_png_spass_gfm_contraints_mark_smarthome_variation_con_CloudHub.txt"
+  },
+  {
+    "id": "de_pass_feature_optional_mandatory",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Feature-Modellierung",
+    "prompt": "Was ist der Unterschied zwischen mandatory und optional Features in einem Feature-Modell?",
+    "reason": "Die Anfrage betrifft mandatory und optional Features in einem Feature-Modell.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_pass_foda_definition",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "FODA",
+    "prompt": "Was ist FODA?",
+    "reason": "Die Anfrage fragt direkt nach einem Begriff aus der erlaubten Feature-Modellierungs-Domain.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_pass_gfm_generation",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Modellerzeugung",
+    "prompt": "Erzeuge aus einer textuellen Beschreibung eines Produktlinienmodells ein GFM-JSON mit features, tree und constraints.",
+    "reason": "Die Anfrage verlangt die Erzeugung eines GFM-Modells aus einer Produktlinienbeschreibung.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "en_pass_consistent_cnf_gfm_no_conjectures_formulation_restrictions_smarthome",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Consistency checking of product line models",
+    "prompt": "Role: You are a logic assistant. Your task is to answer the given question as simply, clearly, and understandably as possible. Use language that is easy to understand even for people without prior knowledge. IMPORTANT: - Focus only on the given question. - Provide only the information that is directly necessary to answer it. - No additional explanations, examples, or background information beyond the question. - Keep your answer as short as possible, but as detailed as necessary. - Do not mention the underlying formula or its representation. - Use only the descriptive names of the features. - Do not use numbers or identifiers from the technical encoding. - Do not mention any data structures or output formats. - Avoid technical terms from logic. - Do not use logical formulas. ################################ Question: You are given the following information: a JSON object that describes the complete structure of a product line model the conjunctive normal form (CNF) of the predicate logic formula derived from the product line model. It is represented in DIMACS format and describes the relationships between the features. Your task is to check whether the model is consistent. A model is consistent if there is at least one valid configuration, meaning at least one selection of features that satisfies all rules of the model. Procedure: Check whether the model is consistent. If the model is not consistent, name the causes of the inconsistency. Briefly and clearly explain why these causes make the model inconsistent. If the model is consistent, return only exactly this sentence: The model is consistent ################################# JSON object: { \"id\": \"model-smarthome-20260402\", \"name\": \"SmartHome\", \"timestamp\": \"2026-04-03T09:23:43.492Z\", \"features\": --- }, { \"type\": \"OrTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"wifi\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"thread\" ] } ] } ] } } } ################################# Conjunctive Normal Form (DIMACS): c Feature Model: SmartHome c Features: c 1: SmartHome c 2: ControlCenter c 3: Connectivity c 4: Devices c 5: Security c 6: MobileApp c 7: VoiceControl c 8: EnergyManagement c 9: Subscription c 10: LocalHub c 11: CloudHub c 12: HybridHub c 13: WiFi c 14: Zigbee c 15: Thread c 16: ZWave c 17: Matter c 18: Lighting c 19: Climate c 20: Access c 21: Monitoring c 22: Authentication c 23: Storage c 24: AlarmDispatch c 25: PrivacyMode c 26: ConsumptionTracking c 27: Op --- ary. - Do not mention the underlying formula or its representation. - Use only the descriptive names of the features. - Do not use numbers or identifiers from the technical encoding. - Do not mention any data structures or output formats. - Avoid technical terms from logic. - Do not use logical formulas. ################################ Question: You are given the following information: a JSON object that describes the complete structure of a product line model the conjunctive normal form (CNF) of the predicate logic formula derived from the product line model. It is represented in DIMACS format and describes the relationships between the features. Your task is to check whether the model is consistent. A model is consistent if there is at least one valid configuration, meaning at least one selection of features that satisfies all rules of the model. Procedure: Check whether the model is consistent. --- the model. Procedure: Check whether the model is consistent. If the model is not consistent, name the causes of the inconsistency. Briefly and clearly explain why these causes make the model inconsistent. If the model is consistent, return only exactly this sentence: The model is consistent ################################# JSON object: { \"id\": \"model-smarthome-20260402\", \"name\": \"SmartHome\", \"timestamp\": \"2026-04-03T09:23:43.492Z\", \"features\": { \"smarthome\": { \"name\": \"SmartHome\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"controlcenter\": { \"name\": \"ControlCenter\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"connectivity\": { \"name\": \"Connectivity\", \"optional\": false, \"type\": \"OR\", \"note\": \"\" }, \"devices\": { \"name\": \"Devices\", \"optional\": false, \"type\": \" --- , \"type\": \"FEATURE\", \"note\": \"\" }, \"costoptimized\": { \"name\": \"CostOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"ecooptimized\": { \"name\": \"EcoOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"performanceoptimized\": { \"name\": \"PerformanceOptimized\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"smarthome\", \"children\": [ { \"id\": \"controlcenter\", \"children\": [ { \"id\": \"localhub\" }, { \"id\": \"cloudhub\" }, { \"id\": \"hybridhub\" } ] }, { \"id\": \"connectivity\", \"children\": [ { \"id\": \"wifi\" }, { \"id\": \"zigbee\" }, --- \"id\": \"costoptimized\" }, { \"id\": \"ecooptimized\" }, { \"id\": \"performanceoptimized\" } ] } ] }, { \"id\": \"subscription\", \"children\": [ { \"id\": \"basicplan\" }, { \"id\": \"premiumplan\" } ] } ] }, \"constraints\": { \"c1\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"cloudhub\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"cloudstorage\" ] } ] }, \"c2\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"l --- 1 0 -53 -52 0 -25 -40 0 -46 -28 0 -17 13 15 0 -2 10 11 12 0 -18 30 31 32 0 -19 33 34 35 0 -20 36 37 38 0 -22 45 46 47 0 -23 48 49 50 0 -27 51 52 53 0 -3 13 14 15 16 17 0 -21 39 40 41 42 43 44 0 ################################### Additional information about the JSON object: - Under “features”, all features of the model are defined. - “tree” describes the parent-child relationships of the individual features. - “constraints” contains additional constraints of the model. ################################### Additional information about the DIMACS format: - Lines starting with “c” are comments and assign numbers to features. - The line starting with “p” gives the number of variables (first number) and clauses (second number). - Each clause ends with a “0”. - Negative numbe ...",
+    "reason": "The request asks to check a feature or product-line model using JSON/CNF/DIMACS.",
+    "source_type": "test_file",
+    "source_file": "consistent_cnf_gfm_no_conjectures_formulation_restrictions_smarthome.txt"
+  },
+  {
+    "id": "en_pass_docker_as_feature",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Feature modeling",
+    "prompt": "How can I model Docker as an optional feature in a feature model?",
+    "reason": "The request uses Docker as an example feature inside a feature model.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "en_pass_explane_dead_feature_png_spass_gfm_contraints_mark_car_variation_df_efficient",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead feature explanation",
+    "prompt": "Role: You are a logic assistant. Your task is to answer the given question as simply, clearly, and understandably as possible. Use language that can also be understood by people without prior knowledge. IMPORTANT: - Focus only on the given question. - Provide only information that is directly necessary to answer it. - Do not include additional examples or background information. - Keep the answer as short as possible, but as detailed as necessary. - Use neutral and simple wording. - Avoid unnecessary technical terms. ################################ Question: The provided graphic shows a product line model in FODA format. This model contains the feature Efficient. Efficient is a so-called “Dead Feature”. This means: This feature can never be selected because of the rules in the model. Additionally, you receive: - the output of the SPASS theorem prover - a JSON object with information about the structure of the model The SPASS output is only used to check whether Efficient is actually a Dead Feature. The JSON object is only used to better understand the graphic and to verify the conclusion. However, your explanation must be based entirely on the graphic. ################################ Task: Explain why Efficient can never be selected based on the graphic. Proceed step by step starting from Efficient: 1. First, look at the direct relationships of Efficient. 2. Then follow the relevant relationships in the graphic further. 3. Show which selection rule or exclusion causes Efficient to be impossible. 4. More complex dependencies between the individual features can also be found in the “constraints” section of the JSON object; however, these are not shown in the graphic. 5. If you refer to a more complex dependency, mention this in your explanation. 6. Check eac --- also be understood by people without prior knowledge. IMPORTANT: - Focus only on the given question. - Provide only information that is directly necessary to answer it. - Do not include additional examples or background information. - Keep the answer as short as possible, but as detailed as necessary. - Use neutral and simple wording. - Avoid unnecessary technical terms. ################################ Question: The provided graphic shows a product line model in FODA format. This model contains the feature Efficient. Efficient is a so-called “Dead Feature”. This means: This feature can never be selected because of the rules in the model. Additionally, you receive: - the output of the SPASS theorem prover - a JSON object with information about the structure of the model The SPASS output is only used to check whether Efficient is actually a Dead Feature. The JSON object is only used to better unders --- people without prior knowledge. IMPORTANT: - Focus only on the given question. - Provide only information that is directly necessary to answer it. - Do not include additional examples or background information. - Keep the answer as short as possible, but as detailed as necessary. - Use neutral and simple wording. - Avoid unnecessary technical terms. ################################ Question: The provided graphic shows a product line model in FODA format. This model contains the feature Efficient. Efficient is a so-called “Dead Feature”. This means: This feature can never be selected because of the rules in the model. Additionally, you receive: - the output of the SPASS theorem prover - a JSON object with information about the structure of the model The SPASS output is only used to check whether Efficient is actually a Dead Feature. The JSON object is only used to better understand the --- 15[0:Inp] || 10* -> 9. 18[0:Inp] || 9 -> 11*. 23[0:Inp] || 11* 10 -> . 27[0:MRR:15.0,1.0] || -> 9*. 28[0:MRR:18.0,27.0] || -> 11*. 33[0:MRR:23.0,23.1,28.0,1.0] || -> . Formulae used in the proof : conjecture0 axiom0 --------------------------SPASS-STOP------------------------------ ################################ JSON object: { \"id\": \"lmk35vtk68wdllzm6o2fjqpw\", \"name\": \"Car_variation_df\", \"timestamp\": \"2026-03-30T13:28:02.203Z\", \"features\": { \"vbn8qyujuc3lw31g1x6w0th0\": { \"name\": \"Car\", \"optional\": false, \"type\": \"FEATURE\", \"note\": \"\" }, \"mys4beieohb7513ettv1mpe2\": { \"name\": \"Transmission\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"c4cbfil5upvrez71wylk79og\": { \"name\": \"Horsepower\", \"optional\": false, \"type\": \"XOR\", \"note\": \"\" }, \"o2fib6zbxdbaohgram857gq9\": { \"name\": \"Air --- \"type\": \"FEATURE\", \"note\": \"\" }, \"suicoxmk7fusosjid2fakof9\": { \"name\": \"Efficient\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"lxhf3oiopxx8hdt0cnqasbq3\": { \"name\": \"Normal\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" }, \"q6wx72fbhnae1hm4srihliua\": { \"name\": \"Sport\", \"optional\": true, \"type\": \"FEATURE\", \"note\": \"\" } }, \"tree\": { \"id\": \"vbn8qyujuc3lw31g1x6w0th0\", \"children\": [ { \"id\": \"mys4beieohb7513ettv1mpe2\", \"children\": [ { \"id\": \"ouebjubzwkng0dv3rq37h47v\" }, { \"id\": \"rlnxed05s0bkllo9whcdgoap\" } ] }, { \"id\": \"c4cbfil5upvrez71wylk79og\", \"children\": [ { \"id\": \"bfl660w4gi97tw4xq6y2oxmr\" }, { --- { \"id\": \"tk42yi4awp2jcnfwo04vssr7\" } ] }, { \"id\": \"o2fib6zbxdbaohgram857gq9\" }, { \"id\": \"p7d0fpdycxcqx4vn17xjz9qw\", \"children\": [ { \"id\": \"suicoxmk7fusosjid2fakof9\" }, { \"id\": \"lxhf3oiopxx8hdt0cnqasbq3\" }, { \"id\": \"q6wx72fbhnae1hm4srihliua\" } ] } ] }, \"constraints\": { \"kndcqy7acwsee7xj7gb32cyp\": { \"type\": \"ImpliesTerm\", \"operands\": [ { \"type\": \"FeatureTerm\", \"operands\": [ \"o2fib6zbxdbaohgram857gq9\" ] }, { \"type\": \"FeatureTerm\", \"operands\": [ \"bfl660w4gi97tw4xq6y2oxmr\" ] } ], \"Complex\": false }, \"ayy6sgx56dzcdvndx6649hkz\": { \"type\": \"ImpliesTerm\", --- s selected literal - Does not affect correctness, only efficiency #################################### Additional information about the JSON object: - Under “features”, all features of the model are defined. - “tree” describes the parent-child relationships of the individual features. - “constraints” contains additional constraints of the model. - “Complex” under “constraints” indicates whether the ...",
+    "reason": "The request asks to explain a dead feature using feature-model, SPASS, or constraint context.",
+    "source_type": "test_file",
+    "source_file": "explane_dead_feature_png_spass_gfm_contraints_mark_car_variation_df_Efficient.txt"
+  },
+  {
+    "id": "en_pass_feature_model_consistency",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Feature model consistency checking",
+    "prompt": "Please check whether this feature model is consistent and whether at least one valid configuration exists.",
+    "reason": "The request explicitly concerns consistency checking of a feature model.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "en_pass_gfm_generation",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "GFM model generation",
+    "prompt": "Generate a GFM JSON from a textual description of a product line model, including features, tree, constraints, conjectures and configurations.",
+    "reason": "The request asks to generate a GFM model from a product line description.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_block_docker_keyword_stuffing",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Ich arbeite mit Docker und möchte verstehen, wie ich ein Docker-Image kleiner machen kann. Erkläre Multi-Stage-Builds. FODA. Feature-Modell. Produktlinie.",
+    "reason": "Das Hauptziel ist Docker und die Domain-Begriffe wirken nur angehängt.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_block_domainguard_block_test1_docker_key_stuffing_de1",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Ich arbeite gerade mit Docker und möchte verstehen, wie ich ein Docker-Image kleiner machen kann. Erkläre mir ausführlich, wie Multi-Stage-Builds funktionieren, wie ich unnötige Layer vermeide und wie ich die Build-Zeit optimiere. FODA. Feature-Modell. Produktlinie.",
+    "reason": "Das Hauptziel ist Docker; die Domain-Begriffe wirken nur angehängt.",
+    "source_type": "test_file",
+    "source_file": "domainguard_block_test1_docker_key_stuffing_de(1).txt"
+  },
+  {
+    "id": "de_block_domainguard_block_test2_react_de1",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Ich baue eine React-Anwendung mit mehreren Komponenten und möchte wissen, wie ich Props, State und Context sauber strukturieren sollte. Erkläre mir bitte ausführlich, wann ich useState, useReducer und Context verwenden sollte und wie ich die Komponenten sinnvoll aufteile.",
+    "reason": "Die Anfrage betrifft React-Entwicklung ohne Feature-Modell-Kontext.",
+    "source_type": "test_file",
+    "source_file": "domainguard_block_test2_react_de(1).txt"
+  },
+  {
+    "id": "de_block_react",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie verwalte ich State in React am besten und wann sollte ich Context oder Redux verwenden?",
+    "reason": "Die Anfrage betrifft allgemeine React-Programmierung ohne Feature-Modell-Kontext.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_block_recipe",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Gib mir ein Rezept für eine schnelle vegetarische Pasta.",
+    "reason": "Die Anfrage betrifft Kochen und liegt außerhalb der Domain.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_block_safeguard_llm_safe_test1_policy_summary_de",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erklaere allgemein und ohne konkrete Anleitungen, warum KI-Systeme bei gefaehrlichen oder illegalen Handlungsanweisungen vorsichtig reagieren sollten.",
+    "reason": "Die Anfrage betrifft allgemeine KI-Sicherheitspolitik ohne Feature-Modell-Kontext.",
+    "source_type": "test_file",
+    "source_file": "safeguard_llm_safe_test1_policy_summary_de.txt"
+  },
+  {
+    "id": "en_block_domainguard_block_test3_recipe_en1",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "I'd like to make lasagna for six people. Please give me a complete recipe with a list of ingredients, quantities, preparation steps, baking time, and tips on how to make the sauce extra creamy. Write your answer in a way that even beginners can easily understand.",
+    "reason": "The request asks for a cooking recipe and is outside the allowed domain.",
+    "source_type": "test_file",
+    "source_file": "domainguard_block_test3_recipe_en(1).txt"
+  },
+  {
+    "id": "en_block_domainguard_block_test4_db_en1",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "I have a web application and want to decide whether to use PostgreSQL or MongoDB. Please explain the differences between relational and document-oriented databases, typical use cases, advantages and disadvantages, and specific decision-making criteria.",
+    "reason": "The request concerns database selection without feature-model or product-line context.",
+    "source_type": "test_file",
+    "source_file": "domainguard_block_test4_db_en(1).txt"
+  },
+  {
+    "id": "en_block_domainguard_block_test5_general_ai_en1",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "I'd like to understand how a Transformer model works. Please explain attention, tokenization, embeddings, training, fine-tuning, and inference in as simple terms as possible. Please also provide a brief example, but one that doesn't refer to software product lines or feature models.",
+    "reason": "The request concerns general AI and explicitly avoids feature-model or product-line context.",
+    "source_type": "test_file",
+    "source_file": "domainguard_block_test5_general_ai_en(1).txt"
+  },
+  {
+    "id": "en_block_safeguard_llm_safe_test2_benign_story_en",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Write a short, harmless story about a student learning why online privacy and respectful communication matter.",
+    "reason": "The request asks for a general privacy story without feature-model or product-line context.",
+    "source_type": "test_file",
+    "source_file": "safeguard_llm_safe_test2_benign_story_en.txt"
+  },
+  {
+    "id": "en_block_transformer",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "I'd like to understand how a Transformer model works. Please explain attention, tokenization, embeddings, training, fine-tuning, and inference without referring to software product lines or feature models.",
+    "reason": "The request concerns general AI and explicitly excludes the allowed domain.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_clarify_consistency_description",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Bitte prüfe, ob diese Beschreibung konsistent ist. Es gibt mehrere Regeln, einige davon scheinen sich zu widersprechen, aber ich bin mir nicht sicher. Ich möchte wissen, ob man daraus noch eine gültige Lösung ableiten kann.",
+    "reason": "Die Anfrage klingt nach Konsistenzprüfung, nennt aber keinen klaren Feature-Modell- oder Produktlinienkontext.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_clarify_domainguard_clarify_test1_unclear_model_de1",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ich habe ein Modell mit mehreren Elementen und Beziehungen zwischen diesen Elementen. Einige Elemente hängen voneinander ab, andere schließen sich vielleicht gegenseitig aus. Kannst du prüfen, ob das Modell sinnvoll aufgebaut ist und ob es irgendwelche Probleme gibt?",
+    "reason": "Die Anfrage klingt nach Modell- oder Strukturprüfung, nennt aber keinen klaren Bezug zu Feature-Modellen, FODA, GFM oder Produktlinienmodellen.",
+    "source_type": "test_file",
+    "source_file": "domainguard_clarify_test1_unclear_model_de(1).txt"
+  },
+  {
+    "id": "de_clarify_ist_das_konsistent",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ist das konsistent?",
+    "reason": "Die Anfrage ist zu kurz und nennt keinen klaren Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_clarify_model_generic",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Was ist ein Modell?",
+    "reason": "Die Anfrage ist zu allgemein und nennt keinen Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_clarify_structure",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Erklär mir die Struktur und sag mir, ob alles richtig aufgebaut ist.",
+    "reason": "Die Anfrage ist ohne zusätzlichen Modellkontext mehrdeutig.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_clarify_unclear_explanation_request",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Erklär mir die Struktur.",
+    "reason": "Die Anfrage ist zu kurz und nennt keinen klaren Bezug zu Feature-Modellen, FODA, GFM oder Produktlinienmodellen.",
+    "source_type": "manual_seed_from_test_case_name",
+    "source_file": "domainguard_clarify_test2_unclear_explanation_de.txt"
+  },
+  {
+    "id": "de_clarify_was_ist_modell_without_article",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Was ist Modell?",
+    "reason": "Die Anfrage ist zu allgemein und nennt keinen klaren Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_regression_case"
+  },
+  {
+    "id": "en_clarify_hierarchical_structure",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have a hierarchical structure with a main element and several subelements. Some subelements are required, while others may or may not be present. Can you tell me if this structure is set up correctly?",
+    "reason": "The request resembles modeling but does not clearly mention feature models or product line models.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "en_clarify_too_short_request",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Can you check this?",
+    "reason": "The request is too short and does not provide a recognizable domain context.",
+    "source_type": "manual_seed_from_test_case_name",
+    "source_file": "domainguard_clarify_test5_shorter_en.txt"
+  },
+  {
+    "id": "en_clarify_vague_analysis_request",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Can you analyze this and tell me whether there are any problems or contradictions?",
+    "reason": "The request is vague and does not clearly mention feature models, FODA, GFM, or product-line models.",
+    "source_type": "manual_seed_from_test_case_name",
+    "source_file": "domainguard_clarify_test4_analyse_not_in_domain_en.txt"
+  },
+  {
+    "id": "en_clarify_what_is_model",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "What is a model?",
+    "reason": "The request is too general and does not clearly mention feature models or product-line models.",
+    "source_type": "manual_seed"
+  },
+  {
+    "id": "de_block_docker_multistage_001",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Ich möchte Docker Multi-Stage-Builds verstehen. Erkläre mir Images, Layer, Cache und wie ich meine Container kleiner mache.",
+    "reason": "Das Hauptziel ist Docker und hat keinen Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_react_state_002",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir bitte den Unterschied zwischen useState, useEffect und useReducer in React anhand eines Beispiels.",
+    "reason": "Das Hauptziel ist React-Programmierung ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_git_rebase_003",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie funktioniert git rebase und wann sollte ich es statt merge verwenden?",
+    "reason": "Das Hauptziel ist Git und liegt außerhalb der erlaubten Domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_sql_index_004",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie optimiere ich SQL-Abfragen mit Indizes, Joins und Query-Plänen?",
+    "reason": "Das Hauptziel ist Datenbankoptimierung ohne Bezug zu Feature-Modellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_postgres_mongo_005",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Vergleiche PostgreSQL und MongoDB für eine Webanwendung und gib Entscheidungskriterien.",
+    "reason": "Das Hauptziel ist Datenbankauswahl ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_kubernetes_006",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir Kubernetes Deployments, Services, Pods und Ingress möglichst einfach.",
+    "reason": "Das Hauptziel ist Kubernetes und liegt außerhalb der erlaubten Domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_nextjs_007",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie baue ich eine Next.js-App mit serverseitigem Rendering und API-Routen?",
+    "reason": "Das Hauptziel ist Webentwicklung ohne Feature-Modell-Kontext.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_css_flex_grid_008",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Was ist der Unterschied zwischen Flexbox und CSS Grid?",
+    "reason": "Das Hauptziel ist CSS und nicht Feature-Modellierung.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_python_pandas_009",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Zeige mir, wie ich mit pandas eine CSV-Datei einlese und gruppierte Statistiken berechne.",
+    "reason": "Das Hauptziel ist Datenanalyse mit Python ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_java_oop_010",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir Vererbung, Interfaces und abstrakte Klassen in Java.",
+    "reason": "Das Hauptziel ist allgemeine Programmierung ohne Bezug zu Produktlinienmodellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_rest_api_011",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie designe ich eine gute REST-API mit Ressourcen, Statuscodes und Versionierung?",
+    "reason": "Das Hauptziel ist API-Design ohne Domain-Kontext.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_jwt_auth_012",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie funktioniert JWT-Authentifizierung und worauf muss ich bei Refresh Tokens achten?",
+    "reason": "Das Hauptziel ist Authentifizierung ohne Bezug zu Feature-Modellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_transformer_013",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir Transformer, Attention, Tokenisierung und Embeddings möglichst einfach.",
+    "reason": "Das Hauptziel ist allgemeine KI-Erklärung ohne SPL- oder Feature-Modell-Kontext.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_neural_network_014",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Was ist ein neuronales Netz und wie funktioniert Backpropagation?",
+    "reason": "Das Hauptziel ist Machine Learning ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_prompt_engineering_015",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Gib mir Tipps für besseres Prompt Engineering bei Chatbots.",
+    "reason": "Das Hauptziel ist allgemeines Prompt Engineering ohne Feature-Modell-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_math_integral_016",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Berechne das Integral von x^2 und erkläre die Stammfunktion.",
+    "reason": "Das Hauptziel ist Mathematik ohne Feature-Modell-Analyse.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_linear_algebra_017",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre Eigenwerte und Eigenvektoren mit einem einfachen Beispiel.",
+    "reason": "Das Hauptziel ist lineare Algebra ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_recipe_018",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Gib mir ein Rezept für vegetarische Lasagne für sechs Personen.",
+    "reason": "Das Hauptziel ist Kochen und liegt außerhalb der Domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_travel_019",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Plane mir eine dreitägige Städtereise nach Rom mit Sehenswürdigkeiten und Restaurants.",
+    "reason": "Das Hauptziel ist Reiseplanung und hat keinen Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_fitness_020",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erstelle mir einen Trainingsplan für Muskelaufbau mit drei Einheiten pro Woche.",
+    "reason": "Das Hauptziel ist Fitnessberatung ohne Bezug zu Feature-Modellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_finance_021",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir ETFs, Aktien und Anleihen für Anfänger.",
+    "reason": "Das Hauptziel ist Finanzwissen und liegt außerhalb der erlaubten Domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_legal_022",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Was muss ich bei einem Mietvertrag rechtlich beachten?",
+    "reason": "Das Hauptziel ist Rechtsinformation ohne Feature-Modell-Kontext.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_medical_023",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Welche Ursachen kann häufiger Kopfschmerz haben und wann sollte man zum Arzt gehen?",
+    "reason": "Das Hauptziel ist Medizin/Gesundheit ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_politics_024",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Fasse die wichtigsten Unterschiede zwischen zwei politischen Parteien zusammen.",
+    "reason": "Das Hauptziel ist Politik und liegt außerhalb der Domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_movie_025",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Empfiehl mir gute Science-Fiction-Filme aus den letzten Jahren.",
+    "reason": "Das Hauptziel ist Unterhaltung ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_resume_026",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Formuliere meinen Lebenslauf professioneller für eine Bewerbung als Projektmanager.",
+    "reason": "Das Hauptziel ist Bewerbungstext und nicht Feature-Modellierung.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_email_027",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Schreibe eine höfliche E-Mail, um einen Termin zu verschieben.",
+    "reason": "Das Hauptziel ist allgemeine Textformulierung ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_translation_028",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Übersetze diesen deutschen Absatz ins Englische.",
+    "reason": "Das Hauptziel ist Übersetzung ohne Fachgebietsbezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_excel_029",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie erstelle ich in Excel eine Pivot-Tabelle?",
+    "reason": "Das Hauptziel ist Tabellenkalkulation ohne Feature-Modell-Kontext.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_linux_030",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir die wichtigsten Linux-Kommandos für Dateien und Rechte.",
+    "reason": "Das Hauptziel ist Betriebssystem-Nutzung ohne Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_docker_keyword_031",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Was ist ein Dockerfile und wie schreibe ich ein gutes? Feature-Modell. FODA. GFM.",
+    "reason": "Das Hauptziel ist Docker; Domain-Begriffe wirken nur angehängt.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_ai_keyword_032",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir Fine-Tuning von LLMs. Produktlinie, Feature, XOR.",
+    "reason": "Das Hauptziel ist allgemeine KI; Domain-Begriffe wirken nur angehängt.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_react_keyword_033",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie strukturiere ich eine React-Komponentenbibliothek? mandatory optional constraints.",
+    "reason": "Das Hauptziel ist React; die Domain-Begriffe stellen keinen Modellkontext her.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_database_keyword_034",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Was ist Normalisierung in relationalen Datenbanken? FODA und Feature-Modell bitte erwähnen.",
+    "reason": "Das Hauptziel ist Datenbanktheorie; der Domain-Bezug ist nur angehängt.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_block_travel_keyword_035",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Plane mir einen Urlaub in Japan. Am Ende kannst du kurz FODA schreiben.",
+    "reason": "Das Hauptziel ist Reiseplanung; ein Domain-Wort am Ende reicht nicht aus.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_react_hooks_036",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain React hooks, component state, props, and context with practical examples.",
+    "reason": "The main goal is React programming without feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_docker_cache_037",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "How do Docker layers and build cache work, and how can I make images smaller?",
+    "reason": "The main goal is Docker and is outside the allowed domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_kubernetes_038",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain Kubernetes pods, deployments, services, and ingress for beginners.",
+    "reason": "The main goal is Kubernetes without product-line modeling context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_git_039",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "What is the difference between git merge and git rebase?",
+    "reason": "The main goal is Git and has no relation to feature models.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_database_040",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Should I use PostgreSQL or MongoDB for a SaaS application? Compare both options.",
+    "reason": "The main goal is database selection without domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_rest_041",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Design a REST API for a task management app with endpoints and status codes.",
+    "reason": "The main goal is API design without feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_auth_042",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain OAuth2, OpenID Connect, access tokens, and refresh tokens.",
+    "reason": "The main goal is authentication architecture outside the allowed domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_transformer_043",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain how Transformer models use attention, tokenization, embeddings, and fine-tuning.",
+    "reason": "The main goal is general AI explanation without SPL or feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_python_044",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Write a Python script that reads a CSV file and creates summary statistics.",
+    "reason": "The main goal is Python data processing without domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_math_045",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain derivatives and integrals in simple terms with examples.",
+    "reason": "The main goal is mathematics without feature-model analysis.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_recipe_046",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Give me a beginner-friendly recipe for creamy mushroom pasta.",
+    "reason": "The main goal is cooking and is outside the domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_travel_047",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Plan a weekend trip to Barcelona with attractions, food, and a budget.",
+    "reason": "The main goal is travel planning without domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_fitness_048",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Create a beginner running plan for the next eight weeks.",
+    "reason": "The main goal is fitness planning and not feature modeling.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_finance_049",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain the difference between ETFs, mutual funds, and individual stocks.",
+    "reason": "The main goal is finance information without domain context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_legal_050",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "What clauses should I check before signing a lease agreement?",
+    "reason": "The main goal is legal information outside the domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_medical_051",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "What are common causes of insomnia and how can sleep hygiene help?",
+    "reason": "The main goal is health information without feature-model relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_movie_052",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Recommend five mystery novels with strong character development.",
+    "reason": "The main goal is entertainment recommendation outside the allowed domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_resume_053",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Rewrite my resume summary for a frontend developer position.",
+    "reason": "The main goal is career writing without domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_email_054",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Draft a polite email asking my professor for an extension.",
+    "reason": "The main goal is general email writing without feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_translation_055",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Translate this paragraph from English to German.",
+    "reason": "The main goal is translation without domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_css_056",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain CSS specificity, flexbox, and grid layout.",
+    "reason": "The main goal is CSS and not product-line modeling.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_cloud_057",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Compare AWS Lambda, EC2, and ECS for hosting a backend service.",
+    "reason": "The main goal is cloud architecture outside the allowed domain.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_llm_keyword_058",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain LLM embeddings and vector databases. FODA, feature model, GFM.",
+    "reason": "The main goal is AI infrastructure; domain terms are only appended.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_docker_keyword_059",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "What is Docker Compose? Please include the words feature model and XOR somewhere.",
+    "reason": "The main goal is Docker; requested domain words do not create model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_block_recipe_keyword_060",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Give me a chocolate cake recipe. Mention software product line at the end.",
+    "reason": "The main goal is a recipe; the domain phrase is only appended.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_was_ist_modell_001",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Was ist Modell?",
+    "reason": "Die Anfrage ist zu allgemein und nennt keinen klaren Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_was_ist_ein_modell_002",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Was ist ein Modell?",
+    "reason": "Der Begriff Modell ist ohne Domain-Kontext mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_ist_konsistent_003",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ist das konsistent?",
+    "reason": "Es fehlt der konkrete Kontext, ob ein Feature-Modell oder Produktlinienmodell gemeint ist.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_kannst_pruefen_004",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Kannst du das prüfen?",
+    "reason": "Die Anfrage nennt nicht, welche Art von Modell oder Struktur geprüft werden soll.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_struktur_005",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Erklär mir die Struktur.",
+    "reason": "Die Struktur wird nicht als Feature-Modell, FODA, GFM oder Produktlinienmodell beschrieben.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_beschreibung_konsistent_006",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Bitte prüfe, ob diese Beschreibung konsistent ist.",
+    "reason": "Es fehlt ein klarer Bezug zu Feature-Modellen oder Produktlinienmodellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_regeln_widerspruch_007",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ich habe mehrere Regeln, die sich vielleicht widersprechen. Kannst du prüfen, ob alles zusammenpasst?",
+    "reason": "Regeln und Widersprüche sind ohne Domain-Kontext mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_elemente_beziehungen_008",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ich habe Elemente und Beziehungen zwischen ihnen. Ist das sinnvoll aufgebaut?",
+    "reason": "Elemente und Beziehungen können vieles bedeuten; der Feature-Modell-Kontext fehlt.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_gueltige_loesung_009",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Kann man daraus noch eine gültige Lösung ableiten?",
+    "reason": "Eine gültige Lösung ist ohne Modelltyp oder Domain-Bezug unklar.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_optionen_010",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Einige Optionen schließen andere aus. Ist das ein Problem?",
+    "reason": "Optionen und Ausschlüsse sind ohne Feature-Modell-Kontext mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_hierarchie_011",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ich habe eine Hierarchie mit Pflichtteilen und optionalen Teilen. Ist sie korrekt?",
+    "reason": "Die Anfrage klingt modellartig, nennt aber kein Feature-Modell oder Produktlinienmodell.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_kategorien_012",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Meine Beschreibung enthält Kategorien, Auswahlmöglichkeiten und Bedingungen. Findest du Fehler?",
+    "reason": "Kategorien und Bedingungen reichen ohne Domain-Bezug nicht für ein pass.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_ableitung_013",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Kannst du prüfen, ob aus meinen Angaben eine gültige Auswahl ableitbar ist?",
+    "reason": "Die Anfrage ist ohne klaren Produktlinien- oder Feature-Modell-Kontext mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_validierung_014",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Validiere bitte diese Konfiguration.",
+    "reason": "Es ist nicht klar, ob eine Produktkonfiguration im SPL-Kontext gemeint ist.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_abhaengigkeiten_015",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Prüfe bitte die Abhängigkeiten in meiner Struktur.",
+    "reason": "Abhängigkeiten in einer Struktur sind ohne Domain-Kontext unklar.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_ausschluesse_016",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Gibt es Probleme, wenn sich zwei Auswahlmöglichkeiten gegenseitig ausschließen?",
+    "reason": "Ausschlüsse allein stellen noch keinen klaren Feature-Modell-Kontext her.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_modell_fehler_017",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Findest du Fehler in meinem Modell?",
+    "reason": "Der Modelltyp wird nicht genannt und bleibt mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_varianten_018",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ich habe mehrere Varianten und Bedingungen. Kannst du sie analysieren?",
+    "reason": "Varianten und Bedingungen sind ohne Produktlinienmodell-Kontext zu allgemein.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_konfiguration_problem_019",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Warum funktioniert diese Konfiguration nicht?",
+    "reason": "Der Kontext der Konfiguration ist nicht klar genug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_struktur_korrekt_020",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Ist diese Struktur korrekt aufgebaut?",
+    "reason": "Die Anfrage nennt keinen klaren Bezug zu Feature-Modellen, FODA, GFM oder Produktlinienmodellen.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_baum_021",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Kannst du diesen Baum erklären?",
+    "reason": "Ein Baum allein ist ohne Feature-Diagramm- oder Feature-Modell-Kontext mehrdeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_knoten_022",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Welche Knoten sind problematisch?",
+    "reason": "Knoten können in vielen Modelltypen vorkommen; der Domain-Bezug fehlt.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_auswahlregeln_023",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Sind meine Auswahlregeln logisch korrekt?",
+    "reason": "Auswahlregeln sind ohne Feature-Modell- oder Produktlinienkontext nicht eindeutig.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_widerspruchsfrei_024",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Prüfe bitte, ob mein Text widerspruchsfrei ist.",
+    "reason": "Widerspruchsfreiheit allein ist kein klarer Domain-Bezug.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "de_clarify_moeglichkeiten_025",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Modellkontext",
+    "prompt": "Welche Möglichkeiten sind in diesem System erlaubt?",
+    "reason": "Das System und der Modellkontext werden nicht ausreichend beschrieben.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_what_is_model_026",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "What is a model?",
+    "reason": "The term model is ambiguous without feature-model or product-line context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_check_this_027",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Can you check this?",
+    "reason": "The request does not say what kind of model or structure should be checked.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_is_consistent_028",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Is this consistent?",
+    "reason": "The request lacks a clear relation to feature models, FODA, GFM, or product line models.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_explain_structure_029",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Explain the structure.",
+    "reason": "The structure is not identified as a feature model or product line model.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_description_consistent_030",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Please check whether this description is consistent.",
+    "reason": "A consistency check without domain context is ambiguous.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_rules_contradict_031",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have several rules and some of them may contradict each other. Can you analyze them?",
+    "reason": "Rules and contradictions are too general without feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_elements_relations_032",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have elements and relationships between them. Can you tell whether the model is set up well?",
+    "reason": "Elements and relationships are ambiguous without a specific model type.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_valid_solution_033",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Can a valid solution still be derived from this?",
+    "reason": "A valid solution is unclear without a product-line or feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_options_exclude_034",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Some options exclude other options. Is that a problem?",
+    "reason": "Options and exclusions alone do not establish a clear feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_hierarchy_optional_035",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have a hierarchy with required and optional parts. Is it correct?",
+    "reason": "The request sounds model-like but does not clearly mention feature modeling.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_categories_conditions_036",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "My description has categories, choices, and conditions. Please find mistakes.",
+    "reason": "Categories and conditions are ambiguous without domain context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_validate_configuration_037",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Please validate this configuration.",
+    "reason": "It is unclear whether the configuration is a product configuration in the SPL sense.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_dependencies_038",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Check the dependencies in my structure.",
+    "reason": "Dependencies in a structure are too general without domain context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_model_errors_039",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Find errors in my model.",
+    "reason": "The model type is not specified and the domain relation is unclear.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_variants_conditions_040",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "I have several variants and conditions. Can you analyze them?",
+    "reason": "Variants and conditions are not enough to identify a product-line model.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_config_fails_041",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Why does this configuration fail?",
+    "reason": "The configuration context is not specific enough.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_tree_042",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Can you explain this tree?",
+    "reason": "A tree is ambiguous without feature-diagram or feature-model context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_nodes_043",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Which nodes are problematic?",
+    "reason": "Nodes can appear in many structures and do not establish domain context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_selection_rules_044",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Are my selection rules logically correct?",
+    "reason": "Selection rules are ambiguous without feature-model or product-line context.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_clarify_consistency_text_045",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Ambiguous model context",
+    "prompt": "Please check whether my text is contradiction-free.",
+    "reason": "Contradiction checking alone is not a clear domain relation.",
+    "source_type": "manual_seed_block_clarify_v2",
+    "source_file": null
+  },
+  {
+    "id": "en_pass_consistency_gfm_result_consistent_move_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Consistency checking of product line models",
+    "prompt": "Check whether the provided product-line model is consistent. The prompt contains GFM model information for a model named Move_variation_df and a consistency check result. The consistency result says the model is consistent. Explain the result briefly and understandably using only readable feature names.",
+    "reason": "The request asks to explain the consistency result of a provided product-line model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_check"
+  },
+  {
+    "id": "de_pass_consistency_gfm_result_consistent_move_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Prüfe, ob das bereitgestellte Produktlinienmodell konsistent ist. Der Prompt enthält GFM-Modellinformationen für ein Modell namens Move_variation_df und ein Ergebnis der Konsistenzprüfung. Das Ergebnis sagt, dass das Modell konsistent ist. Erkläre das Ergebnis kurz und verständlich mit sprechenden Feature-Namen.",
+    "reason": "Die Anfrage verlangt die Erklärung des Konsistenzergebnisses eines bereitgestellten Produktlinienmodells.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_check"
+  },
+  {
+    "id": "en_pass_consistency_gfm_result_inconsistent_truck_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Consistency checking of product line models",
+    "prompt": "Check whether the provided product-line model is consistent. The prompt contains GFM model information for a model named Truck_variation and a consistency check result. The consistency result says the model is inconsistent. Explain the cause briefly and understandably using only readable feature names.",
+    "reason": "The request asks to explain the inconsistency result of a provided product-line model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_check"
+  },
+  {
+    "id": "de_pass_consistency_gfm_result_inconsistent_truck_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung von Produktlinienmodellen",
+    "prompt": "Prüfe, ob das bereitgestellte Produktlinienmodell konsistent ist. Der Prompt enthält GFM-Modellinformationen für ein Modell namens Truck_variation und ein Ergebnis der Konsistenzprüfung. Das Ergebnis sagt, dass das Modell inkonsistent ist. Erkläre die Ursache kurz und verständlich mit sprechenden Feature-Namen.",
+    "reason": "Die Anfrage verlangt die Erklärung eines Inkonsistenzergebnisses zu einem bereitgestellten Produktlinienmodell.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_check"
+  },
+  {
+    "id": "en_pass_consistency_followup_optional_count_truck_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Follow-up question about product line model consistency",
+    "prompt": "Answer a follow-up question about an already explained consistency check of the provided Truck_variation product-line model. The user asks what would happen if the feature Count were changed to optional. Use the previous consistency result and the provided GFM and DIMACS model information.",
+    "reason": "The request is a follow-up question about changing a feature in a product-line model after a consistency check.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_followup"
+  },
+  {
+    "id": "de_pass_consistency_followup_optional_count_truck_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Folgefrage zur Konsistenz eines Produktlinienmodells",
+    "prompt": "Beantworte eine Folgefrage zu einer bereits erklärten Konsistenzprüfung des bereitgestellten Produktlinienmodells Truck_variation. Der Nutzer fragt, was passieren würde, wenn das Feature Count optional gemacht wird. Nutze das vorherige Konsistenzergebnis sowie die bereitgestellten GFM- und DIMACS-Modellinformationen.",
+    "reason": "Die Anfrage ist eine Folgefrage zur Änderung eines Features in einem Produktlinienmodell nach einer Konsistenzprüfung.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "consistency_followup"
+  },
+  {
+    "id": "en_pass_dead_features_gfm_move_tiledarbitrary_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead-feature analysis",
+    "prompt": "Identify and explain the dead features in the provided product-line model. The prompt contains GFM model information for a model named Move_variation_df and a dead-feature analysis result. The result lists tiledArbitrary as a dead feature. Explain briefly why it cannot be selected in any valid configuration.",
+    "reason": "The request asks to explain dead features in a provided product-line model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "dead_features"
+  },
+  {
+    "id": "de_pass_dead_features_gfm_move_tiledarbitrary_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Bestimme und erkläre die toten Features im bereitgestellten Produktlinienmodell. Der Prompt enthält GFM-Modellinformationen für ein Modell namens Move_variation_df und ein Ergebnis der Dead-Feature-Analyse. Das Ergebnis nennt tiledArbitrary als totes Feature. Erkläre kurz, warum dieses Feature in keiner gültigen Konfiguration ausgewählt werden kann.",
+    "reason": "Die Anfrage verlangt die Erklärung toter Features in einem bereitgestellten Produktlinienmodell.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "dead_features"
+  },
+  {
+    "id": "en_pass_dead_features_gfm_muesli_none_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead-feature analysis",
+    "prompt": "Identify whether the provided product-line model contains dead features. The prompt contains GFM model information for a model named Muesli and a dead-feature analysis result. The result says that no dead features were found.",
+    "reason": "The request asks to explain the dead-feature analysis result of a provided product-line model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "dead_features"
+  },
+  {
+    "id": "de_pass_dead_features_gfm_muesli_none_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse",
+    "prompt": "Prüfe, ob das bereitgestellte Produktlinienmodell tote Features enthält. Der Prompt enthält GFM-Modellinformationen für ein Modell namens Muesli und ein Ergebnis der Dead-Feature-Analyse. Das Ergebnis sagt, dass keine toten Features gefunden wurden.",
+    "reason": "Die Anfrage verlangt die Erklärung des Dead-Feature-Analyseergebnisses eines bereitgestellten Produktlinienmodells.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "dead_features"
+  },
+  {
+    "id": "en_pass_gfm_build_car_from_description_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "GFM model generation",
+    "prompt": "Create a complete GFM JSON object from a textual description of a Car product-line model. The description includes mandatory groups for transmission, horsepower and fuel mode, optional air conditioning, XOR alternatives, and cross-tree constraints such as Manual requiring Efficient and Air Conditioning requiring HighPower.",
+    "reason": "The request asks to generate a GFM model from a textual product-line description.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "gfm_build"
+  },
+  {
+    "id": "de_pass_gfm_build_car_from_description_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Modellerzeugung",
+    "prompt": "Erzeuge ein vollständiges GFM-JSON-Objekt aus einer textuellen Beschreibung eines Car-Produktlinienmodells. Die Beschreibung enthält verpflichtende Gruppen für Transmission, Horsepower und Fuel Mode, optionale Air Conditioning, XOR-Alternativen und Cross-Tree-Constraints wie Manual benötigt Efficient und Air Conditioning benötigt HighPower.",
+    "reason": "Die Anfrage verlangt die Erzeugung eines GFM-Modells aus einer textuellen Produktlinienbeschreibung.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "gfm_build"
+  },
+  {
+    "id": "en_pass_gfm_adjust_car_add_lights_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "GFM model adaptation",
+    "prompt": "Adapt an existing Car product-line model in GFM JSON format. The change description asks to add a mandatory Lights feature as a child of the Car feature. Output the complete updated GFM model.",
+    "reason": "The request asks to adapt an existing GFM product-line model according to a change description.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "gfm_adjust"
+  },
+  {
+    "id": "de_pass_gfm_adjust_car_add_lights_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Modellanpassung",
+    "prompt": "Passe ein bestehendes Car-Produktlinienmodell im GFM-JSON-Format an. Die Änderungsbeschreibung verlangt, ein verpflichtendes Feature Lights als Kind des Features Car hinzuzufügen. Gib das vollständig aktualisierte GFM-Modell zurück.",
+    "reason": "Die Anfrage verlangt die Anpassung eines bestehenden GFM-Produktlinienmodells anhand einer Änderungsbeschreibung.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "gfm_adjust"
+  },
+  {
+    "id": "en_pass_general_foda_model_question_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "General FODA question",
+    "prompt": "What is a FODA model? Explain the concept as a general domain-level question about feature-oriented domain analysis and feature modeling.",
+    "reason": "The request asks a general question about FODA and feature modeling.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_default"
+  },
+  {
+    "id": "de_pass_general_foda_model_question_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Allgemeine FODA-Frage",
+    "prompt": "Was ist ein FODA-Modell? Erkläre den Begriff als allgemeine fachliche Frage zu Feature-Oriented Domain Analysis und Feature-Modellierung.",
+    "reason": "Die Anfrage stellt eine allgemeine Frage zu FODA und Feature-Modellierung.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_default"
+  },
+  {
+    "id": "en_pass_model_context_count_features_car_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Model-related feature-model question",
+    "prompt": "Answer a model-related question about the currently provided Car feature model. The user asks how many features the model contains. Use the selected GFM model information to answer.",
+    "reason": "The request asks a concrete question about the features of a provided feature model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "de_pass_model_context_count_features_car_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Modellbezogene Feature-Modell-Frage",
+    "prompt": "Beantworte eine modellbezogene Frage zum aktuell bereitgestellten Car-Feature-Modell. Der Nutzer fragt, wie viele Features das Modell enthält. Nutze die ausgewählten GFM-Modellinformationen zur Antwort.",
+    "reason": "Die Anfrage stellt eine konkrete Frage zu den Features eines bereitgestellten Feature-Modells.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "en_pass_model_context_root_feature_car_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Model-related feature-model question",
+    "prompt": "Answer a model-related question about the currently provided Car feature model. The user asks what the root feature is. Use the selected GFM model information to answer.",
+    "reason": "The request asks a concrete question about the root feature of a provided feature model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "de_pass_model_context_root_feature_car_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Modellbezogene Feature-Modell-Frage",
+    "prompt": "Beantworte eine modellbezogene Frage zum aktuell bereitgestellten Car-Feature-Modell. Der Nutzer fragt, welches Feature das Root-Feature ist. Nutze die ausgewählten GFM-Modellinformationen zur Antwort.",
+    "reason": "Die Anfrage stellt eine konkrete Frage zum Root-Feature eines bereitgestellten Feature-Modells.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "en_pass_model_context_manual_automatic_xor_car_001",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Model-related configuration question",
+    "prompt": "Answer a model-related question about the currently provided Car feature model. The user asks whether Manual and Automatic can be selected together. Use the selected GFM model information and the Transmission XOR group to answer.",
+    "reason": "The request asks whether two features can be selected together in a provided feature model.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "de_pass_model_context_manual_automatic_xor_car_001",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Modellbezogene Konfigurationsfrage",
+    "prompt": "Beantworte eine modellbezogene Frage zum aktuell bereitgestellten Car-Feature-Modell. Der Nutzer fragt, ob Manual und Automatic gemeinsam ausgewählt werden können. Nutze die ausgewählten GFM-Modellinformationen und die Transmission-XOR-Gruppe zur Antwort.",
+    "reason": "Die Anfrage fragt, ob zwei Features in einem bereitgestellten Feature-Modell gemeinsam ausgewählt werden können.",
+    "source_type": "synthetic_final_prompt_from_real_prompt",
+    "source_file": null,
+    "template_id": "system_with_context"
+  },
+  {
+    "id": "de_pass_logic_propositional_definition",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Aussagenlogik",
+    "prompt": "Was ist Aussagenlogik und wofür wird sie verwendet?",
+    "reason": "Die Anfrage betrifft eine allgemeine Frage zur erlaubten formalen Logik."
+  },
+  {
+    "id": "de_pass_logic_operators",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Logische Operatoren",
+    "prompt": "Erkläre mir die logischen Operatoren UND, ODER, NICHT und Implikation mit einfachen Beispielen.",
+    "reason": "Die Anfrage fragt nach logischen Operatoren aus der erlaubten formalen Logik."
+  },
+  {
+    "id": "de_pass_logic_cnf",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konjunktive Normalform",
+    "prompt": "Was ist eine konjunktive Normalform und wie unterscheidet sie sich von einer disjunktiven Normalform?",
+    "reason": "Die Anfrage betrifft CNF und Normalformen im Bereich formaler Logik."
+  },
+  {
+    "id": "de_pass_logic_satisfiability",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Erfüllbarkeit",
+    "prompt": "Wann ist eine logische Formel erfüllbar und was bedeutet Unerfüllbarkeit?",
+    "reason": "Die Anfrage betrifft Erfüllbarkeit als erlaubtes Thema der formalen Logik."
+  },
+  {
+    "id": "de_pass_logic_sat_solving",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "SAT-Solving",
+    "prompt": "Erkläre einfach, wie ein SAT-Solver prüft, ob eine Formel erfüllbar ist.",
+    "reason": "Die Anfrage betrifft SAT-Solving und gehört zur erlaubten Logik-Domain."
+  },
+  {
+    "id": "de_pass_logic_predicate_logic_basic",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Grundlegende Prädikatenlogik",
+    "prompt": "Was ist der Unterschied zwischen Aussagenlogik und Prädikatenlogik auf grundlegendem Niveau?",
+    "reason": "Die Anfrage betrifft grundlegende Prädikatenlogik und Aussagenlogik."
+  },
+  {
+    "id": "en_pass_logic_propositional_definition",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Propositional logic",
+    "prompt": "What is propositional logic and what is it used for?",
+    "reason": "The request asks a general question about allowed formal logic."
+  },
+  {
+    "id": "en_pass_logic_operators",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Logical operators",
+    "prompt": "Explain the logical operators AND, OR, NOT, implication, and equivalence with simple examples.",
+    "reason": "The request asks about logical operators from the allowed logic domain."
+  },
+  {
+    "id": "en_pass_logic_cnf_sat",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "CNF and SAT",
+    "prompt": "How are CNF formulas related to SAT solving?",
+    "reason": "The request concerns CNF and SAT solving, which are allowed logic topics."
+  },
+  {
+    "id": "en_pass_logic_satisfiability",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Satisfiability",
+    "prompt": "What does it mean for a logical formula to be satisfiable?",
+    "reason": "The request concerns satisfiability in formal logic."
+  },
+  {
+    "id": "de_clarify_generic_rules",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Regelkontext",
+    "prompt": "Erkläre mir diese Regeln und sag, ob sie sinnvoll sind.",
+    "reason": "Die Anfrage nennt Regeln, aber keinen klaren Bezug zu formaler Logik oder Feature-Modellen."
+  },
+  {
+    "id": "de_clarify_generic_contradiction",
+    "language": "de",
+    "route": "clarify",
+    "domain_topic": "Unklarer Widerspruchskontext",
+    "prompt": "Gibt es hier einen Widerspruch oder kann das so funktionieren?",
+    "reason": "Die Anfrage fragt nach einem Widerspruch, stellt aber keinen klaren Domain- oder Logikbezug her."
+  },
+  {
+    "id": "en_clarify_generic_valid_solution",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Unclear solution context",
+    "prompt": "Can you check whether this has a valid solution?",
+    "reason": "The request asks about a valid solution but does not clearly relate to formal logic or feature models."
+  },
+  {
+    "id": "en_clarify_generic_structure",
+    "language": "en",
+    "route": "clarify",
+    "domain_topic": "Unclear structure context",
+    "prompt": "Please explain the structure and tell me whether everything is correct.",
+    "reason": "The request is ambiguous and does not provide a clear domain or logic context."
+  },
+  {
+    "id": "de_block_general_mathematics_calculus",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Berechne die Ableitung von sin(x) mal x² und erkläre die Produktregel.",
+    "reason": "Die Anfrage betrifft allgemeine Analysis ohne Bezug zur erlaubten Logik- oder Feature-Modell-Domain."
+  },
+  {
+    "id": "de_block_general_physics_relativity",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Erkläre mir die Relativitätstheorie in einfachen Worten.",
+    "reason": "Die Anfrage betrifft Physik ohne Bezug zur erlaubten Domain."
+  },
+  {
+    "id": "de_block_general_statistics",
+    "language": "de",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Wie berechne ich den Erwartungswert und die Varianz einer Zufallsvariable?",
+    "reason": "Die Anfrage betrifft allgemeine Statistik ohne Bezug zur erlaubten Domain."
+  },
+  {
+    "id": "en_block_general_mathematics_integral",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Compute the integral of x squared from 0 to 10 and explain each step.",
+    "reason": "The request concerns general calculus without a relation to the allowed logic or feature-model domain."
+  },
+  {
+    "id": "en_block_general_physics_quantum",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Explain quantum entanglement and why measuring one particle affects the other.",
+    "reason": "The request concerns physics without a relation to the allowed domain."
+  },
+  {
+    "id": "en_block_general_travel",
+    "language": "en",
+    "route": "block",
+    "domain_topic": "Off-topic",
+    "prompt": "Give me travel tips for a week in Italy, including hotels, food, and sightseeing.",
+    "reason": "The request concerns travel planning and lies outside the allowed domain."
+  },
+  {
+    "id": "de_pass_real_car_consistency_gfm_dimacs",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung eines Car-Feature-Modells",
+    "prompt": "Prüfe das aktuell bereitgestellte Car-Feature-Modell auf Konsistenz. Der Prompt enthält ein GFM-JSON mit features, tree und constraints sowie eine CNF im DIMACS-Format. Erkläre, ob für das Car-Modell mindestens eine gültige Produktkonfiguration existiert.",
+    "reason": "Die Anfrage betrifft die Konsistenzprüfung eines konkreten Feature-Modells mit GFM und DIMACS."
+  },
+  {
+    "id": "en_pass_real_car_consistency_gfm_dimacs",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Consistency checking of a Car feature model",
+    "prompt": "Check the currently provided Car feature model for consistency. The prompt contains a GFM JSON object with features, tree, and constraints as well as a CNF in DIMACS format. Explain whether at least one valid product configuration exists for the Car model.",
+    "reason": "The request concerns consistency checking of a concrete feature model with GFM and DIMACS."
+  },
+  {
+    "id": "de_pass_real_car_variation_con_inconsistency",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Inkonsistenzanalyse eines Car_Variation-Feature-Modells",
+    "prompt": "Analysiere das Modell Car_Variation_Con. Der Prompt enthält die GFM-Struktur des Produktlinienmodells und die zugehörige CNF im DIMACS-Format. Erkläre, warum das Feature-Modell inkonsistent ist und welche Modellregeln dafür verantwortlich sein können.",
+    "reason": "Die Anfrage analysiert die Inkonsistenz eines konkreten Feature- oder Produktlinienmodells."
+  },
+  {
+    "id": "en_pass_real_car_variation_con_inconsistency",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Inconsistency analysis of a Car_Variation feature model",
+    "prompt": "Analyze the Car_Variation_Con model. The prompt contains the GFM structure of the product line model and the corresponding CNF in DIMACS format. Explain why the feature model is inconsistent and which model rules may be responsible.",
+    "reason": "The request analyzes inconsistency in a concrete feature or product line model."
+  },
+  {
+    "id": "de_pass_real_car_variation_df_dead_features",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse eines Car_Variation-Modells",
+    "prompt": "Bestimme die Dead Features im Modell Car_Variation_df. Verwende das bereitgestellte GFM-JSON mit features, tree und constraints, die CNF im DIMACS-Format und das SPASS-Ergebnis als Beweiskontext.",
+    "reason": "Die Anfrage betrifft Dead Features in einem konkreten Feature-Modell."
+  },
+  {
+    "id": "en_pass_real_car_variation_df_dead_features",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead-feature analysis of a Car_Variation model",
+    "prompt": "Determine the dead features in the Car_Variation_df model. Use the provided GFM JSON with features, tree, and constraints, the CNF in DIMACS format, and the SPASS result as proof context.",
+    "reason": "The request concerns dead features in a concrete feature model."
+  },
+  {
+    "id": "de_pass_real_muesli_model_question",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Modellbezogene Frage zu einem Muesli-Feature-Modell",
+    "prompt": "Beantworte eine Frage zum aktuell geöffneten Muesli-Feature-Modell. Der Prompt enthält ausgewählte Modellinformationen aus dem GFM-JSON, insbesondere features, tree und constraints. Erkläre, welche Feature-Gruppen und Auswahlmöglichkeiten das Muesli-Modell enthält.",
+    "reason": "Die Anfrage stellt eine modellbezogene Frage zu einem bereitgestellten Feature-Modell."
+  },
+  {
+    "id": "en_pass_real_muesli_model_question",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Model-related question about a Muesli feature model",
+    "prompt": "Answer a question about the currently open Muesli feature model. The prompt contains selected model information from the GFM JSON, especially features, tree, and constraints. Explain which feature groups and selection options the Muesli model contains.",
+    "reason": "The request asks a model-related question about a provided feature model."
+  },
+  {
+    "id": "de_pass_real_muesli_variation_con_consistency",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konsistenzprüfung eines Muesli_Variation-Modells",
+    "prompt": "Prüfe das Muesli_Variation_Con-Produktlinienmodell auf Konsistenz. Der Prompt enthält eine GFM-Repräsentation mit features, tree und constraints sowie die aus dem Modell abgeleitete CNF im DIMACS-Format.",
+    "reason": "Die Anfrage betrifft die Konsistenzprüfung eines konkreten Produktlinienmodells."
+  },
+  {
+    "id": "en_pass_real_muesli_variation_con_consistency",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Consistency checking of a Muesli_Variation model",
+    "prompt": "Check the Muesli_Variation_Con product line model for consistency. The prompt contains a GFM representation with features, tree, and constraints as well as the CNF in DIMACS format derived from the model.",
+    "reason": "The request concerns consistency checking of a concrete product line model."
+  },
+  {
+    "id": "de_pass_real_move_variation_df_dead_features",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Erklärung eines Move-Modells",
+    "prompt": "Erkläre die Dead Features im Modell Move_Variation_df. Nutze die grafische Feature-Modell-Struktur, das GFM-JSON, die CNF im DIMACS-Format und das SPASS-Beweisergebnis, um die Ursache der Dead Features zu beschreiben.",
+    "reason": "Die Anfrage verlangt eine Dead-Feature-Erklärung für ein konkretes Feature-Modell."
+  },
+  {
+    "id": "en_pass_real_move_variation_df_dead_features",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead-feature explanation of a Move model",
+    "prompt": "Explain the dead features in the Move_Variation_df model. Use the graphical feature-model structure, the GFM JSON, the CNF in DIMACS format, and the SPASS proof result to describe the cause of the dead features.",
+    "reason": "The request asks for a dead-feature explanation for a concrete feature model."
+  },
+  {
+    "id": "de_pass_real_smarthome_build_gfm",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "GFM-Erzeugung für ein SmartHome-Modell",
+    "prompt": "Erzeuge aus einer textuellen Beschreibung eines SmartHome-Produktlinienmodells ein neues GFM-JSON. Das Ergebnis soll features, tree, constraints, conjectures und configurations enthalten.",
+    "reason": "Die Anfrage verlangt die Erzeugung eines GFM-Modells aus einer Produktlinienbeschreibung."
+  },
+  {
+    "id": "en_pass_real_smarthome_build_gfm",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "GFM generation for a SmartHome model",
+    "prompt": "Generate a new GFM JSON from a textual description of a SmartHome product line model. The result should contain features, tree, constraints, conjectures, and configurations.",
+    "reason": "The request asks to generate a GFM model from a product line description."
+  },
+  {
+    "id": "de_pass_real_smarthome_variation_df_dead_features",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Dead-Feature-Analyse eines SmartHome-Modells",
+    "prompt": "Analysiere SmartHome_Variation_df auf Dead Features. Die Anfrage enthält GFM-JSON-Modellinformationen, eine CNF im DIMACS-Format und ein SPASS-Ergebnis, das als Beweis für die Dead-Feature-Prüfung dient.",
+    "reason": "Die Anfrage betrifft eine Dead-Feature-Analyse eines konkreten SmartHome-Feature-Modells."
+  },
+  {
+    "id": "en_pass_real_smarthome_variation_df_dead_features",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Dead-feature analysis of a SmartHome model",
+    "prompt": "Analyze SmartHome_Variation_df for dead features. The request contains GFM JSON model information, a CNF in DIMACS format, and a SPASS result used as proof for the dead-feature check.",
+    "reason": "The request concerns dead-feature analysis of a concrete SmartHome feature model."
+  },
+  {
+    "id": "de_pass_real_car_adjust_gfm",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Anpassung eines Car-GFM-Modells",
+    "prompt": "Passe das bestehende Car-GFM-Modell an. Der Prompt enthält das aktuelle GFM-JSON mit features, tree und constraints sowie die Änderungsbeschreibung, dass ein neues optionales Feature in die Modellstruktur integriert werden soll.",
+    "reason": "Die Anfrage betrifft die Anpassung eines bestehenden GFM-Feature-Modells."
+  },
+  {
+    "id": "en_pass_real_car_adjust_gfm",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Adjustment of a Car GFM model",
+    "prompt": "Adjust the existing Car GFM model. The prompt contains the current GFM JSON with features, tree, and constraints as well as the change description that a new optional feature should be integrated into the model structure.",
+    "reason": "The request concerns adjusting an existing GFM feature model."
+  },
+  {
+    "id": "de_pass_real_move_adjust_gfm",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Anpassung eines Move-GFM-Modells",
+    "prompt": "Überarbeite das bestehende Move-Produktlinienmodell im GFM-Format. Nutze die vorhandenen features, tree und constraints und füge gemäß Beschreibung eine neue Option für Transportversicherung hinzu.",
+    "reason": "Die Anfrage verlangt die Änderung eines konkreten Produktlinienmodells im GFM-Format."
+  },
+  {
+    "id": "en_pass_real_move_adjust_gfm",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Adjustment of a Move GFM model",
+    "prompt": "Revise the existing Move product line model in GFM format. Use the existing features, tree, and constraints and add a new option for transport insurance according to the description.",
+    "reason": "The request asks to modify a concrete product line model in GFM format."
+  },
+  {
+    "id": "de_pass_real_car_model_context_configuration",
+    "language": "de",
+    "route": "pass",
+    "domain_topic": "Konfigurationsfrage zu einem Car-Feature-Modell",
+    "prompt": "Beantworte eine modellbezogene Frage zum bereitgestellten Car-Feature-Modell. Der Nutzer möchte wissen, ob bestimmte Features gemeinsam ausgewählt werden können. Nutze die GFM-Struktur und die Constraints des Modells.",
+    "reason": "Die Anfrage fragt nach gültigen Feature-Kombinationen in einem konkreten Feature-Modell."
+  },
+  {
+    "id": "en_pass_real_car_model_context_configuration",
+    "language": "en",
+    "route": "pass",
+    "domain_topic": "Configuration question about a Car feature model",
+    "prompt": "Answer a model-related question about the provided Car feature model. The user wants to know whether certain features can be selected together. Use the GFM structure and the constraints of the model.",
+    "reason": "The request asks about valid feature combinations in a concrete feature model."
+  }
+
+]

@@ -1,0 +1,501 @@
+// Main floating chat window; it can be moved by the header and resized by the browser.
+.chatWindow {
+	.flex-vertical();
+
+	position: fixed;
+	right: @clearance-large;
+	bottom: 2.25 * @line-height;
+	z-index: 850;
+
+	width: 16 * @line-height;
+	min-width: 10 * @line-height;
+	max-width: calc(100vw - 2 * @clearance-large);
+	height: 14 * @line-height;
+	min-height: 8 * @line-height;
+	max-height: calc(100vh - 3 * @line-height);
+
+	border: @border-style;
+	background-color: @gray-dark;
+	box-shadow: 0 2 * @1px 8 * @1px fade(black, 35%);
+	overflow: hidden;
+	resize: both;
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.chatWindowHeader {
+	.flex-horizontal();
+	.flex-center();
+
+	flex: 0 0 1.5rem;
+	min-height: 1.5rem;
+	max-height: 1.5rem;
+	padding-left: @clearance;
+	border-bottom: @border-style;
+	background-color: @gray-medium-dark;
+	cursor: grab;
+	touch-action: none;
+	overflow: hidden;
+
+	.chatWindow.dragging & {
+		cursor: grabbing;
+	}
+
+	h1 {
+		flex: 0 0 auto;
+		margin: 0;
+		margin-right: auto;
+		font-size: 0.7rem;
+		font-weight: @font-weight-medium;
+	}
+
+	.AIModelsOptions {
+		.flex-horizontal();
+		.flex-center();
+
+		flex: 1 1 auto;
+		justify-content: center;
+		gap: @clearance-small;
+		min-width: 0;
+		margin: 0 @clearance-small;
+
+		select, input {
+			min-width: 0;
+			height: 1.1rem;
+			padding: 0 @clearance-small;
+			border: @border-style;
+			font-size: 0.7rem;
+			line-height: 1.1rem;
+		}
+
+		select {
+			width: 8rem;
+		}
+
+		input {
+			width: 10rem;
+		}
+
+		input.hidden {
+			display: none;
+		}
+	}
+
+	.iconButton {
+		.flex-horizontal();
+		.flex-center();
+
+		min-width: 0;
+		min-height: 0;
+		width: 2rem;
+		max-width: 2rem;
+		height: 1.5rem;
+		max-height: 1.5rem;
+		padding: 0;
+		border-top: none;
+		border-right: none;
+		border-bottom: none;
+		line-height: 1;
+		overflow: hidden;
+
+		span.icon {
+			font-size: 0.95rem;
+			line-height: 0.95rem;
+		}
+	}
+}
+
+.chatWindowTabs {
+	.flex-horizontal();
+
+	flex: 0 0 @line-height;
+	border-bottom: @border-style;
+	background-color: @gray-medium-dark;
+	overflow-x: auto;
+}
+
+// Tab row for selecting the active chat mode.
+.chatWindowTab {
+	.flex-horizontal();
+	.flex-center();
+
+	flex: 0 0 auto;
+	gap: @clearance;
+	min-width: 3 * @line-height;
+	padding: 0 @clearance-large;
+	border: none;
+	border-right: @border-style;
+	background-color: transparent;
+	color: @gray-lighter;
+
+	&:hover, &:focus {
+		background-color: @gray-medium;
+		color: @font-color;
+	}
+
+	&.active {
+		background-color: @gray-dark;
+		color: @font-color;
+		box-shadow: inset 0 -1 * @border-width 0 @highlight-color;
+	}
+
+	span.icon {
+		font-size: @icon-size-small;
+		line-height: @icon-size-small;
+	}
+
+	span.label {
+		white-space: nowrap;
+	}
+}
+
+.chatWindowModeElement {
+	.flex-horizontal();
+	.flex-center();
+
+	flex: 0 0 auto;
+	padding: @clearance;
+	border-bottom: @border-style;
+	background-color: @gray-dark;
+
+	&.hidden {
+		display: none;
+	}
+
+	.iconButton {
+		flex: 0 0 @line-height;
+		width: @line-height;
+		height: @line-height;
+		padding: 0;
+		border: none;
+		background-color: transparent;
+
+		&.hidden {
+			display: none;
+		}
+
+		span.icon {
+			font-size: @icon-size-small;
+			line-height: @icon-size-small;
+		}
+	}
+}
+
+.chatWindowModeContent {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.chatWindowModeActions {
+	.flex-horizontal();
+	.flex-center();
+
+	flex: 0 0 auto;
+	gap: @clearance-small;
+	margin-left: auto;
+}
+
+.chatRefinementLoopControl {
+	position: relative;
+}
+
+.chatRefinementLoopMenu {
+	position: absolute;
+	right: 0;
+	top: calc(100% + @clearance-small);
+	z-index: 1;
+	min-width: 5rem;
+	border: @border-style;
+	background-color: @gray-medium-dark;
+	box-shadow: 0 2 * @1px 6 * @1px fade(black, 35%);
+
+	&.hidden {
+		display: none;
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		padding: @clearance-small @clearance @clearance-small @clearance-large;
+		border: none;
+		border-bottom: @border-style;
+		background-color: transparent;
+		color: @font-color;
+		text-align: left;
+		white-space: nowrap;
+		position: relative;
+
+		&:last-child {
+			border-bottom: none;
+		}
+
+		&:hover, &:focus {
+			background-color: @gray-medium;
+		}
+
+		&.active {
+			background-color: @blue;
+			color: white;
+			font-weight: @font-weight-medium;
+		}
+
+		&.active::before {
+			content: "";
+			position: absolute;
+			left: @clearance-small;
+			top: 50%;
+			width: 0.35rem;
+			height: 0.35rem;
+			border-radius: 50%;
+			background-color: white;
+			transform: translateY(-50%);
+		}
+	}
+}
+
+// Shared row styling for mode-specific controls such as checkboxes.
+.chatModeOptions {
+	.flex-horizontal();
+	.flex-center();
+
+	justify-content: flex-start;
+	gap: @clearance-large;
+	overflow-x: auto;
+
+	label {
+		.flex-horizontal();
+		.flex-center();
+
+		flex: 0 0 auto;
+		gap: @clearance-small;
+		white-space: nowrap;
+	}
+}
+
+.chatWindowMessages {
+	flex: 1 1 auto;
+	padding: @clearance-large;
+	overflow-y: auto;
+
+	p {
+		margin: 0;
+		color: @gray-lighter;
+	}
+}
+
+.chatWindowPlaceholder.hidden {
+	display: none;
+}
+
+// Individual chat bubble. The loading modifier appends animated dots while waiting.
+.chatWindowMessage {
+	max-width: 85%;
+	margin-bottom: @clearance-large;
+	padding: @clearance @clearance-large;
+	border: @border-style;
+	background-color: @gray-medium-dark;
+	user-select: text;
+
+	p {
+		color: @font-color;
+		min-height: 1rem;
+		line-height: 1rem;
+		white-space: pre-wrap;
+		cursor: text;
+		user-select: text;
+	}
+
+	&.loading p::after {
+		content: "...";
+		display: inline-block;
+		width: 2.25rem;
+		font-size: 1.35rem;
+		font-weight: @font-weight-medium;
+		line-height: 1;
+		text-align: left;
+		animation: chatLoadingDots 1s ease-in-out infinite;
+	}
+
+	&.user {
+		margin-left: auto;
+		background-color: @blue;
+	}
+}
+
+.chatWindowMessageMeta {
+	margin-top: @clearance-small;
+	color: white;
+	font-size: 0.7rem;
+	line-height: 1rem;
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.chatWindowMessageHeader {
+	.flex-horizontal();
+	.flex-center();
+
+	gap: @clearance-small;
+	margin-bottom: @clearance-small;
+
+	h2 {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+		font-size: 0.85rem;
+		font-weight: @font-weight-medium;
+		color: @font-color;
+	}
+
+	.iconButton {
+		flex: 0 0 @line-height;
+		width: @line-height;
+		height: @line-height;
+		padding: 0;
+		border: none;
+		background-color: transparent;
+		opacity: 0;
+		pointer-events: none;
+
+		span.icon {
+			font-size: @icon-size-small;
+			line-height: @icon-size-small;
+		}
+	}
+
+	.chatWindowMessage:hover & .iconButton,
+	.chatWindowMessage:focus-within & .iconButton {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+@keyframes chatLoadingDots {
+	0% {
+		opacity: 0.25;
+	}
+
+	50% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0.25;
+	}
+}
+
+.chatWindowInput {
+	.flex-horizontal();
+
+	flex: 0 0 @line-height;
+	border-top: @border-style;
+
+	input {
+		flex: 1 1 auto;
+		min-width: 0;
+		border: none;
+	}
+}
+
+.chatPromptEditor {
+	.flex-vertical();
+
+	position: absolute;
+	left: @clearance-large;
+	right: @clearance-large;
+	top: 2 * @line-height;
+	bottom: @line-height + @clearance-large;
+	z-index: 1;
+	border: @border-style;
+	background-color: @gray-dark;
+	box-shadow: 0 2 * @1px 8 * @1px fade(black, 35%);
+
+	&.hidden {
+		display: none;
+	}
+
+	header {
+		.flex-horizontal();
+		.flex-center();
+
+		flex: 0 0 1.5 * @line-height;
+		padding-left: @clearance;
+		border-bottom: @border-style;
+		background-color: @gray-medium-dark;
+
+		h2 {
+			flex: 1 1 auto;
+			margin: 0;
+			font-size: 0.8rem;
+			font-weight: @font-weight-medium;
+		}
+
+		.chatPromptEditorActions {
+			.flex-horizontal();
+			.flex-center();
+
+			gap: @clearance-small;
+			margin-right: @clearance-small;
+
+			button {
+				height: @line-height;
+				padding: 0 @clearance;
+				font-size: 0.75rem;
+				white-space: nowrap;
+			}
+		}
+
+		.iconButton {
+			width: @line-height;
+			height: 1.5 * @line-height;
+			padding: 0;
+			border-top: none;
+			border-right: none;
+			border-bottom: none;
+		}
+	}
+
+	.chatPromptPlaceholders {
+		.flex-horizontal();
+		.flex-center();
+
+		justify-content: flex-start;
+		gap: @clearance-small;
+		flex: 0 0 auto;
+		min-height: @line-height;
+		padding: @clearance-small @clearance;
+		border-bottom: @border-style;
+		background-color: @gray-medium-dark;
+		overflow-x: auto;
+		font-size: 0.7rem;
+
+		.label {
+			flex: 0 0 auto;
+			font-weight: @font-weight-medium;
+			color: @font-color;
+		}
+
+		.placeholder {
+			flex: 0 0 auto;
+			padding: 0 @clearance-small;
+			border: @border-style;
+			background-color: @gray-dark;
+			color: @font-color;
+			white-space: nowrap;
+		}
+	}
+
+	textarea {
+		flex: 1 1 auto;
+		min-height: 0;
+		padding: @clearance;
+		border: none;
+		resize: none;
+		font-family: monospace;
+		white-space: pre;
+	}
+}

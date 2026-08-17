@@ -1,0 +1,35 @@
+// Floating chat entry button. Position is changed from JS when the user drags it.
+.chatLauncher {
+	position: fixed;
+	right: @clearance-large;
+	bottom: @clearance-large;
+	z-index: 850;
+
+	width: 1.5 * @line-height;
+	height: 1.5 * @line-height;
+
+	border: @border-style;
+	border-radius: 50%;
+	background-color: @highlight-color;
+	color: @font-color;
+	box-shadow: 0 2 * @1px 8 * @1px fade(black, 35%);
+	cursor: pointer;
+	touch-action: none;
+
+	&.hidden {
+		display: none;
+	}
+
+	&:hover, &:focus {
+		background-color: lighten(@highlight-color, 8%);
+	}
+
+	&.dragging {
+		cursor: grabbing;
+	}
+
+	span.icon {
+		font-size: @icon-size;
+		line-height: @icon-size;
+	}
+}
