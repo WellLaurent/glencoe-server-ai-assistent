@@ -271,5 +271,5 @@ function logPipeline (step, data = null) {
 
 module.exports = {
   startAIPipeline,
-  start_ai_pipline: startAIPipeline
+  start_ai_pipeline: startAIPipeline
 };

@@ -8,7 +8,7 @@ pkg/content/glencoe-server
 pkg/glencoe.tgz
 src/lib/model/term/parser/grammar.js
 src/webapp/styles/*.css
-test/server/pipline/
-test/server/pipline/answers/
-test/server/pipline/results/
-test/server/pipline/prompts/
+test/server/pipeline/
+test/server/pipeline/answers/
+test/server/pipeline/results/
+test/server/pipeline/prompts/

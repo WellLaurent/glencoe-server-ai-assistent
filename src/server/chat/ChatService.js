@@ -1,5 +1,5 @@
 const { getProvider, getProviderId } = require('./ChatUtils');
-const { startAIPipeline } = require('./pipline/Process');
+const { startAIPipeline } = require('./pipeline/Process');
 
 exports.sendMessage = async function (input) {
   const provider = getProvider(input);
