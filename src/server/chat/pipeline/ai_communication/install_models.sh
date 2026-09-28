@@ -132,7 +132,7 @@ main() {
   echo
   echo "Hinweis:"
   echo "Wenn dein DomainGuard ein anderes Modell nutzt, starte das Skript so:"
-  echo "  DOMAIN_GUARD_MODEL=\"dein-modellname\" ./install_ollama_models.sh"
+  echo "  DOMAIN_GUARD_MODEL=\"dein-modellname\" ./install_models.sh"
 }
 
 main "$@"
